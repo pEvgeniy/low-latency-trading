@@ -1,0 +1,88 @@
+# Правила работы с проектом
+
+Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 («Как учимся с Codex»).
+Перед изменениями прочитать README.md, эти инструкции и текущий код; уточнить у пользователя
+состояние реализации, если оно не ясно из текущего разговора и файлов.
+
+## Формат обучения
+
+- Codex — технический наставник и code reviewer. Пользователь пишет основную бизнес-логику.
+- Теория с небольшим примером, который не решает текущую задачу, и 1–3 первоисточниками.
+  Пользователь выбрал изучать теорию в отдельном чате; здесь фокус на практике и точечных объяснениях.
+  Вопросы на понимание — по запросу, обязательного опроса нет. Если вопросы согласованы,
+  дождаться ответов, если пользователь не попросил другой режим.
+- Давать небольшую задачу с контрактом, тестами, критериями готовности и типичными ошибками.
+- Можно создавать build scripts, шаблоны, фикстуры и тестовую инфраструктуру по запросу.
+  Не реализовывать OrderBook или целый этап без прямого запроса на реализацию.
+- Review: сначала correctness, затем сложность и allocations, затем стиль.
+  Не переписывать решение пользователя целиком.
+- После review — тестирование, краткое закрепление выводов; benchmark/profiling только по этапу.
+- Записывать выводы в docs/learning-log.md. Переходить к следующему шагу только по согласию пользователя.
+- Отвечать на русском с обычными английскими technical terms, без эмодзи.
+  На запрос только о теории не выводить код.
+
+## Текущий этап и контракты
+
+- LLT-001: один инструмент, один поток, public L3 market-data book reconstruction.
+- LLT-001.1 остаётся только самостоятельной реализацией Side и immutable Order и их unit tests.
+  Ровно четыре компонента: long orderId, Side side, long priceTicks, long remainingQuantity.
+  Локальные инварианты: orderId > 0, side != null, priceTicks > 0, remainingQuantity > 0.
+  Для null — NullPointerException, для неположительных чисел — IllegalArgumentException.
+  Никаких методов изменения количества, событий или книги в этом шаге.
+- Контракт orderId > 0 реализован в конструкторе Order и проверен OrderTest.
+  Текущее решение создано Codex по прямому запросу, не считать его самостоятельной работой учащегося.
+- Внешние события изменяют публичный стакан. Matching и own-order management — отдельные задачи.
+  Crossed/locked book не запускает самостоятельные исполнения.
+- Следовать точной семантике ADD, EXECUTE, CANCEL_PARTIAL, DELETE, REPLACE из README.md.
+- EXECUTE: 0 < quantity <= remainingQuantity; при нуле удалить. CANCEL_PARTIAL:
+  0 < quantity < remainingQuantity; полное снятие — DELETE. REPLACE сохраняет сторону,
+  получает новый FIFO-приоритет и свободный положительный ID, отличный от старого.
+  Это учебные правила, не универсальные правила бирж.
+- Для каждой фичи разбирать инварианты, edge cases, сложность и thread-safety контракт.
+  Ошибки не должны оставлять частично изменённое состояние; REPLACE атомарен на уровне API.
+- Не создавать пустые будущие модули, ненужные зависимости, enterprise-слои, потоки или сеть.
+- Correctness before latency: не измерять и не оптимизировать до завершения correctness baseline.
+- Не добавлять секреты, credentials и лицензированные рыночные данные.
+
+## Pragmatic DDD и DOD
+
+- Единственный начальный Bounded Context — Market Data Reconstruction. DDD задаёт границы,
+  общий язык, ответственность и инварианты; DOD — внутреннее представление; Low-Latency
+  Engineering — требования к производительности и проверку гипотез измерениями.
+- OrderBook — Aggregate Root, единственная граница изменения состояния книги. PriceLevel,
+  ID-индекс и FIFO принадлежат ему; не выдавать наружу mutable nodes/коллекции.
+- Внешние изменения OrderBook выполняются только через public apply(BookEvent). Методы
+  add/remove/execute/cancelPartial/replace приватные; публичные запросы не меняют состояние.
+- Order — immutable snapshot заявки. Доменная identity — orderId, record equals() сравнивает
+  все компоненты. Не подменять identity равенством snapshots и не менять equals() на ID-only.
+- Разделять локальные проверки Order и контекстные проверки OrderBook: уникальность активных ID,
+  допустимость события, согласованность индекса/уровней/агрегатов, FIFO и best prices.
+- BookEvent — внешнее нормализованное exchange/feed event, не автоматически внутреннее Domain Event.
+  Применять EXECUTE именно к указанному ID. Внутренний event bus сейчас не требуется.
+- Domain-код не зависит от транспорта, сериализации, UI и адаптеров. ReconstructionEngine
+  выделять только при необходимости application orchestration, без дублирования правил книги.
+- Ориентир domain/orderbook, application, infrastructure/marketdata из README.md §5 не требует
+  немедленного переноса org.hft.orderbook, создания пустых пакетов или Gradle-модулей по слоям.
+- Не вводить обязательные interfaces/factories/repositories/services, CQRS/event-sourcing framework,
+  DI, Spring, REST, БД или микросервисы ради DDD.
+- Эволюция: читаемый immutable/object baseline → correctness tests → JMH и применимый E2E baseline →
+  JFR/async-profiler → анализ allocations/GC/locality → сравнение mutable/preallocated/array-based
+  версий. Сохранять доменную семантику, результаты replay и инварианты. Не считать records
+  заранее медленными, а массивы быстрыми; оценивать aliasing, lifetime и стоимость snapshots.
+
+## Измерения и последующие этапы
+
+- Отделять документированные факты, гипотезы и локально измеренные результаты.
+- Не выдумывать latency/throughput targets или ускорения; не менять JVM flags без гипотезы.
+- При performance-изменениях задавать гипотезу, эксперимент, ожидаемые наблюдения и критерий отказа.
+- Для concurrency объяснять happens-before; JCStress — свидетельство, не формальное доказательство.
+
+## Сборка
+
+- Gradle Kotlin DSL и Wrapper; единственный Java-модуль — trading-orderbook.
+- Java toolchain 21, JUnit Jupiter; production dependencies пока отсутствуют.
+- Проверка: `./gradlew clean build` (Windows: `.\gradlew.bat clean build`).
+- OrderTest, PriceLevelTest, OrderBookTest, OrderBookModelTest и BookSnapshotTest реализованы.
+  OrderBook применяет пять типов BookEvent; snapshot(depth) возвращает неизменяемые уровни
+  каждой стороны от лучшей цены с FIFO; checksum() — SHA-256 полного canonical state v1.
+  См. README.md §7.7–7.8. Переход к следующему этапу только по согласию пользователя.

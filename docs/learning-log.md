@@ -1,0 +1,137 @@
+# Learning log
+
+Записи ниже сохраняют историю решений и выполненных проверок. Текущий контракт задаёт README.md:
+с 16 октября 2026 `orderId > 0`, CANCEL_PARTIAL строго меньше остатка; старые записи про любой long ID
+и результаты тестов относятся к предыдущему контракту. Теория по предпочтению учащегося изучается
+в отдельном чате, здесь практика и точечные объяснения; обязательный опрос отменён.
+
+## 2026-10-16 — Подготовка к LLT-001
+
+- Topic / task ID: LLT-001, инфраструктура проекта.
+- Theory & primary sources: README.md, разделы 2, 7 и 9; [Gradle Java compatibility](https://docs.gradle.org/current/userguide/compatibility.html); [JUnit 6.0](https://docs.junit.org/6.0.0/overview.html).
+- What I understood: заполняет учащийся после обсуждения.
+- Design alternatives and why: Gradle multi-project с одним Java-модулем trading-orderbook; Kotlin DSL; Java 21; JUnit Jupiter 6.0.0. Сохраняем выбранный Gradle 9.6.0.
+- What I personally implemented: бизнес-логика ещё не реализована; Codex подготовил инфраструктуру по запросу.
+- Tests / invariants / edge cases: пустые OrderBookTest и OrderBookModelTest с TODO; корректность стакана ещё не проверяется.
+- What I actually measured: performance-измерений нет.
+- Failure modes and limitations: заготовки тестов не содержат assertions; успешная сборка не означает готовность LLT-001.
+- Review notes: `gradlew.bat clean build --console=plain` завершился BUILD SUCCESSFUL на Amazon Corretto 21.0.4 / Gradle 9.6.0. Заготовки тестов компилируются, исполняемых тестов пока нет. Wrapper обновлён задачей wrapper; SHA-256 его JAR совпадает с официальным значением, distributionSha256Sum закреплён по [официальному списку](https://gradle.org/release-checksums/). Уже распакованный кеш дистрибутива не означает повторную проверку ZIP при этой сборке.
+- Next learning step: согласованный урок LLT-001, вопросы на понимание и первая самостоятельная микрозадача.
+
+## 2026-10-16 — LLT-001: модель публичного L3 стакана
+
+- Topic / task ID: LLT-001, вводный урок.
+- Theory & primary sources: README.md §7; [Nasdaq TotalView-ITCH 5.0, §1.3–1.4](https://nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHSpecification.pdf); [TreeMap, Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html); [HashMap, Java 21](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html).
+- What I understood: ожидаются ответы учащегося на вопросы по L2/L3, FIFO, atomic REPLACE и crossed book.
+- Design alternatives and why: обсуждаем baseline из индекса ID, упорядоченных price levels и FIFO-списков; это учебный контракт, а не полная модель ITCH.
+- What I personally implemented: пока ничего; первая микрозадача — Side и immutable Order с валидацией и unit tests, после обсуждения вопросов.
+- Tests / invariants / edge cases: положительные priceTicks и remainingQuantity, ненулевой side; уникальность активных ID проверяется будущей книгой.
+- What I actually measured: измерений нет.
+- Failure modes and limitations: вопросы ещё не разобраны, модель данных учащимся ещё не реализована и не прошла review.
+- Review notes: ожидается самостоятельное решение.
+- Next learning step: ответы на вопросы, затем первая микрозадача и review; дальнейшие шаги только по согласию учащегося.
+
+## 2026-10-16 — LLT-001: Side и immutable Order
+
+- Topic / task ID: LLT-001, минимальная модель отдельной заявки.
+- Theory & primary sources: README.md §7.3; ранее согласованный контракт Side и Order.
+- What I understood: выводы учащегося пока не зафиксированы.
+- Design alternatives and why: record с четырьмя компонентами и compact constructor; side не null, priceTicks и remainingQuantity строго положительны. orderId допускает любой long; уникальность активных ID относится к будущей книге.
+- What I personally implemented: по прямому запросу пользователя Codex реализовал Side, Order и OrderTest; это не самостоятельная реализация учащегося.
+- Tests / invariants / edge cases: 15 проверок, включая обе стороны, null, ноль, отрицательные значения, Long.MIN_VALUE и Long.MAX_VALUE. Убрано разрешение Gradle на отсутствие обнаруженных тестов.
+- What I actually measured: performance-измерений нет; конструирование и проверки O(1).
+- Failure modes and limitations: NullPointerException для null side, IllegalArgumentException для неположительных цены и остатка. Immutable состояние не требует синхронизации собственных полей; контракт будущей книги остаётся однопоточным.
+- Review notes: `gradlew.bat build --console=plain` на JDK 21 завершился BUILD SUCCESSFUL; 15 tests, 0 failures, 0 errors, 0 skipped. OrderBook, события и методы изменения количества не реализованы.
+- Next learning step: обсуждение реализации по запросу; следующая задача только по согласованию.
+
+## 2026-10-16 — Pragmatic DDD + DOD: обновление плана
+
+- Topic / task ID: архитектурное уточнение существующего roadmap; нумерация LLT-001–LLT-006 сохранена, первый шаг явно обозначен LLT-001.1.
+- Theory & primary sources: README.md §2.1–2.2, §5–7 и §9; требования пользователя к Pragmatic DDD/DOD. Исследование docs/research/hft-java-low-latency-2026.md сохранено без изменений.
+- What I understood: выводы учащегося не подменяются внесением документации; требуется закрепление на практике.
+- Design alternatives and why: один Bounded Context Market Data Reconstruction; OrderBook — Aggregate Root, Order — immutable snapshot с identity по ID и value-based record equality. Domain-код независим от infrastructure. Логические пакеты — ориентир, перенос существующего кода не требуется.
+- What I personally implemented: Codex обновил только README.md, AGENTS.md и этот журнал. Книга, уровни, события и orchestration не реализованы; production-код, тесты и Gradle не менялись.
+- Tests / invariants / edge cases: новый контракт требует orderId > 0 и 0 < cancelQuantity < remainingQuantity; полное снятие — DELETE. Сохраняются atomic REPLACE, FIFO, переполнение агрегатов, отсутствие частичной мутации и детерминизм.
+- What I actually measured: новых измерений и запусков тестов нет; изменение документационное. Baseline/профилирование и DOD-эксперименты запланированы на соответствующие этапы.
+- Failure modes and limitations: текущие Order и OrderTest допускают неположительные ID. Это известное несоответствие новой спецификации, оставленное для отдельной практической задачи. Старый успешный build его не проверял; обработчиков CANCEL_PARTIAL ещё нет. В исходных документах обозначения LLT-001.1 не было, теперь оно явно закреплено без перенумерации этапов.
+- Review notes: исключены обязательные слои/интерфейсы/factories/repositories, CQRS/event-sourcing framework и новые Gradle-модули. Сохранены JVM/JIT/GC/JMM, concurrency, Linux/networking, Agrona/SBE/Aeron, JMH/JCStress и market microstructure. LLT-002 уточнён для измерений объектной модели, LLT-003 — ownership, LLT-004 — DOD, LLT-005 — отдельные доменные границы, LLT-006 — адаптеры/recovery/E2E.
+- Next learning step: LLT-001.1 по-прежнему только самостоятельные Side и immutable Order с unit tests. Существующая реализация Codex не считается выполнением учащимся. Следующая задача не начата.
+
+## 2026-10-16 — PriceLevel на Java Collections
+
+- Topic / task ID: LLT-001, PriceLevel по прямому запросу пользователя.
+- Theory & primary sources: README.md §7.6 и функциональный контракт пользователя.
+- What I understood: выводы учащегося пока не зафиксированы.
+- Design alternatives and why: insertion-order LinkedHashMap объединяет локальный ID-индекс и FIFO без собственного списка nodes. Package-private класс, single-writer, наружу только immutable Order и detached unmodifiable List snapshot. Не добавлены новые зависимости или маршрутизация событий.
+- What I personally implemented: Codex реализовал PriceLevel и PriceLevelTest по прямому запросу; это не самостоятельная работа учащегося. Order, OrderTest и Gradle не менялись в этой задаче.
+- Tests / invariants / edge cases: 29 проверок PriceLevel, включая обе стороны, несовпадение уровня, дубликат/неположительный ID, null, неизвестные ID, invalid reduce, FIFO, удаление первого/среднего/последнего, полное уменьшение, Long.MAX_VALUE, overflow до мутации, повторное использование ID и изоляцию snapshots. 500 операций с seed 101 сверены с независимой ArrayList-моделью.
+- What I actually measured: performance-измерений нет. Lookup/reduce/remove O(1) в среднем, add амортизированно O(1) в среднем; snapshot O(n) времени/памяти; aggregate/isEmpty O(1). Partial reduce создаёт новый Order; boxed ID и map entries — часть baseline.
+- Failure modes and limitations: reduce — техническое уменьшение вплоть до нуля, не обработчик CANCEL_PARTIAL; event-specific ограничения проверит будущий OrderBook. Неизвестный ID в мутациях — NoSuchElementException; недопустимые аргументы — IllegalArgumentException, null — NullPointerException, overflow — ArithmeticException. Пустой уровень допустим. Глобальная уникальность ID и удаление уровня из книги пока вне scope. Legacy Order ещё разрешает неположительные ID, add уровня их отклоняет.
+- Review notes: `gradlew.bat build --console=plain` на JDK 21 завершился BUILD SUCCESSFUL; 44 теста (15 Order + 29 PriceLevel), 0 failures/errors/skipped. Проверен git diff --check. OrderBook и события не реализованы.
+- Next learning step: обсуждение/review по запросу; следующий компонент автоматически не начинаем.
+
+## 2026-10-16 — Order: положительный orderId
+
+- Topic / task ID: LLT-001.1, приведение ID к актуальному контракту по прямому запросу.
+- What I personally implemented: Codex добавил orderId > 0 в compact constructor Order; ноль и отрицательные значения вызывают IllegalArgumentException. Остальные компоненты и immutable контракт сохранены.
+- Tests / invariants / edge cases: OrderTest проверяет отклонение Long.MIN_VALUE, -1, 0 и допустимость 1, Long.MAX_VALUE. Из PriceLevel удалены дублирующая проверка ID и legacy-тест, который после изменения мог бы проходить за счёт исключения из конструктора Order вместо вызова add.
+- Review notes: gradlew.bat build --console=plain — BUILD SUCCESSFUL на JDK 21; README и AGENTS синхронизированы. Исторические записи выше описывают прежний контракт, расхождение orderId устранено.
+- What I actually measured: performance-измерений нет; проверка остаётся O(1).
+- Next learning step: продолжение самостоятельной практики и review по запросу; следующие компоненты не реализованы.
+
+## 2026-10-16 — OrderBook: первая итерация A/B/C
+
+- Topic / task ID: LLT-001, управление заявками и применение внешних событий.
+- Theory & primary sources: README.md §7.2–7.4 и §7.7; прямой запрос пользователя реализовать этапы A/B/C.
+- What I understood: выводы учащегося не подменяются готовой реализацией.
+- Design alternatives and why: две TreeMap сторон и глобальный HashMap ID → PriceLevel. Индекс не дублирует immutable Order snapshots, find читает актуальную заявку из уровня. OrderBook — Aggregate Root, PriceLevel остаётся внутренним; BookEvent — sealed-набор records внешних фактов, проверяемых при apply. Нет matching или application/infrastructure-слоёв.
+- What I personally implemented: Codex по прямому запросу реализовал OrderBook, BookEvent, OrderBookTest и OrderBookModelTest. Это не самостоятельная реализация учащегося. Gradle, Order и PriceLevel в этой задаче не менялись.
+- Tests / invariants / edge cases: глобальные дубликаты ID, ID reuse, обе стороны, несколько уровней, удаление последнего уровня, точный ID исполнения, FIFO при уменьшении, полное исполнение, строгая частичная отмена, REPLACE на другую/ту же цену и новый приоритет. Проверены ошибки полей/ID/null, overflow ADD/REPLACE и сохранение очередей, агрегатов, лучших цен и глобального индекса после отклонения. Same-price REPLACE проверяет итоговую сумму с вычетом старого остатка, в том числе у Long.MAX_VALUE. Crossed/locked book не инициирует сделок.
+- What I actually measured: performance-измерений нет. Поиск по ID O(1) в среднем; мутации с деревом и лучшие цены O(log P); FIFO snapshot уровня O(log P + n) времени и O(n) памяти.
+- Failure modes and limitations: отклонение domain validation атомарно, откат после VM/resource failures не обещается. Книга не thread-safe, все обращения однопоточные. Есть snapshot одного уровня, но полный snapshot(depth), checksum и завершение всего DoD LLT-001 остаются дальнейшей работой.
+- Review notes: gradlew.bat build --console=plain — BUILD SUCCESSFUL на JDK 21. 57 tests, 0 failures/errors/skipped (16 Order, 26 PriceLevel, 12 OrderBook, 3 model/replay seeds). Для каждого seed 1000 событий сравниваются после каждого шага с независимой list-моделью и повторным replay. git diff --check прошёл.
+- Next learning step: разбор реализации по запросу; к benchmarks и следующим задачам автоматически не переходим.
+
+## 2026-10-16 — OrderBook: одна публичная точка мутации
+
+- Topic / task ID: LLT-001, сужение API агрегата по запросу пользователя.
+- Design alternatives and why: apply(BookEvent) — единственная публичная точка изменения состояния; add/remove/execute/cancelPartial/replace приватные. Публичные read-only запросы сохранены.
+- What I personally implemented: Codex изменил видимость методов, перевёл OrderBookTest на apply и синхронизировал README/AGENTS. Model-based тесты уже использовали apply.
+- Tests / invariants / edge cases: прежние сценарии FIFO, глобальных ID, overflow, atomic REPLACE и ошибок выполняются через публичный событийный контракт; проверка возврата из remove заменена проверкой отсутствия удалённого ID.
+- Review notes: gradlew.bat build --console=plain — BUILD SUCCESSFUL на JDK 21; бизнес-семантика и сложность операций сохранены.
+- What I actually measured: performance-измерений нет.
+- Next learning step: разбор и самостоятельная практика по запросу.
+
+## 2026-10-16 — Параметризованные негативные тесты
+
+- Topic / task ID: LLT-001, ограниченный рефакторинг unit tests по запросу.
+- What I personally implemented: Codex перевёл две группы повторяющихся проверок на ParameterizedTest/MethodSource: невалидные BookEvent и невалидные добавления PriceLevel. Каждый набор явно задаёт название, вход и ожидаемый exception; switch, вычисляющий ожидаемое исключение из события, удалён.
+- Design alternatives and why: каждый сценарий запускается со свежей книгой/уровнем и отдельно отображается в отчёте. Последовательные lifecycle/model-based сценарии и уже подходящие EnumSource/ValueSource сохранены, общей тестовой абстракции не добавлено.
+- Tests / invariants / edge cases: прежние проверки состояния и сценарии сохранены; production-код и Gradle не менялись.
+- Review notes: gradlew.bat build --console=plain — BUILD SUCCESSFUL на JDK 21. 82 тестовых запуска: 34 OrderBook, 29 PriceLevel, 16 Order, 3 model/replay; failures/errors — 0. Увеличение числа запусков связано с выделением существующих случаев в отдельные параметризованные тесты. git diff --check прошёл.
+- What I actually measured: performance-измерений нет.
+- Next learning step: самостоятельная практика и review по запросу.
+
+## 2026-10-16 — Исправления финального review LLT-001
+
+- Topic / task ID: LLT-001, исправление reference checker и реализация snapshot/checksum по прямому запросу.
+- Design alternatives and why: OptionalLong min/max вместо sentinel для expected best prices; BookSnapshot с immutable nested Level и защитными копиями списков. Depth — количество уровней на каждой стороне. Checksum — SHA-256 полного canonical L3 state v1, все числа big-endian long, цены best-first и заявки FIFO. Без ordinal/hashCode/clock; независим от истории и depth.
+- What I personally implemented: Codex исправил checker, добавил BookSnapshot, OrderBook.snapshot/checksum и тесты; это не самостоятельная реализация учащегося. DDD-граница агрегата сохранена, изменяемые уровни не выдаются. Gradle и зависимости не менялись.
+- Tests / invariants / edge cases: максимальная цена BUY/SELL, генератор с ценами 1/Long.MAX_VALUE, depth 0/1/2/MAX/negative, сортировка сторон, FIFO и суммы, защитные копии и неизменяемые вложенные списки. Golden SHA-256 для пустой книги и одной BUY-заявки независимо рассчитаны через .NET SHA256 по документированным числам. Проверены поля, FIFO, глубокие уровни и независимость checksum от истории. Отклонённые события сохраняют полный snapshot/checksum. 3000 model-based событий сравниваются после каждого шага с независимой моделью и replay.
+- What I actually measured: performance-измерений нет; snapshot O(log P + L + N) времени/O(L + N) памяти, checksum O(P + N) времени/памяти через полный snapshot. Это диагностический baseline.
+- Review notes: gradlew.bat build --console=plain — BUILD SUCCESSFUL на JDK 21; 96 запусков, 0 failures/errors/skipped (12 BookSnapshot, 5 model, 34 OrderBook, 16 Order, 29 PriceLevel). Два замечания review устранены. Исторические записи об отсутствии snapshot/checksum описывают прежнее состояние.
+- Failure modes and limitations: hash equality не доказывает точное равенство, поэтому model-based tests сравнивают и snapshots. API однопоточный; формат checksum v1 закреплён тестами. Переход к измерениям без отдельного согласования не выполнялся.
+- Next learning step: разбор изменений и согласование завершения этапа; LLT-002 автоматически не начинается.
+
+## Шаблон следующей записи
+
+- Topic / task ID:
+- Theory & primary sources:
+- What I understood:
+- Design alternatives and why:
+- What I personally implemented:
+- Tests / invariants / edge cases:
+- What I actually measured:
+- Failure modes and limitations:
+- Review notes:
+- Next learning step:
