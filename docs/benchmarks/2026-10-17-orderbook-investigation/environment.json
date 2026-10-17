@@ -1,0 +1,139 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Europe/Moscow",
+  "baseCommit": "03c3b6e981096dd7d4b05c4ca550d99c2a3c8610",
+  "sourceTree": "dirty benchmark/Gradle-only investigation on top of committed primitive book; production src/main unchanged",
+  "initialActiveOrders": 10000,
+  "levelsPerSide": 50,
+  "initialQuantity": 100,
+  "batchEvents": 1000,
+  "seed": 20261017,
+  "eventRatios": {
+    "Delete": 0.2,
+    "Execute": 0.2,
+    "CancelPartial": 0.2,
+    "Add": 0.2,
+    "Replace": 0.2
+  },
+  "operationsPerInvocation": 1000,
+  "scoreUnit": "events/s",
+  "allocationUnit": "B/event",
+  "baselineChecksum": "ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13",
+  "resetPolicy": "No per-invocation reset; lookup has no mutation, churn and original mix restore full baseline",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "physicalCores": 14,
+  "logicalProcessors": 20,
+  "os": "Microsoft Windows 11 Pro",
+  "osVersion": "10.0.26200",
+  "visibleMemoryKiB": 33392096,
+  "hypervisorPresent": true,
+  "cpuAffinity": "not pinned",
+  "powerAndFrequencyPolicy": "not controlled or measured",
+  "jdk": "Amazon Corretto 21.0.4.7.1 (21.0.4+7-LTS), x86_64",
+  "gradle": "9.6.0",
+  "jmh": "1.37",
+  "gc": "G1 (ergonomic default)",
+  "explicitTuningFlags": [],
+  "effectiveErgonomicHeap": "See baseline metadata for separate PrintFlagsFinal observation; effective fork values from JFR stored separately",
+  "jmhForkVmOptions": [
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=US",
+    "-Duser.language=en",
+    "-Duser.variant"
+  ],
+  "profiler": "gc",
+  "sourceHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\build.gradle.kts",
+      "Hash": "F2F46018D0D6262D658912B656B5AB384017394065DE5EACC15D5FFEAC2718E4"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\jmh\\java\\org\\hft\\benchmarks\\OrderBookScenarioBenchmark.java",
+      "Hash": "584BD201B1220667AD6AC5993D8C673826D55E156CF3EDDF8691050B165AEB5A"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\jmh\\java\\org\\hft\\benchmarks\\OrderBookBenchmark.java",
+      "Hash": "6CCB69970DB1C7409854B66A5972344A3A528CE81025E30701D74C2FB2A5CAF8"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-investigation\\InspectIndex.java",
+      "Hash": "DE0979D009B533467DC9F4D3D789A48B4CFE27C2DFBB876B4298967B31668B62"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-investigation\\RunAlternating.ps1",
+      "Hash": "AB3E31BA9B5EA3D7C844D3B63EDE696DCA4D2C64D21E60F39C019AAD09A95486"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-investigation\\Summarize.ps1",
+      "Hash": "4447BCBFB01ED73B6ED9FF42C6C414228D7A601DA5CB316CA658B1AAAB2FCD6D"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-fastutil\\before\\OrderBook.java.txt",
+      "Hash": "67D6F5B3BECA0A22040C7A5F8E1A86C06FB862DCB8D21662F518C545D9A3267B"
+    }
+  ],
+  "productionHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\BookEvent.java",
+      "Hash": "A0868E361C37B4CB82B7FE8AE78BBD5D8BA6BF1B71A44973D030FEB67EF53F4E"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\BookSnapshot.java",
+      "Hash": "33D28AC88ABE6363DDBAA37DE8475D7A726F6729E09951A8FE451D595BF232D0"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\Order.java",
+      "Hash": "0AE64878A403A2BABEA359A815E889B4CD01800945849F6F1060C9561FFD398E"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\OrderBook.java",
+      "Hash": "6EAAA04E64B9AB33A86D75DB44F8ED598FE7D387CB619F1022DE7ADC3F43DD60"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\PriceLevel.java",
+      "Hash": "33D8AF3F7ECD2521DA5E12F30629F3CBD2D38389CAC29854621ECB524D9219D7"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\Side.java",
+      "Hash": "C9A3B42BB505B41E284F588D401ECCD0BE82F02FC0EFC906085D7F8D45AC9EBA"
+    }
+  ],
+  "historicalBaselineCommit": "1fffe78f193e37bc83a0a4110412623f0ec38c51",
+  "variant": "boxed source compiled as classpath overlay; primitive uses unchanged main output; same dependencies in both forks",
+  "dependency": {
+    "sha256": "9094AE67D01D0AD246F886F11AD557FC2E79C72CBF3FEED83E1512A8AE90A74A",
+    "coordinate": "it.unimi.dsi:fastutil:8.5.18"
+  },
+  "effectiveHeapObservedInJfrFork": "Not recorded for these GC-only forks; no new JFR run in this first investigation step",
+  "commands": [
+    ".\\gradlew.bat clean build :trading-orderbook:testBoxedBook :trading-orderbook:jmhClasses --console=plain",
+    "& ./docs/benchmarks/2026-10-17-orderbook-investigation/RunAlternating.ps1"
+  ],
+  "preservedPrimitiveBranch": "codex/primitive-id-index-03c3b6e",
+  "boxedSource": "docs/benchmarks/2026-10-17-orderbook-fastutil/before/OrderBook.java.txt (same production code as 51fb15b)",
+  "experimentScope": "Alternating A/B/A/B: original mix plus lookupHeavy and churnHeavy; default capacity/load factor; no CPU/hardware counter profiler",
+  "sequence": [
+    "A1-boxed",
+    "B1-primitive",
+    "A2-boxed",
+    "B2-primitive"
+  ],
+  "units": {
+    "applyBatch": "events/s and B/event",
+    "churnHeavy": "events/s and B/event (500 ADD + 500 DELETE)",
+    "lookupHeavy": "lookups/s and B/lookup (500 hits + 500 misses)"
+  },
+  "benchmarks": [
+    "OrderBookBenchmark.applyBatch",
+    "OrderBookScenarioBenchmark.lookupHeavy",
+    "OrderBookScenarioBenchmark.churnHeavy"
+  ],
+  "scenarioSettings": {
+    "churnHeavy": "500 immediate ADD/DELETE pairs, size10000/10001, original levels, 500 temporary IDs10001..10500, qty100",
+    "lookupHeavy": "1000 prepared IDs: 500 hit, 500 miss, shuffled once, sum2510818; no mutation",
+    "applyBatch": "original 200 five-event lifecycles unchanged"
+  },
+  "diagnosticOnlyJvmFlags": [
+    "--add-opens=java.base/java.util=ALL-UNNAMED for standalone InspectIndex; never used in JMH"
+  ]
+}

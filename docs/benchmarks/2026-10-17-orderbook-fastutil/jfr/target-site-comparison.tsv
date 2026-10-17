@@ -1,0 +1,5 @@
+"type"	"site"	"beforeSamples"	"afterSamples"
+"java.lang.Long"	"org.hft.orderbook.OrderBook.requireLevel:188"	"2017"	"0"
+"java.lang.Long"	"org.hft.orderbook.OrderBook.requireFreeId:196"	"918"	"0"
+"java.lang.Long"	"org.hft.orderbook.OrderBook.add:57"	"736"	"0"
+"java.lang.Long"	"org.hft.orderbook.OrderBook.remove:70"	"547"	"0"

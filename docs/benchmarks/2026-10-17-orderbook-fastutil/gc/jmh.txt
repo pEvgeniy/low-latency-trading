@@ -1,0 +1,175 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.hft.benchmarks.OrderBookBenchmark.applyBatch
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 18905869.105 ops/s
+# Warmup Iteration   2: 20239224.289 ops/s
+# Warmup Iteration   3: 22436939.869 ops/s
+# Warmup Iteration   4: 21727904.184 ops/s
+# Warmup Iteration   5: 21772620.800 ops/s
+Iteration   1: 20658162.073 ops/s
+                 gc.alloc.rate:      2836.258 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   2: 22258997.881 ops/s
+                 gc.alloc.rate:      3056.351 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           11.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   3: 20607555.132 ops/s
+                 gc.alloc.rate:      2829.428 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 21565304.940 ops/s
+                 gc.alloc.rate:      2960.909 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           10.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   5: 21700659.115 ops/s
+                 gc.alloc.rate:      2979.628 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           10.000 counts
+                 gc.time:            5.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:00:21
+# Fork: 2 of 3
+# Warmup Iteration   1: 21182724.948 ops/s
+# Warmup Iteration   2: 21677246.197 ops/s
+# Warmup Iteration   3: 20433186.735 ops/s
+# Warmup Iteration   4: 16890804.185 ops/s
+# Warmup Iteration   5: 18299807.078 ops/s
+Iteration   1: 16751831.317 ops/s
+                 gc.alloc.rate:      2300.154 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   2: 18871189.775 ops/s
+                 gc.alloc.rate:      2591.083 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   3: 19938696.127 ops/s
+                 gc.alloc.rate:      2737.648 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            4.000 ms
+
+Iteration   4: 19411327.022 ops/s
+                 gc.alloc.rate:      2665.296 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 19146427.486 ops/s
+                 gc.alloc.rate:      2628.871 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 19013283.573 ops/s
+# Warmup Iteration   2: 21650308.470 ops/s
+# Warmup Iteration   3: 21126008.072 ops/s
+# Warmup Iteration   4: 19878202.976 ops/s
+# Warmup Iteration   5: 21555907.361 ops/s
+Iteration   1: 21197646.183 ops/s
+                 gc.alloc.rate:      2910.380 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           10.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   2: 20953365.234 ops/s
+                 gc.alloc.rate:      2876.908 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   3: 18981874.435 ops/s
+                 gc.alloc.rate:      2606.278 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   4: 19132548.593 ops/s
+                 gc.alloc.rate:      2627.043 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+Iteration   5: 20385650.786 ops/s
+                 gc.alloc.rate:      2799.065 MB/sec
+                 gc.alloc.rate.norm: 144.000 B/op
+                 gc.count:           9.000 counts
+                 gc.time:            5.000 ms
+
+
+
+Result "org.hft.benchmarks.OrderBookBenchmark.applyBatch":
+  20104082.407 ±(99.9%) 1519152.761 ops/s [Average]
+  (min, avg, max) = (16751831.317, 20104082.407, 22258997.881), stdev = 1421016.435
+  CI (99.9%): [18584929.646, 21623235.168] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.alloc.rate":
+  2760.353 ±(99.9%) 208.561 MB/sec [Average]
+  (min, avg, max) = (2300.154, 2760.353, 3056.351), stdev = 195.088
+  CI (99.9%): [2551.793, 2968.914] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.alloc.rate.norm":
+  144.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (144.000, 144.000, 144.000), stdev = 0.001
+  CI (99.9%): [144.000, 144.000] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.count":
+  138.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (7.000, 9.200, 11.000), stdev = 0.862
+  CI (99.9%): [138.000, 138.000] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.time":
+  74.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (4.000, 4.933, 6.000), stdev = 0.594
+  CI (99.9%): [74.000, 74.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:31
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                          Mode  Cnt         Score         Error   Units
+OrderBookBenchmark.applyBatch                     thrpt   15  20104082.407 ± 1519152.761   ops/s
+OrderBookBenchmark.applyBatch:gc.alloc.rate       thrpt   15      2760.353 ±     208.561  MB/sec
+OrderBookBenchmark.applyBatch:gc.alloc.rate.norm  thrpt   15       144.000 ±       0.001    B/op
+OrderBookBenchmark.applyBatch:gc.count            thrpt   15       138.000                counts
+OrderBookBenchmark.applyBatch:gc.time             thrpt   15        74.000                    ms
+
+Benchmark result is saved to C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-fastutil\gc\results.json

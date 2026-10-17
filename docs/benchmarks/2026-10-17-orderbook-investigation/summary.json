@@ -1,0 +1,218 @@
+[
+  {
+    "run": "A1-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "unit": "ops/s",
+    "throughput": 12368223.186699245,
+    "error999": 221336.40237582984,
+    "ciLow": 12146886.784323415,
+    "ciHigh": 12589559.589075075,
+    "bytesPerOperation": 214.40055942100932,
+    "allocationMiBs": 2528.385235414994,
+    "gcCount": 127.0,
+    "gcTimeMs": 105.0,
+    "forkMeans": [
+      12163840.39335661,
+      12318967.383069998,
+      12621861.783671128
+    ]
+  },
+  {
+    "run": "A1-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "unit": "ops/s",
+    "throughput": 12827089.902777346,
+    "error999": 234492.8460287261,
+    "ciLow": 12592597.05674862,
+    "ciHigh": 13061582.748806072,
+    "bytesPerOperation": 176.01350971039957,
+    "allocationMiBs": 2149.7972157365657,
+    "gcCount": 108.0,
+    "gcTimeMs": 85.0,
+    "forkMeans": [
+      12947711.691811208,
+      12716705.794984857,
+      12816852.22153598
+    ]
+  },
+  {
+    "run": "A1-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "unit": "ops/s",
+    "throughput": 44290274.51980544,
+    "error999": 872979.0317196911,
+    "ciLow": 43417295.48808575,
+    "ciHigh": 45163253.55152513,
+    "bytesPerOperation": 43.66794769183185,
+    "allocationMiBs": 1841.3901339427046,
+    "gcCount": 93.0,
+    "gcTimeMs": 72.0,
+    "forkMeans": [
+      44163594.41193507,
+      44693429.45410529,
+      44013799.69337596
+    ]
+  },
+  {
+    "run": "B1-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "unit": "ops/s",
+    "throughput": 10871163.278651563,
+    "error999": 210397.3690927138,
+    "ciLow": 10660765.90955885,
+    "ciHigh": 11081560.647744277,
+    "bytesPerOperation": 144.0006351389137,
+    "allocationMiBs": 1492.6205049485593,
+    "gcCount": 75.0,
+    "gcTimeMs": 61.0,
+    "forkMeans": [
+      11031013.171668932,
+      10794646.811971132,
+      10787829.852314627
+    ]
+  },
+  {
+    "run": "B1-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "unit": "ops/s",
+    "throughput": 11589184.92389581,
+    "error999": 148516.99584496208,
+    "ciLow": 11440667.928050848,
+    "ciHigh": 11737701.919740772,
+    "bytesPerOperation": 112.01076904521024,
+    "allocationMiBs": 1236.039170490949,
+    "gcCount": 63.0,
+    "gcTimeMs": 50.0,
+    "forkMeans": [
+      11499859.722440291,
+      11663196.797900816,
+      11604498.251346327
+    ]
+  },
+  {
+    "run": "B1-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "unit": "ops/s",
+    "throughput": 51267321.214184895,
+    "error999": 801834.1418071483,
+    "ciLow": 50465487.07237775,
+    "ciHigh": 52069155.35599204,
+    "bytesPerOperation": 19.834447307219737,
+    "allocationMiBs": 968.2301061884998,
+    "gcCount": 49.0,
+    "gcTimeMs": 36.0,
+    "forkMeans": [
+      51183853.443980336,
+      51163388.61581478,
+      51454721.58275953
+    ]
+  },
+  {
+    "run": "A2-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "unit": "ops/s",
+    "throughput": 12240997.409524698,
+    "error999": 124462.23911631767,
+    "ciLow": 12116535.17040838,
+    "ciHigh": 12365459.648641016,
+    "bytesPerOperation": 214.40056445328855,
+    "allocationMiBs": 2502.315022424728,
+    "gcCount": 119.0,
+    "gcTimeMs": 95.0,
+    "forkMeans": [
+      12226776.33381924,
+      12252212.376991516,
+      12244003.517763332
+    ]
+  },
+  {
+    "run": "A2-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "unit": "ops/s",
+    "throughput": 13035026.717046032,
+    "error999": 358963.58311898843,
+    "ciLow": 12676063.133927044,
+    "ciHigh": 13393990.30016502,
+    "bytesPerOperation": 176.01348948233309,
+    "allocationMiBs": 2184.3269112751414,
+    "gcCount": 110.0,
+    "gcTimeMs": 86.0,
+    "forkMeans": [
+      13394419.05928437,
+      13008717.725817967,
+      12701943.366035754
+    ]
+  },
+  {
+    "run": "A2-boxed",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "unit": "ops/s",
+    "throughput": 44675235.08162128,
+    "error999": 556235.1282373142,
+    "ciLow": 44118999.95338397,
+    "ciHigh": 45231470.2098586,
+    "bytesPerOperation": 43.66790886246454,
+    "allocationMiBs": 1857.5114413173937,
+    "gcCount": 93.0,
+    "gcTimeMs": 70.0,
+    "forkMeans": [
+      44862630.898105904,
+      44785427.01710728,
+      44377647.32965064
+    ]
+  },
+  {
+    "run": "B2-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "unit": "ops/s",
+    "throughput": 10626810.972419031,
+    "error999": 179291.62274170795,
+    "ciLow": 10447519.349677322,
+    "ciHigh": 10806102.59516074,
+    "bytesPerOperation": 144.0006509938009,
+    "allocationMiBs": 1459.0699331013536,
+    "gcCount": 74.0,
+    "gcTimeMs": 58.0,
+    "forkMeans": [
+      10523844.48446266,
+      10807554.685334543,
+      10549033.747459892
+    ]
+  },
+  {
+    "run": "B2-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "unit": "ops/s",
+    "throughput": 11511672.579123557,
+    "error999": 374752.81609497924,
+    "ciLow": 11136919.763028577,
+    "ciHigh": 11886425.395218536,
+    "bytesPerOperation": 112.0108051199582,
+    "allocationMiBs": 1227.762010103165,
+    "gcCount": 61.0,
+    "gcTimeMs": 49.0,
+    "forkMeans": [
+      11108326.750451202,
+      11554508.52972369,
+      11872182.457195774
+    ]
+  },
+  {
+    "run": "B2-primitive",
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "unit": "ops/s",
+    "throughput": 51212876.13844312,
+    "error999": 374707.35851589683,
+    "ciLow": 50838168.779927224,
+    "ciHigh": 51587583.496959016,
+    "bytesPerOperation": 19.834439152594012,
+    "allocationMiBs": 967.1491315654459,
+    "gcCount": 50.0,
+    "gcTimeMs": 37.0,
+    "forkMeans": [
+      51160419.547410056,
+      51461174.196555495,
+      51017034.67136384
+    ]
+  }
+]

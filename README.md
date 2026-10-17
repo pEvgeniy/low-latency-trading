@@ -376,6 +376,18 @@ snapshot/checksum и ID-индекса проверяется в Setup(Level.Tri
 snapshot/checksum или reset; считаются только dispatch/apply и loop. Подробности и ограничения:
 [OrderBook baseline](docs/benchmarks/2026-10-17-orderbook-baseline.md).
 
+Согласованный эксперимент с глобальным ID-index: `Long2ObjectOpenHashMap` из
+fastutil 8.5.18 вместо `HashMap<Long, PriceLevel>`. Остальные коллекции и доменные
+правила сохранены. JMH source set наследует production implementation dependencies.
+Изменение allocations и throughput оцениваются отдельно:
+[сравнение fastutil](docs/benchmarks/2026-10-17-orderbook-fastutil.md).
+
+LLT-002.5: добавлены `OrderBookScenarioBenchmark.lookupHeavy/churnHeavy` и
+`-PjmhBookVariant=boxed|primitive` для сравнения без переключения production sources.
+Boxed-вариант собирается отдельно из сохранённого baseline; `testBoxedBook` запускает
+те же correctness tests против него. По умолчанию используется текущий primitive book.
+[A/B/A/B и диагностика lookup/churn](docs/benchmarks/2026-10-17-orderbook-investigation.md).
+
 ### 8.1. Три разных уровня измерений
 
 | Уровень | Инструмент | Что именно измеряем |

@@ -1,0 +1,196 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.hft.benchmarks.OrderBookBenchmark.applyBatch
+
+# Run progress: 0.00% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Preparing profilers: JavaFlightRecorderProfiler 
+# Warmup Iteration   1: 22683464.638 ops/s
+# Warmup Iteration   2: 25108061.713 ops/s
+# Warmup Iteration   3: 22168355.047 ops/s
+# Warmup Iteration   4: 13545145.882 ops/s
+# Warmup Iteration   5: 13012244.250 ops/s
+Iteration   1: 9598436.709 ops/s
+                 gc.alloc.rate:      1303.993 MB/sec
+                 gc.alloc.rate.norm: 216.861 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            9.000 ms
+
+Iteration   2: 11748159.918 ops/s
+                 gc.alloc.rate:      2401.302 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   3: 11948403.729 ops/s
+                 gc.alloc.rate:      2442.565 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 11855795.947 ops/s
+                 gc.alloc.rate:      2423.470 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            7.000 ms
+
+Iteration   5: 11957170.185 ops/s
+                 gc.alloc.rate:      2022.406 MB/sec
+                 gc.alloc.rate.norm: 214.480 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            6.000 ms
+                 jfr:                (text only)
+
+# Processing profiler results: JavaFlightRecorderProfiler 
+
+# Run progress: 33.33% complete, ETA 00:00:22
+# Fork: 2 of 3
+# Preparing profilers: JavaFlightRecorderProfiler 
+# Warmup Iteration   1: 24061862.738 ops/s
+# Warmup Iteration   2: 24306109.721 ops/s
+# Warmup Iteration   3: 21626072.014 ops/s
+# Warmup Iteration   4: 12813468.997 ops/s
+# Warmup Iteration   5: 12945655.245 ops/s
+Iteration   1: 9343551.065 ops/s
+                 gc.alloc.rate:      1284.441 MB/sec
+                 gc.alloc.rate.norm: 216.839 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   2: 11269478.826 ops/s
+                 gc.alloc.rate:      2303.654 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            14.000 ms
+
+Iteration   3: 11030732.817 ops/s
+                 gc.alloc.rate:      2254.801 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           6.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   4: 11738640.216 ops/s
+                 gc.alloc.rate:      2399.419 MB/sec
+                 gc.alloc.rate.norm: 214.401 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            6.000 ms
+
+Iteration   5: 11829630.035 ops/s
+                 gc.alloc.rate:      1976.343 MB/sec
+                 gc.alloc.rate.norm: 214.480 B/op
+                 gc.count:           7.000 counts
+                 gc.time:            6.000 ms
+                 jfr:                (text only)
+
+# Processing profiler results: JavaFlightRecorderProfiler 
+
+# Run progress: 66.67% complete, ETA 00:00:11
+# Fork: 3 of 3
+# Preparing profilers: JavaFlightRecorderProfiler 
+# Warmup Iteration   1: 18044098.985 ops/s
+# Warmup Iteration   2: 25483154.128 ops/s
+# Warmup Iteration   3: 24805276.601 ops/s
+# Warmup Iteration   4: 25730473.170 ops/s
+# Warmup Iteration   5: 25549557.164 ops/s
+Iteration   1: 20415386.033 ops/s
+                 gc.alloc.rate:      3134.155 MB/sec
+                 gc.alloc.rate.norm: 215.633 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            11.000 ms
+
+Iteration   2: 23988278.340 ops/s
+                 gc.alloc.rate:      4903.492 MB/sec
+                 gc.alloc.rate.norm: 214.400 B/op
+                 gc.count:           13.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   3: 24235406.749 ops/s
+                 gc.alloc.rate:      4954.423 MB/sec
+                 gc.alloc.rate.norm: 214.400 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   4: 24421867.196 ops/s
+                 gc.alloc.rate:      4992.475 MB/sec
+                 gc.alloc.rate.norm: 214.400 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            8.000 ms
+
+Iteration   5: 23932403.380 ops/s
+                 gc.alloc.rate:      4211.787 MB/sec
+                 gc.alloc.rate.norm: 214.440 B/op
+                 gc.count:           14.000 counts
+                 gc.time:            9.000 ms
+                 jfr:                (text only)
+
+# Processing profiler results: JavaFlightRecorderProfiler 
+
+
+Result "org.hft.benchmarks.OrderBookBenchmark.applyBatch":
+  15287556.076 ±(99.9%) 6473215.520 ops/s [Average]
+  (min, avg, max) = (9343551.065, 15287556.076, 24421867.196), stdev = 6055049.814
+  CI (99.9%): [8814340.556, 21760771.597] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.alloc.rate":
+  2867.248 ±(99.9%) 1366.102 MB/sec [Average]
+  (min, avg, max) = (1284.441, 2867.248, 4992.475), stdev = 1277.853
+  CI (99.9%): [1501.146, 4233.351] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.alloc.rate.norm":
+  214.822 ±(99.9%) 0.942 B/op [Average]
+  (min, avg, max) = (214.400, 214.822, 216.861), stdev = 0.881
+  CI (99.9%): [213.881, 215.764] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.count":
+  134.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (6.000, 8.933, 14.000), stdev = 3.453
+  CI (99.9%): [134.000, 134.000] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:gc.time":
+  128.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (6.000, 8.533, 14.000), stdev = 2.356
+  CI (99.9%): [128.000, 128.000] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.OrderBookBenchmark.applyBatch:jfr":
+JFR profiler results:
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\profile.jfr
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-24864.jfr
+JFR profiler results:
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\profile.jfr
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-31900.jfr
+JFR profiler results:
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\profile.jfr
+  C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-37528.jfr
+
+
+# Run complete. Total time: 00:00:33
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                          Mode  Cnt         Score         Error   Units
+OrderBookBenchmark.applyBatch                     thrpt   15  15287556.076 ± 6473215.520   ops/s
+OrderBookBenchmark.applyBatch:gc.alloc.rate       thrpt   15      2867.248 ±    1366.102  MB/sec
+OrderBookBenchmark.applyBatch:gc.alloc.rate.norm  thrpt   15       214.822 ±       0.942    B/op
+OrderBookBenchmark.applyBatch:gc.count            thrpt   15       134.000                counts
+OrderBookBenchmark.applyBatch:gc.time             thrpt   15       128.000                    ms
+OrderBookBenchmark.applyBatch:jfr                 thrpt                NaN                   ---
+
+Benchmark result is saved to C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\2026-10-17-orderbook-jfr\results.json

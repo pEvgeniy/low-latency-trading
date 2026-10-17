@@ -1,0 +1,44 @@
+[
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "pair": 1,
+    "throughputChangePercent": -12.104082255385041,
+    "allocationChangePercent": -32.835699903121174,
+    "ciOverlap": false
+  },
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+    "pair": 2,
+    "throughputChangePercent": -13.186723132950517,
+    "allocationChangePercent": -32.83569408457676,
+    "ciOverlap": false
+  },
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "pair": 1,
+    "throughputChangePercent": -9.65070790229281,
+    "allocationChangePercent": -36.36240239200673,
+    "ciOverlap": false
+  },
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.churnHeavy",
+    "pair": 2,
+    "throughputChangePercent": -11.686620756445176,
+    "allocationChangePercent": -36.36237458311341,
+    "ciOverlap": false
+  },
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "pair": 1,
+    "throughputChangePercent": 15.752999433903959,
+    "allocationChangePercent": -54.578934079538165,
+    "ciOverlap": false
+  },
+  {
+    "benchmark": "org.hft.benchmarks.OrderBookScenarioBenchmark.lookupHeavy",
+    "pair": 2,
+    "throughputChangePercent": 14.633702642812342,
+    "allocationChangePercent": -54.57891236545329,
+    "ciOverlap": false
+  }
+]

@@ -1,0 +1,5 @@
+type	shallowBytes
+java.lang.Long	24
+org.hft.orderbook.Order	40
+java.util.HashMap$Node	32
+java.util.LinkedHashMap$Entry	40

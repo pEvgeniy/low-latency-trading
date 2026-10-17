@@ -156,6 +156,42 @@
 - Review notes: [отчёт](benchmarks/2026-10-17-orderbook-baseline.md), JSON, stdout, source snapshots, commit 1fffe78f193e37bc83a0a4110412623f0ec38c51, hashes и environment сохранены. Measured tree dirty с benchmark/config поверх commit; production src/main/java соответствует commit. Полный прогон BUILD SUCCESSFUL.
 - Next learning step: обсуждение baseline; менять production-код или запускать следующий эксперимент без согласования не начинаем.
 
+## 2026-10-17 — LLT-002: JFR allocation investigation
+
+- Topic / task ID: объяснение 214,4 B/event по прямому запросу; production-код не менялся.
+- Theory & primary sources: [отчёт](benchmarks/2026-10-17-orderbook-jfr.md), OpenJDK JMH JFR profiler и JDK21 ObjectAllocationSample implementation.
+- What I personally implemented: Codex добавил opt-in jmhJfrConfig, JMH-only postprocessor для сохранения каждого fork, JFC и read-only анализатор JFR. Записаны три forks, 5×1 s warmup/measurement, один поток, GC + JFR. Portable JMC 9.1.2 запущен с записью, native UI визуально не проверен; есть OSGi startup error, успешное открытие редактора не подтверждено. Числа проверены через JFR consumer API.
+- What I actually measured: диагностический прогон 15 287 556 ± 6 473 216 events/s, 214,822440 B/event; это не новый performance baseline. После исключения первого chronological sample каждого потока: Long 80,22%, Order 9,97%, LinkedHashMap.Entry 5,08%, HashMap.Node 4,73% weighted bytes. Основные стеки внутри production applyBatch; steady-state TreeMap.Entry samples отсутствуют при существующих уровнях.
+- What I understood: sampling weights не равны размерам объектов. Первые worker samples включают 20–26 GB warmup carry-in, поэтому raw 91,57% Long искажены. Raw и sensitivity tables сохранены отдельно. Get/containsKey/remove с long в Map<Long,...> тоже могут создавать Long.
+- Design alternatives and why: отдельная diagnostic JVM с Instrumentation измерила shallow sizes Long24 / Order40 / HashMap.Node32 / LinkedHashMap.Entry40. Модель цикла 32 Long + 4 Order + 2 узла каждой map даёт (768+160+80+64)/5 = 214,4 B/event, совпадая с GC-only baseline; JIT elimination и sampling limits оговорены.
+- Tests / invariants / edge cases: preflight snapshot/checksum обоих replay совпали во всех forks; исходные активные ID/FIFO восстановлены. Production diff пуст. Смена представления/оптимизации не выполнялась.
+- Failure modes and limitations: profiling overhead, неоднородность forks, неконтролируемые affinity/frequency; sampling не даёт точного разбиения B/event. Overhead JMH/JFR и setup разделены по стеку/времени, его точный процент не доказан.
+- Next learning step: согласовать один эксперимент из трёх гипотез — boxing, mutable internal state или map-node churn; автоматически не реализовывать.
+
+## 2026-10-17 — LLT-002: primitive global ID-index experiment
+
+- Topic / task ID: чек-лист fastutil по прямому запросу, все 6 пунктов выполнены; остальные коллекции не менялись.
+- Theory & primary sources: [отчёт](benchmarks/2026-10-17-orderbook-fastutil.md), fastutil type-specific API и JMH GCProfiler.
+- Hypothesis / experiment: заменить только глобальный Map<Long,PriceLevel> на Long2ObjectMap/Long2ObjectOpenHashMap 8.5.18; ожидание убрать 12 Long и 2 HashMap.Node на цикл из пяти событий, то есть 70,4 B/event. Primitive overloads подтверждены javap. Default capacity/load factor/null return; single-writer и DDD-граница прежние.
+- What I personally implemented: Codex заменил поле/импорты OrderBook, добавил fastutil implementation и наследование main dependencies в JMH source set. Исходники benchmark, PriceLevel, TreeMap, Order и BookEvent не менялись. Сохранены before/after, commit/hashes, production.patch, JSON/stdout/JFR и machine/JVM metadata. Нового git commit не создавалось; parent 51fb15b, исторический production baseline 1fffe78.
+- Tests / invariants / edge cases: clean build реально запустил 96 тестов — 0 failures/errors/skipped. Пять событий, FIFO, уникальность активных ID, best prices и atomic rejection покрыты существующими unit/model tests. Шесть benchmark forks прошли preflight exact snapshot/checksum и ID checks с прежним checksum.
+- What I actually measured: GC-only throughput 20,104 ± 1,519 против 25,268 ± 0,531 млн events/s (−20,44%); B/event 144,000345 против 214,400272 (−32,84%). Allocation rate 2760,353 против 5165,488 JMH MB/sec, GC count 138 против 245, суммарный GC time74 против128ms. Seed/workload, JDK/JVM args, CPU и JMH settings прежние; 3 forks, 5×1s warmup/measurement, один поток.
+- Review notes: отдельный JFR run подтвердил отсутствие целевых Long sites глобального ID-index (requireLevel/requireFreeId/add index put/remove index remove) и production HashMap.Node samples. Остался boxing PriceLevel/price keys. Sampling percentages не переводились в точные B/event; boundary carry-in исключён только в sensitivity tables.
+- Failure modes and limitations: allocations-гипотеза подтверждена, throughput gain отсутствует. Причина регрессии не установлена; baseline исторический, частоты/affinity/питание не контролировались, без чередующегося A/B причинность не доказана. Эффективный heap совпал между JFR forks до/после; historical GC-only heap отдельно не записан. Вариант оставлен экспериментальным в рабочем дереве, не объявлен успешным ускорением.
+- Next learning step: обсудить результат; отдельный A/B или CPU-profile только по согласованию. Другие структуры не оптимизировать автоматически.
+
+## 2026-10-17 — LLT-002.5: A/B/A/B, lookup против churn
+
+- Topic / task ID: первый конкретный regression investigation по запросу — воспроизводимость и два сценария; production-код неизменён.
+- Theory & primary sources: [отчёт](benchmarks/2026-10-17-orderbook-investigation.md), JMH и точный fastutil8.5.18 sources.jar; shiftKeys вызов не равен факту перемещения большого числа ключей.
+- What I personally implemented: Codex добавил OrderBookScenarioBenchmark (500hits/500misses lookup, 500 пар ADD/DELETE), boxed classpath overlay и те же test suite для A, alternating script, summary и standalone structural diagnostic. Primitive commit03c3b6e уже создан пользователем; дополнительно сохранена ветка codex/primitive-id-index-03c3b6e. Обе реализации сохранены, отката production не было.
+- Tests / invariants / edge cases: clean build запустил96 тестов для B и96 для A; 0failures/errors/skipped. Preflight и trial-final snapshots/checksum/FIFO/index checks всех новых forks прошли, checksum прежний. Отражением вне timed methods проверен фактический index class/CodeSource. JMH settings/JVM arguments совпали во всех12 results.
+- What I actually measured: 36fork JVM в последовательности A1/B1/A2/B2. Primitive lookup быстрее на15,75%/14,63%, churn медленнее на9,65%/11,69%, исходный mixed медленнее на12,10%/13,19%. CI соседних пар не пересекаются. B/op: lookup43,67→19,83; churn176,01→112,01; mixed214,4→144. Абсолютный boxed throughput12,24–12,37млн событий/s ниже исторического25,27; причина смены условий не установлена.
+- Design alternatives and why: один harness/dependency set, A заменяет только compiled OrderBook через первый classpath entry. Нет runtime strategy branch/DI в production; исходный mixed benchmark не менялся. Каждая churn-пара восстанавливает размер10000 и FIFO, без reset allocations в timed method.
+- Review notes: standalone диагностика после JMH — обе таблицы16384slots, occupancy0,61035, factor0,75, threshold12288; backing-array changes0. Fastutil hit probesmean1,926/max26; miss3,556/max49. Delete successor scanmean2,518/max31, но после каждой пары массив ключей совпадает с pre-ADD: фактических перемещений существующих ключей нет. HashMap initial max chain1. Это structural observations, не CPU cycles/counters.
+- Failure modes and limitations: lookup/churn измеряют публичный API книги, не одну map; ADD/DELETE пока вместе. Нет capacity/load-factor matrix, random book-ID dataset, CPU/JFR/hardware-counter замера. Снижение allocations не равно ускорению, scan cost не объявлен установленной причиной. Частоты/affinity/thermal не контролировались. Нельзя принимать variant как универсальное ускорение для mixed.
+- Next learning step: отдельно согласовать CPU-profile mutation path/раздельные ADD и DELETE, затем при необходимости ID-distribution/capacity experiments. Order/PriceLevel пока не оптимизировать.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
