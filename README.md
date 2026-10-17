@@ -347,6 +347,35 @@ Reference checker больше не использует Long.MAX_VALUE как �
 
 ## 8. Performance: что и как измерять
 
+Учебный вводный benchmark LLT-002: `trading-orderbook/src/jmh/java/org/hft/benchmarks/ArraySumBenchmark.java`.
+Отдельный source set `jmh`, зависимости JMH 1.37 и annotation processor изолированы от main/test.
+`gradlew.bat test` запускает только unit tests, `gradlew.bat build` не выполняет benchmarks.
+Сборка harness: `gradlew.bat :trading-orderbook:jmhClasses`.
+Запуск: `gradlew.bat :trading-orderbook:jmh` — два способа суммирования int[10_000], оба режима,
+GC profiler; вывод по умолчанию в `trading-orderbook/build/reports/jmh/{jmh.txt,results.json}`.
+Для сохранения вне build: `gradlew.bat :trading-orderbook:jmh -PjmhOutputDir=docs/benchmarks/2026-10-17-array-sum`.
+Диагностика JIT в измеряемых forks: добавить `-PjmhJvmArgs=-XX:+PrintCompilation` и выбрать
+новую папку jmhOutputDir. Property передаётся через JMH `-jvmArgsAppend`, обычный запуск остаётся
+без диагностических флагов. [Разбор warmup и JIT](docs/benchmarks/2026-10-17-array-sum-print-compilation.md).
+Пути в jmhOutputDir считаются от корня проекта; повторный запуск перезаписывает файлы выбранной папки.
+Каждый режим: 5×1 s warmup, 5×1 s measurement, 3 forks, 1 thread. Op — полный проход массива,
+Throughput в ops/us, AverageTime в us/op. Массив 0..9999 подготовлен в Setup(Level.Trial),
+оба метода возвращают long сумму 49_995_000. Это упражнение по методике JMH, не benchmark OrderBook
+и не результат end-to-end latency. Отчёт: [for vs for-each](docs/benchmarks/2026-10-17-array-sum.md).
+
+OrderBook baseline: отдельный `OrderBookBenchmark`, 10 000 исходных заявок и 1 000 заранее
+подготовленных событий с seed 20261017. Запуск только этого класса:
+`gradlew.bat :trading-orderbook:jmh -PjmhInclude=org.hft.benchmarks.OrderBookBenchmark.* -PjmhOutputDir=docs/benchmarks/2026-10-17-orderbook-baseline`.
+Опциональный jmhInclude выбирает regex benchmark; без него по-прежнему запускается ArraySumBenchmark.
+Batch состоит из 200 замкнутых цепочек ADD→EXECUTE→CANCEL_PARTIAL→REPLACE→DELETE временной заявки,
+каждая восстанавливает исходные заявки и FIFO. Пересоздания книги между invocation нет; повторяемость
+snapshot/checksum и ID-индекса проверяется в Setup(Level.Trial). 20% событий каждого типа,
+исходные уровни не создаются/удаляются; это синтетический balanced churn, не универсальный market workload.
+`OperationsPerInvocation(1000)` означает, что ops/s и B/op нормализованы **на событие**;
+один вызов метода обрабатывает 1 000 событий. Внутри измерения нет Random, генерации событий,
+snapshot/checksum или reset; считаются только dispatch/apply и loop. Подробности и ограничения:
+[OrderBook baseline](docs/benchmarks/2026-10-17-orderbook-baseline.md).
+
 ### 8.1. Три разных уровня измерений
 
 | Уровень | Инструмент | Что именно измеряем |

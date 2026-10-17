@@ -81,6 +81,9 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
 
 - Gradle Kotlin DSL и Wrapper; единственный Java-модуль — trading-orderbook.
 - Java toolchain 21, JUnit Jupiter; production dependencies пока отсутствуют.
+- JMH 1.37 подключён только в source set jmh. Задача :trading-orderbook:jmh запускается
+  отдельно от test/build, с GC profiler и выводом в jmh.txt/results.json; параметры и единицы — README §8.
+  Не запускать unit tests/другие нагрузки одновременно с benchmark; не выдавать array-sum за latency книги.
 - Проверка: `./gradlew clean build` (Windows: `.\gradlew.bat clean build`).
 - OrderTest, PriceLevelTest, OrderBookTest, OrderBookModelTest и BookSnapshotTest реализованы.
   OrderBook применяет пять типов BookEvent; snapshot(depth) возвращает неизменяемые уровни

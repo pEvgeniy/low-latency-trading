@@ -123,6 +123,39 @@
 - Failure modes and limitations: hash equality не доказывает точное равенство, поэтому model-based tests сравнивают и snapshots. API однопоточный; формат checksum v1 закреплён тестами. Переход к измерениям без отдельного согласования не выполнялся.
 - Next learning step: разбор изменений и согласование завершения этапа; LLT-002 автоматически не начинается.
 
+## 2026-10-17 — LLT-002: первый JMH, indexed for vs enhanced for
+
+- Topic / task ID: вводное упражнение по JMH, по прямому запросу пользователя.
+- Theory & primary sources: [отчёт](benchmarks/2026-10-17-array-sum.md); JLS 21 §14.14.2, OpenJDK JMH samples и GCProfiler.
+- What I personally implemented: Codex добавил отдельный source set jmh, JMH 1.37 + annotation processor и JavaExec task, два benchmark с int[10_000] и подготовкой в Setup(Level.Trial). Новых production dependencies/модулей нет, OrderBook не менялся.
+- Tests / invariants / edge cases: перед trial оба метода проверяют сумму 49_995_000; возвращается primitive long. Unit tests запускаются независимо; build успешен, 96 запусков прошли до замера; dry-run задачи test не содержит jmh.
+- What I actually measured: 2 метода × Throughput/AverageTime, 5×1 s warmup, 5×1 s measurement, 3 forks, 1 thread, -prof gc. Raw stdout/JSON и окружение сохранены. Throughput: indexed 0,887091 ± 0,028165, enhanced 0,901070 ± 0,074772 ops/us. AverageTime: indexed 1,073010 ± 0,165682, enhanced 1,122251 ± 0,031568 us/op. gc.alloc.rate.norm около 0,007–0,008 B/op, GC count 0.
+- Design alternatives and why: source set вместо нового модуля/внешнего Gradle plugin; JMH изолирован от test/main. Один op — полное суммирование массива. Через javap подтверждён индексный bytecode обоих вариантов, без Iterator.
+- Failure modes and limitations: CI пересекаются, разные режимы ранжируют средние по-разному; уверенного победителя нет. Неоднородность измерений и outlier не скрыты, причины не установлены. Windows/HypervisorPresent, affinity/frequency/термальный режим не контролировались. Profiler overhead отдельно не измерен; это не benchmark книги, не E2E/p99 и не утверждение zero-GC.
+- Review notes: полный JMH завершился BUILD SUCCESSFUL, 12 fork-запусков. Результаты не обосновывают замену одного синтаксиса другим; подробности и команды в отчёте.
+- Next learning step: обсуждение измерений; новые benchmarks и оптимизации без согласования не начинаем.
+
+## 2026-10-17 — PrintCompilation: проверка падения warmup throughput
+
+- Topic / task ID: LLT-002, диагностический повтор по прямому запросу пользователя.
+- What I personally implemented: Codex добавил opt-in property jmhJvmArgs → JMH -jvmArgsAppend, запустил те же 2 benchmark/2 режима с 5×1 s warmup, 5×1 s measurement, 3 forks, 1 thread, GC profiler и PrintCompilation. Benchmark source не менялся, SHA-256 совпадает с исходным замером.
+- What I actually measured: полный прогон завершился BUILD SUCCESSFUL. В enhancedFor/thrpt/fork 1 warmup: 1,939 → 1,975 → 1,767 → 0,885 → 0,891 ops/us. Level 4 метода зарегистрирован на 174–175 ms, повторная level 4 компиляция JMH stub — 1215–1219 ms; последняя запись этих методов — 1223 ms. Во всех 12 forks последние распознаваемые записи benchmark/stub находятся на 1211–1272 ms, раньше обычного падения warmup 3–4.
+- Design alternatives and why: диагностика включена именно в forks, в новую папку, исходный baseline сохранён. Raw output, JSON, выделенные JIT-строки, timeline и отчёт сохранены в docs/benchmarks.
+- Failure modes and limitations: прямого совпадения новой benchmark/stub-компиляции с резким падением не обнаружено; другая служебная JIT-активность есть. Это не исключает влияние JIT и не доказывает scheduling/frequency-причину. Общий stdout частично перемешан, неоднозначные warmup поля timeline оставлены null. PrintCompilation сам влияет на эксперимент, deoptimization и частоты не трассировались.
+- Review notes: [разбор](benchmarks/2026-10-17-array-sum-print-compilation.md). Production-код и параметры benchmark не менялись, только опциональное forwarding JVM diagnostics и документация. Unit tests во время нагрузки не запускались.
+- Next learning step: возможное сравнение с P-core affinity и наблюдением effective frequency либо отдельная deoptimization/JFR-трасса; автоматически не запускать.
+
+## 2026-10-17 — LLT-002: OrderBook baseline
+
+- Topic / task ID: отдельный OrderBookBenchmark по прямому запросу пользователя; production-код неизменён.
+- What I personally implemented: Codex добавил benchmark с 10 000 исходных активных заявок, BookEvent[1000] и seed 20261017; подключил main output к JMH source set и опциональный jmhInclude. Никаких новых модулей и production dependencies.
+- Design alternatives and why: batch из 200 циклов ADD→EXECUTE→CANCEL_PARTIAL→REPLACE→DELETE временных заявок восстанавливает baseline/FIFO сам, без per-invocation reset. Измеряется фиксированная смесь 20% каждого события. Random/генерация в Setup(Level.Trial), OperationsPerInvocation(1000) нормализует ops/s и B/op на событие.
+- Tests / invariants / edge cases: в каждом trial два preflight replay сравниваются с полным baseline snapshot/checksum, проверяются исходные ID-индекс и отсутствие временных ID. Все три forks прошли; checksum ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13. Подготовительная build/jmhClasses успешна, unit tests UP-TO-DATE; во время benchmark тестов не было.
+- What I actually measured: Throughput 25 267 673 ± 531 478 events/s (99,9% CI), gc.alloc.rate.norm 214,400272 B/event; 3 forks, 5×1 s warmup, 5×1 s measurement, 1 thread, -prof gc. Batch=1000 events. GC count 245 и GC time 128 ms суммарно за measurement iterations; это не latency percentiles.
+- Failure modes and limitations: постоянные исходные уровни и 10 000 заявок не меняются, изменяются только временные IDs; никакого level churn, decode, сети или E2E. Синтетический повторяющийся workload, не универсальное «25 млн market-data msg/s». G1/default heap, Windows/i5-13600KF/HypervisorPresent, affinity/frequency не контролировались. Profiler overhead и атрибуция allocations отдельно не исследованы.
+- Review notes: [отчёт](benchmarks/2026-10-17-orderbook-baseline.md), JSON, stdout, source snapshots, commit 1fffe78f193e37bc83a0a4110412623f0ec38c51, hashes и environment сохранены. Measured tree dirty с benchmark/config поверх commit; production src/main/java соответствует commit. Полный прогон BUILD SUCCESSFUL.
+- Next learning step: обсуждение baseline; менять production-код или запускать следующий эксперимент без согласования не начинаем.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
