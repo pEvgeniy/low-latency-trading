@@ -23,6 +23,9 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
 
 ## Текущий этап и контракты
 
+- LLT-002 завершён по решению пользователя 17 октября 2026. HashMap — основной
+  baseline, fastutil — сохранённый эксперимент. Не продолжать CPU profiling,
+  hardware counters или capacity/load-factor матрицы без нового запроса.
 - LLT-001: один инструмент, один поток, public L3 market-data book reconstruction.
 - LLT-001.1 остаётся только самостоятельной реализацией Side и immutable Order и их unit tests.
   Ровно четыре компонента: long orderId, Side side, long priceTicks, long remainingQuantity.
@@ -80,12 +83,14 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
 ## Сборка
 
 - Gradle Kotlin DSL и Wrapper; единственный Java-модуль — trading-orderbook.
-- Java toolchain 21, JUnit Jupiter; fastutil 8.5.18 используется только для глобального
-  primitive-long ID-index OrderBook в согласованном performance-эксперименте.
+- Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, production
+  dependencies отсутствуют. Fastutil 8.5.18 — только отдельная experimentalBook configuration
+  для сохранённого primitive-long ID-index.
   PriceLevel и ценовые TreeMap пока не менять; результаты — docs/benchmarks/2026-10-17-orderbook-fastutil.md.
-- LLT-002.5: boxed baseline собирается отдельно (`compileBoxedBook`), те же тесты —
-  `testBoxedBook`, выбор JMH — `-PjmhBookVariant=boxed|primitive`. Production sources
-  между A/B не переключать. Результаты первых lookup/churn A/B/A/B —
+- LLT-002.5: JMH по умолчанию использует основной boxed baseline. Эксперимент собирается
+  отдельно (`compilePrimitiveBook`), те же тесты — `testPrimitiveBook`; выбор JMH —
+  `-PjmhBookVariant=boxed|primitive`. `compileBoxedBook`/`testBoxedBook` сохранены для
+  исторического snapshot. Production sources между A/B не переключать. Результаты —
   docs/benchmarks/2026-10-17-orderbook-investigation.md; CPU-причина регрессии не доказана.
 - JMH 1.37 подключён только в source set jmh. Задача :trading-orderbook:jmh запускается
   отдельно от test/build, с GC profiler и выводом в jmh.txt/results.json; параметры и единицы — README §8.

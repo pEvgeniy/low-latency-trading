@@ -192,6 +192,15 @@
 - Failure modes and limitations: lookup/churn измеряют публичный API книги, не одну map; ADD/DELETE пока вместе. Нет capacity/load-factor matrix, random book-ID dataset, CPU/JFR/hardware-counter замера. Снижение allocations не равно ускорению, scan cost не объявлен установленной причиной. Частоты/affinity/thermal не контролировались. Нельзя принимать variant как универсальное ускорение для mixed.
 - Next learning step: отдельно согласовать CPU-profile mutation path/раздельные ADD и DELETE, затем при необходимости ID-distribution/capacity experiments. Order/PriceLevel пока не оптимизировать.
 
+## 2026-10-17 — Завершение LLT-002
+
+- Decision: пользователь завершил LLT-002 на текущем объёме. HashMap оставляем baseline; fastutil сохраняем как эксперимент, JMH/JFR/отрицательные результаты — как результаты исследования.
+- What I personally implemented: Codex вернул только тип глобального ID-index основного OrderBook к HashMap. Fastutil source snapshot сохранён отдельно и компилируется для opt-in primitive JMH/testPrimitiveBook; зависимость перенесена из production implementation в experimentalBook. По умолчанию JMH использует boxed baseline. Исторические source snapshots, commits/ветка, JSON/JFR и числа отчётов сохранены.
+- What I understood: уменьшение B/event не гарантирует ускорение; эффект зависит от workload. Точная CPU-причина регрессии остаётся неизвестной и не является обязательным условием завершения этого учебного этапа.
+- Scope: CPU profiling, hardware counters, новые load-factor/capacity матрицы и оптимизации Order/PriceLevel сейчас не выполняются. Новых performance-замеров при закрытии нет.
+- Verification: clean build и testPrimitiveBook успешны — по96 тестов baseline/experiment, 0failures/errors/skipped. Основной OrderBook точно совпадает с сохранённым HashMap source после нормализации переводов строк; production runtimeClasspath без зависимостей. Логи закрытия сохранены рядом с отчётом исследования.
+- Next learning step: только после отдельного согласования пользователя; LLT-003 автоматически не начинается.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

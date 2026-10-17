@@ -4,7 +4,7 @@
 >
 > **Формат:** теория → самостоятельная реализация → тесты → измерения → профилирование → обоснованная оптимизация. **Codex — наставник и reviewer, а не автор всего проекта.**
 >
-> **Статус:** реализованы `OrderBook`, пять типов внешних событий, snapshot(depth), стабильный checksum, unit и model-based tests. Дата пересмотра: **16 октября 2026**. Замечания финального review исправлены; переход к LLT-002 отдельно согласуется.
+> **Статус:** LLT-001 и LLT-002 завершены в согласованном объёме. Реализованы книга, snapshot/checksum и correctness tests; сохранены JMH/JFR и A/B-исследование. **HashMap — основной baseline, fastutil — экспериментальный вариант.** Дата пересмотра: **17 октября 2026**. Дальнейшее профилирование и следующий этап отдельно согласуются.
 
 ## 1. Цель и границы
 
@@ -376,17 +376,22 @@ snapshot/checksum и ID-индекса проверяется в Setup(Level.Tri
 snapshot/checksum или reset; считаются только dispatch/apply и loop. Подробности и ограничения:
 [OrderBook baseline](docs/benchmarks/2026-10-17-orderbook-baseline.md).
 
-Согласованный эксперимент с глобальным ID-index: `Long2ObjectOpenHashMap` из
+Завершён эксперимент с глобальным ID-index: `Long2ObjectOpenHashMap` из
 fastutil 8.5.18 вместо `HashMap<Long, PriceLevel>`. Остальные коллекции и доменные
-правила сохранены. JMH source set наследует production implementation dependencies.
-Изменение allocations и throughput оцениваются отдельно:
+правила сохранены. Изменение allocations и throughput оцениваются отдельно:
 [сравнение fastutil](docs/benchmarks/2026-10-17-orderbook-fastutil.md).
 
 LLT-002.5: добавлены `OrderBookScenarioBenchmark.lookupHeavy/churnHeavy` и
 `-PjmhBookVariant=boxed|primitive` для сравнения без переключения production sources.
-Boxed-вариант собирается отдельно из сохранённого baseline; `testBoxedBook` запускает
-те же correctness tests против него. По умолчанию используется текущий primitive book.
+По завершении LLT-002 основной OrderBook и JMH по умолчанию используют HashMap (`boxed`).
+`primitive` отдельно компилирует сохранённый fastutil source snapshot; fastutil подключён
+только к эксперименту, production dependencies отсутствуют. `testPrimitiveBook`
+запускает те же correctness tests против эксперимента; `testBoxedBook` сохранён для
+проверки исторического boxed snapshot.
 [A/B/A/B и диагностика lookup/churn](docs/benchmarks/2026-10-17-orderbook-investigation.md).
+
+LLT-002 завершён по решению пользователя: baseline, эксперимент и все отчёты сохраняются.
+CPU profiling, hardware counters и новые capacity/load-factor матрицы сейчас не выполняем.
 
 ### 8.1. Три разных уровня измерений
 

@@ -17,8 +17,13 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = 21
 }
 
+val experimentalBook by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
 dependencies {
-    implementation("it.unimi.dsi:fastutil:8.5.18")
+    add(experimentalBook.name, "it.unimi.dsi:fastutil:8.5.18")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -68,20 +73,44 @@ tasks.register<Test>("testBoxedBook") {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     useJUnitPlatform()
 }
-val jmhBookVariant = providers.gradleProperty("jmhBookVariant").orElse("primitive")
+// Preserve the fastutil experiment without making it a production dependency.
+val primitiveBookSources = layout.buildDirectory.dir("generated/sources/jmhPrimitiveBook")
+val preparePrimitiveBook by tasks.registering(Copy::class) {
+    from(rootProject.file("docs/benchmarks/2026-10-17-orderbook-fastutil/after/OrderBook.java.txt"))
+    rename { "OrderBook.java" }
+    into(primitiveBookSources)
+}
+val compilePrimitiveBook by tasks.registering(JavaCompile::class) {
+    dependsOn(preparePrimitiveBook, tasks.named("classes"))
+    source(primitiveBookSources)
+    classpath = sourceSets.main.get().output + experimentalBook
+    destinationDirectory = layout.buildDirectory.dir("classes/java/jmhPrimitiveBook")
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+tasks.register<Test>("testPrimitiveBook") {
+    group = "verification"
+    description = "Runs the same correctness tests against the preserved fastutil experiment."
+    dependsOn(compilePrimitiveBook, tasks.named("testClasses"))
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = files(compilePrimitiveBook.flatMap { it.destinationDirectory }) +
+            sourceSets.test.get().runtimeClasspath + experimentalBook
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    useJUnitPlatform()
+}
+val jmhBookVariant = providers.gradleProperty("jmhBookVariant").orElse("boxed")
 
 tasks.register<JavaExec>("jmh") {
     group = "benchmark"
     description = "Runs selected JMH benchmarks with the GC profiler, independently of unit tests."
     dependsOn(tasks.named(jmh.classesTaskName))
     when (jmhBookVariant.get()) {
-        "boxed" -> dependsOn(compileBoxedBook)
-        "primitive" -> Unit
+        "boxed" -> Unit
+        "primitive" -> dependsOn(compilePrimitiveBook)
         else -> throw GradleException("jmhBookVariant must be boxed or primitive")
     }
     classpath = jmh.runtimeClasspath
-    if (jmhBookVariant.get() == "boxed") {
-        classpath = files(compileBoxedBook.flatMap { it.destinationDirectory }) + classpath
+    if (jmhBookVariant.get() == "primitive") {
+        classpath = files(compilePrimitiveBook.flatMap { it.destinationDirectory }) + classpath + experimentalBook
     }
     mainClass = "org.openjdk.jmh.Main"
     javaLauncher = javaToolchains.launcherFor {

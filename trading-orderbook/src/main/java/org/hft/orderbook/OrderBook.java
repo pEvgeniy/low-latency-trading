@@ -1,8 +1,8 @@
 package org.hft.orderbook;
 
-import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
-import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.NavigableMap;
 import java.util.NoSuchElementException;
 import java.util.Objects;
@@ -28,7 +28,7 @@ import java.security.NoSuchAlgorithmException;
 public final class OrderBook {
     private final NavigableMap<Long, PriceLevel> bids = new TreeMap<>();
     private final NavigableMap<Long, PriceLevel> asks = new TreeMap<>();
-    private final Long2ObjectMap<PriceLevel> levelsByOrderId = new Long2ObjectOpenHashMap<>();
+    private final Map<Long, PriceLevel> levelsByOrderId = new HashMap<>();
 
     /** The only public mutation entry point. Applies an external event to its specified ID. */
     public void apply(BookEvent event) {
