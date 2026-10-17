@@ -1,0 +1,833 @@
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess
+# Parameters: (size = 262144)
+
+# Run progress: 0.00% complete, ETA 00:03:00
+# Fork: 1 of 3
+# Warmup Iteration   1: 0.099 ms/op
+# Warmup Iteration   2: 0.112 ms/op
+# Warmup Iteration   3: 0.094 ms/op
+# Warmup Iteration   4: 0.095 ms/op
+# Warmup Iteration   5: 0.095 ms/op
+Iteration   1: 0.094 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.644 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.096 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.661 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.094 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.644 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.099 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.680 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.094 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.656 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 5.56% complete, ETA 00:02:55
+# Fork: 2 of 3
+# Warmup Iteration   1: 0.097 ms/op
+# Warmup Iteration   2: 0.097 ms/op
+# Warmup Iteration   3: 0.106 ms/op
+# Warmup Iteration   4: 0.093 ms/op
+# Warmup Iteration   5: 0.091 ms/op
+Iteration   1: 0.092 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.633 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.094 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.638 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.091 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.619 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.097 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.666 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.095 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.656 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 11.11% complete, ETA 00:02:45
+# Fork: 3 of 3
+# Warmup Iteration   1: 0.097 ms/op
+# Warmup Iteration   2: 0.094 ms/op
+# Warmup Iteration   3: 0.090 ms/op
+# Warmup Iteration   4: 0.093 ms/op
+# Warmup Iteration   5: 0.094 ms/op
+Iteration   1: 0.098 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.666 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.093 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.637 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.099 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.679 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.099 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.676 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.097 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.669 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess":
+  0.095 ±(99.9%) 0.003 ms/op [Average]
+  (min, avg, max) = (0.091, 0.095, 0.099), stdev = 0.003
+  CI (99.9%): [0.093, 0.098] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm":
+  0.655 ±(99.9%) 0.020 B/op [Average]
+  (min, avg, max) = (0.619, 0.655, 0.680), stdev = 0.018
+  CI (99.9%): [0.635, 0.675] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess
+# Parameters: (size = 4194304)
+
+# Run progress: 16.67% complete, ETA 00:02:34
+# Fork: 1 of 3
+# Warmup Iteration   1: 12.534 ms/op
+# Warmup Iteration   2: 12.282 ms/op
+# Warmup Iteration   3: 12.667 ms/op
+# Warmup Iteration   4: 13.260 ms/op
+# Warmup Iteration   5: 12.074 ms/op
+Iteration   1: 12.513 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 85.037 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 13.180 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 89.455 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 12.903 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 87.190 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 12.395 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 85.037 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 12.690 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 85.300 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 22.22% complete, ETA 00:02:24
+# Fork: 2 of 3
+# Warmup Iteration   1: 12.267 ms/op
+# Warmup Iteration   2: 15.023 ms/op
+# Warmup Iteration   3: 10.760 ms/op
+# Warmup Iteration   4: 11.199 ms/op
+# Warmup Iteration   5: 10.664 ms/op
+Iteration   1: 10.710 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 73.277 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 10.663 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 72.505 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 11.075 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 74.870 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 10.722 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 73.277 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 10.818 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 73.277 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 27.78% complete, ETA 00:02:14
+# Fork: 3 of 3
+# Warmup Iteration   1: 10.745 ms/op
+# Warmup Iteration   2: 10.859 ms/op
+# Warmup Iteration   3: 10.673 ms/op
+# Warmup Iteration   4: 11.061 ms/op
+# Warmup Iteration   5: 10.892 ms/op
+Iteration   1: 11.551 ms/op
+                 gc.alloc.rate:      0.005 MB/sec
+                 gc.alloc.rate.norm: 57.563 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 11.598 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 79.172 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 12.803 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 87.190 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 14.960 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 101.294 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 12.500 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 84.000 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess":
+  12.072 ±(99.9%) 1.290 ms/op [Average]
+  (min, avg, max) = (10.663, 12.072, 14.960), stdev = 1.207
+  CI (99.9%): [10.782, 13.362] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate":
+  0.006 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.005, 0.006, 0.007), stdev = 0.001
+  CI (99.9%): [0.006, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm":
+  80.563 ±(99.9%) 10.912 B/op [Average]
+  (min, avg, max) = (57.563, 80.563, 101.294), stdev = 10.207
+  CI (99.9%): [69.651, 91.475] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess
+# Parameters: (size = 16777216)
+
+# Run progress: 33.33% complete, ETA 00:02:04
+# Fork: 1 of 3
+# Warmup Iteration   1: 105.105 ms/op
+# Warmup Iteration   2: 106.372 ms/op
+# Warmup Iteration   3: 106.283 ms/op
+# Warmup Iteration   4: 104.560 ms/op
+# Warmup Iteration   5: 110.259 ms/op
+Iteration   1: 110.132 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 109.849 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 105.614 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 107.451 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 107.921 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 38.89% complete, ETA 00:01:56
+# Fork: 2 of 3
+# Warmup Iteration   1: 111.693 ms/op
+# Warmup Iteration   2: 104.995 ms/op
+# Warmup Iteration   3: 115.279 ms/op
+# Warmup Iteration   4: 106.666 ms/op
+# Warmup Iteration   5: 108.413 ms/op
+Iteration   1: 105.350 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 106.470 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 105.506 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 106.145 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 106.048 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 44.44% complete, ETA 00:01:47
+# Fork: 3 of 3
+# Warmup Iteration   1: 109.007 ms/op
+# Warmup Iteration   2: 106.407 ms/op
+# Warmup Iteration   3: 107.567 ms/op
+# Warmup Iteration   4: 104.451 ms/op
+# Warmup Iteration   5: 104.119 ms/op
+Iteration   1: 107.723 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 107.742 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 109.022 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 109.533 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 688.800 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 112.422 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 765.333 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess":
+  107.795 ±(99.9%) 2.200 ms/op [Average]
+  (min, avg, max) = (105.350, 107.795, 112.422), stdev = 2.058
+  CI (99.9%): [105.596, 109.995] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate":
+  0.006 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.006, 0.006, 0.006), stdev = 0.001
+  CI (99.9%): [0.006, 0.006] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm":
+  693.902 ±(99.9%) 21.126 B/op [Average]
+  (min, avg, max) = (688.800, 693.902, 765.333), stdev = 19.761
+  CI (99.9%): [672.777, 715.028] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.randomAccess:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess
+# Parameters: (size = 262144)
+
+# Run progress: 50.00% complete, ETA 00:01:38
+# Fork: 1 of 3
+# Warmup Iteration   1: 0.058 ms/op
+# Warmup Iteration   2: 0.060 ms/op
+# Warmup Iteration   3: 0.059 ms/op
+# Warmup Iteration   4: 0.056 ms/op
+# Warmup Iteration   5: 0.058 ms/op
+Iteration   1: 0.058 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.401 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.055 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.379 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.059 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.404 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.056 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.383 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.056 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 0.379 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 55.56% complete, ETA 00:01:26
+# Fork: 2 of 3
+# Warmup Iteration   1: 0.057 ms/op
+# Warmup Iteration   2: 0.057 ms/op
+# Warmup Iteration   3: 0.057 ms/op
+# Warmup Iteration   4: 0.058 ms/op
+# Warmup Iteration   5: 0.056 ms/op
+Iteration   1: 0.056 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.392 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.056 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.382 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.080 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.546 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.080 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 0.544 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.079 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.540 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 61.11% complete, ETA 00:01:15
+# Fork: 3 of 3
+# Warmup Iteration   1: 0.059 ms/op
+# Warmup Iteration   2: 0.062 ms/op
+# Warmup Iteration   3: 0.060 ms/op
+# Warmup Iteration   4: 0.060 ms/op
+# Warmup Iteration   5: 0.059 ms/op
+Iteration   1: 0.059 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.405 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 0.059 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.408 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 0.083 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.568 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 0.084 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.575 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 0.084 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.575 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess":
+  0.067 ±(99.9%) 0.013 ms/op [Average]
+  (min, avg, max) = (0.055, 0.067, 0.084), stdev = 0.013
+  CI (99.9%): [0.053, 0.080] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.006, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.006, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm":
+  0.459 ±(99.9%) 0.091 B/op [Average]
+  (min, avg, max) = (0.379, 0.459, 0.575), stdev = 0.085
+  CI (99.9%): [0.368, 0.550] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess
+# Parameters: (size = 4194304)
+
+# Run progress: 66.67% complete, ETA 00:01:04
+# Fork: 1 of 3
+# Warmup Iteration   1: 1.681 ms/op
+# Warmup Iteration   2: 1.726 ms/op
+# Warmup Iteration   3: 1.709 ms/op
+# Warmup Iteration   4: 1.821 ms/op
+# Warmup Iteration   5: 1.772 ms/op
+Iteration   1: 1.780 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.170 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 1.715 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 11.616 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 1.693 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.616 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 1.778 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.234 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 1.806 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.535 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 72.22% complete, ETA 00:00:53
+# Fork: 2 of 3
+# Warmup Iteration   1: 1.794 ms/op
+# Warmup Iteration   2: 1.754 ms/op
+# Warmup Iteration   3: 1.652 ms/op
+# Warmup Iteration   4: 1.712 ms/op
+# Warmup Iteration   5: 1.766 ms/op
+Iteration   1: 1.731 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.815 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 1.727 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.795 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 1.809 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.456 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 1.776 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.213 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 1.684 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.799 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 77.78% complete, ETA 00:00:42
+# Fork: 3 of 3
+# Warmup Iteration   1: 1.675 ms/op
+# Warmup Iteration   2: 1.687 ms/op
+# Warmup Iteration   3: 1.726 ms/op
+# Warmup Iteration   4: 1.704 ms/op
+# Warmup Iteration   5: 1.634 ms/op
+Iteration   1: 1.721 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.795 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 1.714 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.795 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 1.675 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.442 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 1.735 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 11.917 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 1.844 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 12.950 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess":
+  1.746 ±(99.9%) 0.054 ms/op [Average]
+  (min, avg, max) = (1.675, 1.746, 1.844), stdev = 0.050
+  CI (99.9%): [1.692, 1.800] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.006, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.006, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm":
+  12.010 ±(99.9%) 0.437 B/op [Average]
+  (min, avg, max) = (11.442, 12.010, 12.950), stdev = 0.409
+  CI (99.9%): [11.573, 12.447] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21, OpenJDK 64-Bit Server VM, 21+35-2513
+# VM invoker: C:\Users\progg\.jdks\openjdk-21\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess
+# Parameters: (size = 16777216)
+
+# Run progress: 83.33% complete, ETA 00:00:32
+# Fork: 1 of 3
+# Warmup Iteration   1: 7.086 ms/op
+# Warmup Iteration   2: 7.109 ms/op
+# Warmup Iteration   3: 7.067 ms/op
+# Warmup Iteration   4: 7.003 ms/op
+# Warmup Iteration   5: 6.976 ms/op
+Iteration   1: 6.969 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 47.503 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 7.013 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 47.503 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 7.035 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 7.061 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 7.039 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 88.89% complete, ETA 00:00:21
+# Fork: 2 of 3
+# Warmup Iteration   1: 6.975 ms/op
+# Warmup Iteration   2: 7.111 ms/op
+# Warmup Iteration   3: 7.425 ms/op
+# Warmup Iteration   4: 7.146 ms/op
+# Warmup Iteration   5: 7.135 ms/op
+Iteration   1: 7.022 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 7.051 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 7.208 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 48.851 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 7.209 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 49.200 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 7.069 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 48.168 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 94.44% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 7.028 ms/op
+# Warmup Iteration   2: 7.080 ms/op
+# Warmup Iteration   3: 7.163 ms/op
+# Warmup Iteration   4: 6.937 ms/op
+# Warmup Iteration   5: 7.006 ms/op
+Iteration   1: 7.226 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 49.554 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 7.159 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.851 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 7.092 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 48.507 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 7.933 ms/op
+                 gc.alloc.rate:      0.006 MB/sec
+                 gc.alloc.rate.norm: 53.813 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 16.476 ms/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 112.918 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess":
+  7.771 ±(99.9%) 2.586 ms/op [Average]
+  (min, avg, max) = (6.969, 7.771, 16.476), stdev = 2.419
+  CI (99.9%): [5.184, 10.357] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.006, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.006, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm":
+  53.047 ±(99.9%) 17.780 B/op [Average]
+  (min, avg, max) = (47.503, 53.047, 112.918), stdev = 16.631
+  CI (99.9%): [35.268, 70.827] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.MemoryLocalityBenchmark.sequentialAccess:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:03:14
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                      (size)  Mode  Cnt    Score    Error   Units
+MemoryLocalityBenchmark.randomAccess                           262144  avgt   15    0.095 ±  0.003   ms/op
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate             262144  avgt   15    0.007 ±  0.001  MB/sec
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm        262144  avgt   15    0.655 ±  0.020    B/op
+MemoryLocalityBenchmark.randomAccess:gc.count                  262144  avgt   15      ≈ 0           counts
+MemoryLocalityBenchmark.randomAccess                          4194304  avgt   15   12.072 ±  1.290   ms/op
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate            4194304  avgt   15    0.006 ±  0.001  MB/sec
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm       4194304  avgt   15   80.563 ± 10.912    B/op
+MemoryLocalityBenchmark.randomAccess:gc.count                 4194304  avgt   15      ≈ 0           counts
+MemoryLocalityBenchmark.randomAccess                         16777216  avgt   15  107.795 ±  2.200   ms/op
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate           16777216  avgt   15    0.006 ±  0.001  MB/sec
+MemoryLocalityBenchmark.randomAccess:gc.alloc.rate.norm      16777216  avgt   15  693.902 ± 21.126    B/op
+MemoryLocalityBenchmark.randomAccess:gc.count                16777216  avgt   15      ≈ 0           counts
+MemoryLocalityBenchmark.sequentialAccess                       262144  avgt   15    0.067 ±  0.013   ms/op
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate         262144  avgt   15    0.007 ±  0.001  MB/sec
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm    262144  avgt   15    0.459 ±  0.091    B/op
+MemoryLocalityBenchmark.sequentialAccess:gc.count              262144  avgt   15      ≈ 0           counts
+MemoryLocalityBenchmark.sequentialAccess                      4194304  avgt   15    1.746 ±  0.054   ms/op
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate        4194304  avgt   15    0.007 ±  0.001  MB/sec
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm   4194304  avgt   15   12.010 ±  0.437    B/op
+MemoryLocalityBenchmark.sequentialAccess:gc.count             4194304  avgt   15      ≈ 0           counts
+MemoryLocalityBenchmark.sequentialAccess                     16777216  avgt   15    7.771 ±  2.586   ms/op
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate       16777216  avgt   15    0.007 ±  0.001  MB/sec
+MemoryLocalityBenchmark.sequentialAccess:gc.alloc.rate.norm  16777216  avgt   15   53.047 ± 17.780    B/op
+MemoryLocalityBenchmark.sequentialAccess:gc.count            16777216  avgt   15      ≈ 0           counts
+
+Benchmark result is saved to C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\memory-locality\results.json

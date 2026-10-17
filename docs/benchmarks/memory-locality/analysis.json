@@ -1,0 +1,74 @@
+[
+  {
+    "size": 262144,
+    "dataMiB": 1,
+    "activeArraysMiB": 2,
+    "sequentialMs": 0.06691020439223402,
+    "sequentialErrorMs": 0.013414459313684218,
+    "randomMs": 0.09549986060622899,
+    "randomErrorMs": 0.0028485040295449728,
+    "randomToSequentialRatio": 1.427283946801293,
+    "sequentialNsPerElement": 0.255242173737465,
+    "randomNsPerElement": 0.3643030571221504,
+    "gcCountSequential": 0.0,
+    "gcCountRandom": 0.0,
+    "sequentialForkMeans": [
+      0.05676523297371511,
+      0.07029448653075737,
+      0.07367089367222959
+    ],
+    "randomForkMeans": [
+      0.09564189860657853,
+      0.09375751839089044,
+      0.09710016482121804
+    ]
+  },
+  {
+    "size": 4194304,
+    "dataMiB": 16,
+    "activeArraysMiB": 32,
+    "sequentialMs": 1.7458970181801214,
+    "sequentialErrorMs": 0.05366569260864824,
+    "randomMs": 12.072120774948807,
+    "randomErrorMs": 1.2899630434825582,
+    "randomToSequentialRatio": 6.914566351417725,
+    "sequentialNsPerElement": 0.4162542863321594,
+    "randomNsPerElement": 2.8782178819057482,
+    "gcCountSequential": 0.0,
+    "gcCountRandom": 0.0,
+    "sequentialForkMeans": [
+      1.7543970639840432,
+      1.7453470696929958,
+      1.7379469208633254
+    ],
+    "randomForkMeans": [
+      12.736266752516627,
+      10.797659611568236,
+      12.68243596076156
+    ]
+  },
+  {
+    "size": 16777216,
+    "dataMiB": 64,
+    "activeArraysMiB": 128,
+    "sequentialMs": 7.770792592306103,
+    "sequentialErrorMs": 2.5863256955394487,
+    "randomMs": 107.79524229629628,
+    "randomErrorMs": 2.1996293110824583,
+    "randomToSequentialRatio": 13.871846535065785,
+    "sequentialNsPerElement": 0.4631753320876421,
+    "randomNsPerElement": 6.425097125547903,
+    "gcCountSequential": 0.0,
+    "gcCountRandom": 0.0,
+    "sequentialForkMeans": [
+      7.0232713923318055,
+      7.111849884016692,
+      9.177256500569808
+    ],
+    "randomForkMeans": [
+      108.193408,
+      105.90369600000001,
+      109.28862288888891
+    ]
+  }
+]

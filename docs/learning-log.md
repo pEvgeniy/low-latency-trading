@@ -201,6 +201,25 @@
 - Verification: clean build и testPrimitiveBook успешны — по96 тестов baseline/experiment, 0failures/errors/skipped. Основной OrderBook точно совпадает с сохранённым HashMap source после нормализации переводов строк; production runtimeClasspath без зависимостей. Логи закрытия сохранены рядом с отчётом исследования.
 - Next learning step: только после отдельного согласования пользователя; LLT-003 автоматически не начинается.
 
+## 2026-10-17 — MemoryLocalityBenchmark
+
+- Topic / task ID: отдельное упражнение по локальности памяти по прямому запросу; завершённое исследование OrderBook не возобновлялось.
+- What I personally implemented: Codex добавил MemoryLocalityBenchmark в существующий JMH source set. Три int[] (data/sequentialIndices/randomIndices), размеры262144/4194304/16777216, Fisher–Yates с seed20261017 в Setup(Level.Trial). Одинаковые циклы читают один indices и data, возвращают primitive long, потребляемый JMH Blackhole.
+- Measurement contract: AverageTime в ms/op полного прохода, 3forks, 5×1s warmup и5×1s measurement, один поток; без OperationsPerInvocation(size). В measured methods нет Random, создания объектов, boxing, Collections/Streams. Нулевой GC всей JVM заранее не утверждается.
+- Verification: jmhClasses успешно скомпилирован на Java21. Standalone sanity check вне JMH проверил каждый элемент data, последовательность индексов, диапазон/уникальность всей перестановки и равенство сумм на всех трёх размерах:34359607296 /8796090925056 /140737479966720. Generated harness явно вызывает Blackhole.consume(long) для обоих методов. Unit tests не менялись; production-код/Gradle без изменений.
+- Hypothesis / limitations: ожидаем преимущество последовательного доступа на больших working sets, пока без measured speedup. Data занимает1/16/64МиБ, но каждый проход читает два массива (примерно2/32/128МиБ), все три live arrays занимают3/48/192МиБ плюс headers. Timing включает indices/sum/prefetch/TLB/JIT, не является изолированной latency загрузки и не определяет точные L2/L3 boundaries.
+- What I actually measured: performance-прогон не запускался, результатов времени/allocations нет. Команда запуска и интерпретация единиц добавлены в README.
+- Next learning step: запуск/обсуждение результатов по запросу пользователя.
+
+## 2026-10-17 — Анализ пользовательского MemoryLocality прогона
+
+- Topic / task ID: разбор сохранённых пользователем results.json/jmh.txt; повторного запуска нет.
+- What I actually measured: пользователь выполнил6cases/18fork JVM на OpenJDK21 build21+35-2513,3forks/5×1s warmup/5×1s measurement/1thread. Sequential→random ms/полный проход:1МиБ0,06691→0,09550;16МиБ1,74590→12,07212;64МиБ7,77079→107,79524. Random медленнее примерно1,43×/6,91×/13,87×. Во всех cases measurement GC count0.
+- What I understood: рост working set усиливает разницу порядка чтения; одинаковый O(N)/число accesses не гарантируют одинаковую скорость. Средние ns/element не являются latency одного load; L2/L3 boundaries/hardware misses не измерены.
+- Review notes: [отчёт](benchmarks/memory-locality/analysis.md), derived JSON, source/result hashes сохранены; source/сырые результаты не менялись. У sequential64МиБ последний measurement третьего fork16,4759ms вместо~7ms, выброс сохранён; error±2,5863ms. Аллокации~6–7КиБ/s почти постоянны, рост B/op согласуется со служебными allocations, нормализованными на меньшее число полных обходов; точная атрибуция не делалась.
+- Failure modes and limitations: этот JDK отличается от прежнего Corretto21.0.4; metadata CPU/affinity/power данного запуска отсутствуют. Source hash снят после запуска, не является run-time manifest. Нет заявлений о точных cache boundaries, load latency или причине выброса.
+- Next learning step: обсуждение результатов по запросу; новый profiling/benchmark автоматически не запускать.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

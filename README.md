@@ -393,6 +393,28 @@ LLT-002.5: добавлены `OrderBookScenarioBenchmark.lookupHeavy/churnHeavy
 LLT-002 завершён по решению пользователя: baseline, эксперимент и все отчёты сохраняются.
 CPU profiling, hardware counters и новые capacity/load-factor матрицы сейчас не выполняем.
 
+Отдельное упражнение `MemoryLocalityBenchmark`: последовательный и случайный обход
+одного `int[] data` через два массива индексов. Fisher–Yates с seed20261017 в Trial setup
+создаёт перестановку без повторов; оба метода возвращают long-сумму, потребляемую JMH.
+`@Param size`: 262144 / 4194304 / 16777216 (data: 1 / 16 / 64 МиБ). Все три массива вместе
+занимают примерно 3 / 48 / 192 МиБ; каждый обход читает data и один indices, то есть
+активные массивы примерно 2 / 32 / 128 МиБ, без учёта object headers и прочего состояния JVM.
+AverageTime в **ms/op полного обхода**, 3forks, 5×1s warmup/measurement, один поток.
+В timed methods нет создания объектов, Random, boxing или коллекций. Это не гарантирует
+нулевые служебные allocations/GC всей JVM; существующий GC profiler позволит проверить их.
+
+```powershell
+.\gradlew.bat :trading-orderbook:jmh `
+  '-PjmhInclude=org.hft.benchmarks.MemoryLocalityBenchmark.*' `
+  '-PjmhOutputDir=docs/benchmarks/NEW-memory-locality' --console=plain
+```
+
+Один op — полный проход, без OperationsPerInvocation(size). Для среднего ns/element:
+`score_ms × 1_000_000 / size`; это стоимость обхода на элемент, не изолированная load latency.
+Гипотеза — последовательный доступ эффективнее случайного при большом working set;
+до измерений ускорение не заявляется. Результат включает indices reads, summation,
+prefetch/cache/TLB и JIT effects; по одним timing нельзя точно определить границы L2/L3.
+
 ### 8.1. Три разных уровня измерений
 
 | Уровень | Инструмент | Что именно измеряем |
