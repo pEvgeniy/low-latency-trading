@@ -148,11 +148,14 @@ low-latency-trading/
 │   ├── decisions/
 │   ├── benchmarks/
 │   └── research/                  # исследования/ссылки/разбор протоколов
-└── trading-orderbook/
+├── trading-orderbook/
+│   ├── build.gradle.kts
+│   └── src/
+│       ├── main/java/...
+│       └── test/java/...
+└── memory-layout-lab/             # отдельное упражнение JOL, не trading domain
     ├── build.gradle.kts
-    └── src/
-        ├── main/java/...
-        └── test/java/...
+    └── src/main/java/...
 ```
 
 **Позже** (не создавать пустые модули заранее): `trading-benchmarks`, `trading-market-data`, `trading-engine`, `trading-transport`, `trading-app`, `trading-concurrency-tests` (если потребуется отдельная интеграция JCStress).
@@ -175,7 +178,11 @@ infrastructure/
   marketdata/                    # будущие адаптеры источников
 ```
 
-Это ориентир ответственности, а не список классов для немедленной генерации. Сейчас `Side` и `Order` находятся в `org.hft.orderbook`; перенос пакетов не требуется. `domain`, `application` и `infrastructure` не становятся отдельными Gradle-модулями. Текущий единственный Java-модуль — `trading-orderbook`; будущие модули выше выделяются по техническим возможностям, а не по каждому DDD-слою. Domain-код не зависит от адаптеров; они вызывают доменный API. Spring Boot, REST и БД для этой организации не нужны.
+Это ориентир ответственности, а не список классов для немедленной генерации. Сейчас `Side` и `Order` находятся в `org.hft.orderbook`; перенос пакетов не требуется. `domain`, `application` и `infrastructure` не становятся отдельными Gradle-модулями. Основной предметный Java-модуль — `trading-orderbook`; отдельный `memory-layout-lab` создан по прямому запросу для JOL-упражнения. Будущие модули выше выделяются по техническим возможностям, а не по каждому DDD-слою. Domain-код не зависит от адаптеров; они вызывают доменный API. Spring Boot, REST и БД для этой организации не нужны.
+
+JOL: `.\gradlew.bat :memory-layout-lab:run --console=plain` — печатает layout обычных
+классов Order/ReorderedOrder (не доменного record). Зависимость jol-core0.17 находится
+только в этом модуле. [Вывод на Java21 и расчёт размера](docs/experiments/memory-layout/README.md).
 
 ## 6. Roadmap: инженерные компетенции и exit criteria
 
@@ -414,6 +421,13 @@ AverageTime в **ms/op полного обхода**, 3forks, 5×1s warmup/measu
 Гипотеза — последовательный доступ эффективнее случайного при большом working set;
 до измерений ускорение не заявляется. Результат включает indices reads, summation,
 prefetch/cache/TLB и JIT effects; по одним timing нельзя точно определить границы L2/L3.
+
+Отдельный `FalseSharingBenchmark` сравнивает соседние volatile counters и counters
+с padding. Две group-scoped state, `@GroupThreads(1)` для каждого writer, всего два
+потока. Throughput,3forks,5×1s warmup/measurement. [Layout, контракт и команда запуска](docs/experiments/false-sharing/README.md).
+Полный прогон18октября2026: adjacent73,18±5,14млн increments/s,
+padded369,01±6,59млн increments/s (около5,04×), measurement GC0.
+[Результаты и ограничения](docs/benchmarks/false-sharing/analysis.md).
 
 ### 8.1. Три разных уровня измерений
 

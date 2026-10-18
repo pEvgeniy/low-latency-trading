@@ -1,0 +1,40 @@
+> Task :memory-layout-lab:compileJava UP-TO-DATE
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes UP-TO-DATE
+> Task :memory-layout-lab:jar
+> Task :memory-layout-lab:startScripts
+> Task :memory-layout-lab:distTar
+> Task :memory-layout-lab:distZip
+> Task :memory-layout-lab:assemble
+> Task :trading-orderbook:compileJava UP-TO-DATE
+> Task :trading-orderbook:processResources NO-SOURCE
+> Task :trading-orderbook:classes UP-TO-DATE
+> Task :trading-orderbook:jar UP-TO-DATE
+> Task :trading-orderbook:assemble UP-TO-DATE
+> Task :assemble
+> Task :memory-layout-lab:compileTestJava NO-SOURCE
+> Task :memory-layout-lab:processTestResources NO-SOURCE
+> Task :memory-layout-lab:testClasses UP-TO-DATE
+> Task :memory-layout-lab:test NO-SOURCE
+> Task :memory-layout-lab:check UP-TO-DATE
+> Task :trading-orderbook:compileTestJava UP-TO-DATE
+> Task :trading-orderbook:processTestResources NO-SOURCE
+> Task :trading-orderbook:testClasses UP-TO-DATE
+> Task :trading-orderbook:test UP-TO-DATE
+> Task :trading-orderbook:check UP-TO-DATE
+> Task :check UP-TO-DATE
+> Task :build
+> Task :memory-layout-lab:build
+> Task :trading-orderbook:build UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1s
+9 actionable tasks: 4 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

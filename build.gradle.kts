@@ -8,13 +8,13 @@ allprojects {
 }
 
 tasks.named("check") {
-    dependsOn(":trading-orderbook:check")
+    dependsOn(":trading-orderbook:check", ":memory-layout-lab:check")
 }
 
 tasks.named("assemble") {
-    dependsOn(":trading-orderbook:assemble")
+    dependsOn(":trading-orderbook:assemble", ":memory-layout-lab:assemble")
 }
 
 tasks.named("clean") {
-    dependsOn(":trading-orderbook:clean")
+    dependsOn(":trading-orderbook:clean", ":memory-layout-lab:clean")
 }

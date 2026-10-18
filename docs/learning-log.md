@@ -220,6 +220,42 @@
 - Failure modes and limitations: этот JDK отличается от прежнего Corretto21.0.4; metadata CPU/affinity/power данного запуска отсутствуют. Source hash снят после запуска, не является run-time manifest. Нет заявлений о точных cache boundaries, load latency или причине выброса.
 - Next learning step: обсуждение результатов по запросу; новый profiling/benchmark автоматически не запускать.
 
+## 2026-10-17 — JOL: размер объекта и порядок полей
+
+- Topic / task ID: отдельный экспериментальный модуль по прямому запросу, не продолжение performance investigation книги.
+- What I personally implemented: Codex создал memory-layout-lab с Java21/application и jol-core0.17; отдельные обычные Order/ReorderedOrder с long,long,int,boolean и другим порядком деклараций. Доменный record и trading-orderbook не менялись.
+- What I actually measured: OpenJDK21+35-2513,64bit/compressed class pointers/object alignment8B. Оба ClassLayout.parseClass(...).toPrintable() дали40B: header12+fields21+external padding7. Int оказалсяoffset12, long16/24, boolean32. Перестановка поменяла offsets двух long, но размер не уменьшился.
+- Failure modes and limitations: обычный JOL run сообщил Instrumentation dynamic attach failed; вывод не скрыт. Layout получен без подключённого Instrumentation agent; getObjectSize отдельно не проверялся. Результат зависит от JVM/флагов; N/A — parseClass без экземпляра, не ошибка.
+- Review notes: [вывод и расчёт](experiments/memory-layout/README.md), raw stdout сохранён. Новых benchmark/profiling запусков и оптимизаций книги нет.
+- Next learning step: разбор headers/alignment/layout по запросу, без автоматических новых экспериментов.
+
+## 2026-10-18 — JOL: Long, long[] и Long[]
+
+- Topic / task ID: три parseInstance в существующем memory-layout-lab по прямому запросу.
+- What I personally implemented: Codex добавил только вызовы для Long.valueOf(1000L), new long[10], new Long[10]. Production/benchmark код не менялся.
+- What I actually measured: OpenJDK21+35-2513,64bit, compressed references4B, alignment8B: Long24B, long[10]96B, Long[10]56B. Run BUILD SUCCESSFUL; raw output — docs/experiments/memory-layout/jol-arrays-java21.txt. Предупреждение об Instrumentation сохранилось, JVM flags не менялись.
+- What I understood: Long[] хранит ссылки, свежий массив содержит null. Его shallow56B не включает объекты по ссылкам. long[] хранит восемь байт каждого значения inline. Array header в данном запуске16B, включая length; у Long padding4 перед value.
+- Next learning step: обсуждение вывода по запросу; GraphLayout и другие эксперименты автоматически не запускать.
+
+## 2026-10-18 — FalseSharingBenchmark
+
+- Topic / task ID: отдельное JMH упражнение с двумя volatile writers по прямому запросу, без изменения OrderBook/production.
+- What I personally implemented: Codex добавил adjacent/padded @Group, @GroupThreads(1) на каждый метод, @Threads(2); отдельные @State(Scope.Group) wrappers с payload внутри. CounterA и counterB принадлежат разным writers; padded payload использует inheritance с16long padding между полями. Unsafe/@Contended/locks/новых dependencies нет.
+- Theory & primary sources: [контракт, источники и запуск](experiments/false-sharing/README.md), JMH FalseSharing/Asymmetric samples, JLS17.4.5. Volatile ++ не атомарен, но каждый counter имеет одного writer; shared cache line может влиять на CPU даже без общего logical counter.
+- Verification: jmhClasses успешен. Standalone JOL на OpenJDK21+35 показал adjacent offsets16/24 (8B), padded16/152 (136B); shallow32/160B. JOL warning Instrumentation сохранён. Короткий smoke-check1fork/1×100ms warmup/measurement подтвердил2threads,1group,1worker каждого метода; оба scenarios завершились. Production diff пуст.
+- What I actually measured: полный performance-run не выполнялся; smoke scores не считаются результатами производительности. Проверены только layout и group harness.
+- Hypothesis / limitations: ожидается выигрыш padding при physical-core cache-line contention, но не гарантируется. Adjacent relative offsets не доказывают общую physical line при любом object alignment;136B separation исключает общую64/128B line. Нет affinity, результат зависит от scheduler/CPU topology; objects становятся больше. Проверять layout при смене JVM.
+- Next learning step: полный запуск/разбор результатов по запросу; production concurrency/lock-free алгоритмы не начинать автоматически.
+
+## 2026-10-18 — False sharing: полный запуск и анализ
+
+- Topic / task ID: полный JMH run по прямому запросу пользователя; source/production не менялись.
+- What I actually measured: OpenJDK21+35-2513/JMH1.37,3forks,5×1s warmup/measurement,2threads(1group,1writer каждого поля), Throughput+GC profiler. Adjacent73,182±5,136млн increments/s, padded369,010±6,593млн/s, ratio5,042×. CI99,9% не пересекаются; все forks показывают большой разрыв.
+- Review notes: group scores — сумма workers; A/B37,012/36,170млн/s у adjacent и184,466/184,544млн/s у padded. Measurement GC0 в обоих случаях. Alloc rate~8,1КиБ/s почти одинаков; B/op~0,000114/~0,000023 согласуется со служебными allocations, нормализованными на разное количество increments. [Отчёт/JSON/окружение](benchmarks/false-sharing/analysis.md) сохранены, build successful.
+- What I understood: независимые logical variables могут конкурировать за cache-line coherence; padding дал крупный эффект в этом run. Ранее JOL проверил расстояния8/136B, payload32/160B. Volatile++ корректен здесь благодаря single writer каждого поля, а не multi-writer atomicity.
+- Failure modes and limitations: source untracked/dirtyHEADc003d9b, source hash/snapshot сохранены. CPUi5-13600KF14/20/Windows11/HypervisorPresent; affinity/cores/frequency не фиксировались, hardware coherence events не измерялись. Размер эффекта не универсален, exact shared-line membership adjacent не доказано по relative offsets. Причина согласуется с false sharing, не является прямым hardware-counter наблюдением.
+- Next learning step: обсуждение результатов по запросу; дополнительных profiling/concurrency алгоритмов автоматически не начинать.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

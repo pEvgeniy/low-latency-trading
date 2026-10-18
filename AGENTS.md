@@ -82,7 +82,9 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
 
 ## Сборка
 
-- Gradle Kotlin DSL и Wrapper; единственный Java-модуль — trading-orderbook.
+- Gradle Kotlin DSL и Wrapper; основной предметный Java-модуль — trading-orderbook.
+  По прямому запросу создан отдельный memory-layout-lab: Java21, jol-core0.17,
+  только object-layout specimens; его Order не является доменным Order record.
 - Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, production
   dependencies отсутствуют. Fastutil 8.5.18 — только отдельная experimentalBook configuration
   для сохранённого primitive-long ID-index.

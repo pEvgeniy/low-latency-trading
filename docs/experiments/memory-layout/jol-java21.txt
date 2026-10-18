@@ -1,0 +1,54 @@
+> Task :memory-layout-lab:compileJava
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes
+
+> Task :memory-layout-lab:run
+Java: 21+35-2513
+VM: OpenJDK 64-Bit Server VM
+Vendor: Oracle Corporation
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+# VM mode: 64 bits
+# Compressed references (oops): 3-bit shift
+# Compressed class pointers: 0-bit shift and 0x28688000000 base
+# Object alignment: 8 bytes
+#                       ref, bool, byte, char, shrt,  int,  flt,  lng,  dbl
+# Field sizes:            4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array element sizes:    4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array base offsets:    16,   16,   16,   16,   16,   16,   16,   16,   16
+
+org.hft.experiments.layout.Order object internals:
+OFF  SZ      TYPE DESCRIPTION               VALUE
+  0   8           (object header: mark)     N/A
+  8   4           (object header: class)    N/A
+ 12   4       int Order.quantity            N/A
+ 16   8      long Order.orderId             N/A
+ 24   8      long Order.priceTicks          N/A
+ 32   1   boolean Order.active              N/A
+ 33   7           (object alignment gap)    
+Instance size: 40 bytes
+Space losses: 0 bytes internal + 7 bytes external = 7 bytes total
+
+org.hft.experiments.layout.ReorderedOrder object internals:
+OFF  SZ      TYPE DESCRIPTION                 VALUE
+  0   8           (object header: mark)       N/A
+  8   4           (object header: class)      N/A
+ 12   4       int ReorderedOrder.quantity     N/A
+ 16   8      long ReorderedOrder.priceTicks   N/A
+ 24   8      long ReorderedOrder.orderId      N/A
+ 32   1   boolean ReorderedOrder.active       N/A
+ 33   7           (object alignment gap)      
+Instance size: 40 bytes
+Space losses: 0 bytes internal + 7 bytes external = 7 bytes total
+
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6s
+2 actionable tasks: 2 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
