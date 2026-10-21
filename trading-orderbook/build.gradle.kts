@@ -35,6 +35,17 @@ tasks.test {
 
 // Standalone concurrency experiments; excluded from production and normal build/test runs.
 val experiments = sourceSets.create("experiments")
+tasks.register<JavaExec>("marketDataSnapshot") {
+    group = "verification"
+    description = "Runs LLT-004.3: separate volatile fields vs an immutable volatile quote."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.marketdatasnapshot.MarketDataSnapshotExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(
+        providers.gradleProperty("marketDataSnapshotUpdates").getOrElse("1000000"),
+        layout.buildDirectory.dir("reports/market-data-snapshot").get().asFile.absolutePath
+    )
+}
 tasks.register<JavaExec>("storeBuffering") {
     group = "verification"
     description = "Runs plain and volatile Store Buffering with two persistent actors per variant."

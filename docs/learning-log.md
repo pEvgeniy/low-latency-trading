@@ -306,6 +306,30 @@
   чтением кода, принудительный timeout этого harness отдельно не инъецировался.
 - Next learning step: обсуждение по запросу, автоматического перехода нет.
 
+## 2026-10-21 — LLT-004.3 Safe Publication
+
+- Topic / task ID: MarketDataSnapshotExperiment, separate volatile fields vs immutable volatile Quote.
+- What I personally implemented: Codex реализовал упражнение по прямому запросу пользователя;
+  это не самостоятельная работа учащегося. Production OrderBook не менялся.
+- Theory & primary sources: JLS21 §17.4.5, §17.5, §17.7;
+  [контракт, результаты и источники](experiments/market-data-snapshot/README.md).
+- Design alternatives and why: существующий experiments source set, два platform threads на вариант,
+  один startup latch и terminal volatile done; нет handshake на update. Quote — immutable record,
+  Consumer читает current один раз. Counters локальны Consumer, результат публикуется через join.
+- Tests / invariants / edge cases: clean build и 96 JUnit tests прошли; каждый Producer завершил
+  1000000 updates; конечный state согласован; immutable violations=0. Один update прошёл,
+  updates=0 отклонён. Timeout ограничен, но отдельной инъекцией не проверен.
+- What I actually measured: OpenJDK21+35-2513/Oracle/Windows11/amd64;
+  separate Reads=3210018, inconsistent=19328; immutable Reads=16145122, inconsistent=0.
+  Raw results/environment сохранены в docs/experiments/market-data-snapshot.
+- What I understood: volatile не объединяет два поля в atomic snapshot. Final сохраняет значения
+  корректно сконструированного Quote даже при racy reference publication, но не гарантирует
+  наблюдение новых ссылок current. Ноль нарушений с plain current не доказывает freshness.
+- Failure modes and limitations: повторные/пропущенные котировки допустимы; scheduler не гарантирует
+  overlap каждого update/read. Reads нельзя сравнивать как throughput. Snapshot создаёт новый Quote
+  на update; allocations/GC не измерялись. O(U+R) операций, история котировок не сохраняется.
+- Next learning step: обсуждение по запросу; следующие упражнения автоматически не начинать.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

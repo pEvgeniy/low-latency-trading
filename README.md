@@ -442,6 +442,12 @@ plain-вариант изолирован в JVM с внешним timeout. За
 итераций для plain и volatile x/y. Запуск: `./gradlew.bat :trading-orderbook:storeBuffering`.
 [Контракт, изоляция итераций и результаты](docs/experiments/store-buffering/README.md).
 
+**LLT-004.3 — Safe Publication**: MarketDataSnapshotExperiment сравнивает отдельные
+volatile bid/ask и immutable Quote через volatile-ссылку, 1 000 000 updates на вариант,
+два долгоживущих потока без синхронизации на каждом update.
+Запуск: `./gradlew.bat :trading-orderbook:marketDataSnapshot`.
+[Контракт, результаты и final vs volatile](docs/experiments/market-data-snapshot/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
