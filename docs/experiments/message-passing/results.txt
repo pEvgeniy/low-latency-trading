@@ -1,0 +1,18 @@
+LLT-004.1 — Message Passing
+
+Iterations: 10000
+
+Experiment A (volatile):
+  Success: 10000
+  Invalid: 0
+  Timeouts: 0
+
+Experiment B (plain):
+  Success: 10000
+  Invalid: 0
+  Timeouts: 0
+
+Experiment C (reordered):
+  Success: 9634
+  Invalid: 366
+  Timeouts: 0

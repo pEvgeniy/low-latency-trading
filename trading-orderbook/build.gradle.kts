@@ -33,6 +33,22 @@ tasks.test {
     useJUnitPlatform()
 }
 
+// Standalone concurrency experiments; excluded from production and normal build/test runs.
+val experiments = sourceSets.create("experiments")
+tasks.register<JavaExec>("messagePassing") {
+    group = "verification"
+    description = "Runs LLT-004.1 in isolated JVM workers with external timeouts."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.messagepassing.MessagePassingExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(
+        providers.gradleProperty("messagePassingIterations").getOrElse("10000"),
+        providers.gradleProperty("messagePassingThreadTimeoutMillis").getOrElse("1000"),
+        providers.gradleProperty("messagePassingProcessTimeoutMillis").getOrElse("120000"),
+        layout.buildDirectory.dir("reports/message-passing").get().asFile.absolutePath
+    )
+}
+
 // JMH has its own sources, dependencies and generated harness; test/build never run it.
 val jmh = sourceSets.create("jmh")
 

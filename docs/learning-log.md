@@ -256,6 +256,32 @@
 - Failure modes and limitations: source untracked/dirtyHEADc003d9b, source hash/snapshot сохранены. CPUi5-13600KF14/20/Windows11/HypervisorPresent; affinity/cores/frequency не фиксировались, hardware coherence events не измерялись. Размер эффекта не универсален, exact shared-line membership adjacent не доказано по relative offsets. Причина согласуется с false sharing, не является прямым hardware-counter наблюдением.
 - Next learning step: обсуждение результатов по запросу; дополнительных profiling/concurrency алгоритмов автоматически не начинать.
 
+## 2026-10-20 — LLT-004.1 Message Passing
+
+- Topic / task ID: упражнение LLT-004.1 из прямого задания пользователя; реализация Codex,
+  не самостоятельная работа учащегося. Roadmap LLT-004 целиком не завершён.
+- Theory & primary sources: JLS21 §17.4.5 и Thread.onSpinWait API;
+  [отчёт и ссылки](experiments/message-passing/README.md).
+- What I understood: A публикует предшествующую запись data через volatile ready;
+  B имеет data races; в C запись data после ready не защищена этой публикацией.
+- Design alternatives and why: отдельный source set, без production dependencies и новых модулей;
+  отдельные JVM workers, timed join снаружи spin-loop, daemon actors и внешний process watchdog.
+  После thread timeout новая JVM продолжает оставшиеся итерации; частичные результаты сохраняются.
+- What I personally implemented: самостоятельная реализация учащегося в этом запросе не выполнялась.
+- Tests / invariants / edge cases: clean build успешен, 96 JUnit tests без failures/errors;
+  каждый вариант — 10 000 новых сообщений/пар Thread; сумма исходов проверяется harness.
+  Внешний timeout проверен с лимитом 1 мс: worker остановлен, получена ожидаемая ошибка.
+- What I actually measured: JDK21+35-2513/Oracle/Windows11/amd64;
+  A=10000/0/0, B=10000/0/0, C=9634/366/0 (Success/Invalid/Timeouts).
+  Сохранены raw progress, results и environment в docs/experiments/message-passing.
+- Failure modes and limitations: B без ошибок не доказывает correctness; C допускает 0 без
+  аппаратного переупорядочивания. Timeout не доказывает вечное зависание; внешний process timeout
+  — ошибка запуска с partial results, а не исход неизвестной итерации. Scheduling/JIT влияют на частоты.
+- Review notes: producer → consumer happens-before в A; join consumer публикует его результат
+  supervisor, но не исправляет B/C. onSpinWait не синхронизирует память. O(N) threads/results,
+  O(1) состояния активной пары; performance-гипотез и новых JVM flags нет.
+- Next learning step: только по согласию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

@@ -431,6 +431,13 @@ padded369,01±6,59млн increments/s (около5,04×), measurement GC0.
 
 ### 8.1. Три разных уровня измерений
 
+Отдельное упражнение по запросу пользователя: **LLT-004.1 — Message Passing**.
+Три варианта публикации между двумя Thread, по 10 000 независимых итераций;
+plain-вариант изолирован в JVM с внешним timeout. Запуск:
+`./gradlew.bat :trading-orderbook:messagePassing` (JAVA_HOME — JDK 21).
+[Исходы, методика и гарантии JMM](docs/experiments/message-passing/README.md).
+Это concurrency experiment, не latency benchmark и не завершение roadmap LLT-004.
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
