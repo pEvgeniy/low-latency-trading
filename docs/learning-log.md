@@ -282,6 +282,30 @@
   O(1) состояния активной пары; performance-гипотез и новых JVM flags нет.
 - Next learning step: только по согласию пользователя.
 
+## 2026-10-21 — Store Buffering
+
+- Topic / task ID: Store Buffering, два долгоживущих actors, 1 000 000 trials на вариант.
+- What I personally implemented: Codex реализовал отдельный experiment по запросу пользователя;
+  самостоятельная реализация учащегося в этом запросе не выполнялась.
+- Theory & primary sources: JLS21 §17.4.4–17.4.7 и Phaser memory consistency;
+  [контракт, happens-before и отчёт](experiments/store-buffering/README.md).
+- Design alternatives and why: существующий source set experiments, отдельные plain/volatile
+  state, Phaser(3) start/finish, coordinator владеет counters; без новых dependencies.
+- Tests / invariants / edge cases: clean build, 96 JUnit tests без failures/errors;
+  полный прогон, суммы = 1000000, результаты только 0/1, volatile (0,0) отсутствует;
+  smoke с одной итерацией, ноль отклонён. Timeout — ошибка harness, не исход litmus.
+- What I actually measured: OpenJDK21+35-2513/Oracle/Windows11/amd64;
+  plain (00/01/10/11)=153314/416555/430124/7;
+  volatile=0/494093/496334/9573. Raw results/environment сохранены в docs/experiments/store-buffering.
+- What I understood: reset публикуется start-фазой, results — finish-фазой; фазовая
+  изоляция не упорядочивает store/load разных actors внутри trial. Для volatile 00
+  противоречит общему synchronization order. Plain 00 допустим, но не обязан встретиться.
+- Failure modes and limitations: частоты зависят от harness/JIT/CPU/scheduler; этот прогон
+  не устанавливает конкретную аппаратную причину и не измеряет latency. O(N) протокол,
+  O(1) live state; служебные allocations Phaser возможны. Watchdog/error cleanup проверены
+  чтением кода, принудительный timeout этого harness отдельно не инъецировался.
+- Next learning step: обсуждение по запросу, автоматического перехода нет.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

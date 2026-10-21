@@ -438,6 +438,10 @@ plain-вариант изолирован в JVM с внешним timeout. За
 [Исходы, методика и гарантии JMM](docs/experiments/message-passing/README.md).
 Это concurrency experiment, не latency benchmark и не завершение roadmap LLT-004.
 
+Отдельное упражнение **Store Buffering**: по два долгоживущих потока и 1 000 000
+итераций для plain и volatile x/y. Запуск: `./gradlew.bat :trading-orderbook:storeBuffering`.
+[Контракт, изоляция итераций и результаты](docs/experiments/store-buffering/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

@@ -35,6 +35,17 @@ tasks.test {
 
 // Standalone concurrency experiments; excluded from production and normal build/test runs.
 val experiments = sourceSets.create("experiments")
+tasks.register<JavaExec>("storeBuffering") {
+    group = "verification"
+    description = "Runs plain and volatile Store Buffering with two persistent actors per variant."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.storebuffering.StoreBufferingExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(
+        providers.gradleProperty("storeBufferingIterations").getOrElse("1000000"),
+        layout.buildDirectory.dir("reports/store-buffering").get().asFile.absolutePath
+    )
+}
 tasks.register<JavaExec>("messagePassing") {
     group = "verification"
     description = "Runs LLT-004.1 in isolated JVM workers with external timeouts."
