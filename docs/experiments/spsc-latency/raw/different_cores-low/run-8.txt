@@ -1,0 +1,13 @@
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 8
+
+p50:    200 ns
+p90:    200 ns
+p99:    55500 ns
+p99.9:  162500 ns
+p99.99: 1366100 ns
+max:    1496100 ns

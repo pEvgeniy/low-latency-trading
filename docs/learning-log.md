@@ -498,6 +498,41 @@
   JOL trailing-padding size limitation остаётся. График показывает throughput, не latency.
 - Next learning step: только по запросу; алгоритм не оптимизировался дальше.
 
+## 2026-10-22 — LLT-005.3 Sampled SPSC Latency
+
+- Topic / task ID: sampled timestamp-instrumented SpscLatencyBenchmark,3 placements×2 loads.
+- What I personally implemented: Codex реализовал по прямому запросу. Generated вариант
+  той же cached+Contended очереди: третий long timestampNanos, offer3 и target getter;
+  основной двухполейный throughput baseline сохранён.
+- Theory & primary sources: Java21 nanoTime и VarHandle;
+  [контракт, raw results, plot и воспроизведение](experiments/spsc-latency/README.md).
+- Design alternatives and why: sample sequence8/16/..., timestamp перед первой offer
+  attempt сохраняется при FULL retries. Receive clock сразу после poll. Граница включает
+  FULL ожидание/очередь/copy/clock overhead, не isolated operation latency.
+  Preallocated long[1250000] переиспользуется, sorting/nearest-rank stats после join.
+- Tests / invariants / edge cases: build прошёл;120 tests на instrumented variant,
+  включая115 прежних и5 новых timestamp/concurrency/overflow/percentile tests.
+  Все96 workload серий N=10 млн,S=1250000,Invalid=0. Первый слишком короткий smoke8K
+  отклонён из-за ненулевых allocation counters; в итоговую статистику не включён.
+- What I actually measured:6 JVM, каждая correctness+5warmup+10measurement,
+  60 measured runs,75 млн measured samples; всего960 млн сообщений/120 млн samples.
+  Windows11/i5-13600KF/OpenJDK21+35-2513. CPU0/2 разные cores,0/1 SMT,OS unpinned;
+  per-trial affinity проверена. High maximal,low burst8/800ns без catch-up.
+  Median per-run p50/p99/p99.9 (ns), худший max: different-high3350/15150/105350,max1128100;
+  different-low100/60450/198100,max11361700; SMT-high3250/5950/11200,max1950400;
+  SMT-low100/400/180450,max11497000; OS-high10850/16300/45900,max170900;
+  OS-low100/6750/64950,max854300. p90/p99.99 и все runs сохранены.
+- What I understood: low чаще видит EMPTY и снижает p50, но не гарантирует улучшение
+  tails; Windows/clock/JIT/GC/scheduling и backlog могут влиять, конкретная причина
+  выбросов не доказана. Systematic1/8 sampling не покрывает все messages.
+- Failure modes and limitations: measured allocations0/0 во всех60 runs — approximate
+  actor counters; whole JVM не zero-GC. Два GC counter increments в окнах до start/после join.
+  One fork на condition,10 measurements внутри, не10 независимых JVM. Summary — median
+  per-run percentiles, не pooled distribution; максимум — worst observed. Low timer pacing
+  добавляет clocks на границах batches. Closed-loop backpressure сохраняет Coordinated
+  Omission для непроизведённых будущих событий; correction/open-loop пока не добавлены.
+- Next learning step: по запросу; Coordinated Omission оставлен для отдельного разбора.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

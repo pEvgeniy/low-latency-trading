@@ -1,0 +1,9 @@
+java=21+35-2513
+vm=OpenJDK 64-Bit Server VM
+os=Windows 11 amd64
+jvmArgs=[--enable-preview, --enable-native-access=ALL-UNNAMED, --add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED, -XX:-RestrictContended, -Dstdout.encoding=UTF-8, -Dstderr.encoding=UTF-8, -Dspsc.producerCpu=0, -Dspsc.consumerCpu=2]
+capacity=1024
+strideLongs=3
+sampleEvery=8
+load=low
+batchGapNanos=800

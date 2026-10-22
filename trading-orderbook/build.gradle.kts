@@ -102,6 +102,83 @@ tasks.register<JavaCompile>("compileSpscAffinity") {
     options.compilerArgs.add("--enable-preview")
 }
 
+// Timestamp instrumentation is isolated so the two-long throughput baseline remains reproducible.
+val latencySpscSource = layout.buildDirectory.file("generated/sources/latencySpsc/org/hft/concurrent/SpscRingBuffer.java")
+val prepareLatencySpsc = tasks.register("prepareLatencySpsc") {
+    dependsOn(prepareContendedSpsc)
+    inputs.file(contendedSpscSource)
+    outputs.file(latencySpscSource)
+    doLast {
+        var source = contendedSpscSource.get().asFile.readText()
+        fun replaceOnce(before: String, after: String) {
+            check(source.indexOf(before) >= 0 && source.indexOf(before) == source.lastIndexOf(before)) {
+                "Timestamp instrumentation anchor missing or ambiguous: $before"
+            }
+            source = source.replace(before, after)
+        }
+        replaceOnce("representable capacity * 2", "representable capacity * 3")
+        replaceOnce("new long[capacity * 2]", "new long[capacity * 3]")
+        replaceOnce("((int) producer & mask) * 2", "((int) producer & mask) * 3")
+        replaceOnce("((int) consumer & mask) * 2", "((int) consumer & mask) * 3")
+        replaceOnce("public boolean offer(long bid, long ask) {",
+            "public boolean offer(long bid, long ask) {\n        return offer(bid, ask, 0);\n    }\n\n" +
+            "    public boolean offer(long bid, long ask, long timestampNanos) {")
+        replaceOnce("        entries[offset + 1] = ask;", "        entries[offset + 1] = ask;\n        entries[offset + 2] = timestampNanos;")
+        replaceOnce("        target.ask = entries[offset + 1];", "        target.ask = entries[offset + 1];\n        target.timestampNanos = entries[offset + 2];")
+        replaceOnce("        private long ask;", "        private long ask;\n        private long timestampNanos;")
+        replaceOnce("        public long ask() { return ask; }", "        public long ask() { return ask; }\n        public long timestampNanos() { return timestampNanos; }")
+        latencySpscSource.get().asFile.apply { parentFile.mkdirs(); writeText(source) }
+    }
+}
+val compileLatencySpsc = tasks.register<JavaCompile>("compileLatencySpsc") {
+    dependsOn(prepareLatencySpsc)
+    source(latencySpscSource)
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir("classes/java/latencySpsc")
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    options.release.unset()
+    sourceCompatibility = "21"
+    targetCompatibility = "21"
+    options.compilerArgs.addAll(listOf("--add-exports", "java.base/jdk.internal.vm.annotation=ALL-UNNAMED"))
+}
+val spscLatency = sourceSets.create("spscLatency")
+spscLatency.compileClasspath = files(compileLatencySpsc.flatMap { it.destinationDirectory })
+spscLatency.runtimeClasspath += files(compileLatencySpsc.flatMap { it.destinationDirectory })
+tasks.named<JavaCompile>(spscLatency.compileJavaTaskName) { dependsOn(compileLatencySpsc) }
+val spscLatencyTest = sourceSets.create("spscLatencyTest")
+spscLatencyTest.compileClasspath = files(compileLatencySpsc.flatMap { it.destinationDirectory }) +
+        spscLatency.output + sourceSets.test.get().compileClasspath
+spscLatencyTest.runtimeClasspath = spscLatencyTest.output + files(compileLatencySpsc.flatMap { it.destinationDirectory }) +
+        spscLatency.output + sourceSets.test.get().runtimeClasspath
+tasks.named<JavaCompile>(spscLatencyTest.compileJavaTaskName) {
+    dependsOn(compileLatencySpsc, tasks.named(spscLatency.classesTaskName))
+}
+tasks.register<Test>("testSpscLatency") {
+    group = "verification"
+    dependsOn(tasks.named(spscLatencyTest.classesTaskName), tasks.named("testClasses"))
+    testClassesDirs = spscLatencyTest.output.classesDirs + sourceSets.test.get().output.classesDirs
+    classpath = spscLatencyTest.runtimeClasspath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    useJUnitPlatform()
+    jvmArgs("--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED", "-XX:-RestrictContended")
+}
+tasks.register<JavaExec>("spscLatencyBenchmark") {
+    group = "benchmark"
+    description = "Runs a bounded sampled SPSC latency experiment (one load/placement per JVM)."
+    classpath = spscLatency.runtimeClasspath
+    mainClass = "org.hft.experiments.spsc.SpscLatencyBenchmark"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs("--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED", "-XX:-RestrictContended")
+    systemProperty("stdout.encoding", "UTF-8")
+    args(providers.gradleProperty("latencyMessages").getOrElse("10000000"),
+        providers.gradleProperty("latencyWarmups").getOrElse("5"),
+        providers.gradleProperty("latencyMeasurements").getOrElse("10"),
+        providers.gradleProperty("latencyLoad").getOrElse("high"),
+        providers.gradleProperty("latencyBatchGapNanos").getOrElse("800"),
+        providers.gradleProperty("latencyOutputDir").map { rootProject.file(it).absolutePath }
+            .getOrElse(layout.buildDirectory.dir("reports/spsc-latency-single").get().asFile.absolutePath))
+}
+
 listOf("spscRingBuffer" to "all", "spscRingBufferCorrectness" to "verify").forEach { (taskName, mode) ->
     tasks.register<JavaExec>(taskName) {
         group = if (mode == "verify") "verification" else "benchmark"

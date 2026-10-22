@@ -470,6 +470,13 @@ Correctness и warmed throughput (3 JVM forks, 3 warmup + 5 measurement trials �
 Это упражнение относится к SPSC из roadmap LLT-003, а не к Trading & Risk Simulation;
 остальные exit criteria roadmap автоматически завершёнными не считаются.
 
+**LLT-005.3 — SPSC Latency**: отдельный timestamp-вариант той же очереди,
+capacity1024,10 млн сообщений, каждый восьмой sampled,5 warmup и10 measurement runs
+на конфигурацию. Разные physical cores/SMT/no-affinity × high/low load.
+Проверка: `./gradlew.bat :trading-orderbook:testSpscLatency`.
+Один no-affinity high run suite: `./gradlew.bat :trading-orderbook:spscLatencyBenchmark`.
+[Полный запуск, sampled latency boundaries, percentiles и результаты](docs/experiments/spsc-latency/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
