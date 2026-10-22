@@ -33,7 +33,7 @@ tasks.test {
     useJUnitPlatform()
 }
 
-// Standalone concurrency experiments; excluded from production and normal build/test runs.
+// Standalone concurrency experiments; execution is separate, selected correctness tests join check.
 val experiments = sourceSets.create("experiments")
 dependencies {
     add(experiments.implementationConfigurationName, sourceSets.main.get().output)
@@ -53,6 +53,29 @@ val testCasContention = tasks.register<Test>("testCasContention") {
     useJUnitPlatform()
 }
 tasks.named("check") { dependsOn(testCasContention) }
+
+val abaTest = sourceSets.create("abaTest")
+dependencies {
+    add(abaTest.implementationConfigurationName, experiments.output)
+    add(abaTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(abaTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(abaTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testAba = tasks.register<Test>("testAba") {
+    group = "verification"
+    testClassesDirs = abaTest.output.classesDirs
+    classpath = abaTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testAba) }
+
+tasks.register<JavaExec>("aba") {
+    group = "verification"
+    description = "Runs LLT-006.2 deterministic AtomicInteger and stamped-reference ABA scenarios."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.aba.AbaExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
 
 tasks.register<JavaExec>("casContention") {
     group = "benchmark"

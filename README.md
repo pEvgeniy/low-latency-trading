@@ -486,6 +486,12 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 [Методика, результаты и ограничения](docs/experiments/cas-contention/README.md).
 Упражнение не означает завершения roadmap LLT-006 Feed Protocols / Recovery / E2E.
 
+**LLT-006.2 — ABA**: два actors, `AtomicInteger` и `AtomicStampedReference`,
+порядок read → A/B/A → stale CAS задан двумя `CountDownLatch`, без sleep.
+Запуск: `./gradlew.bat :trading-orderbook:aba`.
+Проверка: `./gradlew.bat :trading-orderbook:testAba`, также входит в build.
+[Результаты, контракт и happens-before](docs/experiments/aba/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

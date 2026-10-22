@@ -570,6 +570,33 @@
   не создают успешный summary; output directory обязан быть новым.
 - Next learning step: только по запросу пользователя; profiling/оптимизации не добавлены.
 
+## 2026-10-22 — LLT-006.2 ABA
+
+- Topic / task ID: детерминированная демонстрация ABA на AtomicInteger и AtomicStampedReference.
+- What I personally implemented: Codex по прямому запросу написал AbaExperiment,
+  Gradle tasks aba/testAba и два сценарных tests по10 повторений. Самостоятельной работой
+  учащегося не считается; domain code не менялся, новых dependencies нет.
+- Theory & primary sources: Java21 AtomicStampedReference, CountDownLatch, JLS17.4.5;
+  [контракт, результаты и первоисточники](experiments/aba/README.md).
+- Design alternatives and why: два latch фиксируют read→ABA→stale CAS без sleep.
+  AtomicInteger:1→2→1, CAS со старым1 на3 успешен. Stamped enum reference:
+  (A,0)→(B,1)→(A,2), CAS со старой парой(A,0) на(C,1) отклонён.
+  Чтение reference+stamp совместно через get(int[]); identity A сохранена.
+- Tests / invariants / edge cases: clean build и main прошли,143 JUnit executions,
+  включая20 ABA repetitions. Tests проверяют initial/before-CAS/final state и success;
+  stamped rejection сохраняет(A,2). Ошибки actors передаются coordinator, ожидания
+  ограничены timeout. Latch edges задают happens-before, join публикует результаты.
+- What I understood: CAS сравнивает текущее значение, не историю; для scalar это
+  не обязательно ошибка. Версию увеличивает наш код на каждом переходе, автоматически
+  класс её не ведёт. Stamp reuse/wraparound ограничивают защиту.
+- What I actually measured: performance не измерялась; воспроизведены два точных outcomes.
+- Failure modes and limitations: только фиксированный scalar/reference сценарий,
+  без linked structures и memory reclamation. Повторы не заменяют JMM reasoning;
+  wraparound/version-reset и изменение внутренних links здесь не моделируются.
+- Review notes: O(1) операций/памяти; scheduling влияет на длительность, но не успешный
+  outcome. Stale expected stamp не перечитывается перед CAS, identity не зависит от boxing.
+- Next learning step: ABA в связных структурах после отдельного согласования.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
