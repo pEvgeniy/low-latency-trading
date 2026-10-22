@@ -477,6 +477,15 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 Один no-affinity high run suite: `./gradlew.bat :trading-orderbook:spscLatencyBenchmark`.
 [Полный запуск, sampled latency boundaries, percentiles и результаты](docs/experiments/spsc-latency/README.md).
 
+**LLT-006.1 — CAS Contention** (номер из отдельного практического задания):
+`CasCounter` / `AtomicCounter` / `AdderCounter`, 1/2/4/8 writers,
+2 млн increments на writer; общий start gate, exact final value после join.
+По 3 независимые JVM на конфигурацию, в каждой 3 warmup + 5 measurement trials.
+Запуск: `./gradlew.bat :trading-orderbook:casContention` (новый output directory).
+Проверка: `./gradlew.bat :trading-orderbook:testCasContention`, также входит в build.
+[Методика, результаты и ограничения](docs/experiments/cas-contention/README.md).
+Упражнение не означает завершения roadmap LLT-006 Feed Protocols / Recovery / E2E.
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

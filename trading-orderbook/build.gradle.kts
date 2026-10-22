@@ -39,6 +39,36 @@ dependencies {
     add(experiments.implementationConfigurationName, sourceSets.main.get().output)
 }
 
+val casContentionTest = sourceSets.create("casContentionTest")
+dependencies {
+    add(casContentionTest.implementationConfigurationName, experiments.output)
+    add(casContentionTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(casContentionTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(casContentionTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testCasContention = tasks.register<Test>("testCasContention") {
+    group = "verification"
+    testClassesDirs = casContentionTest.output.classesDirs
+    classpath = casContentionTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testCasContention) }
+
+tasks.register<JavaExec>("casContention") {
+    group = "benchmark"
+    description = "Runs LLT-006.1 fixed-work counter throughput in 36 sequential JVM forks."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.cascontention.CasContentionExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    val output = providers.gradleProperty("casContentionOutputDir")
+        .map { rootProject.file(it) }
+        .orElse(layout.buildDirectory.dir("reports/cas-contention").map { it.asFile })
+    doFirst {
+        output.get().parentFile.mkdirs()
+        args(output.get().absolutePath)
+    }
+}
+
 // Experimental same-API variant: add only field annotations to the current baseline source.
 val contendedSpscSource = layout.buildDirectory.file("generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java")
 val prepareContendedSpsc = tasks.register("prepareContendedSpsc") {

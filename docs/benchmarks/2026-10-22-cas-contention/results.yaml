@@ -1,0 +1,18 @@
+Experiment: LLT-006.1 — CAS Contention
+Threads: [1, 2, 4, 8]
+Throughput unit: ops/s
+Aggregation: median of 3 fork medians, 5 measurements per fork
+Failed CAS aggregation: total over 15 measured trials per thread count
+CasCounter:
+  Throughput: [156292736, 62771487, 54906251, 49416576]
+  Fork median min-max: [[155456927, 157671507], [54351740, 68449081], [51852966, 59668630], [48788163, 50564969]]
+  Failed CAS: [0, 15346046, 30823268, 105406514]
+  Final value: [2000000, 4000000, 8000000, 16000000]
+AtomicCounter:
+  Throughput: [278419690, 80510598, 66992754, 70115779]
+  Fork median min-max: [[278346068, 279951288], [70070947, 125989411], [66591529, 67164242], [68275289, 71128878]]
+  Final value: [2000000, 4000000, 8000000, 16000000]
+AdderCounter:
+  Throughput: [156866436, 309475362, 614661206, 1050633992]
+  Fork median min-max: [[155870067, 157177099], [309037811, 311015387], [538024911, 618653964], [1012549283, 1068718606]]
+  Final value: [2000000, 4000000, 8000000, 16000000]

@@ -533,6 +533,43 @@
   Omission для непроизведённых будущих событий; correction/open-loop пока не добавлены.
 - Next learning step: по запросу; Coordinated Omission оставлен для отдельного разбора.
 
+## 2026-10-22 — LLT-006.1 CAS Counter Under Contention
+
+- Topic / task ID: отдельное практическое задание пользователя, не завершение roadmap LLT-006.
+- What I personally implemented: Codex по прямому запросу реализовал CasCounter через
+  VarHandle strong CAS loop, AtomicCounter через getAndIncrement, AdderCounter через
+  LongAdder, forked fixed-work runner и8 JUnit cases. Самостоятельной работой учащегося
+  эта реализация не считается. Domain/production code не менялся.
+- Theory & primary sources: Java21 VarHandle, LongAdder и JLS17.4.5;
+  [контракт, JMM reasoning, результаты и ссылки](experiments/cas-contention/README.md).
+- Design alternatives and why: retry count возвращается из increment и суммируется
+  worker-local, один publish после цикла; дополнительного shared atomic нет.
+  Общий ready/start/done gate, точная проверка после join; все объекты runner вне таймера.
+  Fresh counters на каждый trial, включая cold LongAdder cells; forks последовательны,
+  порядок конфигураций перемешан seed20261022. Throughput содержит gate/scheduling costs.
+- Tests / invariants / edge cases: clean build прошёл;8 новых cases проверяют initial0,
+  последовательный count, lost updates при1/2/4/8 writers, ошибку worker и invalid workload.
+  У single-writer strong CAS failures0. LongAdder sum читается после join, concurrent
+  atomic snapshot не обещается. Start/join и latch обеспечивают happens-before.
+- What I actually measured:3 независимые JVM на каждую из12 конфигураций,
+  3 warmup+5 measured trials на JVM,2 млн increments на writer.36 forks,
+  108 warmup+180 measured=288 trials, все final values точны2/4/8/16 млн.
+  Median fork throughput (млн ops/s),threads1/2/4/8:
+  CAS156.293/62.771/54.906/49.417, Atomic278.420/80.511/66.993/70.116,
+  Adder156.866/309.475/614.661/1050.634. Failed CAS totals за15 measured trials:
+  0/15346046/30823268/105406514. Raw CSV, fork environment и summary сохранены.
+- What I understood: shared CAS location не масштабируется в этом workload;
+  Adder распределяет updates, exact sum допустим после остановки writers. Подсчёт
+  retries сам добавляет стоимость CAS-loop; это не чистое сравнение CPU instructions.
+- Failure modes and limitations: OS-unpinned Windows11/OpenJDK21/G1,20 logical processors;
+  Atomic2 fork medians70.071–125.989 млн/s, результаты не универсальны.
+  Fresh cells могут выделяться внутри LongAdder; allocation/GC profiler не запускался,
+  zero-allocation не заявлено. Fixed-work warmup не доказывает steady state.
+- Review notes: correctness перед измерениями; ошибки workers не скрываются;
+  нет per-operation logging/new/boxing и shared stats counter. Runtime failures/timeouts
+  не создают успешный summary; output directory обязан быть новым.
+- Next learning step: только по запросу пользователя; profiling/оптимизации не добавлены.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
