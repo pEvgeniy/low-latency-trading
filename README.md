@@ -448,6 +448,13 @@ volatile bid/ask и immutable Quote через volatile-ссылку, 1 000 000 
 Запуск: `./gradlew.bat :trading-orderbook:marketDataSnapshot`.
 [Контракт, результаты и final vs volatile](docs/experiments/market-data-snapshot/README.md).
 
+**LLT-004.4 — Zero-Allocation Message Passing**: один reusable MessageSlot,
+два долгоживущих потока и handshake published/consumed через Plain, Opaque,
+Release/Acquire и Volatile VarHandle accesses. По 1 000 000 сообщений на режим;
+сначала correctness, затем отдельные timed runs; каждый worker JVM ограничен timeout.
+Запуск: `./gradlew.bat :trading-orderbook:messageSlot`.
+[Контракт, happens-before, результаты и ограничения](docs/experiments/message-slot/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

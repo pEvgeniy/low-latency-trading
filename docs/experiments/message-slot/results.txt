@@ -1,0 +1,27 @@
+LLT-004.4 — VarHandle Message Passing
+
+Iterations: 1000000
+
+Plain:
+  Processed: 1000000
+  Invalid: 74394
+  Duration: 141.995 ms
+  Status: COMPLETED
+
+Opaque:
+  Processed: 1000000
+  Invalid: 0
+  Duration: 73.810 ms
+  Status: COMPLETED
+
+Release/Acquire:
+  Processed: 1000000
+  Invalid: 0
+  Duration: 132.225 ms
+  Status: COMPLETED
+
+Volatile:
+  Processed: 1000000
+  Invalid: 0
+  Duration: 77.098 ms
+  Status: COMPLETED

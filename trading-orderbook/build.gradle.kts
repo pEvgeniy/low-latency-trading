@@ -35,6 +35,20 @@ tasks.test {
 
 // Standalone concurrency experiments; excluded from production and normal build/test runs.
 val experiments = sourceSets.create("experiments")
+tasks.register<JavaExec>("messageSlot") {
+    group = "verification"
+    description = "Runs LLT-004.4: reusable SPSC slot with four VarHandle modes and external timeouts."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.messageslot.MessageSlotExperiment"
+    systemProperty("stdout.encoding", "UTF-8")
+    systemProperty("stderr.encoding", "UTF-8")
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(
+        providers.gradleProperty("messageSlotIterations").getOrElse("1000000"),
+        providers.gradleProperty("messageSlotTimeoutMillis").getOrElse("30000"),
+        layout.buildDirectory.dir("reports/message-slot").get().asFile.absolutePath
+    )
+}
 tasks.register<JavaExec>("marketDataSnapshot") {
     group = "verification"
     description = "Runs LLT-004.3: separate volatile fields vs an immutable volatile quote."

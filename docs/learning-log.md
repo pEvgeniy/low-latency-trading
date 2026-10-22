@@ -330,6 +330,34 @@
   на update; allocations/GC не измерялись. O(U+R) операций, история котировок не сохраняется.
 - Next learning step: обсуждение по запросу; следующие упражнения автоматически не начинать.
 
+## 2026-10-22 — LLT-004.4 Zero-Allocation Message Passing
+
+- Topic / task ID: reusable MessageSlot, Plain/Opaque/Release-Acquire/Volatile VarHandle modes.
+- What I personally implemented: Codex реализовал упражнение по прямому запросу;
+  это не самостоятельная работа учащегося. Использован существующий experiments source set.
+- Theory & primary sources: Java21 VarHandle API и JLS21 §17.4.5;
+  [контракт, источники и raw results](experiments/message-slot/README.md).
+- Design alternatives and why: отдельная JVM на режим и фазу, внешнее ограничение времени
+  без дополнительной синхронизации в transfer loop. Два долгоживущих platform threads,
+  один slot; startup latches, counters через join; payload/counters primitive.
+- Tests / invariants / edge cases: clean build и 96 JUnit tests прошли; experiment sources
+  собраны отдельно. По 1000000 сообщений во всех режимах обеих фаз; RA/Volatile Invalid=0.
+  Один message прошёл; ноль отклонён; N=Integer.MAX_VALUE и timeout=500ms дали четыре
+  timeout, ошибочный exit code и пропуск timed phase. Нагрузки выполнялись последовательно.
+- What I actually measured: Windows11/amd64/OpenJDK21+35-2513, correctness Plain Invalid=859941,
+  остальные=0. В отдельной timed phase Plain Invalid=74394, остальные=0;
+  duration Plain/Opaque/RA/Volatile=141.995/73.810/132.225/77.098ms.
+- What I understood: release/acquire published публикует payload, обратный consumed
+  упорядочивает завершение чтения до повторной записи; оба направления необходимы.
+  Opaque coherence одного флага не публикует payload. Ноль наблюдаемых ошибок не доказательство.
+- Failure modes and limitations: unknown counters при timeout; предел включает JVM startup;
+  timed forks холодные, без warmup/повторов, время включает wakeup/checks/join, не benchmark.
+  Transfer loop не создаёт объектов в исходном коде; JVM allocations/GC не измерялись.
+  Shared state O(1), payload work O(N), spin count/time не ограничены протоколом.
+- Review notes: подтверждение после чтений и проверок; flags только через выбранный режим
+  в цикле; long sequence исключает overflow при разрешённом int N; logs и результаты вне hot path.
+- Next learning step: обсуждение по запросу, автоматического перехода к Ring Buffer нет.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
