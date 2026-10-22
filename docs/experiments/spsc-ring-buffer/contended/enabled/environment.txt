@@ -1,0 +1,13 @@
+java.runtime.version=21+35-2513
+java.vendor=Oracle Corporation
+os=Windows 11 10.0
+arch=amd64
+availableProcessors=20
+jvmArgs=[-Dspsc.contended=true, -Dstderr.encoding=UTF-8, -Dstdout.encoding=UTF-8, --add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED, -XX:-RestrictContended, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant]
+
+messages=10000000
+capacity=1024
+forks=3
+warmups=3
+measurements=5
+timeoutMillis=180000

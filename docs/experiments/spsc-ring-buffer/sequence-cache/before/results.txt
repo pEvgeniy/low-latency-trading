@@ -1,0 +1,32 @@
+LLT-005.1 — SPSC Ring Buffer
+
+Capacity: 1024
+Messages per trial: 10000000
+Warmups per fork: 3
+Measurements per fork: 5
+
+Fork 1:
+  Transfer allocations (producer/consumer bytes): 0/0
+  Trial 1: 123.228 ms, 81.151 M messages/s, Invalid: 0
+  Trial 2: 101.897 ms, 98.138 M messages/s, Invalid: 0
+  Trial 3: 117.852 ms, 84.853 M messages/s, Invalid: 0
+  Trial 4: 126.966 ms, 78.761 M messages/s, Invalid: 0
+  Trial 5: 119.046 ms, 84.001 M messages/s, Invalid: 0
+
+Fork 2:
+  Transfer allocations (producer/consumer bytes): 0/0
+  Trial 1: 105.821 ms, 94.499 M messages/s, Invalid: 0
+  Trial 2: 114.721 ms, 87.168 M messages/s, Invalid: 0
+  Trial 3: 123.598 ms, 80.908 M messages/s, Invalid: 0
+  Trial 4: 119.260 ms, 83.850 M messages/s, Invalid: 0
+  Trial 5: 130.970 ms, 76.353 M messages/s, Invalid: 0
+
+Fork 3:
+  Transfer allocations (producer/consumer bytes): 0/0
+  Trial 1: 105.787 ms, 94.530 M messages/s, Invalid: 0
+  Trial 2: 124.831 ms, 80.108 M messages/s, Invalid: 0
+  Trial 3: 123.073 ms, 81.253 M messages/s, Invalid: 0
+  Trial 4: 191.487 ms, 52.223 M messages/s, Invalid: 0
+  Trial 5: 120.841 ms, 82.754 M messages/s, Invalid: 0
+
+Throughput min/median/max: 52.223 / 82.754 / 98.138 M messages/s

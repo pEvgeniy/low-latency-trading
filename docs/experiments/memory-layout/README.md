@@ -1,7 +1,7 @@
 # JOL на Java 21
 
 Экспериментальный модуль `memory-layout-lab` зависит только от `org.openjdk.jol:jol-core:0.17`.
-Он не зависит от `trading-orderbook` и не изменяет его Order/зависимости.
+Основной source set не зависит от `trading-orderbook` и не изменяет его Order/зависимости.
 Order здесь — обычный class с long/long/int/boolean; ReorderedOrder содержит те же
 поля, но объявленные в порядке boolean/int/long/long.
 
@@ -54,3 +54,14 @@ parseInstance показывает только layout самого массив
 
 Сборка/run успешны. Предупреждение JOL о недоступном Instrumentation сохранилось;
 agent/дополнительные JVM flags не добавлялись. Production код и benchmark не менялись.
+
+## 22 октября 2026: текущий SpscRingBuffer
+
+Отдельный source set/task `spscLayout` использует реальный класс из trading-orderbook
+и jol-core0.17. Эта зависимость направлена от диагностического source set к основному
+модулю; JOL не добавлен к production dependencies. Обычный LayoutDemo не изменён.
+Запуск: `.\gradlew.bat :memory-layout-lab:spscLayout --console=plain`.
+[Результат и ограничения false-sharing гипотезы](../spsc-ring-buffer/layout/README.md).
+Отдельные tasks `spscContendedLayout` и `spscContendedLayoutRestricted` исследуют
+аннотированный экспериментальный вариант с разрешённым/запрещённым padding;
+[результаты и важное ограничение JOL размера @Contended-объектов](../spsc-ring-buffer/contended/README.md).

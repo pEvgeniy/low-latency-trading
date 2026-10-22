@@ -183,6 +183,11 @@ infrastructure/
 JOL: `.\gradlew.bat :memory-layout-lab:run --console=plain` — печатает layout обычных
 классов Order/ReorderedOrder (не доменного record). Зависимость jol-core0.17 находится
 только в этом модуле. [Вывод на Java21 и расчёт размера](docs/experiments/memory-layout/README.md).
+Layout текущего SPSC с cached sequences: `./gradlew.bat :memory-layout-lab:spscLayout`.
+[Offsets и ограничения выводов о false sharing](docs/experiments/spsc-ring-buffer/layout/README.md).
+Эксперимент с группами `@Contended`: `./gradlew.bat :memory-layout-lab:spscContendedLayout`.
+[Изоляция варианта, JVM flags, JOL и throughput](docs/experiments/spsc-ring-buffer/contended/README.md).
+[Повторная валидация:6 JVM на версию/размещение, A/B–B/A, топология и affinity](docs/experiments/spsc-ring-buffer/validation/README.md).
 
 ## 6. Roadmap: инженерные компетенции и exit criteria
 
@@ -454,6 +459,16 @@ Release/Acquire и Volatile VarHandle accesses. По 1 000 000 сообщени�
 сначала correctness, затем отдельные timed runs; каждый worker JVM ограничен timeout.
 Запуск: `./gradlew.bat :trading-orderbook:messageSlot`.
 [Контракт, happens-before, результаты и ограничения](docs/experiments/message-slot/README.md).
+
+**LLT-005.1 — SPSC Ring Buffer** (номер из отдельного практического задания):
+`org.hft.concurrent.SpscRingBuffer`, primitive bid/ask array, capacity 1024,
+release/acquire cursors, `offer`/`poll` без allocations и блокировок на штатном пути.
+Correctness: `./gradlew.bat :trading-orderbook:spscRingBufferCorrectness`.
+Correctness и warmed throughput (3 JVM forks, 3 warmup + 5 measurement trials по 10 млн):
+`./gradlew.bat :trading-orderbook:spscRingBuffer`.
+[API, JMM, результаты и ограничения](docs/experiments/spsc-ring-buffer/README.md).
+Это упражнение относится к SPSC из roadmap LLT-003, а не к Trading & Risk Simulation;
+остальные exit criteria roadmap автоматически завершёнными не считаются.
 
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|

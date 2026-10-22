@@ -35,6 +35,116 @@ tasks.test {
 
 // Standalone concurrency experiments; excluded from production and normal build/test runs.
 val experiments = sourceSets.create("experiments")
+dependencies {
+    add(experiments.implementationConfigurationName, sourceSets.main.get().output)
+}
+
+// Experimental same-API variant: add only field annotations to the current baseline source.
+val contendedSpscSource = layout.buildDirectory.file("generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java")
+val prepareContendedSpsc = tasks.register("prepareContendedSpsc") {
+    val baseline = layout.projectDirectory.file("src/main/java/org/hft/concurrent/SpscRingBuffer.java")
+    inputs.file(baseline)
+    outputs.file(contendedSpscSource)
+    doLast {
+        var source = baseline.asFile.readText()
+            .replace("import java.util.Objects;", "import java.util.Objects;\nimport jdk.internal.vm.annotation.Contended;")
+        mapOf(
+            "producerSequence" to "producer",
+            "cachedConsumerSequence" to "producer",
+            "consumerSequence" to "consumer",
+            "cachedProducerSequence" to "consumer"
+        ).forEach { (field, owner) ->
+            val declaration = "    private long $field;"
+            check(source.contains(declaration)) { "Missing SPSC field: $field" }
+            source = source.replace(declaration, "    @Contended(\"$owner\")\n$declaration")
+        }
+        contendedSpscSource.get().asFile.apply { parentFile.mkdirs(); writeText(source) }
+    }
+}
+val compileContendedSpsc = tasks.register<JavaCompile>("compileContendedSpsc") {
+    dependsOn(prepareContendedSpsc)
+    source(contendedSpscSource)
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir("classes/java/contendedSpsc")
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    // javac forbids exporting internal system packages together with --release.
+    // Only this experiment uses source/target 21 with a strictly JDK 21 compiler.
+    options.release.unset()
+    sourceCompatibility = "21"
+    targetCompatibility = "21"
+    options.compilerArgs.addAll(listOf("--add-exports", "java.base/jdk.internal.vm.annotation=ALL-UNNAMED"))
+}
+tasks.register<Test>("testContendedSpsc") {
+    group = "verification"
+    description = "Runs the same correctness tests with the experimental @Contended SPSC class first on classpath."
+    dependsOn(compileContendedSpsc, tasks.named("testClasses"))
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = files(compileContendedSpsc.flatMap { it.destinationDirectory }) + sourceSets.test.get().runtimeClasspath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    useJUnitPlatform()
+    jvmArgs("--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED", "-XX:-RestrictContended")
+}
+tasks.register<Test>("testContendedSpscRestricted") {
+    group = "verification"
+    dependsOn(compileContendedSpsc, tasks.named("testClasses"))
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = files(compileContendedSpsc.flatMap { it.destinationDirectory }) + sourceSets.test.get().runtimeClasspath
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    useJUnitPlatform()
+    jvmArgs("--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED", "-XX:+RestrictContended")
+}
+tasks.register<JavaCompile>("compileSpscAffinity") {
+    description = "Compiles an optional Windows affinity helper using the Java 21 FFM preview API."
+    source("src/affinity/java")
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir("classes/java/spscAffinity")
+    javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(21) }
+    options.compilerArgs.add("--enable-preview")
+}
+
+listOf("spscRingBuffer" to "all", "spscRingBufferCorrectness" to "verify").forEach { (taskName, mode) ->
+    tasks.register<JavaExec>(taskName) {
+        group = if (mode == "verify") "verification" else "benchmark"
+        description = "Runs LLT-005.1 SPSC correctness" + if (mode == "all") " and warmed throughput forks." else "."
+        classpath = experiments.runtimeClasspath
+        mainClass = "org.hft.experiments.spsc.SpscRingBufferExperiment"
+        systemProperty("stdout.encoding", "UTF-8")
+        systemProperty("stderr.encoding", "UTF-8")
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+        args(
+            mode,
+            providers.gradleProperty("spscMessages").getOrElse("10000000"),
+            providers.gradleProperty("spscForks").getOrElse("3"),
+            providers.gradleProperty("spscWarmups").getOrElse("3"),
+            providers.gradleProperty("spscMeasurements").getOrElse("5"),
+            providers.gradleProperty("spscTimeoutMillis").getOrElse("180000"),
+            layout.buildDirectory.dir("reports/spsc-ring-buffer").get().asFile.absolutePath
+        )
+    }
+}
+listOf("spscRingBufferContended" to "all", "spscRingBufferContendedCorrectness" to "verify").forEach { (taskName, mode) ->
+    tasks.register<JavaExec>(taskName) {
+        group = if (mode == "verify") "verification" else "benchmark"
+        description = "Runs the @Contended SPSC experiment with flags propagated to worker JVMs."
+        dependsOn(compileContendedSpsc)
+        classpath = files(compileContendedSpsc.flatMap { it.destinationDirectory }) + experiments.runtimeClasspath
+        mainClass = "org.hft.experiments.spsc.SpscRingBufferExperiment"
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+        systemProperty("stdout.encoding", "UTF-8")
+        systemProperty("stderr.encoding", "UTF-8")
+        systemProperty("spsc.contended", "true")
+        jvmArgs("--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED", "-XX:-RestrictContended")
+        args(
+            mode,
+            providers.gradleProperty("spscMessages").getOrElse("10000000"),
+            providers.gradleProperty("spscForks").getOrElse("3"),
+            providers.gradleProperty("spscWarmups").getOrElse("3"),
+            providers.gradleProperty("spscMeasurements").getOrElse("5"),
+            providers.gradleProperty("spscTimeoutMillis").getOrElse("180000"),
+            layout.buildDirectory.dir("reports/spsc-ring-buffer-contended").get().asFile.absolutePath
+        )
+    }
+}
 tasks.register<JavaExec>("messageSlot") {
     group = "verification"
     description = "Runs LLT-004.4: reusable SPSC slot with four VarHandle modes and external timeouts."

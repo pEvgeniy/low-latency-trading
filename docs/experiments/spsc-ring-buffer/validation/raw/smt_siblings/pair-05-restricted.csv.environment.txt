@@ -1,0 +1,6 @@
+java.runtime.version=21+35-2513
+java.vendor=Oracle Corporation
+os=Windows 11 10.0
+arch=amd64
+availableProcessors=20
+jvmArgs=[--enable-preview, --enable-native-access=ALL-UNNAMED, --add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED, -XX:+RestrictContended, -Dspsc.producerCpu=0, -Dspsc.consumerCpu=1]

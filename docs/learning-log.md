@@ -358,6 +358,146 @@
   в цикле; long sequence исключает overflow при разрешённом int N; logs и результаты вне hot path.
 - Next learning step: обсуждение по запросу, автоматического перехода к Ring Buffer нет.
 
+## 2026-10-22 — LLT-005.1 SPSC Ring Buffer
+
+- Topic / task ID: LLT-005.1 по номеру практического задания; тема SPSC из roadmap LLT-003,
+  не Trading & Risk Simulation.
+- What I personally implemented: Codex создал SpscRingBuffer, correctness tests и component
+  throughput runner по прямому запросу. Это не самостоятельная работа учащегося.
+- Theory & primary sources: Java21 VarHandle, JLS21 §17.4.5, ThreadMXBean allocation counters;
+  [контракт, источники и raw results](experiments/spsc-ring-buffer/README.md).
+- Design alternatives and why: primitive interleaved long[], полные 1024 ячейки,
+  один writer на cursor, peer cursor через acquire, публикация/освобождение через release.
+  poll копирует в consumer-owned reusable Message до освобождения ячейки.
+  Без CAS/AtomicLong/locks, padding и cached cursors. Retry/backpressure — у caller.
+- Tests / invariants / edge cases: clean build, 112 JUnit tests (16 новых), исходный EMPTY,
+  FULL без overwrite, все 1024 slots, null target без удаления, сохранение target при EMPTY,
+  крайние payload long, независимая FIFO-модель и bursts, capacity=1/2/1024,
+  signed overflow и -1→0 cursors; два потока со skew и bounded cleanup.
+  Отдельно 10000000 сообщений без потерь/дубликатов/Invalid; N=1 прошёл, N=0 отклонён.
+  Принудительный process timeout=1ms дал ошибку и пропуск throughput.
+- What I actually measured: Windows11/amd64, i5-13600KF, OpenJDK21+35-2513.
+  Три JVM forks: по три warmup, одна allocation diagnostic и пять timed trials,
+  в каждой серии N=10000000 и Invalid=0. Throughput min/median/max по 15 trial rates:
+  58.501 / 82.386 / 132.129 млн messages/s. Diagnostic loop allocations=0 bytes
+  у Producer и Consumer во всех трёх forks по приблизительным ThreadMXBean counters.
+- What I understood: publication защищает чтение payload, обратный release/acquire
+  защищает reuse. Копирование в target позволяет освободить ячейку до дальнейшей обработки.
+  Modular subtraction/masking сохраняют ограниченное расстояние cursors при overflow.
+- Failure modes and limitations: SPSC ownership обязателен; нет MPSC/MPMC/shutdown API.
+  Thread.start/join и startup latches только на границах серий. Transfer O(N) плюс spin,
+  offer/poll O(1), память O(capacity). Trials включают payload generation/validation,
+  retry, wakeup и join; setup исключён. Три warmup серии не доказывают steady state.
+  Большой разброс без affinity/CPU frequency control: предварительный локальный baseline,
+  не message latency и не production target. Zero-GC всей JVM не заявлен; JCStress не запускался.
+- Review notes: штатный hot path без создания объектов; false offer/poll не меняют payload/target;
+  release consumer cursor после чтения обоих полей, переполнение sequence учтено.
+- Next learning step: только по согласованию пользователя; следующие roadmap шаги не начаты.
+
+## 2026-10-22 — SPSC: cached peer sequence
+
+- Topic / task ID: уточнение LLT-005.1, оптимизация acquire peer cursor по прямому запросу.
+- What I personally implemented: Codex добавил cachedConsumerSequence (Producer-owned)
+  и cachedProducerSequence (Consumer-owned). Release на каждом сообщении сохранён.
+- Design alternatives and why: acquire при исчерпании известного префикса, повторная
+  проверка FULL/EMPTY после refresh; conservative caches без padding/batching.
+  Предыдущее acquire упорядочивает доступ ко всему известному префиксу.
+- Theory & primary sources: Java21 VarHandle;
+  [гипотеза, критерии отказа, before/after sources и результаты](experiments/spsc-ring-buffer/sequence-cache/README.md).
+- Tests / invariants / edge cases: clean build, 115 JUnit tests; три новых refresh-case
+  при initial0/Long.MAX_VALUE-1/-2, overflow fixtures инициализируют все четыре cursor/cache.
+  Все model/full/skew tests сохранены; 10 млн сообщений в каждой серии без Invalid.
+- What I actually measured: новый baseline before change и candidate, по 3 forks,
+  3 warmup/1 allocation/5 measurement trials, N=10 млн, тот же runner/flags.
+  Min/median/max throughput before=52.223/82.754/98.138, after=85.598/141.529/179.889
+  млн messages/s. Diagnostic allocations=0/0 bytes у actors обоих вариантов.
+- Failure modes and limitations: одно before→after сравнение без affinity/контроля CPU,
+  большой разброс; устойчивое ускорение не установлено. Acquire counts/cache misses
+  не измерялись. O(1) offer/poll, две дополнительные long, zero-GC всей JVM не заявлен.
+- Review notes: кеши не открывают неопубликованные/неосвобождённые ячейки; малая modular
+  разность сохраняет overflow correctness; Consumer проверяет равенство cached boundary.
+- Next learning step: только по согласованию пользователя.
+
+## 2026-10-22 — SPSC: JOL перед false-sharing экспериментом
+
+- Topic / task ID: layout текущего SpscRingBuffer с cached sequences; padding пока исключён
+  по прямому указанию пользователя.
+- What I personally implemented: Codex добавил отдельную spscLayout task/source set
+  в существующий memory-layout-lab; используется настоящий production class,
+  JOL не добавлен в production dependencies.
+- Theory & primary sources: OpenJDK JOL/ClassLayout.parseClass;
+  [полный layout, условия и ограничения](experiments/spsc-ring-buffer/layout/README.md).
+- What I actually measured: Oracle OpenJDK21+35-2513, Windows11/amd64, alignment8B,
+  compressed references4B. producer/consumer offsets16/24, cached consumer/producer32/40,
+  instance56B, padding losses0B. Payload array не входит в shallow size.
+- What I understood: соседние offsets поддерживают гипотезу false sharing, но
+  без object address modulo cache-line size не доказывают общую физическую линию.
+  Для будущего разнесения учитывать оба cached поля; true sharing публикаций останется.
+- Tests / invariants / edge cases: task и build прошли; код очереди не менялся,
+  новые unit tests для диагностической печати не добавлены.
+- Failure modes and limitations: JOL Dynamic Attach/Instrumentation недоступен,
+  warning сохранён в описании; agent/flags не добавлялись. Layout не измеряет
+  invalidations/coherence traffic. Размер cache line64B использован как пример,
+  не измерен JOL. Throughput before/after padding не запускался.
+- Next learning step: разнесение и сравнение после отдельного согласования;
+  текущий запрос «пока не добавлять padding» соблюдён.
+
+## 2026-10-22 — SPSC: экспериментальные @Contended owner groups
+
+- Topic / task ID: последующее разнесение по прямому запросу; producerSequence/
+  cachedConsumerSequence в producer group, consumerSequence/cachedProducerSequence в consumer.
+- What I personally implemented: Codex создал generated same-FQN вариант из baseline,
+  отдельные compile/test/layout/throughput tasks. Production source и --release21 не менялись.
+- Design alternatives and why: internal API и --add-exports только у экспериментальной
+  компиляции; source/target21 со строго JDK21, потому что --release конфликтует с export.
+  RestrictContended отключён только для экспериментальных JVM; worker flags переданы явно.
+- Theory & primary sources: OpenJDK21 Contended и JOL0.17 CurrentLayouter;
+  [sources, layout controls, raw performance и ограничения](experiments/spsc-ring-buffer/contended/README.md).
+- Tests / invariants / edge cases: те же115 JUnit tests прошли на варианте, обычный build
+  прошёл. JOL restricted-control=offsets16/24/32/40; enabled producer152/160,
+  consumer296/304, gap между группами128B. Все серии обоих вариантов N=10 млн, Invalid=0.
+- What I actually measured: fresh cached baseline→candidate,3 forks по3 warmup,
+  1 allocation diagnostic и5 timed trials. Min/median/max baseline69.342/109.963/148.258,
+  contended137.486/204.987/347.061 млн messages/s. Actors allocations0/0 bytes.
+- What I understood: owner groups объединяют поля одного writer и разделяют группы;
+  annotation не заменяет acquire/release. True sharing опубликованных cursors остаётся.
+- Failure modes and limitations: JOL print size312B не подтверждает полный shallow size:
+  CurrentLayouter0.17 имеет известное ограничение trailing @Contended padding.
+  Instrumentation недоступен. Offsets подтверждают разнесение независимо от size.
+  Один A/B без affinity, большой разброс; устойчивое ускорение и CPU-причина не доказаны.
+- Next learning step: по запросу; internal API остаётся экспериментальным вариантом.
+
+## 2026-10-22 — SPSC padding: подтверждение на независимых JVM и affinity
+
+- Topic / task ID: проверка результата без изменения offer/poll, по прямому запросу.
+- What I personally implemented: Codex добавил reproducible Python stdlib controller,
+  отдельный Windows/x64 FFM-preview affinity helper и setup hooks runner до start latch.
+  Production алгоритм не менялся; flags/helper изолированы от обычных tasks.
+- Design alternatives and why: один annotated bytecode у обеих версий, отличается только
+  RestrictContended+/−. Проверено, что generated source после удаления annotations/import
+  равен baseline. JOL повторён: groups152/160 и296/304 с gap128B; restricted16/24/32/40.
+- Theory & primary sources: Microsoft topology/SetThreadAffinityMask, Java21 FFM Linker;
+  [полный протокол, таблицы, график и raw](experiments/spsc-ring-buffer/validation/README.md).
+- Tests / invariants / edge cases: обычный build, те же115 JUnit tests restricted/enabled.
+  Native smoke всех размещений, каждый pinned actor подтвердил mask и фактический CPU
+  перед каждой серией. OS topology:14 cores/20 LP,1 package, line64B;
+  CPU0/2 разные cores,0/1 SMT,0/0 один LP. Сохранены topology/masks/logs.
+- What I actually measured:6 JVM на версию в каждом из4 размещений,48 workers,
+  порядок A/B и B/A, по3 warmup/1 allocation/5 measurement. N=10 млн,
+  для same-LP diagnostic N=10000 у обеих версий. Всего3241080000 сообщений,
+  по1620540000 на версию;432 фазы,240 timed trials,Invalid=0,48 diagnostic allocations0/0.
+  Median fork rates off→on (млн/s): unpinned131.677→244.894,
+  different cores124.510→211.233, SMT135.779→390.784, same-LP0.156366→0.064293.
+  Wins paired6/6,5/6,6/6,3/6 соответственно; min/max/SD/IQR и все fork medians сохранены.
+- What I understood: вывод зависит от размещения. Локальное улучшение при одновременно
+  исполняющихся actors укрепилось; общего выигрыша для всех размещений нет.
+  Affinity не означает выделенные ядра, true sharing/OS interrupts остаются.
+- Failure modes and limitations: same-LP уменьшен N и warmup, scheduler-bound diagnostic
+  нельзя напрямую сравнивать с10M workload. Разброс на разных cores велик; hardware
+  counters/частоты/температура не измерены,6 forks не доказывают универсальный speedup.
+  JOL trailing-padding size limitation остаётся. График показывает throughput, не latency.
+- Next learning step: только по запросу; алгоритм не оптимизировался дальше.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
