@@ -77,6 +77,14 @@ tasks.register<JavaExec>("aba") {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
 }
 
+tasks.register<JavaExec>("treiberAba") {
+    group = "verification"
+    description = "Runs LLT-006.3 deterministic reusable-node Treiber ABA and stamped retry."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.treiber.TreiberAbaExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+
 tasks.register<JavaExec>("casContention") {
     group = "benchmark"
     description = "Runs LLT-006.1 fixed-work counter throughput in 36 sequential JVM forks."

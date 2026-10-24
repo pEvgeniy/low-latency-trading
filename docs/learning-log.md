@@ -597,6 +597,67 @@
   outcome. Stale expected stamp не перечитывается перед CAS, identity не зависит от boxing.
 - Next learning step: ABA в связных структурах после отдельного согласования.
 
+## 2026-10-22 — LLT-006.3 Treiber Stack ABA
+
+- Topic / task ID: два intrusive Treiber stack variants и controlled node reuse.
+- What I personally implemented: Codex по прямому запросу создал UnsafeTreiberStack,
+  StampedTreiberStack, общий Node, package-private PopProbe и deterministic runner.
+  Tests в существующем abaTest source set, запуск treiberAba. Самостоятельной работой
+  учащегося не считается; production/domain не менялся, dependencies не добавлены.
+- Theory & primary sources: Java21 AtomicStampedReference, CountDownLatch, JLS17.4.5;
+  [сценарий, контракт, JMM и результаты](experiments/treiber-aba/README.md).
+- Design alternatives and why: initial A→B→C, actor1 сохраняет A/B внутри pop,
+  actor2 popA/popB/push той же A, теперь A→C. Latch фиксирует порядок без sleep.
+  Unsafe stale CAS(A,B) resurrects удалённый B. Stamped ожидает(A,3), видит(A,6),
+  rejects и перечитывает pair/next, retry успешно оставляет C со stamp7.
+- Tests / invariants / edge cases: clean build и main прошли,165 JUnit executions,
+  включая22 новых:10 unsafe и10 stamped reproductions,2 sequential tests.
+  Проверены identity цепочки, removed-node resurrection, result A, attempts[true]
+  против[false,true], stamps[3,6], LIFO/empty/null, detached reuse и increment stamp
+  на каждой successful head change. Empty pop/null push stamp не меняют.
+- What I understood: сохранённый successor устаревает даже при возврате head к той же
+  ссылке; CAS по reference этого не видит. Stamped retry должен перечитывать также next.
+  Volatile link нужен при reuse, но не решает ABA. Node ownership запрещает double push.
+- What I actually measured: performance не измерялась; воспроизведены ожидаемые YAML outcomes.
+- Failure modes and limitations: int stamp wraparound ограничивает защиту; failed CAS
+  не универсальный ABA detector. Managed-Java references не моделируют manual reclamation.
+  Repeated tests не доказывают correctness всех interleavings. Stamped int[1]/internal
+  pairs могут аллоцироваться; zero-allocation не заявляется.
+- Review notes: head/stamp читаются только вместе get(int[]); failed CAS не меняет stamp.
+  Next volatile, не очищается после pop; diagnostic chain только при отсутствии writers.
+  Errors/timeouts не скрываются; latch и join задают happens-before.
+- Next learning step: по запросу; benchmarks не запускались.
+
+## 2026-10-24 — Bounded MPSC Ring Buffer
+
+- Topic / task ID: bounded bid/ask MPSC, capacity1024,4producers/1consumer,10млн сообщений.
+- What I personally implemented: Codex по прямому запросу создал MpscRingBuffer,
+  deterministic/model/stress tests. Самостоятельной работой учащегося не считается;
+  SPSC и OrderBook не менялись, новых dependencies/build tasks нет.
+- Theory & primary sources: Java21 VarHandle, JLS17.4.5, ThreadMXBean;
+  [контракт, happens-before и результаты](experiments/mpsc-ring-buffer/README.md).
+- Design alternatives and why: CAS выдаёт уникальный ticket; release/acquire published[slot]
+  публикует payload отдельно от reservation. Ticket поколения предотвращает чтение старого
+  payload после оборота кольца; consumer освобождает слот release cursor после копирования.
+- Tests / invariants / edge cases: targeted run прошёл19 JUnit executions;
+  полный clean build успешен,184 JUnit executions, включая19 MPSC. Проверены full/empty/null,
+  крайние long payloads, independent FIFO model, capacity1/2/1024, signed long overflow,
+  PENDING без пропуска ticket и unchanged target. Latch задерживает первый producer после
+  claim; второй публикуется раньше, consumer читает строго tickets0→1 после resume.
+  Stress проверяет ask=bid+1, bitmap потерь/дубликатов и per-producer sequence.
+- What I actually measured: после800тыс. warmup сообщений на отдельном кольце каждый
+  stress workload дал ThreadMXBean deltas[0,0,0,0,0]bytes для четырёх producers и consumer.
+  Measured messages:100тыс./100тыс./10млн для capacity1/2/1024; OpenJDK21+35,Windows amd64.
+  Это локальные приблизительные heap allocation counters, не zero-GC всей JVM;
+  throughput/latency не измерялись.
+- Failure modes and limitations: producer, остановленный после claim, удерживает FIFO;
+  алгоритм без synchronized/Lock, но не lock-free. CAS retry не ограничен, poll O(1),
+  память O(capacity). Только один consumer; safely publish buffer и владеть target обязательно.
+  Test hook только package-private, в production constructors null; throwing hook оставит hole.
+- Review notes: успешный CAS не означает готовности payload; pending reservations занимают
+  capacity. Stress не заменяет JMM reasoning; JCStress не запускался.
+- Next learning step: только по новому запросу пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

@@ -191,6 +191,9 @@ Layout текущего SPSC с cached sequences: `./gradlew.bat :memory-layout-
 
 ## 6. Roadmap: инженерные компетенции и exit criteria
 
+Сохранённый план обучения: [Java Low-Latency / HFT Roadmap v1.0](docs/Java_Low_Latency_HFT_Roadmap_v1.0.md).
+Копия исходного документа от 24 октября 2026 года; статусы в нём сохранены без изменений.
+
 ### Этап 1. LLT-001 — Correct Order Book (ориентир: 1–2 недели)
 
 **Теория:** биржевой стакан L3 vs агрегированный L2; bid/ask, price-time priority; структуры `TreeMap`, `HashMap`, двусвязные списки; инварианты и тестирование на примерах.
@@ -491,6 +494,18 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 Запуск: `./gradlew.bat :trading-orderbook:aba`.
 Проверка: `./gradlew.bat :trading-orderbook:testAba`, также входит в build.
 [Результаты, контракт и happens-before](docs/experiments/aba/README.md).
+
+**LLT-006.3 — Treiber Stack ABA**: `UnsafeTreiberStack` и `StampedTreiberStack`,
+повторное использование того же node A, stale CAS после A/B/A и retry stamped pop.
+Запуск: `./gradlew.bat :trading-orderbook:treiberAba`.
+Проверки входят в `:trading-orderbook:testAba` и обычный build; benchmarks нет.
+[Сценарий, ownership, JMM и результат](docs/experiments/treiber-aba/README.md).
+
+**Bounded MPSC Ring Buffer**: CAS reservations, publication tickets через release/acquire,
+`SUCCESS`/`EMPTY`/`PENDING`, capacity 1024, четыре producers и один consumer.
+Проверка: `./gradlew.bat :trading-orderbook:test --tests 'org.hft.concurrent.MpscRingBuffer*'`;
+также входит в build. Deterministic delayed publication, 10 млн сообщений и allocation counters:
+[контракт, happens-before, результаты и ограничения](docs/experiments/mpsc-ring-buffer/README.md).
 
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
