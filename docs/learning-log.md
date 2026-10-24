@@ -658,6 +658,40 @@
   capacity. Stress не заменяет JMM reasoning; JCStress не запускался.
 - Next learning step: только по новому запросу пользователя.
 
+## 2026-10-24 — LLT-007.2 MPSC Contention
+
+- Topic / task ID: scaling1/2/4/8producers +1consumer, capacity1024,
+  по10млн сообщений на trial,5warmup+10measurement на конфигурацию.
+- What I personally implemented: Codex по прямому запросу создал отдельный source set,
+  guarded generation counted MPSC, runner, testMpscContention и benchmark task.
+  Самостоятельной работой учащегося не считается. LLT-007.1 принят пользователем как baseline;
+  production MPSC не менялся. LLT-008 автоматически не начат.
+- Theory & primary sources: Java21 VarHandle/ThreadMXBean;
+  [методика, sources, raw и анализ](experiments/mpsc-contention/README.md).
+- Design alternatives and why: failed CAS — primitive local counter внутри offerCounted,
+  success/FULL и число failures возвращаются одним long; failures перед FULL не теряются.
+  FULL/PENDING/EMPTY и totals локальны workers, shared results записываются после hot loops.
+  КаждыйP-count в отдельной JVM; порядок1→2→8→4, без одновременных benchmarks/tests.
+- Tests / invariants / edge cases: clean build успешен,207 JUnit executions;
+  counted variant прошёл16 baseline tests, runner/API —7 tests. В60 полных trials
+  проверены bid/ask, bitmap полноты/duplicates, per-producer sequence и final EMPTY.
+  Lost/duplicates/order violations0; worker failures/timeouts запрещают successful summary.
+- What I actually measured: median10 trials11.990 /9.541 /6.984 /2.899 M msg/s для1/2/4/8P.
+  Failed CAS totals по100млн measured messages:0 /49 552 007 /116 966 134 /314 721 060.
+  FULL totals6 629 044 /18 293 532 /150 640 353 /3 304 728 940;
+  PENDING8 229 899 /8 984 881 /17 956 046 /109 804 162.
+  Все measured worker allocation deltas0bytes (ThreadMXBean); throughput includes verification.
+- What I understood: один producer тоже может дать PENDING между claim/publication.
+  РостP не обеспечил рост throughput; CAS failures/message0 /0.496 /1.170 /3.147.
+  Результат согласуется с contention, но CAS, cache traffic, consumer и scheduling не разделены.
+- Failure modes and limitations: i5-13600KF,20 logical processors,Windows11,OpenJDK21+35,G1,
+  без affinity/JVM args; один fork/P-count.4P range5.530–13.912 M msg/s; нет доказанного
+  steady state и универсального ускорения/замедления. Instrumentation и checks влияют на timing;
+  нулевые worker deltas не означают zero-GC всей JVM. Linearizability этим не доказана.
+- Review notes: исходники и SHA-256 сохранены; warmups/counters единицы явно разделены.
+  Любой measured allocation или correctness error прерывает suite; старый output не затирается.
+- Next learning step: LLT-008 Linearizability по Roadmap v1.0, после согласия пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

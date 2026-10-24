@@ -1,0 +1,6 @@
+Date: 2026-10-24
+Base git commit: 7eae71bb9c967c25bbaae7bb0c1e9e4560ee60e9
+Working tree: dirty; exact sources archived in sources/
+CPU: 13th Gen Intel(R) Core(TM) i5-13600KF
+Affinity: none; no core-class or SMT placement control
+Execution order: 1P, 2P, 8P, 4P

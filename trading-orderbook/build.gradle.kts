@@ -100,6 +100,77 @@ tasks.register<JavaExec>("casContention") {
     }
 }
 
+// Instrumented MPSC is isolated from production: return local failed-CAS count to the caller.
+val countedMpscDir = layout.buildDirectory.dir("generated/sources/countedMpsc")
+val prepareCountedMpsc = tasks.register("prepareCountedMpsc") {
+    val baseline = layout.projectDirectory.file("src/main/java/org/hft/concurrent/MpscRingBuffer.java")
+    inputs.file(baseline)
+    outputs.dir(countedMpscDir)
+    doLast {
+        var source = baseline.asFile.readText().replace("\r\n", "\n")
+        fun replaceOnce(before: String, after: String) {
+            check(source.indexOf(before) >= 0 && source.indexOf(before) == source.lastIndexOf(before)) {
+                "MPSC instrumentation anchor changed: $before"
+            }
+            source = source.replace(before, after)
+        }
+        replaceOnce("public boolean offer(long bid, long ask) {", """
+            public boolean offer(long bid, long ask) {
+                return offerCounted(bid, ask) >= 0;
+            }
+
+            /** >=0: success and failed CAS count; <0: FULL, failed CAS count = -result-1. */
+            public long offerCounted(long bid, long ask) {
+        """.trimIndent().replace("\n", "\n    "))
+        replaceOnce("long ticket;\n        do {", "long ticket;\n        long failedCas = 0;\n        boolean claimed;\n        do {")
+        replaceOnce("if (ticket - consumed >= capacity) return false;",
+            "if (ticket - consumed >= capacity) return -(failedCas + 1);")
+        replaceOnce("} while (!PRODUCER_SEQUENCE.compareAndSet(this, ticket, ticket + 1));",
+            "    claimed = PRODUCER_SEQUENCE.compareAndSet(this, ticket, ticket + 1);\n" +
+            "            if (!claimed) failedCas++;\n        } while (!claimed);")
+        replaceOnce("return true;", "return failedCas;")
+        val output = countedMpscDir.get().file("org/hft/concurrent/MpscRingBuffer.java").asFile
+        output.parentFile.mkdirs()
+        output.writeText(source)
+    }
+}
+val mpscContention = sourceSets.create("mpscContention") {
+    java.srcDir(countedMpscDir)
+}
+tasks.named(mpscContention.compileJavaTaskName) { dependsOn(prepareCountedMpsc) }
+
+val mpscContentionTest = sourceSets.create("mpscContentionTest")
+dependencies {
+    add(mpscContentionTest.implementationConfigurationName, mpscContention.output)
+    add(mpscContentionTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(mpscContentionTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(mpscContentionTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testMpscContention = tasks.register<Test>("testMpscContention") {
+    group = "verification"
+    dependsOn(tasks.named("testClasses"))
+    testClassesDirs = mpscContentionTest.output.classesDirs + sourceSets.test.get().output.classesDirs
+    classpath = mpscContentionTest.runtimeClasspath + sourceSets.test.get().runtimeClasspath
+    include("**/MpscRingBufferTest.class", "**/MpscContentionExperimentTest.class")
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testMpscContention) }
+
+tasks.register<JavaExec>("mpscContention") {
+    group = "benchmark"
+    description = "LLT-007.2: 4 sequential JVMs, 5 warmup + 10 measured 10M-message MPSC trials each."
+    classpath = mpscContention.runtimeClasspath
+    mainClass = "org.hft.experiments.mpsccontention.MpscContentionExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    val output = providers.gradleProperty("mpscContentionOutputDir")
+        .map { rootProject.file(it) }
+        .orElse(layout.buildDirectory.dir("reports/mpsc-contention").map { it.asFile })
+    doFirst {
+        output.get().parentFile.mkdirs()
+        args(output.get().absolutePath)
+    }
+}
+
 // Experimental same-API variant: add only field annotations to the current baseline source.
 val contendedSpscSource = layout.buildDirectory.file("generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java")
 val prepareContendedSpsc = tasks.register("prepareContendedSpsc") {

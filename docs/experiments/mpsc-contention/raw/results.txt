@@ -1,0 +1,18 @@
+LLT-007.2 — MPSC Contention
+
+Capacity: 1024
+Consumer: 1
+Messages per trial: 10_000_000
+One independent JVM per configuration; 5 warmups + 10 measurements
+Throughput: median of 10 measured trials [min, max], M msg/s
+Counters: totals over 10 measured trials (100_000_000 messages per configuration)
+
+1P: 11.990 [9.800, 14.823] M msg/s; Failed CAS=0; FULL=6629044; PENDING=8229899; EMPTY=2899885
+2P: 9.541 [7.192, 11.411] M msg/s; Failed CAS=49552007; FULL=18293532; PENDING=8984881; EMPTY=719060
+4P: 6.984 [5.530, 13.912] M msg/s; Failed CAS=116966134; FULL=150640353; PENDING=17956046; EMPTY=4248894
+8P: 2.899 [2.423, 5.017] M msg/s; Failed CAS=314721060; FULL=3304728940; PENDING=109804162; EMPTY=5575791
+
+Lost messages: 0
+Duplicate messages: 0
+Ordering violations: 0
+Measured hot-path allocated bytes: 0 on every worker in every measured trial

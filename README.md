@@ -507,6 +507,13 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 также входит в build. Deterministic delayed publication, 10 млн сообщений и allocation counters:
 [контракт, happens-before, результаты и ограничения](docs/experiments/mpsc-ring-buffer/README.md).
 
+**LLT-007.2 — MPSC Contention**: capacity1024,1/2/4/8 producers, один consumer,
+10млн сообщений за trial,5 warmup +10 measurement trials в отдельной JVM на конфигурацию.
+Запуск: `./gradlew.bat :trading-orderbook:mpscContention` (новый output directory);
+проверка runner и counted variant: `./gradlew.bat :trading-orderbook:testMpscContention`.
+Median throughput:11.990 /9.541 /6.984 /2.899 M msg/s; measured allocations workers0bytes.
+[Методика, локальные CAS/FULL/PENDING counters, raw и ограничения](docs/experiments/mpsc-contention/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
