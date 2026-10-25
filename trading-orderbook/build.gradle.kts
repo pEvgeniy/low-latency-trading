@@ -69,6 +69,24 @@ val testAba = tasks.register<Test>("testAba") {
 }
 tasks.named("check") { dependsOn(testAba) }
 
+// LLT-008.1: object-based test oracle and external recorder, isolated from production.
+val linearizabilityTest = sourceSets.create("linearizabilityTest")
+dependencies {
+    add(linearizabilityTest.implementationConfigurationName, experiments.output)
+    add(linearizabilityTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(linearizabilityTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(linearizabilityTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testLinearizability = tasks.register<Test>("testLinearizability") {
+    group = "verification"
+    description = "LLT-008.1: deterministic DFS checks and 1000 six-call Treiber histories."
+    testClassesDirs = linearizabilityTest.output.classesDirs
+    classpath = linearizabilityTest.runtimeClasspath
+    useJUnitPlatform()
+    testLogging.showStandardStreams = true
+}
+tasks.named("check") { dependsOn(testLinearizability) }
+
 tasks.register<JavaExec>("aba") {
     group = "verification"
     description = "Runs LLT-006.2 deterministic AtomicInteger and stamped-reference ABA scenarios."

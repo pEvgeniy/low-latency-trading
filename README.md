@@ -514,6 +514,13 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 Median throughput:11.990 /9.541 /6.984 /2.899 M msg/s; measured allocations workers0bytes.
 [Методика, локальные CAS/FULL/PENDING counters, raw и ограничения](docs/experiments/mpsc-contention/README.md).
 
+**LLT-008.1 — Linearizability Checker**: bounded DFS/backtracking, последовательная
+stack model, завершённые истории до10 операций и внешний recorder существующего
+StampedTreiberStack. Проверка: `./gradlew.bat :trading-orderbook:testLinearizability`,
+также входит в build. Приняты10 valid и отклонены7 invalid synthetic histories;
+1000 реальных историй по6 операций на3 потоках прошли проверку.
+[Контракт, алгоритм, запуск и ограничения](docs/experiments/linearizability/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

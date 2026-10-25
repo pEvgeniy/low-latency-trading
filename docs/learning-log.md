@@ -692,6 +692,59 @@
   Любой measured allocation или correctness error прерывает suite; старый output не затирается.
 - Next learning step: LLT-008 Linearizability по Roadmap v1.0, после согласия пользователя.
 
+## 2026-10-25 — LLT-008.1 Linearizability Checker
+
+- Topic / task ID: ограниченный linearizability checker для Treiber Stack, части A–E.
+- What I personally implemented: Codex по прямому запросу написал HistoryOperation,
+  SequentialStackModel, DFS/backtracking, внешний recorder и отдельный test source set.
+  Самостоятельной работой учащегося не считается; реализации стеков не менялись.
+- Theory & primary sources: [контракт, алгоритм и Java21 API sources](experiments/linearizability/README.md).
+- What I understood: real-time precedence задаётся response(A)<invocation(B);
+  overlap допускает перестановку. У пустого pop точка линеаризации — чтение null,
+  а не успешный CAS. Незавершённые операции в этом упражнении не моделируются.
+- Design alternatives and why: copy модели на каждую ветку вместо mutable undo;
+  boolean used восстанавливается при возврате. До10 операций, без memoization/Lincheck.
+  PUSH null result означает нормальный void completion; POP null означает empty.
+- Tests / invariants / edge cases: targeted suite прошёл22 JUnit executions; полный
+  clean build успешен. JUnit XML с summary сохранён в отчёте.
+  10 valid/7 invalid histories, reverse input order, forced backtracking, LIFO,
+  empty, duplicate payloads, long extremes, copy isolation, malformed intervals/IDs,
+  same-thread overlap и limit10/11. Дополнительно20 реальных историй по10 операций/2threads.
+- What I actually measured: correctness run — 1000/1000 linearizable histories,
+  3threads ×2operations, non-linearizable0. Latency/throughput не измерялись.
+- Failure modes and limitations: fresh nodes в StampedTreiberStack, empty initial state;
+  recorder AtomicLong меняет scheduling, seed не фиксирует interleavings.
+  Нет доказательства всех executions, ABA reuse/stamp overflow/progress/JMM coverage.
+- Review notes: полная история при ошибке, worker timeout не считается успехом;
+  thread-local histories публикуются через Future.get; factorial search, O(N²) live memory.
+- Next learning step: только по новому согласованию; Lincheck/JCStress не запускались.
+
+## 2026-10-25 — LLT-008.2 MPSC contract и linearization points
+
+- Topic / task ID: формализация offer/poll, reservation capacity, EMPTY/PENDING/FULL
+  и разделение public linearizability и внутреннего claim/publish protocol.
+- What I personally implemented: Codex по запросу пользователя подготовил
+  [разбор и три histories](experiments/linearizability/mpsc-contract.md).
+  Production queue, тесты и build scripts не менялись.
+- Theory & primary sources: Herlihy–Wing1990, Java21 VarHandle, JLS17.4.5 — ссылки в разборе.
+- What I understood: CAS задаёт FIFO ticket и reservation; release публикует payload.
+  Ни одно не является автоматически LP всего offer относительно обычной FIFO.
+  Отсутствие одной удобной LP само по себе не опровергает linearizability.
+- Design alternatives and why: обычная FIFO отвергает PENDING после завершения более
+  позднего offer; слабая sequential spec может разрешить PENDING на непустой очереди,
+  но тогда она не проверяет точную семантику publication hole.
+- Tests / invariants / edge cases: логически разобраны reverse publication,
+  completed offer→PENDING и overlapping FULL/dequeue. Последний случай совместим
+  с обычной bounded FIFO. Учтены publication между чтениями poll и incomplete offers.
+- What I actually measured: ничего; новые tests/benchmarks не запускались,
+  прочитан существующий deterministic delayed-publication test.
+- Failure modes and limitations: отрицательный результат для обычной FIFO следует
+  из public history; полное JMM-доказательство слабой спецификации не выполнено.
+  Acquire/release не даёт атомарного snapshot всех полей или автоматической freshness.
+- Review notes: точная модель требует RESERVED/PUBLISHED и observations;
+  проверка стадий не заменяет проверку атомарных public methods.
+- Next learning step: только по отдельному согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
