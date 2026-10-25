@@ -521,6 +521,13 @@ StampedTreiberStack. Проверка: `./gradlew.bat :trading-orderbook:testLin
 1000 реальных историй по6 операций на3 потоках прошли проверку.
 [Контракт, алгоритм, запуск и ограничения](docs/experiments/linearizability/README.md).
 
+**LLT-009.1 — Backpressure Policies**: внешняя оболочка SPIN/YIELD/PARK/REJECT вокруг
+неизменённого MPSC. Correctness: `./gradlew.bat :trading-orderbook:testBackpressure`,
+также входит в build. Измерения отдельно: `./gradlew.bat :trading-orderbook:backpressure`
+с новым `-PbackpressureOutputDir=...`. Closed/scheduled load,1/4P +1C, отдельно
+throughput и latency;5warmup+10measurement на каждую конфигурацию/pass.
+[Методика, результаты и ограничения](docs/experiments/backpressure/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

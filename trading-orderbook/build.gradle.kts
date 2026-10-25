@@ -87,6 +87,33 @@ val testLinearizability = tasks.register<Test>("testLinearizability") {
 }
 tasks.named("check") { dependsOn(testLinearizability) }
 
+val backpressureTest = sourceSets.create("backpressureTest")
+dependencies {
+    add(backpressureTest.implementationConfigurationName, experiments.output)
+    add(backpressureTest.implementationConfigurationName, sourceSets.main.get().output)
+    add(backpressureTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(backpressureTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(backpressureTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testBackpressure = tasks.register<Test>("testBackpressure") {
+    group = "verification"
+    testClassesDirs = backpressureTest.output.classesDirs
+    classpath = backpressureTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testBackpressure) }
+
+tasks.register<JavaExec>("backpressure") {
+    group = "benchmark"
+    description = "LLT-009.1: 32 sequential JVMs; 5 warmup + 10 measurement trials per configuration/pass."
+    classpath = experiments.runtimeClasspath
+    mainClass = "org.hft.experiments.backpressure.BackpressureExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(providers.gradleProperty("backpressureOutputDir")
+        .map { rootProject.file(it).absolutePath }
+        .getOrElse(layout.buildDirectory.dir("reports/backpressure").get().asFile.absolutePath))
+}
+
 tasks.register<JavaExec>("aba") {
     group = "verification"
     description = "Runs LLT-006.2 deterministic AtomicInteger and stamped-reference ABA scenarios."

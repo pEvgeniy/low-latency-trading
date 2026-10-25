@@ -745,6 +745,44 @@
   проверка стадий не заменяет проверку атомарных public methods.
 - Next learning step: только по отдельному согласованию пользователя.
 
+## 2026-10-25 — LLT-009.1 Backpressure Policies
+
+- Topic / task ID: SPIN/YIELD/PARK/REJECT wrapper вокруг исходного MPSC offer,
+  closed и scheduled overload; throughput отдельно от latency diagnostics.
+- What I personally implemented: Codex по прямому запросу написал policies,
+  cancellation-aware sender, runner, read-only occupancy sampler, tests и CSV analyzer.
+  Production queue не менялась и не подменялась generated variant.
+- Theory & primary sources: Java21 LockSupport, ThreadMXBean, VarHandle;
+  [методика](experiments/backpressure/README.md), [таблицы](experiments/backpressure/results.md),
+  [анализ](experiments/backpressure/analysis.md).
+- What I understood: FULL attempts не равны rejected unique messages; retries создают
+  generator lag и нарушают независимость от consumer. Низкий p99 может скрыть редкие
+  долгие waits; для PARK1P около0.096% сообщений встретили FULL.
+- Design alternatives and why: separate32sequential JVMs,1/4P×4policies×2loads×2passes;
+  65536messages/trial,5warmup+10measurement. Consumer2048 dependent CPU iterations/message;
+  target1M arrivals/s, PARK producer10µs requested. Пилот с consumer park100µs/batch64
+  остановлен: около15.8s/trial; partial rows помечены ABORTED и исключены.
+- Tests / invariants / edge cases: final clean build успешен,243JUnit executions,
+  включая14новых. Deterministic REJECT1024accepted/1024rejected, drain1024;
+  retry policies доставили2048. Cancellation по interrupt/consumer failure, injected
+  worker failure, config matrix, percentile и CSV checks прошли.
+- What I actually measured:480trials(160warmup+320measurement), accepted=consumed,
+  lost accepted/duplicates/per-producer ordering violations0; rejected IDs не доставлялись.
+  CLOSED4P median msg/s268596/270187/67495/253740(SPIN/YIELD/PARK/REJECT).
+  FULL totals398968333/114862096/2369/638019; rejected0/0/0/638019.
+  Send p99µs95.95/71.70/1.60/0.40; p99.9 PARK15529.8µs.
+  Max observed occupancy1024во всех configs, включая reservations.
+- Failure modes and limitations: i5-13600KF,Windows11,OpenJDK21+35,G1,без affinity/flags;
+  один fork/config/pass, заметный min–max, CPU counter даёт грубые кванты.
+  PARK producer CPU ниже, но consumer spin CPU вырос; full-process savings не универсальны.
+  SCHEDULED4P retry generation270k/272k/68k вместо1M; lagp99~177/176/889ms.
+  REJECT держал среднюю1M с jitter и~71.5%отказов. E2E от actual creation исключает lag.
+  Percentiles — медианы trial percentiles; global ticket order отдельно не измерен.
+- Review notes: raw CSV/environment,source snapshots/SHA-256,JUnit XML сохранены;
+  success marker только после32forks. Tests/benchmarks не запускались одновременно.
+  SPIN latency advantage и специфическая нестабильность YIELD не подтверждены.
+- Next learning step: только по отдельному запросу пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
