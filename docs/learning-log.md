@@ -783,6 +783,102 @@
   SPIN latency advantage и специфическая нестабильность YIELD не подтверждены.
 - Next learning step: только по отдельному запросу пользователя.
 
+## 2026-10-25 — LLT-010.1 LMAX Disruptor
+
+- Topic / task ID: 2Producer / Journal + Validation → Strategy,1024slots,MULTI,BusySpin.
+- What I personally implemented: Codex реализовал experiment по заданию пользователя;
+  самостоятельной работой учащегося не считается. Изолированные source sets,
+  Disruptor4.0.0, production code книги/очередей не менялся.
+- Theory & primary sources: LMAX user guide и sources4.0.0,Java21 ThreadMXBean;
+  [контракт и методика](experiments/disruptor/README.md).
+- What I understood: multicast отличается от распределения сообщений между workers;
+  barrier Strategy зависит от обоих predecessors, producer gating по terminal Strategy
+  защищает весь граф. Consumer sequence подтверждает batch после возврата callback.
+- Design alternatives and why: tryNext/retry позволяет остановить Producer по ошибке
+  Consumer/interruption; plain single-writer completion stamps передаются через barriers.
+  Test-only latch/AtomicLong не включены в allocation replay.
+- Tests / invariants / edge cases: 5JUnit executions;220000events на каждый Handler
+  в конкурентном replay; stalled Journal/Validation/Strategy, capacity boundary1024,
+  100failed claims, сохранение payload, recovery и повторное использование всех slots.
+  Отдельно invalid payload, propagation и cleanup workers.
+- What I actually measured: 5trials в одной JVM, каждый1млн warmup +2млн measured events;
+  по3млн events на Handler с warmup, violations0, producer bytes[0,0],consumer bytes[0,0,0].
+  [Raw](experiments/disruptor/allocation-run.txt). Throughput/latency не измерялись.
+- Failure modes and limitations: Windows11/OpenJDK21+35,без affinity; worker intervals
+  исключают initialization/shutdown/reporting, consumer interval заканчивается внутри
+  последнего callback. Это локальное наблюдение allocations, не гарантия всей JVM.
+- Review notes: строгий per-producer expected sequence + exact totals выявляют loss/duplicates;
+  expected bid дополнительно проверяет reuse corruption; после join читаются plain results.
+  Финальный clean build успешен:248JUnit executions,failures0; новый XML сохранён в отчёте.
+- Next learning step: Agrona/JCTools и сравнения только по следующему согласованию.
+
+## 2026-10-25 — LLT-010.1 прикладной pipeline в main
+
+- Topic / task ID: по прямому дополнительному запросу пользователя реализованы
+  отдельные классы `org.hft.marketdata` в src/main/java, без тестовой instrumentation.
+- What I personally implemented: реализация Codex; QuotePublisher,QuoteEvent,
+  QuotePipeline,JournalHandler,ValidationHandler,StrategyHandler, runnable demo.
+- Theory & primary sources: Disruptor4.0.0 dependency barriers,Java21 FileChannel;
+  [описание реализации](experiments/disruptor/README.md).
+- Design alternatives and why: отдельный single-writer binary journal,force(false)
+  до batch acknowledgement; validation decisions в sidecar array через barrier;
+  Strategy копирует только primitive values. Invalid prices журналируются/отвергаются,
+  sequence gap и I/O error завершают pipeline. Atomic in-flight counter защищает close.
+- Tests / invariants / edge cases: binary replay с двумя Producer,отвергнутая котировка,
+  существующий journal не затирается,empty/idempotent shutdown,active publisher close,gap.
+- What I actually measured: demo20000событий,journaled=processed=20000,rejected=0;
+  throughput/allocations прикладной версии не измерялись.
+- Review notes: финальный clean build успешен,254JUnit executions,failures0,
+  включая6новых прикладных тестов;XML сохранён в отчёте.
+- Failure modes and limitations: синтетические источники,один инструмент,два источника;
+  нет journal checksums/rotation/crash recovery,нет source staleness timeout.
+  Crossed observations не являются исполнениями или доказательством арбитража.
+- Next learning step: по согласованию пользователя.
+
+## 2026-10-26 — Читаемость QuotePipeline
+
+- Topic / task ID: рефакторинг прикладного pipeline по запросу пользователя.
+- What I personally implemented: Codex разделил close на drain/stopConsumers,
+  выделил общий joinConsumers и сбор suppressed exceptions без дублирования циклов.
+  Claim slot отделён от заполнения/publish; настройка processor threads и exception
+  handler вынесена из конструктора в именованные элементы того же класса.
+- Design alternatives and why: небольшие private methods без новых services/interfaces;
+  публичный API, admission counter, barriers и правила владения не менялись.
+- Tests / invariants / edge cases: существующие6прикладных тестов прошли, включая
+  concurrent close,drain,binary journal replay,rejection и idempotent shutdown.
+  Финальный clean build успешен.
+- What I actually measured: performance measurements не запускались.
+- Failure modes and limitations: сохранены общий shutdown timeout и1s cleanup grace;
+  исходная ошибка сохраняется, ошибки cleanup добавляются как suppressed.
+- Next learning step: по согласованию пользователя.
+
+## 2026-10-28 — LLT-010.2 A Agrona ManyToOneRingBuffer
+
+- Topic / task ID: binary MPSC,4Producer×100000messages,1Consumer,32KiB data,
+  direct ByteBuffer,type1,payload bid/ask16bytes,SPIN retry.
+- What I personally implemented: Codex реализовал AgronaQuoteChannel в отдельном
+  agronaLab source set и tests в agronaTest; версия2.6.1,Java21 opens только на этих tasks.
+  Production SPSC/MPSC и Disruptor не менялись; JCTools не подключён.
+- Theory & primary sources: Aeron Agrona DirectBuffer documentation и официальный
+  sources JAR2.6.1 из Maven Central; [методика](experiments/agrona/README.md).
+- What I understood: tryClaim возвращает payload offset; отрицательная record length
+  удерживает Consumer,commit публикует payload,abort превращает запись в padding.
+  abort не освобождает место до чтения Consumer;poll0не обязательно означает empty.
+- Design alternatives and why: один заранее созданный MessageHandler,явный LITTLE_ENDIAN;
+  offer возвращаетfalse при full,SPIN/cancellation у вызывающего Producer.
+  Package-private claim protocol для deterministic fixtures,без test hooks в hot path.
+- Tests / invariants / edge cases: A-001–A-007 покрыты6JUnit executions;
+  A-002/A-003 один4P replay,A-005/A-006 две latch-controlled completion ветки.
+  B committed за незавершённой A:read0;после abort A доставлена толькоB.
+  Свежая capacity1365records×24bytes;10000messages и7+wraps без corruption.
+- What I actually measured: correctness400000consumed,lost/duplicate/order/payload0;
+  A-008 пятьtrials по400000warmup+400000measured,каждый worker delta0bytes.
+  [Raw](experiments/agrona/allocation-run.txt). Throughput/latency не измерялись.
+- Failure modes and limitations: Windows11/OpenJDK21+35,одна JVM,без affinity;
+  измерены только warmed heap allocation deltas workers,initialization/direct memory
+  исключены. Незавершённый claim требует commit/abort владельца,автоматического recovery нет.
+- Next learning step: JCTools — только по следующему согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

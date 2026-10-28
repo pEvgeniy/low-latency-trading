@@ -23,6 +23,7 @@ val experimentalBook by configurations.creating {
 }
 
 dependencies {
+    implementation("com.lmax:disruptor:4.0.0")
     add(experimentalBook.name, "it.unimi.dsi:fastutil:8.5.18")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -35,6 +36,74 @@ tasks.test {
 
 // Standalone concurrency experiments; execution is separate, selected correctness tests join check.
 val experiments = sourceSets.create("experiments")
+
+// LLT-010.2 A: isolated binary MPSC channel; no dependency on production queues/pipeline.
+val agronaLab = sourceSets.create("agronaLab")
+val agronaTest = sourceSets.create("agronaTest")
+val agronaJvmArgs = listOf(
+    "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
+    "--add-opens=java.base/java.util.zip=ALL-UNNAMED"
+)
+dependencies {
+    add(agronaLab.implementationConfigurationName, "org.agrona:agrona:2.6.1")
+    add(agronaTest.implementationConfigurationName, agronaLab.output)
+    add(agronaTest.implementationConfigurationName, "org.agrona:agrona:2.6.1")
+    add(agronaTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(agronaTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(agronaTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testAgrona = tasks.register<Test>("testAgrona") {
+    group = "verification"
+    testClassesDirs = agronaTest.output.classesDirs
+    classpath = agronaTest.runtimeClasspath
+    useJUnitPlatform()
+    jvmArgs(agronaJvmArgs)
+}
+tasks.named("check") { dependsOn(testAgrona) }
+tasks.register<JavaExec>("agronaAllocation") {
+    group = "verification"
+    description = "LLT-010.2 A: 4P/1C correctness and warmed per-worker allocation deltas."
+    classpath = agronaLab.runtimeClasspath
+    mainClass = "org.hft.experiments.agrona.AgronaExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs(agronaJvmArgs)
+}
+
+// LLT-010.1 stays isolated from the domain and the other experiments.
+val disruptorLab = sourceSets.create("disruptorLab")
+val disruptorTest = sourceSets.create("disruptorTest")
+dependencies {
+    add(disruptorLab.implementationConfigurationName, "com.lmax:disruptor:4.0.0")
+    add(disruptorLab.implementationConfigurationName, sourceSets.main.get().output)
+    add(disruptorTest.implementationConfigurationName, disruptorLab.output)
+    add(disruptorTest.implementationConfigurationName, "com.lmax:disruptor:4.0.0")
+    add(disruptorTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(disruptorTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(disruptorTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testDisruptor = tasks.register<Test>("testDisruptor") {
+    group = "verification"
+    testClassesDirs = disruptorTest.output.classesDirs
+    classpath = disruptorTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testDisruptor) }
+tasks.register<JavaExec>("disruptorAllocation") {
+    group = "verification"
+    description = "LLT-010.1: warmed per-worker allocation deltas, no throughput comparison."
+    classpath = disruptorLab.runtimeClasspath
+    mainClass = "org.hft.experiments.disruptor.DisruptorExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+tasks.register<JavaExec>("quotePipelineDemo") {
+    group = "application"
+    description = "Two quote sources, binary disk journal, validation and observation strategy."
+    classpath = disruptorLab.runtimeClasspath
+    mainClass = "org.hft.experiments.disruptor.QuotePipelineDemo"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    args(layout.buildDirectory.dir("quote-journals").get().asFile.absolutePath)
+}
 dependencies {
     add(experiments.implementationConfigurationName, sourceSets.main.get().output)
 }

@@ -528,6 +528,27 @@ StampedTreiberStack. Проверка: `./gradlew.bat :trading-orderbook:testLin
 throughput и latency;5warmup+10measurement на каждую конфигурацию/pass.
 [Методика, результаты и ограничения](docs/experiments/backpressure/README.md).
 
+**LLT-010.1 — LMAX Disruptor**: отдельный multicast experiment,2P/3C,
+capacity1024,MULTI,BusySpin; Journal и Validation → Strategy.
+Correctness: `./gradlew.bat :trading-orderbook:testDisruptor` (также в build).
+Отдельно allocations: `./gradlew.bat :trading-orderbook:disruptorAllocation`.
+Пять trials по2млн measured events после1млн warmup: allocation deltas всех пяти
+workers0bytes; slow Journal/Validation/Strategy сохраняют gating и slot payload.
+[Контракт, JMM, тесты, границы измерений и raw](docs/experiments/disruptor/README.md).
+Throughput и сравнение с MPSC не измерялись.
+Прикладная версия: `src/main/java/org/hft/marketdata`, бинарный Journal,
+Validation и observation Strategy. Demo: `./gradlew.bat :trading-orderbook:quotePipelineDemo`.
+Результаты allocations выше относятся к лабораторному pipeline, не к файловому Journal.
+
+**LLT-010.2 A — Agrona ManyToOneRingBuffer**: изолированный binary MPSC channel,
+Agrona2.6.1,4P/1C,32KiB data capacity,direct ByteBuffer,payload16bytes,type1.
+Correctness: `./gradlew.bat :trading-orderbook:testAgrona` (также в build).
+Отдельно A-008: `./gradlew.bat :trading-orderbook:agronaAllocation`.
+400000сообщений доставлены с сохранением per-producer order; delayed commit/abort,
+capacity boundary и wrap-around проверены. В5warmed trials allocation deltas5workers0bytes.
+[API, JMM, capacity в bytes, тесты и raw](docs/experiments/agrona/README.md).
+Production queues/Disruptor не менялись; часть B JCTools пока не начиналась.
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
