@@ -871,6 +871,7 @@
   A-002/A-003 один4P replay,A-005/A-006 две latch-controlled completion ветки.
   B committed за незавершённой A:read0;после abort A доставлена толькоB.
   Свежая capacity1365records×24bytes;10000messages и7+wraps без corruption.
+  Финальный clean build успешен:260JUnit executions,failures0;XML сохранён в отчёте.
 - What I actually measured: correctness400000consumed,lost/duplicate/order/payload0;
   A-008 пятьtrials по400000warmup+400000measured,каждый worker delta0bytes.
   [Raw](experiments/agrona/allocation-run.txt). Throughput/latency не измерялись.
@@ -878,6 +879,25 @@
   измерены только warmed heap allocation deltas workers,initialization/direct memory
   исключены. Незавершённый claim требует commit/abort владельца,автоматического recovery нет.
 - Next learning step: JCTools — только по следующему согласованию пользователя.
+
+## 2026-10-28 — Прикладной Agrona канал и сервис в main
+
+- Topic / task ID: дополнительный прямой запрос показать практическое использование Agrona.
+- What I personally implemented: Codex перенёс единственный AgronaQuoteChannel в
+  `org.hft.marketdata.agrona` main,прежние lab/tests переиспользуют его;
+  добавлены AgronaQuoteService,LatestQuoteHandler,AgronaQuotesDemo.
+- Design alternatives and why: один Consumer владеет состоянием одного инструмента,
+  несколько adapters вызывают publish;SPIN/backpressure и in-flight admission отделены
+  от обработки котировки. Payload остаётся bid/ask16bytes,без скрытого encoding metadata.
+- Tests / invariants / edge cases: прежние6channel executions прошли после переноса;
+  5новых прикладных tests покрывают4P/1C,drain,invalid prices,active producer close,
+  interrupted publish,empty/idempotent close. poll0не используется как доказательство empty.
+  Финальный clean build успешен:265JUnit executions,failures0;XML сохранён в отчёте.
+- What I actually measured: demo40000received,rejected0;performance сервиса не измерялся.
+- Failure modes and limitations: synthetic adapters,один инструмент,нет source IDs,
+  feed sequences/timestamps,recovery и live query API. Summary только после successful close.
+  Shutdown timeout +1s abort grace;direct memory освобождается JVM,не явным close.
+- Next learning step: по следующему согласованию пользователя,JCTools не начат.
 
 ## Шаблон следующей записи
 

@@ -89,6 +89,8 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
   dependency Disruptor 4.0.0 используется прикладным pipeline `org.hft.marketdata`
   (LLT-010.1); domain/orderbook от него не зависит. Fastutil 8.5.18 — только отдельная experimentalBook configuration
   для сохранённого primitive-long ID-index.
+  По прямому запросу Agrona 2.6.1 подключена в main для `org.hft.marketdata.agrona`:
+  binary MPSC channel и service с одним consumer; Agrona lab/tests используют тот же канал.
   PriceLevel и ценовые TreeMap пока не менять; результаты — docs/benchmarks/2026-10-17-orderbook-fastutil.md.
 - LLT-002.5: JMH по умолчанию использует основной boxed baseline. Эксперимент собирается
   отдельно (`compilePrimitiveBook`), те же тесты — `testPrimitiveBook`; выбор JMH —

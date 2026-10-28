@@ -24,6 +24,7 @@ val experimentalBook by configurations.creating {
 
 dependencies {
     implementation("com.lmax:disruptor:4.0.0")
+    implementation("org.agrona:agrona:2.6.1")
     add(experimentalBook.name, "it.unimi.dsi:fastutil:8.5.18")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -37,16 +38,20 @@ tasks.test {
 // Standalone concurrency experiments; execution is separate, selected correctness tests join check.
 val experiments = sourceSets.create("experiments")
 
-// LLT-010.2 A: isolated binary MPSC channel; no dependency on production queues/pipeline.
+// LLT-010.2 A: lab reuses the main binary channel; no separate channel implementation.
 val agronaLab = sourceSets.create("agronaLab")
 val agronaTest = sourceSets.create("agronaTest")
 val agronaJvmArgs = listOf(
     "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
     "--add-opens=java.base/java.util.zip=ALL-UNNAMED"
 )
+// Several verification variants reuse main test classes, including the Agrona service tests.
+tasks.withType<Test>().configureEach { jvmArgs(agronaJvmArgs) }
 dependencies {
     add(agronaLab.implementationConfigurationName, "org.agrona:agrona:2.6.1")
+    add(agronaLab.implementationConfigurationName, sourceSets.main.get().output)
     add(agronaTest.implementationConfigurationName, agronaLab.output)
+    add(agronaTest.implementationConfigurationName, sourceSets.main.get().output)
     add(agronaTest.implementationConfigurationName, "org.agrona:agrona:2.6.1")
     add(agronaTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
     add(agronaTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
@@ -57,14 +62,22 @@ val testAgrona = tasks.register<Test>("testAgrona") {
     testClassesDirs = agronaTest.output.classesDirs
     classpath = agronaTest.runtimeClasspath
     useJUnitPlatform()
-    jvmArgs(agronaJvmArgs)
 }
 tasks.named("check") { dependsOn(testAgrona) }
 tasks.register<JavaExec>("agronaAllocation") {
     group = "verification"
     description = "LLT-010.2 A: 4P/1C correctness and warmed per-worker allocation deltas."
     classpath = agronaLab.runtimeClasspath
-    mainClass = "org.hft.experiments.agrona.AgronaExperiment"
+    mainClass = "org.hft.marketdata.agrona.AgronaExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs(agronaJvmArgs)
+}
+
+tasks.register<JavaExec>("agronaQuotesDemo") {
+    group = "application"
+    description = "Four quote adapters feeding one Agrona consumer with graceful drain."
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "org.hft.marketdata.agrona.AgronaQuotesDemo"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     jvmArgs(agronaJvmArgs)
 }

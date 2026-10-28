@@ -548,6 +548,10 @@ Correctness: `./gradlew.bat :trading-orderbook:testAgrona` (также в build)
 capacity boundary и wrap-around проверены. В5warmed trials allocation deltas5workers0bytes.
 [API, JMM, capacity в bytes, тесты и raw](docs/experiments/agrona/README.md).
 Production queues/Disruptor не менялись; часть B JCTools пока не начиналась.
+Прикладной канал и сервис: `src/main/java/org/hft/marketdata/agrona`;
+demo4источника→1consumer: `./gradlew.bat :trading-orderbook:agronaQuotesDemo`.
+Лабораторные тесты используют тот же канал из main;сервис обрабатывает обычные цены,
+имеет backpressure,drain и immutable summary после close.
 
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|

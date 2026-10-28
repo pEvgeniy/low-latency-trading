@@ -1,4 +1,4 @@
-package org.hft.marketdata;
+package org.hft.marketdata.disruptor;
 
 /** Ring-owned input. Handlers must not mutate it or retain its reference. */
 public final class QuoteEvent {

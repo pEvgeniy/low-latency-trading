@@ -1,4 +1,4 @@
-package org.hft.marketdata;
+package org.hft.marketdata.disruptor;
 
 import com.lmax.disruptor.EventHandler;
 

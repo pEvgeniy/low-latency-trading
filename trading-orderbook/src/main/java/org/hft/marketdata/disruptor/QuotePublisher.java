@@ -1,4 +1,4 @@
-package org.hft.marketdata;
+package org.hft.marketdata.disruptor;
 
 /** Source adapter: one publisher belongs to exactly one producer thread. */
 public final class QuotePublisher {
