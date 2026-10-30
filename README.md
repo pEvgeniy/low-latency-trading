@@ -547,11 +547,20 @@ Correctness: `./gradlew.bat :trading-orderbook:testAgrona` (также в build)
 400000сообщений доставлены с сохранением per-producer order; delayed commit/abort,
 capacity boundary и wrap-around проверены. В5warmed trials allocation deltas5workers0bytes.
 [API, JMM, capacity в bytes, тесты и raw](docs/experiments/agrona/README.md).
-Production queues/Disruptor не менялись; часть B JCTools пока не начиналась.
+Production queues/Disruptor не менялись; часть B JCTools описана отдельно ниже.
 Прикладной канал и сервис: `src/main/java/org/hft/marketdata/agrona`;
 demo4источника→1consumer: `./gradlew.bat :trading-orderbook:agronaQuotesDemo`.
 Лабораторные тесты используют тот же канал из main;сервис обрабатывает обычные цены,
 имеет backpressure,drain и immutable summary после close.
+
+**LLT-010.2 B — JCTools MpscArrayQueue**: отдельный object-reference channel,
+JCTools4.0.7,4P/1C,capacity1024,immutable Quote(bid,ask),retry offer при FULL.
+Correctness: `./gradlew.bat :trading-orderbook:testJctools` (также в build).
+J-007 отдельно: `./gradlew.bat :trading-orderbook:jctoolsAllocation`.
+poll и relaxedPoll доставили по400000сообщений без нарушений;в5warmed trials
+Producer allocation3200000bytes/100000quotes(32B/message),Consumer0bytes.
+[Ownership,poll contracts,тесты,raw и предложение pooling](docs/experiments/jctools/README.md).
+Pooling только описан,не реализован;production очереди/Agrona/Disruptor не менялись.
 
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|

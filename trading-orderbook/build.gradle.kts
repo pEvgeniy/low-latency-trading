@@ -38,6 +38,33 @@ tasks.test {
 // Standalone concurrency experiments; execution is separate, selected correctness tests join check.
 val experiments = sourceSets.create("experiments")
 
+// LLT-010.2 B: isolated object-reference MPSC channel, no pooling or production changes.
+val jctoolsLab = sourceSets.create("jctoolsLab")
+val jctoolsTest = sourceSets.create("jctoolsTest")
+dependencies {
+    add(jctoolsLab.implementationConfigurationName, "org.jctools:jctools-core:4.0.7")
+    add(jctoolsTest.implementationConfigurationName, jctoolsLab.output)
+    add(jctoolsTest.implementationConfigurationName, "org.jctools:jctools-core:4.0.7")
+    add(jctoolsTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(jctoolsTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(jctoolsTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testJctools = tasks.register<Test>("testJctools") {
+    group = "verification"
+    testClassesDirs = jctoolsTest.output.classesDirs
+    classpath = jctoolsTest.runtimeClasspath
+    useJUnitPlatform()
+    testLogging.showStandardStreams = true
+}
+tasks.named("check") { dependsOn(testJctools) }
+tasks.register<JavaExec>("jctoolsAllocation") {
+    group = "verification"
+    description = "LLT-010.2 B: immutable Quote allocation deltas in a bounded worker JVM."
+    classpath = jctoolsLab.runtimeClasspath
+    mainClass = "org.hft.experiments.jctools.JctoolsExperiment"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+
 // LLT-010.2 A: lab reuses the main binary channel; no separate channel implementation.
 val agronaLab = sourceSets.create("agronaLab")
 val agronaTest = sourceSets.create("agronaTest")

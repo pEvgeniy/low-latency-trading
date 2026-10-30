@@ -899,6 +899,36 @@
   Shutdown timeout +1s abort grace;direct memory освобождается JVM,не явным close.
 - Next learning step: по следующему согласованию пользователя,JCTools не начат.
 
+## 2026-10-28 — LLT-010.2 B JCTools MpscArrayQueue
+
+- Topic / task ID: 4P×100000,1Consumer,capacity1024,reference transfer,SPIN retry.
+- What I personally implemented: Codex создал отдельные jctoolsLab/jctoolsTest,
+  JCTools4.0.7,JctoolsQuoteChannel,immutable Quote(long bid,long ask),runner/tests.
+  Production очереди,Agrona и Disruptor не менялись.
+- Theory & primary sources: исходники MpscArrayQueue и UnsafeRefArrayAccess tagv4.0.7,
+  ThreadMXBean; [разбор](experiments/jctools/README.md).
+- What I understood: очередь передаёт ту же ссылку;при FULL retry того же Quote.
+  poll ждёт публикацию reservation head,relaxedPoll может вернутьnull,не обходя head;
+  null relaxedPoll не доказывает empty. Immutable Quote исключает producer mutation.
+- Tests / invariants / edge cases: 7JUnit executions покрывают J-001–J-006/J-008;
+  strict и relaxed4P replay по400000,assertSame,FULL/retry,10000wrap transfers,
+  completed-offer FIFO. Internal CAS/publication pause не инжектировалась.
+  Финальный clean build успешен:272JUnit executions,failures0,XML сохранён.
+  Пакет существующего Disruptor-теста согласован с текущим production package
+  org.hft.marketdata.disruptor,без изменения production кода.
+- Design alternatives and why: strict concurrent tests и allocation run в child JVM
+  с60s watchdog:внутренний spin poll не отменяется interruption.
+- What I actually measured:5trials400000warmup+400000measured;
+  Producer bytes[3200000,3200000,3200000,3200000],Consumer0;32B/message локально.
+  Источник new Quote до retry loop,один объект на сообщение;ненулевой delta сохранён.
+  [Raw](experiments/jctools/allocation-run.txt). Throughput/latency не измерялись.
+- Failure modes and limitations: Windows11/OpenJDK21+35,worker args[],без affinity;
+  delta не является универсальным object size,нет отдельного preallocated control.
+- Review notes: будущий pool — Producer-owned free list→MPSC→Consumer→per-producer
+  SPSC return queue;reuse только после явного acknowledgement конца обработки,
+  а не освобождения slot. Pooling не реализован,immutable Quote не менялся.
+- Next learning step: по следующему согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
