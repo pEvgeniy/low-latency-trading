@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.orderbook.OrderBookTest" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:01.477Z" hostname="DESKTOP-JKO15G4" time="0.031">
+  <properties/>
+  <testcase name="enforcesGlobalUniquenessAndAllowsReuseAfterDeletion()" classname="org.hft.orderbook.OrderBookTest" time="0.003"/>
+  <testcase name="addsAcrossSidesAndLevelsAndUpdatesBestPricesOnRemoval()" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="emptyBookHasNoPricesOrOrders()" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="[1] BUY" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="[2] SELL" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="[1] BUY" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="[2] SELL" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="lockedAndCrossedBooksDoNotTriggerMatching()" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="sameLevelReplaceOverflowPreservesOriginalFifoAndIndex()" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;ADD: zero ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.003"/>
+  <testcase name="&quot;ADD: null side&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;ADD: zero price&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;ADD: negative quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;ADD: global duplicate ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;ADD: level overflow&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;EXECUTE: zero quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;EXECUTE: negative quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;EXECUTE: excessive quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;EXECUTE: unknown ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;CANCEL_PARTIAL: zero quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;CANCEL_PARTIAL: negative quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;CANCEL_PARTIAL: full quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;CANCEL_PARTIAL: excessive quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;CANCEL_PARTIAL: unknown ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.001"/>
+  <testcase name="&quot;DELETE: unknown ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: unknown old ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: zero new ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: same ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: occupied new ID&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: zero price&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: zero quantity&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="&quot;REPLACE: target overflow&quot;" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <testcase name="rejectsNullAndInvalidQueriesAndUnknownMutationIds()" classname="org.hft.orderbook.OrderBookTest" time="0.003"/>
+  <testcase name="samePriceReplaceGetsNewPriorityAndChecksFinalNotIntermediateVolume()" classname="org.hft.orderbook.OrderBookTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

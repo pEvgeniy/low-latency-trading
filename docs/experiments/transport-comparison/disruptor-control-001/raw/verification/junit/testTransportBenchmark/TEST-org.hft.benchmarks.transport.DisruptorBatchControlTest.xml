@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.benchmarks.transport.DisruptorBatchControlTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:41.588Z" hostname="DESKTOP-JKO15G4" time="0.283">
+  <properties/>
+  <testcase name="metadataOutputLargerThanPipeCapacityDoesNotDeadlock()" classname="org.hft.benchmarks.transport.DisruptorBatchControlTest" time="0.154"/>
+  <testcase name="validConcurrentTransfersAtAllBatchLimits()" classname="org.hft.benchmarks.transport.DisruptorBatchControlTest" time="0.108"/>
+  <testcase name="prepublishedBacklogRevisitsOverlappingAvailabilityRanges()" classname="org.hft.benchmarks.transport.DisruptorBatchControlTest" time="0.007"/>
+  <testcase name="deterministicPlanHasSixDistinctForks()" classname="org.hft.benchmarks.transport.DisruptorBatchControlTest" time="0.002"/>
+  <system-out><![CDATA[Backlog1024 batch=1 barrierCalls=1024 sumReturnedRanges=524800
+Backlog1024 batch=32 barrierCalls=32 sumReturnedRanges=16896
+Backlog1024 batch=1024 barrierCalls=1 sumReturnedRanges=1024
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.cascontention.CounterTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:06.367Z" hostname="DESKTOP-JKO15G4" time="0.119">
+  <properties/>
+  <testcase name="[1] &quot;CasCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.015"/>
+  <testcase name="[2] &quot;AtomicCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.001"/>
+  <testcase name="[3] &quot;AdderCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.0"/>
+  <testcase name="[1] &quot;CasCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.026"/>
+  <testcase name="[2] &quot;AtomicCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.019"/>
+  <testcase name="[3] &quot;AdderCounter&quot;" classname="org.hft.experiments.cascontention.CounterTest" time="0.009"/>
+  <testcase name="rejectsInvalidWorkload()" classname="org.hft.experiments.cascontention.CounterTest" time="0.002"/>
+  <testcase name="propagatesWorkerFailures()" classname="org.hft.experiments.cascontention.CounterTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.backpressure.BackpressureTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:05.291Z" hostname="DESKTOP-JKO15G4" time="0.291">
+  <properties/>
+  <testcase name="[1] SPIN" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.017"/>
+  <testcase name="[2] YIELD" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.001"/>
+  <testcase name="[3] PARK" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.002"/>
+  <testcase name="rejectFills1024AndRejectsTheOther1024WithoutConsumer()" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.006"/>
+  <testcase name="[1] SPIN" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.002"/>
+  <testcase name="[2] YIELD" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.001"/>
+  <testcase name="[3] PARK" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.002"/>
+  <testcase name="consumerFailureAbortsTrialRatherThanPublishingSuccess()" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.013"/>
+  <testcase name="[1] SPIN" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.037"/>
+  <testcase name="[2] YIELD" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.031"/>
+  <testcase name="[3] PARK" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.082"/>
+  <testcase name="[4] REJECT" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.025"/>
+  <testcase name="invalidConfigAndExistingOutputAreRejected(Path)" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.012"/>
+  <testcase name="percentileUsesNearestRankAndMarksEmptyPopulation()" classname="org.hft.experiments.backpressure.BackpressureTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

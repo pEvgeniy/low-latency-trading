@@ -1,0 +1,10 @@
+fd103f2f25c0027a7a5d1a70fc9931cc0ea4c0536b7402a1e29d65e06a57dbe0  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/DirectEventStore.java
+550ed6b2d247454d4715ead92995cf7813a66f473bd36e94af239cb3401f7a4f  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/EventStore.java
+365e66df6aedfe664414715628941d973f1e4e29cadab6ab9e727e50d181ae97  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/EventStoreDiagnostics.java
+b6cea9ca363a6f01683860c82d131a9e1c848a00ea69a40a2bbdc35e8c66d979  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/HeapPackedEventStore.java
+67bf199887a105a3eab67591fe0d2ebb56374deb3dfb01e63373a24a2e8c454e  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/MarketEvent.java
+d9eb79a8b99026c3505145009da33db79c91435194a226aba18de508eb797e72  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/ObjectEventStore.java
+c3aa8864ac5e0dc07f2006d4484b5f54d4120c4e75bf2181a88bad71d7d1cc1f  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/PackedEventStore.java
+2d084cef8647dfebe56003bf6a56d03433175bf08466b2f2cbf6b238cdee134c  memory-layout-lab/src/main/java/org/hft/experiments/eventstore/PrimitiveEventStore.java
+6a5342034c5de822671fe98beb98c702b7dc49f6913f1ba92fe26c7fd8bcdb0a  memory-layout-lab/src/jmh/java/org/hft/experiments/eventstore/EventStoreBenchmark.java
+a139df85a1d9445e98016649585028ae115ef2e3a073d6f06308330de9dc6b53  memory-layout-lab/build.gradle.kts

@@ -1,0 +1,17 @@
+{
+  "csv_validation": "PASS",
+  "source_checksums": "PASS",
+  "original_run_archived_checksums": "PASS",
+  "jvm_forks": 6,
+  "trials": 90,
+  "worker_rows": 450,
+  "messages": 900000000,
+  "junit": {
+    "tests": 282,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "throughput_ratio_32_vs_1": 12.293189183756727,
+  "throughput_ratio_1024_vs_1": 12.457714363465533
+}

@@ -362,6 +362,13 @@ Reference checker больше не использует Long.MAX_VALUE как �
 
 ## 8. Performance: что и как измерять
 
+**Heap vs Off-Heap Event Storage**: отдельная лабораторная в `memory-layout-lab`,
+четыре layout (preallocated objects / SoA / heap packed / direct packed),
+три размера и четыре однопоточных JMH workload. Проверки входят в build;
+измерения запускаются отдельно через `:memory-layout-lab:eventStoreJmh`.
+[Контракт, команды, raw и таблицы результатов](docs/benchmarks/event-storage/README.md).
+Номер Stage 3 относится к заданию пользователя, не меняет exit criteria roadmap LLT-003.
+
 Учебный вводный benchmark LLT-002: `trading-orderbook/src/jmh/java/org/hft/benchmarks/ArraySumBenchmark.java`.
 Отдельный source set `jmh`, зависимости JMH 1.37 и annotation processor изолированы от main/test.
 `gradlew.bat test` запускает только unit tests, `gradlew.bat build` не выполняет benchmarks.
@@ -561,6 +568,28 @@ poll и relaxedPoll доставили по400000сообщений без на�
 Producer allocation3200000bytes/100000quotes(32B/message),Consumer0bytes.
 [Ownership,poll contracts,тесты,raw и предложение pooling](docs/experiments/jctools/README.md).
 Pooling только описан,не реализован;production очереди/Agrona/Disruptor не менялись.
+
+**LLT-010.3 — Comparative MPSC benchmark**: отдельный harness Custom/Agrona/
+JCTools allocating/Disruptor MULTI,1/2/4/8P→1C;32JVM×15trials×10млн сообщений,
+плюс отдельный Agrona batching experiment. Correctness:
+`./gradlew.bat :trading-orderbook:transportPreflight` (JUnit harness также в build).
+Запуск: `./gradlew.bat :trading-orderbook:transportBenchmark -PtransportOutputDir=docs/experiments/transport-comparison/run-001`;
+повторение требует нового output directory. [Методика, raw и отчёт](docs/experiments/transport-comparison/README.md).
+
+**LLT-011.1 — JIT Compilation Lab**: отдельный `jitLab` source set, две
+`PricingRule`, горячий цикл и переход monomorphic → bimorphic profile.
+Запуск: `./gradlew.bat :trading-orderbook:jitCompilationLab`;
+проверка: `./gradlew.bat :trading-orderbook:testJitLab` (также в build).
+Сбор javap, compilation/inlining logs и трёх JVM на каждый режим — через
+`docs/experiments/jvm-jit/run.ps1 -JdkHome <JDK21>` после `jitLabClasses`.
+[Отчёт, ответы на шесть вопросов и ограничения](docs/experiments/jvm-jit/analysis.md).
+Видны OSR и inlining обоих типов; фактическая runtime deoptimization не подтверждена.
+
+**LLT-012.1 — Scheduler Jitter & CPU Affinity**: Java 21 spin/park,
+100 μs independent intervals, 10 000 warmup + 50 000 samples; по пять JVM
+без affinity, с affinity и с конкурирующей нагрузкой на том же guest CPU.
+Проверка: `./gradlew :trading-orderbook:testSchedulerLab`; измерения выполняются
+отдельно от build внутри Linux VM. [Runner, raw, perf stat и ограничения VM](docs/experiments/scheduler-jitter/README.md).
 
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|

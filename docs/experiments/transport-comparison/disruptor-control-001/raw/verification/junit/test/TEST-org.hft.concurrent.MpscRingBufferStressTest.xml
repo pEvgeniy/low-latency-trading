@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.concurrent.MpscRingBufferStressTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:45:59.831Z" hostname="DESKTOP-JKO15G4" time="1.255">
+  <properties/>
+  <testcase name="[1] 1" classname="org.hft.concurrent.MpscRingBufferStressTest" time="0.229"/>
+  <testcase name="[2] 2" classname="org.hft.concurrent.MpscRingBufferStressTest" time="0.148"/>
+  <testcase name="[3] 1024" classname="org.hft.concurrent.MpscRingBufferStressTest" time="0.829"/>
+  <system-out><![CDATA[MPSC capacity=1, messages=100000, allocated bytes [P0,P1,P2,P3,C]=[0, 0, 0, 0, 0]
+MPSC capacity=2, messages=100000, allocated bytes [P0,P1,P2,P3,C]=[0, 0, 0, 0, 0]
+MPSC capacity=1024, messages=10000000, allocated bytes [P0,P1,P2,P3,C]=[0, 0, 0, 0, 0]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

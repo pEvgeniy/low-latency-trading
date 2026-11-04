@@ -1,0 +1,11 @@
+java=21.0.4+7-LTS
+vm=OpenJDK 64-Bit Server VM
+vendor=Amazon.com Inc.
+java.home=C:\Users\progg\.jdks\corretto-21.0.4
+jvm.arguments=[--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED, --add-opens=java.base/java.util.zip=ALL-UNNAMED]
+os=Windows 11 10.0 amd64
+logical.processors=20
+heap.init=536870912
+heap.max=8552185856
+gc=[G1 Young Generation, G1 Concurrent GC, G1 Old Generation]
+libraries=Agrona 2.6.1; JCTools 4.0.7; Disruptor 4.0.0

@@ -1,0 +1,15 @@
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=0 1.731 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=1 1.455 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=2 1.395 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=3 1.455 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=4 1.496 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=5 1.503 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=6 1.501 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=7 1.523 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=8 1.533 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=9 1.528 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=10 1.515 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=11 1.501 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=12 1.528 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=13 1.511 M msg/s
+main DISRUPTOR_MULTI 1P batch=1 fork=2 trial=14 1.518 M msg/s

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.orderbook.BookSnapshotTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:03:42.575Z" hostname="DESKTOP-JKO15G4" time="0.022">
+  <properties/>
+  <testcase name="&quot;ID&quot;" classname="org.hft.orderbook.BookSnapshotTest" time="0.008"/>
+  <testcase name="&quot;side&quot;" classname="org.hft.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="&quot;price&quot;" classname="org.hft.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="&quot;quantity&quot;" classname="org.hft.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="invalidDepthDoesNotChangeStateOrChecksum()" classname="org.hft.orderbook.BookSnapshotTest" time="0.002"/>
+  <testcase name="snapshotOrdersLevelsBestFirstAndPreservesFifoAndTotals()" classname="org.hft.orderbook.BookSnapshotTest" time="0.002"/>
+  <testcase name="checksumIncludesDeepLevelsAndFifo()" classname="org.hft.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="checksumDependsOnStateRatherThanHistoryOrSnapshotDepth()" classname="org.hft.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="checksumMatchesCanonicalV1GoldenValues()" classname="org.hft.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="snapshotRecordsDefensivelyCopyCallerLists()" classname="org.hft.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="nestedSnapshotListsAreImmutableAndDetachedFromBook()" classname="org.hft.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="emptyAndZeroDepthSnapshotsAreEmpty()" classname="org.hft.orderbook.BookSnapshotTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

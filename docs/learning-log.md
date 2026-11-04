@@ -929,6 +929,186 @@
   а не освобождения slot. Pooling не реализован,immutable Quote не менялся.
 - Next learning step: по следующему согласованию пользователя.
 
+## 2026-10-30 — LLT-010.3 Comparative MPSC Transport Benchmark
+
+- Topic / task ID: Custom MPSC / Agrona / JCTools allocating / Disruptor MULTI,
+  1/2/4/8P→1C, closed-loop SPIN, без batching в основном сравнении.
+- What I personally implemented: по прямому запросу Codex создал весь harness,
+  source sets, Gradle tasks,6JUnit tests, fork supervisor, CSV и отчёты.
+  Это реализация Codex, не самостоятельная работа учащегося. Production-код не менялся.
+- Theory & primary sources: существующий MpscRingBuffer; pinned Agrona2.6.1,
+  JCTools4.0.7, Disruptor4.0.0; локальные исходники BatchEventProcessor,
+  ProcessingSequenceBarrier и MultiProducerSequencer сохранены с checksums
+  в [run-001](experiments/transport-comparison/run-001/raw/disruptor-source-inspection/).
+- What I understood: одинаковые два long не дают одинаковую стоимость передачи
+  при разных layout/ownership; byte capacity не равна slots. FULL retries не
+  измеряют internal CAS contention. Throughput не доказывает причинность.
+- Design alternatives and why: отдельные последовательные JVM, shuffled seed20261030;
+  свежие queues/platform threads каждый trial; start gate, thread-confined metrics,
+  fail-fast validation, bounded shutdown и внешний fork deadline для internal poll spin.
+  Disruptor maxBatchSize1 обязателен для отключения batching; barrier при этом
+  может повторно проверять availability перекрывающихся диапазонов backlog.
+- Tests / invariants / edge cases: clean build PASS,278tests,0failures/errors/skipped;
+  отдельный preflight PASS; capacity/FULL/drain,1P/4P по100000messages,wrap-around,
+  payload/ID/per-producer order/count,отрицательные validator cases,timeout/shutdown.
+  Независимо проверены все CSV:480+60trials,2280+300worker rows,worker sums,
+  timing/throughput/GC,полнота матрицы и source hashes. JUnit XML сохранён в raw/verification.
+- What I actually measured:32main JVM×15trials +4batching JVM×15trials,
+  каждый по10млн сообщений,5warmup+10measurement. Всего5.4млрд валидных сообщений.
+  Main median M/s для1/2/4/8P: Custom19.088/13.292/10.416/7.343;
+  Agrona24.267/18.968/15.937/19.491; JCTools21.949/18.916/20.217/25.318;
+  Disruptor1.518/1.598/1.485/1.460. JCTools32B/msg,consumer0; Custom/Agrona
+  все measurement worker deltas0; Disruptor median0,но один consumer delta776bytes.
+  Agrona batch1/32:13.969/16.776M/s,CPU350.781/285.938ms на1Mmsg.
+  [Все CPU/FULL/GC/fork metrics и min/max](experiments/transport-comparison/run-001/results.txt).
+- Failure modes and limitations: i5-13600KF,Windows11,Corretto21.0.4,G1 default,
+  без affinity/P/E placement/frequency/scheduler controls,только2forks. Agrona32KiB
+  и1024slots не эквивалентны; JCTools allocating control не изолирует allocation cost.
+  Disruptor scan hypothesis не доказана profiling. Consumer validation входит в timing;
+  CPU/allocation boundaries чуть шире таймера,GC counters JVM-wide. Данные не latency.
+- Review notes: ни один невалидный/timeout trial не выдаётся за успешный;
+  CSV проверены самостоятельно после полного запуска. Не объявлять весь Disruptor run
+  zero-allocation; ненулевой delta776bytes не исключался. Основной Agrona4P и batching
+  batch1 control имеют разные медианы,видна вариативность окружения.
+- Next learning step: остановиться после отчёта; LLT-011/Advanced JVM не начинать
+  без следующего запроса пользователя.
+
+## 2026-10-30 — LLT-010.3 Disruptor batch control и review аномалии
+
+- Topic / task ID: по запросу проверить медленный Disruptor,4P/1C,лимиты1/32/1024.
+- What I personally implemented: Codex параметризовал benchmark adapter,
+  добавил DisruptorBatchControl,Gradle task и4JUnit tests. Production не менялся.
+- Theory & primary sources: BatchEventProcessor4.0.0 сначала вызывает barrier,
+  затем ограничивает batch;MultiProducerSequencer проверяет publication range.
+  [Исходники,методика и анализ](experiments/transport-comparison/disruptor-control-001/analysis.md).
+- What I understood: maxBatchSize1 может повторно сканировать перекрывающиеся
+  диапазоны при backlog. «Batching off» функционально корректен,но сравнение
+  характеризует именно этот режим,не библиотеку вообще и не чистую стоимость CAS.
+- Tests / invariants / edge cases: clean build и финальный build PASS;
+  финальный набор282JUnit executions,0failures/errors/skipped. Concurrent4P
+  по100000messages для каждого лимита;deterministic prepublished1024events
+  дали1024/32/1barrier calls и524800/16896/1024sum returned ranges.
+  Тестовый decorator не участвует в performance. CSV/source hashes проверены
+  независимо;JUnit XML сохранён. Review не выявил correctness-дефекта claim,
+  publish,gating,event ownership,counting или timing setup.
+- What I actually measured:6последовательных JVM,90trials по10млн,
+  5warmup+10measurement,2forks каждого batch. Median M/s1.471/18.088/18.330;
+  consumer CPU677.344/54.688/53.906ms на1Mmsg;
+  FULL/msg22.278/0.053/0.007. Рост кbatch1:12.293×/12.458×.
+  32vs1024 всего1.34% при большом разбросе:превосходство1024 не установлено.
+  Медиана bytes/msg0,но один producer delta712bytes при1024 сохранён.
+- Design alternatives and why: переиспользован прежний transfer/timing/metrics,
+  изменён только batch limit и разрешён endOfBatch=false приbatch>1;
+  отдельный output directory,старые результаты не перезаписаны.
+- Failure modes and limitations: CPU placement/affinity/frequency не контролировались;
+  2forks,без profiling/marker-load instrumentation/latency/batch occupancy.
+  Эффект batch limit подтверждён,раздельные доли scan/barrier/sequence updates
+  и scheduling не измерены.8P контроль не выполнялся.
+- Review notes: исправлен независимый metadata pipe deadlock risk:stdout
+  теперь во временный файл,bounded wait;100000-character regression test PASS.
+  Этот helper вне timing и не объясняет низкий throughput.
+- Next learning step: остановиться после отчёта;дополнительные опыты по запросу.
+
+## 2026-10-30 — LLT-011.1 JIT Compilation Lab
+
+- Topic / task ID: Tiered Compilation, OSR, method inlining и receiver profile.
+- Theory & primary sources: OpenJDK compilationPolicy.hpp, nmethod.cpp и
+  deoptimization.cpp; ссылки и ответы на шесть вопросов в
+  [отчёте](experiments/jvm-jit/analysis.md).
+- What I understood: наблюдения эксперимента не являются проверкой знаний
+  учащегося. OSR entry отличается от обычного entry; invokeinterface допускает
+  последующее inlining; not entrant не доказывает deoptimization активного frame.
+- Design alternatives and why: отдельный jitLab source set без dependencies;
+  оба класса загружены заранее, меняется receiver profile одного call site.
+  Timing workers без diagnostics; только inlining worker использует -Xbatch,
+  чтобы C2 успел завершить monomorphic compilation перед WideRule.
+- What I personally implemented: по прямому запросу всё реализовал Codex:
+  JitCompilationLab, Gradle tasks, tests, PowerShell runner, raw files и отчёт.
+  OrderBook/Ring Buffer не менялись; это не самостоятельная работа учащегося.
+- Tests / invariants / edge cases: clean build PASS, 284 JUnit executions,
+  0 failures/errors/skipped, включая 2 новых tests с границами циклов/seed,
+  нулём итераций и invalid inputs. Все 11 JVM workers сверены с арифметическим
+  oracle; checksum 3418482048. XML и build log сохранены.
+- What I actually measured: 3 forks каждого режима -Xint / C1 level1 / Tiered;
+  четыре фазы по 4M / 3.072M / 3.072M / 3.072M операций.
+  OSR hotLoop @37 на levels3/4; сначала TightRule-only inlining,
+  затем bimorphic inlining TightRule+WideRule. Время фаз и min/median/max в отчёте.
+- Failure modes and limitations: cold/transitional timings без JMH и контроля
+  CPU placement; профиль общий между фазами. Diagnostic logs interleave;
+  -Xbatch меняет scheduling. Runtime deoptimization не подтверждена;
+  not-entrant transitions и новый type profile не заменяют прямой runtime trace.
+- Review notes: correctness oracle вне таймера; наблюдаемый checksum;
+  в цикле нет явных allocations; source hash сохранён. Ускорение production
+  или точная стоимость dispatch/deoptimization не заявляются.
+- Next learning step: остановиться после LLT-011.1; продолжение по согласию.
+
+## 2026-11-03 — Heap vs Off-Heap Event Storage
+
+- Topic / task ID: отдельная практическая лабораторная Stage 3 из задания;
+  не завершение roadmap LLT-003 и не замена domain storage.
+- Theory & primary sources: Java 21 ByteBuffer API, OpenJDK JMH samples и JOL;
+  ссылки в [отчёте](benchmarks/event-storage/README.md).
+- What I understood: это измерения Codex, не проверка знаний учащегося;
+  direct memory сама по себе не гарантирует более быстрый CPU access.
+- Design alternatives and why: preallocated mutable MarketEvent[], SoA из трёх
+  long[] и byte[], heap/direct ByteBuffer с одинаковым 32-byte LITTLE_ENDIAN layout.
+  Фиксированная capacity, raw primitive values, single-thread confinement.
+- What I personally implemented: по прямому запросу всё реализовал Codex:
+  четыре stores, contract tests, JMH, диагностику памяти/allocations и отчёт.
+  Самостоятельная реализация учащегося этим не подразумевается.
+- Tests / invariants / edge cases: clean build PASS; финальные tests — 294 executions,
+  0 failures/errors/skipped, включая 10 event-store executions. Нулевые исходные поля,
+  overwrite, random reference values, long/byte boundaries, invalid indices без
+  мутации, empty/negative capacity, packed size overflow до allocation, exact offsets,
+  byte order и padding. JMH проверяет все записи после каждой iteration.
+- What I actually measured: 48 configurations × 2 JVM forks, 3×500ms warmup +
+  5×500ms measurement, JMH throughput + GC profiler. Windows 11 / i5-13600KF /
+  Corretto21.0.4. SoA имеет наибольшие средние во всех 12 workload/size pairs;
+  на 1M sequential 3938 M events/s против object376 / heapPacked630 / direct686.
+  Large random: object117 / SoA496 / heapPacked154 / direct154 M events/s.
+  Полные uncertainties/raw/B-per-scan и B-per-event сохранены в отчёте.
+- Memory/allocations: оценки storage на 1M — object44MiB, SoA25MiB,
+  packed32MiB; direct native payload отдельно, cleaner/allocator metadata исключены.
+  ThreadMXBean: все60 warmed trials по1M put+all getters дали0bytes.
+  JMH residual0.00000234–0.00011576B/event; measurement GC count0.
+- Failure modes and limitations: высокие confidence intervals, короткие windows,
+  2forks, no affinity/frequency/background control. Цена scan amortized,
+  update включает read-modify-put всех полей; random читает фиксированную permutation.
+  Native I/O, allocation/free cost, tail latency и долгий GC pressure не измерялись.
+- Review notes: bounds до offset multiplication, одинаковый packed access code,
+  objects не создаются в put; данные/Random вне timing; observable checksums и
+  проверка final update state. Cache/TLB/JIT explanations остаются гипотезами;
+  устойчивое преимущество direct над heap packed не установлено.
+- Next learning step: остановиться после отчёта; дальнейшие работы по согласию.
+
+## 2026-11-04 — Linux VM для экспериментов
+
+- Topic / task ID: настройка отдельной Linux-среды по прямому запросу пользователя.
+- Theory & primary sources: Ubuntu Desktop 24.04 LTS; https://learn.chatgpt.com/docs/codex/cli;
+  https://browsec.com/en/linux-vpn.
+- What I personally implemented: Codex установил VirtualBox 7.2.22 и Ubuntu 24.04.5 LTS
+  в VM LLT-Linux (4 vCPU, 8 GiB RAM, динамический диск 80 GiB на D:), Guest Additions,
+  OpenJDK/Javac 21.0.12.1, Git, Codex CLI 0.166.0 и Browsec Desktop 1.5.3.
+  Настроены JAVA_HOME и SSH по ключу через 127.0.0.1:2222; credentials хранятся вне проекта.
+- Tests / invariants / edge cases: SHA-256 Ubuntu ISO совпал с официальным manifest;
+  SHA-256 всех перенесённых файлов проекта совпали с Windows-источником.
+  Сохранены Git HEAD, история и незакоммиченные изменения. Проверены java, javac,
+  Codex CLI и perf --version; shared-library dependencies Browsec разрешаются.
+- Failure modes and limitations: первый Linux clean build скомпилировал оба модуля,
+  но в trading-orderbook прошли 144 из 145 tests: тест
+  QuotePipelineTest.closeStopsAnActivePublisherAndDrainsItsAdmittedEvents завершился
+  с Processor shutdown timeout. Отдельный повтор этого теста прошёл. Повторный полный
+  clean build завис на tests одновременно с задержками VM; Codex остановил test worker
+  (SIGTERM, exit 143). Полный Linux build не подтверждён. Логи находятся в ~/setup
+  внутри VM; первый XML-отчёт сохранён в ~/setup/initial-trading-test-results.
+- What I actually measured: performance-измерения не выполнялись; причины задержек
+  и timeout не установлены. Результаты VM не считаются bare-metal baseline.
+- Review notes: бизнес-логика и tests не изменены. В Windows активен гипервизор;
+  его настройки не менялись. Вход в Codex и Browsec остаётся пользователю;
+  Linux-клиент Browsec требует Premium. Графический вход и VPN-соединение ещё не проверены.
+- Next learning step: по согласию пользователя; отдельно разобраться со стабильностью
+  concurrency tests в этой VM перед performance-экспериментами.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

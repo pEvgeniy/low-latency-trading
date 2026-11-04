@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-03",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "logicalProcessors": 20,
+  "os": "Windows-10-10.0.26200-SP0",
+  "commit": "fd7ca940a8c0a9190a4771a5b254ef6ee395af85",
+  "workingTree": "dirty before lab; see initial-status.txt",
+  "jdk": "Amazon Corretto 21.0.4+7-LTS",
+  "gradle": "9.6.0",
+  "affinity": "not pinned",
+  "frequencyAndBackgroundLoad": "not controlled",
+  "jmhJvmArgs": [
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=US",
+    "-Duser.language=en",
+    "-Duser.variant"
+  ],
+  "collectorSelection": "No explicit GC flag; JVM default",
+  "throughputAllocBytesPerEventRange": [
+    2.3418891775345295e-06,
+    0.00011575913028228084
+  ],
+  "measurementGcCountScoreSum": 0.0
+}

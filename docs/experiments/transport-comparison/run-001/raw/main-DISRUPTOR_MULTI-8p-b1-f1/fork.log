@@ -1,0 +1,15 @@
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=0 1.540 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=1 1.360 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=2 1.401 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=3 1.390 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=4 1.422 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=5 1.408 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=6 1.400 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=7 1.381 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=8 1.352 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=9 1.303 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=10 1.397 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=11 1.381 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=12 1.357 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=13 1.321 M msg/s
+main DISRUPTOR_MULTI 8P batch=1 fork=1 trial=14 1.345 M msg/s

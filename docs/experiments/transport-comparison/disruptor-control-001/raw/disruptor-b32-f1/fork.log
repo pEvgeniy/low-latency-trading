@@ -1,0 +1,15 @@
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=0 17.045 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=1 15.854 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=2 17.648 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=3 14.503 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=4 15.276 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=5 16.426 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=6 19.137 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=7 20.075 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=8 23.078 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=9 16.409 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=10 16.540 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=11 21.867 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=12 22.229 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=13 15.541 M msg/s
+disruptor-control DISRUPTOR_MULTI 4P batch=32 fork=1 trial=14 22.330 M msg/s

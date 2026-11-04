@@ -38,6 +38,59 @@ tasks.test {
 // Standalone concurrency experiments; execution is separate, selected correctness tests join check.
 val experiments = sourceSets.create("experiments")
 
+// LLT-010.3: comparative harness, isolated from production and JMH.
+val transportBenchmark = sourceSets.create("transportBenchmark")
+val transportBenchmarkTest = sourceSets.create("transportBenchmarkTest")
+dependencies {
+    add(transportBenchmark.implementationConfigurationName, sourceSets.main.get().output)
+    add(transportBenchmark.implementationConfigurationName, "org.agrona:agrona:2.6.1")
+    add(transportBenchmark.implementationConfigurationName, "org.jctools:jctools-core:4.0.7")
+    add(transportBenchmark.implementationConfigurationName, "com.lmax:disruptor:4.0.0")
+    add(transportBenchmarkTest.implementationConfigurationName, transportBenchmark.output)
+    add(transportBenchmarkTest.implementationConfigurationName, transportBenchmark.runtimeClasspath)
+    add(transportBenchmarkTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(transportBenchmarkTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(transportBenchmarkTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testTransportBenchmark = tasks.register<Test>("testTransportBenchmark") {
+    group = "verification"
+    testClassesDirs = transportBenchmarkTest.output.classesDirs
+    classpath = transportBenchmarkTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testTransportBenchmark) }
+tasks.register<JavaExec>("transportPreflight") {
+    group = "verification"
+    classpath = transportBenchmark.runtimeClasspath
+    mainClass = "org.hft.benchmarks.transport.TransportBenchmark"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    workingDir = rootProject.projectDir
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED", "--add-opens=java.base/java.util.zip=ALL-UNNAMED")
+    args("preflight")
+}
+tasks.register<JavaExec>("transportBenchmark") {
+    group = "benchmark"
+    classpath = transportBenchmark.runtimeClasspath
+    mainClass = "org.hft.benchmarks.transport.TransportBenchmark"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    workingDir = rootProject.projectDir
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED", "--add-opens=java.base/java.util.zip=ALL-UNNAMED")
+    args("run", providers.gradleProperty("transportOutputDir")
+        .getOrElse("docs/experiments/transport-comparison/run-${System.currentTimeMillis()}"))
+}
+
+tasks.register<JavaExec>("disruptorBatchControl") {
+    group = "benchmark"
+    description = "Disruptor 4P/1C control: maxBatchSize 1/32/1024, two sequential forks each."
+    classpath = transportBenchmark.runtimeClasspath
+    mainClass = "org.hft.benchmarks.transport.DisruptorBatchControl"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    workingDir = rootProject.projectDir
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED", "--add-opens=java.base/java.util.zip=ALL-UNNAMED")
+    args(providers.gradleProperty("disruptorControlOutputDir")
+        .getOrElse("docs/experiments/transport-comparison/disruptor-control-${System.currentTimeMillis()}"))
+}
+
 // LLT-010.2 B: isolated object-reference MPSC channel, no pooling or production changes.
 val jctoolsLab = sourceSets.create("jctoolsLab")
 val jctoolsTest = sourceSets.create("jctoolsTest")
@@ -661,3 +714,44 @@ tasks.register<JavaExec>("jmh") {
         }
     }
 }
+
+// LLT-011.1: compiler diagnostics are opt-in and never run during build/test.
+val jitLab = sourceSets.create("jitLab")
+tasks.register<JavaExec>("jitCompilationLab") {
+    group = "verification"
+    description = "Runs the isolated Tiered JIT / OSR / receiver profile experiment."
+    classpath = jitLab.runtimeClasspath
+    mainClass = "org.hft.experiments.jit.JitCompilationLab"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+val jitLabTest = sourceSets.create("jitLabTest")
+dependencies {
+    add(jitLabTest.implementationConfigurationName, jitLab.output)
+    add(jitLabTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(jitLabTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(jitLabTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testJitLab = tasks.register<Test>("testJitLab") {
+    group = "verification"
+    testClassesDirs = jitLabTest.output.classesDirs
+    classpath = jitLabTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testJitLab) }
+
+// LLT-012.1: timing runs execute directly in Linux, outside Gradle/build.
+val schedulerLab = sourceSets.create("schedulerLab")
+val schedulerLabTest = sourceSets.create("schedulerLabTest")
+dependencies {
+    add(schedulerLabTest.implementationConfigurationName, schedulerLab.output)
+    add(schedulerLabTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(schedulerLabTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(schedulerLabTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testSchedulerLab = tasks.register<Test>("testSchedulerLab") {
+    group = "verification"
+    testClassesDirs = schedulerLabTest.output.classesDirs
+    classpath = schedulerLabTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testSchedulerLab) }

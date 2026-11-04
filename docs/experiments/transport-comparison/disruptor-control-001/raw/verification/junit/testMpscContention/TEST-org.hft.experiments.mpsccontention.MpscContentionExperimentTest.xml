@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:29.584Z" hostname="DESKTOP-JKO15G4" time="0.13">
+  <properties/>
+  <testcase name="cannotOverwriteAnExistingSuite(Path)" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.029"/>
+  <testcase name="[1] 1" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.029"/>
+  <testcase name="[2] 2" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.013"/>
+  <testcase name="[3] 4" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.01"/>
+  <testcase name="[4] 8" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.006"/>
+  <testcase name="countedOfferEncodesFullWithoutLosingUncontendedCasCount()" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.001"/>
+  <testcase name="rejectsInvalidWorkloadBeforeStartingThreads()" classname="org.hft.experiments.mpsccontention.MpscContentionExperimentTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

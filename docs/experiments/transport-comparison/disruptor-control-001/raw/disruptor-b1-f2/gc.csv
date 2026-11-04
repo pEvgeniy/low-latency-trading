@@ -1,0 +1,16 @@
+experiment,transport,producers,batch,fork,trial,phase,gc_count,gc_ms
+disruptor-control,DISRUPTOR_MULTI,4,1,2,0,warmup,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,1,warmup,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,2,warmup,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,3,warmup,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,4,warmup,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,5,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,6,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,7,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,8,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,9,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,10,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,11,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,12,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,13,measurement,0,0
+disruptor-control,DISRUPTOR_MULTI,4,1,2,14,measurement,0,0

@@ -1,0 +1,35 @@
+PHASE osr-tight
+    584  250       3       org.hft.experiments.jit.JitCompilationLab::apply (8 bytes)
+    586  251       3       org.hft.experiments.jit.JitCompilationLab$TightRule::apply (4 bytes)
+    589  252 %     3       org.hft.experiments.jit.JitCompilationLab::hotLoop @ 37 (68 bytes)
+    592  253       4       org.hft.experiments.jit.JitCompilationLab::apply (8 bytes)
+    595  250       3       org.hft.experiments.jit.JitCompilationLab::apply (8 bytes)   made not entrant
+    598  254       4       org.hft.experiments.jit.JitCompilationLab$TightRule::apply (4 bytes)
+    600  251       3       org.hft.experiments.jit.JitCompilationLab$TightRule::apply (4 bytes)   made not entrant
+    603  255 %     4       org.hft.experiments.jit.JitCompilationLab::hotLoop @ 37 (68 bytes)
+    621  252 %     3       org.hft.experiments.jit.JitCompilationLab::hotLoop @ 37 (68 bytes)   made not entrant
+RESULT phase=osr-tight checksum=2049906048 expected=2049906048 elapsedNs=21926100 operations=4000000
+    941 PHASE mono-tight
+    952  346       4       org.hft.experiments.jit.JitCompilationLab::hotLoop (68 bytes)
+    957  347       3      RESULT phase=mono-tight checksum=446976000 expected=446976000 elapsedNs=14915300 operations=3072000
+ org.hft.experiments.jit.JitCompilationLab::prefix (26 bytes)
+PHASE new-wide
+    961  348       3       org.hft.experiments.jit.JitCompilationLab::expected (21 bytes)
+    968  346       4       org.hft.experiments.jit.JitCompilationLab::hotLoop (68 bytes)   made not entrant
+    971  253       4       org.hft.experiments.jit.JitCompilationLab::apply (8 bytes)   made not entrant
+    975  350       4       org.hft.experiments.jit.JitCompilationLab::apply (8 bytes)
+    978  351       3       org.hft.experiments.jit.JitCompilationLab$WideRule::apply (6 bytes)
+    981  255 %     4       org.hft.experiments.jit.JitCompilationLab::hotLoop @ 37 (68 bytes)   made not entrant
+    986  352       4       org.hft.experiments.jit.JitCompilationLab::hotLoop (68 bytes)
+    992  353       RESULT phase=new-wide checksum=465408000 expected=465408000 elapsedNs=31713400 operations=3072000
+4 PHASE mixed
+   1001  352       4       org.hft.experiments.jit.JitCompilationLab::hotLoop (68 bytes)   made not entrant
+   1009  354       4       org.hft.experiments.jit.JitCompilationLab::prefix (26 bytes)
+   1012  347       3       org.hft.experiments.jit.JitCompilationLab::prefix (26 bytes)   made not entrant
+   1029  357 %     4       org.hft.experiments.jit.JitCompilationLab::hotLoop @ 37 (68 bytes)
+   1036  355       4       org.hft.experiments.jit.JitCompilationLab::expected (21 bytes)
+   1040  348       3       org.hft.experiments.jit.JitCompilationLab::expected (21 bytes)   made not entrant
+   1043  358       4       org.hft.experiments.jit.JitCompilationLab::hotLoop (68 bytes)
+   1050  359 %     RESULT phase=mixed checksum=456192000 expected=456192000 elapsedNs=55004200 operations=3072000
+3       org.hft.experiments.jit.JitCompilationLab::phase @ 97 (211 bytes)
+   1070  363       3 CHECKSUM 3418482048 PASS

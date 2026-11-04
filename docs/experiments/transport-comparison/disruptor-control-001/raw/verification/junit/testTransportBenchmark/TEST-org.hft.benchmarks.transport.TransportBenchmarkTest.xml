@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.benchmarks.transport.TransportBenchmarkTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:41.872Z" hostname="DESKTOP-JKO15G4" time="0.309">
+  <properties/>
+  <testcase name="metricsAreConsistent()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.121"/>
+  <testcase name="unavailableCounterIsNotZero()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.0"/>
+  <testcase name="reproducibleCompletePlan()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.004"/>
+  <testcase name="preflightAllTransports()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.175"/>
+  <testcase name="timeoutIsFailureAndWorkersAreStopped()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.004"/>
+  <testcase name="rejectsCorruptionDuplicatesMissingAndOrder()" classname="org.hft.benchmarks.transport.TransportBenchmarkTest" time="0.003"/>
+  <system-out><![CDATA[PREFLIGHT PASS CUSTOM capacity + 1P/4P x 100000 + repeated wrap
+PREFLIGHT PASS AGRONA capacity + 1P/4P x 100000 + repeated wrap
+PREFLIGHT PASS JCTOOLS_ALLOCATING capacity + 1P/4P x 100000 + repeated wrap
+PREFLIGHT PASS DISRUPTOR_MULTI capacity + 1P/4P x 100000 + repeated wrap
+]]></system-out>
+  <system-err><![CDATA[FAIL CUSTOM 4P; no successful trial emitted
+]]></system-err>
+</testsuite>

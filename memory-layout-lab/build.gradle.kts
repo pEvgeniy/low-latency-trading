@@ -19,6 +19,42 @@ tasks.withType<JavaCompile>().configureEach {
 
 dependencies {
     implementation("org.openjdk.jol:jol-core:0.17")
+    testImplementation(platform("org.junit:junit-bom:6.0.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test { useJUnitPlatform() }
+
+tasks.register<JavaExec>("eventStoreDiagnostics") {
+    group = "verification"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "org.hft.experiments.eventstore.EventStoreDiagnostics"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+val jmh = sourceSets.create("jmh")
+dependencies {
+    add(jmh.implementationConfigurationName, sourceSets.main.get().output)
+    add(jmh.implementationConfigurationName, "org.openjdk.jmh:jmh-core:1.37")
+    add(jmh.annotationProcessorConfigurationName, "org.openjdk.jmh:jmh-generator-annprocess:1.37")
+}
+tasks.register<JavaExec>("eventStoreJmh") {
+    group = "benchmark"
+    description = "Single-thread heap/off-heap event storage comparison; separate from build."
+    classpath = jmh.runtimeClasspath
+    mainClass = "org.openjdk.jmh.Main"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    val output = providers.gradleProperty("eventStoreOutputDir")
+        .getOrElse("docs/benchmarks/event-storage/run-001")
+    val outputDir = rootProject.file(output)
+    doFirst {
+        require(!outputDir.resolve("results.json").exists()) { "Use a new eventStoreOutputDir" }
+        outputDir.mkdirs()
+    }
+    args("EventStoreBenchmark", "-prof", "gc", "-rf", "json",
+        "-rff", outputDir.resolve("results.json").absolutePath,
+        "-o", outputDir.resolve("jmh.txt").absolutePath)
 }
 
 application {
