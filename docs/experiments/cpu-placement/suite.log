@@ -1,0 +1,44 @@
+1-same-vcpu
+1-other-vcpu
+1-baseline
+2-same-vcpu
+2-baseline
+2-other-vcpu
+3-baseline
+3-same-vcpu
+3-other-vcpu
+4-baseline
+4-other-vcpu
+4-same-vcpu
+5-other-vcpu
+5-baseline
+5-same-vcpu
+[
+  {
+    "scenario": "baseline",
+    "main_cpu": 2,
+    "competitor_cpu": null,
+    "median_mops": 579.464509,
+    "min_mops": 565.414056,
+    "max_mops": 588.708812,
+    "change_percent": 0.0
+  },
+  {
+    "scenario": "same-vcpu",
+    "main_cpu": 2,
+    "competitor_cpu": 2,
+    "median_mops": 288.08667,
+    "min_mops": 283.263848,
+    "max_mops": 297.620609,
+    "change_percent": -50.28398365636574
+  },
+  {
+    "scenario": "other-vcpu",
+    "main_cpu": 2,
+    "competitor_cpu": 0,
+    "median_mops": 586.416568,
+    "min_mops": 583.426201,
+    "max_mops": 592.083361,
+    "change_percent": 1.1997385330807075
+  }
+]

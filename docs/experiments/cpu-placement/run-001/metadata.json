@@ -1,0 +1,18 @@
+{
+  "started_utc": "2026-11-05T09:39:22Z",
+  "main_cpu": 2,
+  "other_cpu": 0,
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_sha256": "bea4f17e0e34607315a3fdc216e0508843e07743cb08f3c196dbbdc9a6f86885",
+  "class_sha256": "3047df6479d09ca687007ab53310aff21c81bca715f27f5b73b652576ff2ba3e",
+  "runner_sha256": "10c0ff5e5c72bfaebe403b85d27f7a23fa9bad70d25f6f2e422a8a343e6d0552",
+  "warmup_seconds": 2,
+  "measure_seconds": 5,
+  "repetitions": 5,
+  "placement_scope": "guest logical CPUs; physical SMT/P/E placement unverified"
+}

@@ -591,6 +591,12 @@ JCTools allocating/Disruptor MULTI,1/2/4/8P→1C;32JVM×15trials×10млн со�
 Проверка: `./gradlew :trading-orderbook:testSchedulerLab`; измерения выполняются
 отдельно от build внутри Linux VM. [Runner, raw, perf stat и ограничения VM](docs/experiments/scheduler-jitter/README.md).
 
+**LLT-012.2 — CPU Placement & SMT Contention**: зависимый integer workload в
+`schedulerLab`, пять отдельных JVM на сценарий, фиксированный MAIN и меняющийся
+порядок сценариев. В текущей VM сравниваются baseline / same-vCPU / other-vCPU;
+физические SMT и P/E cores недоступны для проверенного размещения.
+[Контракт, Linux runner, raw и результаты](docs/experiments/cpu-placement/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

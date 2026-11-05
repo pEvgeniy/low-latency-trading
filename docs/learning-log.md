@@ -1142,6 +1142,36 @@
   [Медианы, анализ, raw и perf](experiments/scheduler-jitter/analysis.md).
 - Next learning step: остановиться после LLT-012.1; продолжение по согласию.
 
+## 2026-11-05 — LLT-012.2 CPU Placement & SMT Contention
+
+- Topic / task ID: зависимый арифметический workload, CPU placement в Linux VM.
+- Theory & primary sources: Linux sysfs topology и taskset; ссылки и контракт
+  в [лабораторной](experiments/cpu-placement/README.md).
+- What I personally implemented: по прямому запросу код, CLI test, Linux runner,
+  перенос и измерения выполнил Codex. Самостоятельная работа учащегося не проверялась.
+  Workload добавлен в schedulerLab основного проекта; domain-код не менялся.
+- Tests / invariants / edge cases: 4 schedulerLab JUnit tests PASS в Linux,
+  включая новую CLI validation до warmup. Полный clean build остановлен внешним
+  timeout240s, exit124; до остановки gate timeout в MpscRingBufferStressTest и
+  TimeoutException в QuotePipelineTest. SSH временно не отвечал. Причина не установлена.
+  Повторная узкая сборка PASS, Gradle/test workers завершены до timing suite.
+- What I actually measured: LLT-Linux,4vCPU/8GiB,OpenJDK21.0.12.1,CPU2 fixed MAIN,
+  конкурент на CPU2 либо CPU0. 15fresh JVM,5на сценарий,2s warmup+5s measurement,
+  rotating/reversed order. Медианы Mops/s: baseline579.464509,
+  same-vcpu288.086670(−50.28%),other-vcpu586.416568(+1.20%).
+  Все15 measured JVM exit0; конкуренты остановлены после каждого измерения.
+- Failure modes and limitations: guest siblings singleton; mapping на физические
+  P/E/SMT хоста неизвестен. Same-vcpu — time-sharing experiment, не SMT.
+  Физическая матрица задания недоступна. Диапазоны baseline/other-vcpu пересекаются;
+  +1.20% не доказанное ускорение. Host load/frequency/temperature не контролировались.
+  Perf/jitter не запускались; memory bandwidth, NUMA и OrderBook latency не измерялись.
+- Review notes: source/test/runner SHA-256 совпали после переноса; raw/CSV/summary
+  возвращены в Windows-проект. Проверены ops/batch/duration/units и readiness/liveness
+  конкурента; workload без явных allocations в timed loop, O(1) memory, main-thread state.
+  [Результаты, verification и raw](experiments/cpu-placement/analysis.md).
+- Next learning step: остановиться после доступных VM experiments и отчёта;
+  физический SMT/P/E эксперимент требует среды с проверяемым physical placement.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

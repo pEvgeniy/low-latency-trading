@@ -739,7 +739,7 @@ val testJitLab = tasks.register<Test>("testJitLab") {
 }
 tasks.named("check") { dependsOn(testJitLab) }
 
-// LLT-012.1: timing runs execute directly in Linux, outside Gradle/build.
+// LLT-012.1/012.2: timing runs execute directly in Linux, outside Gradle/build.
 val schedulerLab = sourceSets.create("schedulerLab")
 val schedulerLabTest = sourceSets.create("schedulerLabTest")
 dependencies {
