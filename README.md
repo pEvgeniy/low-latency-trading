@@ -602,6 +602,12 @@ JCTools allocating/Disruptor MULTI,1/2/4/8P→1C;32JVM×15trials×10млн со�
 на конфигурацию, process-wide fault counters, THP и smaps; все запуски в Linux VM.
 [Контракт, runner и результаты](docs/experiments/virtual-memory/README.md).
 
+**LLT-012.4 — Syscall Pressure & Kernel Noise**: compute и NIO `/dev/null`
+competitors для существующего SchedulerJitterLab spin, baseline/same/other-vCPU,
+пять fresh JVM на сценарий. Perf и strace выполняются отдельно от latency suite;
+сохраняются guest interrupts/softirqs. Все запуски в Linux VM.
+[Контракт, runner и результаты](docs/experiments/kernel-noise/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

@@ -1202,6 +1202,39 @@
 - Next learning step: остановиться после отчёта LLT-012.3;
   к следующему этапу не переходить без согласования.
 
+## 2026-11-05 — LLT-012.4 Syscall Pressure & Kernel Noise
+
+- Topic / task ID: compute/syscall competitors и SchedulerJitterLab spin.
+- Theory & primary sources: Linux proc, Java 21 FileChannel, perf stat;
+  [контракт и ссылки](experiments/kernel-noise/README.md).
+- Design alternatives and why: существующий schedulerLab, direct buffer 256 B
+  и заранее открытый /dev/null; пять fresh JVM на сценарий, tracing отдельно.
+- What I personally implemented: реализация, tests, runner и измерения выполнены
+  Codex по прямому запросу; не самостоятельная работа учащегося.
+- Tests / invariants / edge cases: Linux testSchedulerLab PASS дважды, финальные
+  9 tests, failures/errors/skipped 0. Invalid CLI до workload, оба режима,
+  positive int duration; smoke compute/syscall по 5 s. Source/test hashes совпали.
+- What I actually measured: 20 latency JVM exit 0, guest CPU2 MAIN, CPU2/CPU0 load.
+  Медианы p99 μs: baseline 189.766, compute-same 4599.467,
+  syscall-same 4663.268, syscall-other 161.955. Медианы p99.9 μs:
+  480.402 / 10616.892 / 10669.424 / 455.956. Perf diagnostics отдельно:
+  elapsed около 6.6 / 13.2 / 13.2 / 6.6 s при task-clock около 6.5 s.
+  Первые CSV perf не содержали elapsed: runner дополнен wall timer, повторены
+  только четыре diagnostics, обе серии и версии runner сохранены.
+  Strace -f: 2229 write calls, errors 0. Softirq snapshots/deltas собраны;
+  idle CPU2 тоже увеличивает TIMER/SCHED/RCU counters без Java workload.
+- Failure modes and limitations: общий clean build сопровождался потерей отклика
+  VM, один разрешённый reset, build не подтверждён. Узкие tests после reset PASS.
+  Same-vCPU подтверждает tail effect time sharing; compute/syscall ranges
+  пересекаются, исключительная роль kernel/IRQ не доказана. Guest counters
+  system-wide, окна разной длительности; physical placement и host IRQ неизвестны.
+- Review notes: partial writes/progress guard, O(1) workload memory, main-thread
+  ownership, elapsed через nanoTime difference. Конкурент ready/affinity/liveness
+  проверены; все workloads остановлены. Raw/CSV/summary/JUnit возвращены в проект.
+  [Таблицы A/B, strace, softirqs и ограничения](experiments/kernel-noise/analysis.md).
+- Next learning step: остановиться после отчёта LLT-012.4;
+  следующий этап только по отдельному согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

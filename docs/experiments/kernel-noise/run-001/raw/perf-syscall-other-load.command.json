@@ -1,0 +1,1 @@
+["taskset", "-c", "0", "java", "-Xms256m", "-Xmx256m", "-cp", "trading-orderbook/build/classes/java/schedulerLab", "org.hft.experiments.kernel.KernelNoiseLab", "syscall", "300"]

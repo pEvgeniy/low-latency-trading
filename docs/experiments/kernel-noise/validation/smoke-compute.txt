@@ -1,0 +1,2 @@
+ready: compute
+compute: operations=2908553216 checksum=-3474144389907416827

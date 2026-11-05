@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-05T14:41:26Z",
+  "main_cpu": 2,
+  "other_cpu": 0,
+  "allowed": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "repetitions": 5,
+  "competitor_settle_seconds": 2,
+  "hashes": {
+    "docs/experiments/kernel-noise/run.py": "61e33a4d144c6680391c9517df24e02352ce1e6db02fa02f80969bc8b5ef4662",
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/kernel/KernelNoiseLab.java": "e9c3cb312f10de0a3ab92b49decb0e5a3b0e96bc1e3bf6ca4a6c02f59d3927a9",
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/scheduler/SchedulerJitterLab.java": "fce78961fd8f1676899b94d0305ad9e451bf2e9782cdf29da942cfa0ec96f621",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/scheduler/SchedulerJitterLab.class": "0596170bd349835800047530f18bb4f6c8d69c10cf9882ec3aad24e278619189",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/kernel/KernelNoiseLab.class": "0d85e54bd1bf6d2c3239287f88fb9b01aaa9f10b392dea26fc6b625dac4b651d"
+  }
+}

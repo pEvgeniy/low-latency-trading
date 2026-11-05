@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.memory.VirtualMemoryLabTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-05T14:40:31.752Z" hostname="llt-linux" time="0.063">
+  <properties/>
+  <testcase name="procParserDistinguishesOwnFaultsFromChildFaultsAndHandlesComm()" classname="org.hft.experiments.memory.VirtualMemoryLabTest" time="0.004"/>
+  <testcase name="invalidCliFailsBeforeAllocationsOrLinuxAccess()" classname="org.hft.experiments.memory.VirtualMemoryLabTest" time="0.001"/>
+  <testcase name="seededChainVisitsEveryPageExactlyOnceAndReturnsToStart()" classname="org.hft.experiments.memory.VirtualMemoryLabTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
