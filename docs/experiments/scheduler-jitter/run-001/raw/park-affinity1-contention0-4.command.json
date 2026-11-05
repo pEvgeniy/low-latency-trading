@@ -1,0 +1,1 @@
+["taskset", "-c", "2", "java", "-Xms256m", "-Xmx256m", "-cp", "trading-orderbook/build/classes/java/schedulerLab", "org.hft.experiments.scheduler.SchedulerJitterLab", "park"]

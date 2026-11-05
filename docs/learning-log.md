@@ -1109,6 +1109,39 @@
 - Next learning step: по согласию пользователя; отдельно разобраться со стабильностью
   concurrency tests в этой VM перед performance-экспериментами.
 
+## 2026-11-04 — LLT-012.1 Scheduler Jitter & CPU Affinity
+
+- Topic / task ID: независимые интервалы 100 μs, spin/park, affinity и CPU contention.
+- Theory & primary sources: Java 21 Thread.onSpinWait/LockSupport, Linux taskset;
+  ссылки, контракт и команды в [лабораторной](experiments/scheduler-jitter/README.md).
+- What I personally implemented: по прямому запросу реализацию, tests, Linux runner
+  и отчёт выполнил Codex. Самостоятельная работа и понимание учащегося не проверялись.
+  Отдельный schedulerLab source set, production/OrderBook не менялись.
+- Tests / invariants / edge cases: 3 JUnit tests PASS в VM; CLI validation,
+  nearest-rank boundaries и known distribution. Исправлена floating-point ошибка
+  p99.9 в формуле задания (rank 49 951 вместо 49 950). Full Linux clean build FAILED:
+  один producer timeout в существующем SpscRingBufferTest, 145 main test executions.
+  Исходники этого test/queue не менялись; логи сохранены.
+- What I actually measured: LLT-Linux, Ubuntu kernel 7.0.0-42-generic,
+  OpenJDK21.0.12.1, 4vCPU/8GiB, CPU2 из allowed0–3. 25 последовательных JVM,
+  каждая10k warmup+50k samples. Медианы p99.9, μs: spin/no-affinity412.882,
+  park/no-affinity18898.164, spin/affinity446.958, park/affinity25393.823,
+  spin/affinity/contention10721.855. Все25 JVM exit0, медианы пересчитаны из CSV.
+- Perf: два отдельных spin/affinity runs, без/с contention: context switches582/1799,
+  migrations1/1, task-clock6557.10/6560.78ms, elapsed6.6026/13.1190s.
+  Perf collector через sudo, JVM под progg; sysctl не менялись. Нагрузка остановлена.
+- Failure modes and limitations: второй park/affinity прерван после180s;
+  незавершённая попытка сохранена отдельно, suite возобновлён с timeout600s,
+  прежним Java source hash/CPU mask и16 полными сохранёнными runs.
+  Перерыв/повтор, fixed block order, GUI и неконтролируемый host load ограничивают
+  сравнение. Topology гостя не устанавливает P/E/SMT/NUMA placement хоста.
+  Измерены independent intervals с nanoTime overhead, не book latency/global cadence.
+  VM pauses, timer/scheduler/JVM contributions не разделены, bare-metal выводов нет.
+- Review notes: spin contention ухудшил tail во всех5 runs; affinity сама по себе
+  не улучшила p99.9 в этой VM. Максимум не является latency bound.
+  [Медианы, анализ, raw и perf](experiments/scheduler-jitter/analysis.md).
+- Next learning step: остановиться после LLT-012.1; продолжение по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

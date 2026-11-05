@@ -24,6 +24,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('output', type=Path, help='New output directory, relative to project root')
     parser.add_argument('--cpu', type=int, default=2)
+    parser.add_argument('--timeout-seconds', type=int, default=600)
+    parser.add_argument('--resume', action='store_true', help='Reuse successful runs with matching source/CPU')
     parser.add_argument('--sudo-perf', action='store_true',
                         help='Read sudo password from stdin; elevate only perf, never save password')
     args = parser.parse_args()
@@ -36,16 +38,41 @@ def main():
             parser.error('sudo password missing on stdin')
         secret += '\n'
     output = ROOT / args.output
-    output.mkdir(parents=True, exist_ok=False)
+    if args.timeout_seconds <= 0:
+        parser.error('timeout must be positive')
+    if args.resume:
+        metadata = json.loads((output / 'metadata.json').read_text())
+        if (metadata['cpu'] != args.cpu or metadata['source_sha256'] != hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+                or metadata['allowed_cpus'] != sorted(os.sched_getaffinity(0))):
+            parser.error('Resume source or CPU configuration mismatch')
+        (output / 'resume.json').write_text(json.dumps({
+            'utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+            'timeout_seconds': args.timeout_seconds,
+        }, indent=2) + '\n')
+    else:
+        output.mkdir(parents=True, exist_ok=False)
     raw = output / 'raw'
-    raw.mkdir()
+    raw.mkdir(exist_ok=args.resume)
     load = None
 
-    def capture(name, command, timeout=180, stdin=None):
+    def capture(name, command, stdin=None, reuse=False):
+        if reuse and (raw / (name + '.exit')).exists() and (raw / (name + '.exit')).read_text().strip() == '0':
+            return 0
+        previous = list(raw.glob(name + '.*'))
+        if previous:
+            archive = output / 'incomplete' / (name + '-' + str(time.time_ns()))
+            archive.mkdir(parents=True)
+            for path in previous:
+                path.rename(archive / path.name)
         (raw / (name + '.command.json')).write_text(json.dumps(command) + '\n')
         with (raw / (name + '.stdout')).open('w') as stdout, (raw / (name + '.stderr')).open('w') as stderr:
-            result = subprocess.run(command, cwd=ROOT, text=True, input=stdin,
-                                    stdout=stdout, stderr=stderr, timeout=timeout)
+            try:
+                result = subprocess.run(command, cwd=ROOT, text=True, input=stdin,
+                                        stdout=stdout, stderr=stderr, timeout=args.timeout_seconds)
+            except subprocess.TimeoutExpired:
+                (raw / (name + '.timeout')).write_text(str(args.timeout_seconds) + '\n')
+                (raw / (name + '.exit')).write_text('124\n')
+                raise
         (raw / (name + '.exit')).write_text(str(result.returncode) + '\n')
         return result.returncode
 
@@ -80,8 +107,9 @@ def main():
             'processes': ['ps', '-eo', 'pid,comm,pcpu,args', '--sort=-pcpu'],
             'git-head': ['git', 'rev-parse', 'HEAD'], 'git-status': ['git', 'status', '--short'],
         }
-        for name, command in commands.items():
-            capture(name, command)
+        if not args.resume:
+            for name, command in commands.items():
+                capture(name, command)
         metadata = {
             'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
             'cpu': args.cpu, 'allowed_cpus': sorted(os.sched_getaffinity(0)),
@@ -91,7 +119,8 @@ def main():
             'period_ns': 100_000, 'warmup': 10_000, 'samples': 50_000,
             'perf_elevated': args.sudo_perf,
         }
-        (output / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
+        if not args.resume:
+            (output / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
         java = ['java', '-Xms256m', '-Xmx256m', '-cp',
                 'trading-orderbook/build/classes/java/schedulerLab', CLASS]
         rows = []
@@ -107,7 +136,7 @@ def main():
                     name = f'{label}-{repetition}'
                     command = (['taskset', '-c', str(args.cpu)] if affinity else []) + java + [mode]
                     print(name, flush=True)
-                    if capture(name, command):
+                    if capture(name, command, reuse=True):
                         raise RuntimeError(f'{name} failed; inspect raw logs')
                     values = dict(re.findall(r'^(p50|p99|p99\.9|max) ns: (\d+)$',
                                              (raw / (name + '.stdout')).read_text(), re.M))
@@ -143,7 +172,7 @@ def main():
                     command[boundary:boundary] = ['runuser', '-u', pwd.getpwuid(os.getuid()).pw_name, '--']
                     # Secret is sent by pipe, absent from argv/logs.
                     command = ['sudo', '-S', '-p', '', '--'] + command
-                code = capture(name, command, stdin=secret)
+                code = capture(name, command, stdin=secret, reuse=True)
                 print(f'{name}: exit {code}', flush=True)
             finally:
                 stop_load()

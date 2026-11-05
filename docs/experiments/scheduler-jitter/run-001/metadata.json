@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-04T12:43:38Z",
+  "cpu": 2,
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "siblings": "2",
+  "perf_event_paranoid": "4",
+  "source_sha256": "fce78961fd8f1676899b94d0305ad9e451bf2e9782cdf29da942cfa0ec96f621",
+  "period_ns": 100000,
+  "warmup": 10000,
+  "samples": 50000,
+  "perf_elevated": true
+}

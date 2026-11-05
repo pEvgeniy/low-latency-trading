@@ -52,7 +52,11 @@ Runner сохраняет kernel, JDK, lscpu/topology, siblings, список п
 dirty status, hash Java source и точные argv. Выполняются пять отдельных JVM
 на каждую из пяти конфигураций в фиксированном порядке блоков:
 spin/no affinity, park/no affinity, spin/affinity, park/affinity, spin/affinity/contention.
-Этот порядок не исключает time drift. Для каждого JVM timeout 180 s.
+Этот порядок не исключает time drift. Для каждого JVM timeout по умолчанию 600 s
+(`--timeout-seconds`); исходный runner использовал 180 s.
+`--resume` переиспользует успешные runs только при совпадении source hash,
+выбранного CPU и allowed mask. Незавершённые попытки переносятся в `incomplete/`,
+исходные metadata сохраняются, возобновление фиксируется в `resume.json`.
 
 В последнем блоке один busy bash process закреплён за тем же CPU. Нагрузка
 останавливается в finally, в том числе при ошибке и SIGTERM. Два отдельных
