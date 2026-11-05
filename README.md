@@ -597,6 +597,11 @@ JCTools allocating/Disruptor MULTI,1/2/4/8P→1C;32JVM×15trials×10млн со�
 физические SMT и P/E cores недоступны для проверенного размещения.
 [Контракт, Linux runner, raw и результаты](docs/experiments/cpu-placement/README.md).
 
+**LLT-012.3 — Page Faults & TLB Pressure**: file-backed mmap first/second touch
+и зависимая случайная цепочка по 256/4096/16384 страницам. По пять отдельных JVM
+на конфигурацию, process-wide fault counters, THP и smaps; все запуски в Linux VM.
+[Контракт, runner и результаты](docs/experiments/virtual-memory/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

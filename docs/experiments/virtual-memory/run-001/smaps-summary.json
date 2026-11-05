@@ -1,0 +1,122 @@
+[
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 22528,
+    "AnonHugePages_kB": 0,
+    "name": "1-1-faults-64"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "1-2-chase-256"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "1-3-chase-4096"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "1-4-chase-16384"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 22528,
+    "AnonHugePages_kB": 0,
+    "name": "2-1-faults-64"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "2-2-chase-16384"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "2-3-chase-4096"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "2-4-chase-256"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "3-1-chase-4096"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "3-2-chase-16384"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 22528,
+    "AnonHugePages_kB": 0,
+    "name": "3-3-faults-64"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "3-4-chase-256"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "4-1-chase-4096"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "4-2-chase-256"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 22528,
+    "AnonHugePages_kB": 0,
+    "name": "4-3-faults-64"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "4-4-chase-16384"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 22528,
+    "AnonHugePages_kB": 0,
+    "name": "5-1-faults-64"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "5-2-chase-256"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "5-3-chase-4096"
+  },
+  {
+    "ShmemPmdMapped_kB": 0,
+    "FilePmdMapped_kB": 0,
+    "AnonHugePages_kB": 0,
+    "name": "5-4-chase-16384"
+  }
+]

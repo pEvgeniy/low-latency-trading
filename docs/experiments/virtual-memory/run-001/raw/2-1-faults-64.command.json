@@ -1,0 +1,1 @@
+["java", "-Xms256m", "-Xmx256m", "-Djava.io.tmpdir=/tmp", "-Dllt.smaps.output=/home/progg/IdeaProjects/low-latency-trading/docs/experiments/virtual-memory/run-001/raw/2-1-faults-64.smaps", "-cp", "trading-orderbook/build/classes/java/schedulerLab", "org.hft.experiments.memory.VirtualMemoryLab", "faults", "64"]

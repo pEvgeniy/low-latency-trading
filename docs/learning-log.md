@@ -1172,6 +1172,36 @@
 - Next learning step: остановиться после доступных VM experiments и отчёта;
   физический SMT/P/E эксперимент требует среды с проверяемым physical placement.
 
+## 2026-11-05 — LLT-012.3 Page Faults & TLB Pressure
+
+- Topic / task ID: file-backed mapping first/second touch и dependent page chain.
+- Theory & primary sources: Linux proc и Transparent Hugepage Support;
+  ссылки и контракт в [лабораторной](experiments/virtual-memory/README.md).
+- Design alternatives and why: существующий schedulerLab; mmap отделяет создание
+  mapping от первого touch; seed42 и один цикл всех страниц, 2млн warmup +20млн steps.
+- What I personally implemented: код, tests и Linux runner реализованы Codex
+  по прямому запросу; не самостоятельная работа учащегося.
+- Tests / invariants / edge cases: invalid CLI до работы, proc stat comm с пробелами
+  и скобками, long counters, полный детерминированный цикл для1/2/17/256/4096/16384pages.
+  Linux testSchedulerLab: 7 tests, failures/errors/skipped0, включая3новых tests;
+  успешный run до suite и финальный повтор после suite для сохранения reports.
+- What I actually measured: 20 последовательных fresh JVM в Linux, по5на каждый
+  режим/размер, меняющийся порядок; first/second touch64MiB: median27.103/0.656ms,
+  minor3276–3437/5–6, major1/0. Chase256/4096/16384pages: median8.87/30.12/101.53ns,
+  minor94–104/98–104/100–102, major0; checksum140/250/5484стабилен.
+  PAGESIZE4096, /tmp наext4, THP madvise; после faults FilePmdMapped22528kB,
+  после chase0; AnonHugePages/ShmemPmdMapped0во всех20снимках. Настройки не менялись.
+- Failure modes and limitations: общий clean build дважды сопровождался потерей
+  отклика VM; два разрешённых пользователем reset. Полный build не подтверждён,
+  причина зависаний не установлена. Лабораторные tests и timing suite прошли отдельно.
+  Fault counters process-wide, JIT двух touch passes не выровнен; sparse chain
+  смешивает cache/translation effects, без hardware counters TLB cost не выделяется.
+- Review notes: все compilation/tests/эксперименты выполнены только в Linux;
+  source/test/runner hashes совпали. Raw/CSV/summary/smaps/JUnit возвращены в проект;
+  [результаты и ограничения](experiments/virtual-memory/analysis.md).
+- Next learning step: остановиться после отчёта LLT-012.3;
+  к следующему этапу не переходить без согласования.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

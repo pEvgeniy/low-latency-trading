@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-11-05T12:14:25Z",
+  "page_bytes": 4096,
+  "allowed_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "affinity": "unmodified",
+  "warmup_steps": 2000000,
+  "measurement_steps": 20000000,
+  "seed": 42,
+  "repetitions": 5,
+  "hashes": {
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/memory/VirtualMemoryLab.java": "7fab71ced7095756ec402b412c10cf7f1916d5c4bb3dcaa509b5636c6134f05e",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/memory/VirtualMemoryLab.class": "43a4047a884d6fe523edddf127e0a214a7d96488e4c0086b75ac0bf42370ab9e",
+    "docs/experiments/virtual-memory/run.py": "ca6ce8b2dac08b585a5c4975d4c650f3a6b7623e3af0589a65efc8b2e0272c94"
+  }
+}
