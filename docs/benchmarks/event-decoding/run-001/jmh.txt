@@ -1,0 +1,416 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.hft.benchmarks.EventDecodingBenchmark.A_heapPrimitive
+
+# Run progress: 0.00% complete, ETA 00:01:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 136860723.447 ops/s
+# Warmup Iteration   2: 139105295.146 ops/s
+# Warmup Iteration   3: 142187740.166 ops/s
+# Warmup Iteration   4: 140073083.389 ops/s
+# Warmup Iteration   5: 135760990.492 ops/s
+Iteration   1: 138467444.064 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 141616180.757 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 140404023.885 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 135625593.070 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 130159596.216 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 11.11% complete, ETA 00:01:22
+# Fork: 2 of 3
+# Warmup Iteration   1: 137245210.738 ops/s
+# Warmup Iteration   2: 141765479.789 ops/s
+# Warmup Iteration   3: 141635147.765 ops/s
+# Warmup Iteration   4: 142240197.086 ops/s
+# Warmup Iteration   5: 134033792.971 ops/s
+Iteration   1: 142492360.969 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 139276453.358 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 142597772.789 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 137711156.447 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 137736037.196 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 22.22% complete, ETA 00:01:11
+# Fork: 3 of 3
+# Warmup Iteration   1: 133732150.796 ops/s
+# Warmup Iteration   2: 140993396.517 ops/s
+# Warmup Iteration   3: 142191212.716 ops/s
+# Warmup Iteration   4: 136227226.203 ops/s
+# Warmup Iteration   5: 141050609.262 ops/s
+Iteration   1: 134358181.061 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 142030881.651 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 141492039.159 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 141029516.056 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 141260995.584 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.EventDecodingBenchmark.A_heapPrimitive":
+  139083882.151 ±(99.9%) 3760025.226 ops/s [Average]
+  (min, avg, max) = (130159596.216, 139083882.151, 142597772.789), stdev = 3517129.930
+  CI (99.9%): [135323856.925, 142843907.377] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.A_heapPrimitive:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.A_heapPrimitive:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.A_heapPrimitive:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.hft.benchmarks.EventDecodingBenchmark.B_directPrimitive
+
+# Run progress: 33.33% complete, ETA 00:01:01
+# Fork: 1 of 3
+# Warmup Iteration   1: 157177854.213 ops/s
+# Warmup Iteration   2: 156693475.085 ops/s
+# Warmup Iteration   3: 158146085.627 ops/s
+# Warmup Iteration   4: 159386388.157 ops/s
+# Warmup Iteration   5: 158527155.123 ops/s
+Iteration   1: 158082616.448 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 149307987.352 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 153085688.906 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 149148751.739 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 155416076.749 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 44.44% complete, ETA 00:00:51
+# Fork: 2 of 3
+# Warmup Iteration   1: 155688848.650 ops/s
+# Warmup Iteration   2: 152498205.124 ops/s
+# Warmup Iteration   3: 157195454.413 ops/s
+# Warmup Iteration   4: 155816379.877 ops/s
+# Warmup Iteration   5: 157259730.634 ops/s
+Iteration   1: 155945530.651 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 150445318.711 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 155217619.180 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 155020595.097 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 156903951.106 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 55.56% complete, ETA 00:00:40
+# Fork: 3 of 3
+# Warmup Iteration   1: 155709633.509 ops/s
+# Warmup Iteration   2: 156470260.356 ops/s
+# Warmup Iteration   3: 157282491.879 ops/s
+# Warmup Iteration   4: 154577872.999 ops/s
+# Warmup Iteration   5: 152390060.613 ops/s
+Iteration   1: 156514749.361 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 157330787.717 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 152460909.248 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 157179780.445 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 150607176.622 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁴ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.EventDecodingBenchmark.B_directPrimitive":
+  154177835.955 ±(99.9%) 3299663.242 ops/s [Average]
+  (min, avg, max) = (149148751.739, 154177835.955, 158082616.448), stdev = 3086507.044
+  CI (99.9%): [150878172.714, 157477499.197] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.B_directPrimitive:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.B_directPrimitive:gc.alloc.rate.norm":
+  ≈ 10⁻⁴ B/op
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.B_directPrimitive:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 5 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.hft.benchmarks.EventDecodingBenchmark.C_directFlyweight
+
+# Run progress: 66.67% complete, ETA 00:00:30
+# Fork: 1 of 3
+# Warmup Iteration   1: 309565202.455 ops/s
+# Warmup Iteration   2: 313713423.158 ops/s
+# Warmup Iteration   3: 280691938.886 ops/s
+# Warmup Iteration   4: 258920245.448 ops/s
+# Warmup Iteration   5: 298516637.172 ops/s
+Iteration   1: 298253878.100 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 300350393.328 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 287834313.062 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 297969062.753 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 293214381.745 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 77.78% complete, ETA 00:00:20
+# Fork: 2 of 3
+# Warmup Iteration   1: 310318969.615 ops/s
+# Warmup Iteration   2: 310795636.794 ops/s
+# Warmup Iteration   3: 300599475.466 ops/s
+# Warmup Iteration   4: 285199904.540 ops/s
+# Warmup Iteration   5: 298132802.292 ops/s
+Iteration   1: 300718403.118 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 294862548.795 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 295099478.526 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 285096534.731 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 300158001.452 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 88.89% complete, ETA 00:00:10
+# Fork: 3 of 3
+# Warmup Iteration   1: 308039044.181 ops/s
+# Warmup Iteration   2: 313126747.876 ops/s
+# Warmup Iteration   3: 299392297.254 ops/s
+# Warmup Iteration   4: 298548748.291 ops/s
+# Warmup Iteration   5: 300406186.891 ops/s
+Iteration   1: 297076225.082 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 300749882.099 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 286850225.943 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 300476113.608 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 297948405.493 ops/s
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: ≈ 10⁻⁵ B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.benchmarks.EventDecodingBenchmark.C_directFlyweight":
+  295777189.856 ±(99.9%) 5666950.839 ops/s [Average]
+  (min, avg, max) = (285096534.731, 295777189.856, 300749882.099), stdev = 5300869.331
+  CI (99.9%): [290110239.017, 301444140.695] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.C_directFlyweight:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.C_directFlyweight:gc.alloc.rate.norm":
+  ≈ 10⁻⁵ B/op
+
+Secondary result "org.hft.benchmarks.EventDecodingBenchmark.C_directFlyweight:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:01:32
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                     Mode  Cnt          Score         Error   Units
+EventDecodingBenchmark.A_heapPrimitive                       thrpt   15  139083882.151 ± 3760025.226   ops/s
+EventDecodingBenchmark.A_heapPrimitive:gc.alloc.rate         thrpt   15          0.007 ±       0.001  MB/sec
+EventDecodingBenchmark.A_heapPrimitive:gc.alloc.rate.norm    thrpt   15         ≈ 10⁻⁴                  B/op
+EventDecodingBenchmark.A_heapPrimitive:gc.count              thrpt   15            ≈ 0                counts
+EventDecodingBenchmark.B_directPrimitive                     thrpt   15  154177835.955 ± 3299663.242   ops/s
+EventDecodingBenchmark.B_directPrimitive:gc.alloc.rate       thrpt   15          0.007 ±       0.001  MB/sec
+EventDecodingBenchmark.B_directPrimitive:gc.alloc.rate.norm  thrpt   15         ≈ 10⁻⁴                  B/op
+EventDecodingBenchmark.B_directPrimitive:gc.count            thrpt   15            ≈ 0                counts
+EventDecodingBenchmark.C_directFlyweight                     thrpt   15  295777189.856 ± 5666950.839   ops/s
+EventDecodingBenchmark.C_directFlyweight:gc.alloc.rate       thrpt   15          0.007 ±       0.001  MB/sec
+EventDecodingBenchmark.C_directFlyweight:gc.alloc.rate.norm  thrpt   15         ≈ 10⁻⁵                  B/op
+EventDecodingBenchmark.C_directFlyweight:gc.count            thrpt   15            ≈ 0                counts
+
+Benchmark result is saved to C:\Users\progg\IdeaProjects\low-latency-trading\docs\benchmarks\event-decoding\run-001\results.json

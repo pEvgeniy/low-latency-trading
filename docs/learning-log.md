@@ -1400,6 +1400,40 @@
   [Результаты и ограничения](experiments/udp-wait/analysis.md).
 - Next learning step: остановиться после LLT-014.2; следующий этап по согласию.
 
+## 2026-11-06 — LLT-015.1: 40-byte event decoding
+
+- Topic / task ID: heap/direct primitive fields и direct reusable flyweight;
+  один decode-only JMH и отдельный UDP callback smoke test.
+- Theory & primary sources: Java 21 ByteBuffer и OpenJDK JMH Blackholes;
+  [контракт и источники](benchmarks/event-decoding/README.md).
+- What I personally implemented: decoder, fixtures/tests, JMH, UDP extension и
+  measurement/report — Codex по прямому запросу. Самостоятельная реализация
+  учащегося не проверялась. Пользователь согласовал новый 40-byte BIG_ENDIAN layout,
+  поскольку существующие UDP/TCP используют 24 байта.
+- Design alternatives and why: A/B — один reusable PrimitiveEventDecoder на heap/
+  direct; C — wrap(buffer, offset) и lazy getters без нового wrapper. Общие framing
+  checks, без domain validation; все восемь полей потребляются Blackhole.
+  1024 заранее подготовленных сообщений, seed20261106, 3forks,5×1s warmup/measurement.
+- Tests / invariants / edge cases: clean build+jmhClasses PASS; 326 tests,
+  failures/errors/skips0. Heap/direct fields, signed boundaries, unaligned offsets,
+  limit/offset/null/order, failed-wrap state и aliasing. Existing UDP receiver
+  доставил два detached BookEvent.Add обеих сторон в Consumer<BookEvent>, без книги;
+  invalid length/fields не достигают handler. Setup проверяет все A/B/C поля.
+- What I actually measured: Windows/i5-13600KF/Corretto21.0.4, JMH1.37 GC profiler.
+  A139,084±3,760 / B154,178±3,300 / C295,777±5,667 млн events/s;
+  gc.alloc.rate.norm: 0,00004954 / 0,00004464 / 0,00002326 B/event, measurement GC0.
+  [Raw, окружение и анализ](benchmarks/event-decoding/analysis.md).
+- Failure modes and limitations: reusable primitive fields копируют значения,
+  flyweight заимствует buffer до reuse. Single-thread ownership, O(1), не thread-safe;
+  UDP callback синхронный, join публикует результаты. Callback allocation вне JMH.
+  Общий consumption/loop входит в timing; direct allocation/cleaner исключены.
+  Desktop, небольшой cached workload, один suite, фиксированный порядок A/B/C,
+  без affinity. Причина throughput-разницы на уровне JIT/CPU не доказана.
+- Review notes: сравниваются одинаковые поля и validation semantics; C/B не доказывает
+  преимущества direct над heap, все варианты уже reusable. Исторический 24-byte CLI
+  сохранён. Полная L3-семантика/recovery не добавлялись; это smoke, не UDP benchmarking.
+- Next learning step: остановиться после LLT-015.1; следующий шаг по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

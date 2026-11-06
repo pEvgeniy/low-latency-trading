@@ -15,6 +15,9 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
+import java.util.function.Consumer;
+import org.hft.experiments.decoding.Event40;
+import org.hft.orderbook.BookEvent;
 
 /**
  * Two platform workers, one JVM clock; standalone UDP loopback experiment.
@@ -105,6 +108,16 @@ public final class UdpMarketDataLab {
     // null retains the historical receive()-based baseline, without changing its CLI/CSV.
     static Result run(int count, int rate, int skip, int drainMs, int requestedReceiveBuffer,
                       RunObserver observer, WaitMode mode) throws Exception {
+        return run(count, rate, skip, drainMs, requestedReceiveBuffer, observer, mode, null);
+    }
+
+    // LLT-015.1 correctness path; historical 24-byte CLI and benchmark remain unchanged.
+    static Result runAddEvents(int count, Consumer<BookEvent> handler) throws Exception {
+        return run(count, 10_000, 0, 100, 1 << 20, null, null, new UdpAddEventAdapter(handler));
+    }
+
+    private static Result run(int count, int rate, int skip, int drainMs, int requestedReceiveBuffer,
+                              RunObserver observer, WaitMode mode, UdpAddEventAdapter adapter) throws Exception {
         if (count <= 0 || count > 1_000_000 || rate < 0 || skip < 0 || skip > count || drainMs <= 0
                 || requestedReceiveBuffer <= 0)
             throw new IllegalArgumentException("invalid run configuration");
@@ -137,8 +150,9 @@ public final class UdpMarketDataLab {
             int actualSendBuffer = sender.getOption(StandardSocketOptions.SO_SNDBUF);
             var target = receiver.getLocalAddress();
             // Extra byte detects oversized datagrams, including truncated larger packets.
-            ByteBuffer rx = ByteBuffer.allocateDirect(SIZE + 1).order(ByteOrder.BIG_ENDIAN);
-            ByteBuffer tx = ByteBuffer.allocateDirect(SIZE);
+            int messageSize = adapter == null ? SIZE : Event40.SIZE;
+            ByteBuffer rx = ByteBuffer.allocateDirect(messageSize + 1).order(ByteOrder.BIG_ENDIAN);
+            ByteBuffer tx = ByteBuffer.allocateDirect(messageSize);
             Thread feedReceiver = new Thread(() -> {
                 if (!awaitLaunch(parked, launch, failure)) return;
                 long cpu = threads.getCurrentThreadCpuTime();
@@ -154,7 +168,8 @@ public final class UdpMarketDataLab {
                         long now = System.nanoTime(); // immediately after receive/read, before validation/decode
                         if (packet) {
                             rx.flip();
-                            if (!valid(rx, count, now, limit)) metrics.invalid++;
+                            if (!(adapter == null ? valid(rx, count, now, limit)
+                                    : adapter.dispatch(rx, count, now, limit))) metrics.invalid++;
                             else metrics.record((int) rx.getLong(0), now - rx.getLong(8), now);
                         } else if (mode == WaitMode.SELECTOR) {
                             if (control.stopRequested) break;
@@ -205,9 +220,14 @@ public final class UdpMarketDataLab {
                             throw new IllegalStateException("sender deadline exceeded");
                         if (seq == skip) continue;
                         control.attempted++;
-                        encode(tx, seq, System.nanoTime(), 10_000, 10);
+                        if (adapter == null) encode(tx, seq, System.nanoTime(), 10_000, 10);
+                        else {
+                            tx.clear();
+                            Event40.encode(tx, 0, seq, System.nanoTime(), seq, 10_000L + seq, 10,
+                                    Event40.ADD, seq % 2 == 0 ? Event40.BUY : Event40.SELL, (short) 0);
+                        }
                         int bytes = sender.send(tx, target);
-                        if (bytes == SIZE) control.sent++;
+                        if (bytes == messageSize) control.sent++;
                         else if (bytes == 0) control.zeroSends++;
                         else throw new IllegalStateException("partial datagram");
                     }

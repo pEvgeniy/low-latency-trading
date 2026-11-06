@@ -743,6 +743,9 @@ tasks.named("check") { dependsOn(testJitLab) }
 val schedulerLab = sourceSets.create("schedulerLab")
 val schedulerLabTest = sourceSets.create("schedulerLabTest")
 dependencies {
+    add(schedulerLab.implementationConfigurationName, sourceSets.main.get().output)
+    add(schedulerLabTest.implementationConfigurationName, sourceSets.main.get().output)
+    add(jmh.implementationConfigurationName, schedulerLab.output)
     add(schedulerLabTest.implementationConfigurationName, schedulerLab.output)
     add(schedulerLabTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
     add(schedulerLabTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")

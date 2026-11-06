@@ -362,6 +362,13 @@ Reference checker больше не использует Long.MAX_VALUE как �
 
 ## 8. Performance: что и как измерять
 
+**LLT-015.1 — 40-byte event decoding**: heap/direct primitive fields и direct reusable
+flyweight, JMH с заранее подготовленными сообщениями и одинаковыми framing checks,
+без domain validation. Отдельный smoke test существующего UDP receiver передаёт
+`BookEvent.Add` в callback без изменения книги. Новый 40-byte layout согласован отдельно;
+исторический UDP/TCP формат остаётся 24-byte.
+[Контракт, команды и результаты](docs/benchmarks/event-decoding/README.md).
+
 **Heap vs Off-Heap Event Storage**: отдельная лабораторная в `memory-layout-lab`,
 четыре layout (preallocated objects / SoA / heap packed / direct packed),
 три размера и четыре однопоточных JMH workload. Проверки входят в build;
