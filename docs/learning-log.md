@@ -1434,6 +1434,31 @@
   сохранён. Полная L3-семантика/recovery не добавлялись; это smoke, не UDP benchmarking.
 - Next learning step: остановиться после LLT-015.1; следующий шаг по согласию.
 
+## 2026-11-06 — Читаемые NIO-примеры отдельно от экспериментов
+
+- Topic / task ID: по запросу пользователя выделен самостоятельный учебный пример
+  приёма UDP/TCP, без metric collectors, warmup, pacing и orchestration.
+- What I personally implemented: Codex реализовал `src/nioExamples`: UdpReceiver,
+  TcpReceiver, TcpFrames, MarketDataCodec и ExampleSender; пользователь запросил
+  готовый код для чтения. [Порядок чтения, команды и источники](../trading-orderbook/src/nioExamples/README.md).
+- Design alternatives and why: отдельный source set без связи с experiments;
+  общий 40-byte ADD body, TCP prefix4, readable relative getters, detached records.
+  UDP Selector+drain; TCP blocking accept одного клиента, затем Selector+nonblocking
+  read. TCP framing через flip/mark/reset/compact. Ошибки завершают пример.
+- Tests / invariants / edge cases: clean build PASS; 7 новых tests проверяют поля,
+  invalid values/length, все split positions двух frames, побайтовый ввод,
+  coalescing, truncated/clean EOF, UDP oversized/truncated datagram и callback.
+  Отдельно main sender/receiver на UDP и TCP доставили по3 события; TCP завершился
+  по EOF, запущенные smoke processes остановлены. Sandbox блокировал Selector
+  loopback, smoke успешно повторён с разрешением доступа к локальной сети.
+- What I actually measured: performance не измерялся. Метрики прошлых lab не менялись.
+- Review notes: single-thread buffer ownership, synchronous callback, immutable
+  detached events; O(1) decode, allocation2records/event. Некорректный input не
+  вызывает handler для соответствующего события; failure терминален. Полная L3
+  интеграция, sequencing/recovery и многоклиентный server остаются вне примера.
+- Next learning step: читать UdpReceiver → MarketDataCodec → TcpReceiver → TcpFrames;
+  следующий учебный этап только по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

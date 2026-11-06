@@ -362,6 +362,11 @@ Reference checker больше не использует Long.MAX_VALUE как �
 
 ## 8. Performance: что и как измерять
 
+Для чтения сетевого кода отдельно от метрик есть
+[минимальные NIO-примеры UDP/TCP](trading-orderbook/src/nioExamples/README.md):
+Selector, управление buffer, TCP framing, decoder и callback; простой sender
+для запуска в двух терминалах. Они не зависят от measurement harness.
+
 **LLT-015.1 — 40-byte event decoding**: heap/direct primitive fields и direct reusable
 flyweight, JMH с заранее подготовленными сообщениями и одинаковыми framing checks,
 без domain validation. Отдельный smoke test существующего UDP receiver передаёт

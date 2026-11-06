@@ -758,3 +758,36 @@ val testSchedulerLab = tasks.register<Test>("testSchedulerLab") {
     useJUnitPlatform()
 }
 tasks.named("check") { dependsOn(testSchedulerLab) }
+
+// Readable NIO examples, independent of measurement harnesses.
+val nioExamples = sourceSets.create("nioExamples")
+val nioExamplesTest = sourceSets.create("nioExamplesTest")
+dependencies {
+    add(nioExamples.implementationConfigurationName, sourceSets.main.get().output)
+    add(nioExamplesTest.implementationConfigurationName, sourceSets.main.get().output)
+    add(nioExamplesTest.implementationConfigurationName, nioExamples.output)
+    add(nioExamplesTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(nioExamplesTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(nioExamplesTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testNioExamples = tasks.register<Test>("testNioExamples") {
+    group = "verification"
+    testClassesDirs = nioExamplesTest.output.classesDirs
+    classpath = nioExamplesTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testNioExamples) }
+
+mapOf(
+    "nioUdpReceiver" to "UdpReceiver",
+    "nioTcpReceiver" to "TcpReceiver",
+    "nioSender" to "ExampleSender"
+).forEach { (taskName, className) ->
+    tasks.register<JavaExec>(taskName) {
+        group = "application"
+        classpath = nioExamples.runtimeClasspath
+        mainClass = "org.hft.examples.nio.$className"
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+        if (taskName == "nioSender") args(providers.gradleProperty("nioTransport").getOrElse("udp"))
+    }
+}
