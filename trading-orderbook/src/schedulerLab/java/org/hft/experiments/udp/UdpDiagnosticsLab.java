@@ -9,7 +9,9 @@ public final class UdpDiagnosticsLab {
     private UdpDiagnosticsLab() { }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) throw new IllegalArgumentException("Usage: <rcvbuf bytes> <rate or 0> <count>");
+        if (args.length != 3 && args.length != 4)
+            throw new IllegalArgumentException("Usage: <rcvbuf bytes> <rate or 0> <count> [BLOCKING|SELECTOR|SPIN]");
+        UdpMarketDataLab.WaitMode mode = args.length == 4 ? UdpMarketDataLab.WaitMode.valueOf(args[3]) : null;
         int buffer = Integer.parseInt(args[0]), rate = Integer.parseInt(args[1]), count = Integer.parseInt(args[2]);
         if (buffer <= 0 || rate < 0 || count < 50_001 || count > 1_000_000)
             throw new IllegalArgumentException("invalid configuration");
@@ -25,6 +27,14 @@ public final class UdpDiagnosticsLab {
                 }
 
                 @Override public void afterTraffic() throws Exception {
+                    if (mode == null) done();
+                }
+
+                @Override public void beforeReceiverClose() throws Exception {
+                    done();
+                }
+
+                private void done() throws Exception {
                     System.out.println("DONE " + stage);
                     System.out.flush();
                     if (!"ACK".equals(input.readLine())) throw new IllegalStateException("expected ACK");
@@ -32,8 +42,8 @@ public final class UdpDiagnosticsLab {
             };
             // Same warmup as LLT-013.1: 2x20K paced or 2x100K unpaced; warmup drain100ms.
             result = UdpMarketDataLab.run(measurement ? count : rate == 0 ? 100_000 : 20_000,
-                    rate, 0, measurement ? 300 : 100, buffer, observer);
+                    rate, 0, measurement ? 300 : 100, buffer, observer, mode);
         }
-        UdpMarketDataLab.printResult("diagnostics", count, result);
+        UdpMarketDataLab.printResult("diagnostics", count, result, mode);
     }
 }

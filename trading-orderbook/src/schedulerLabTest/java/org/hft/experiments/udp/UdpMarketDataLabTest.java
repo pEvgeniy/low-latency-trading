@@ -115,4 +115,49 @@ class UdpMarketDataLabTest {
         assertTrue(Thread.getAllStackTraces().keySet().stream().noneMatch(t ->
                 t.isAlive() && (t.getName().equals("FeedGenerator") || t.getName().equals("FeedReceiver"))));
     }
+
+    @Test @Timeout(20) void readModesDrainAndTerminateWhenFinalDatagramIsMissing() throws Exception {
+        for (var mode : UdpMarketDataLab.WaitMode.values()) {
+            for (int skip : new int[]{0, 1000}) {
+                var result = assertDoesNotThrow(() ->
+                        UdpMarketDataLab.run(1000, 10_000, skip, 50, 256 * 1024, null, mode),
+                        mode + " skip=" + skip);
+                assertEquals(skip == 0 ? 1000 : 999, result.control().sent);
+                assertTrue(result.metrics().unique > 0);
+                assertEquals(0, result.metrics().invalid);
+                assertEquals(0, result.metrics().duplicates);
+                assertEquals(0, result.metrics().outOfOrder);
+                if (skip != 0) assertFalse(result.metrics().seen[skip]);
+                assertTrue(result.control().receiverCpu >= 0);
+                assertTrue(result.wallNs() > 0);
+                if (mode == UdpMarketDataLab.WaitMode.SPIN) assertTrue(result.control().emptyReads > 0);
+                else assertEquals(0, result.control().emptyReads);
+                if (mode == UdpMarketDataLab.WaitMode.SELECTOR) {
+                    assertTrue(result.control().selectCalls > 0);
+                    assertTrue(result.control().readinessEvents > 0);
+                    assertTrue(result.control().readinessEvents <= result.control().selectCalls);
+                } else assertEquals(0, result.control().selectCalls);
+            }
+        }
+    }
+
+    @Test @Timeout(10) void readModeObserverSeesLiveReceiverBeforeCloseAndCompletedWorkersAfter() throws Exception {
+        for (var mode : UdpMarketDataLab.WaitMode.values()) {
+            int[] calls = {0};
+            UdpMarketDataLab.run(100, 10_000, 0, 20, 256 * 1024, new UdpMarketDataLab.RunObserver() {
+                public void beforeTraffic(int p, int r, int s) { assertEquals(0, calls[0]++); }
+                public void beforeReceiverClose() {
+                    assertEquals(1, calls[0]++);
+                    assertEquals(1, Thread.getAllStackTraces().keySet().stream().filter(t ->
+                            t.isAlive() && t.getName().equals("FeedReceiver")).count());
+                }
+                public void afterTraffic() {
+                    assertEquals(2, calls[0]++);
+                    assertTrue(Thread.getAllStackTraces().keySet().stream().noneMatch(t ->
+                            t.isAlive() && t.getName().equals("FeedReceiver")));
+                }
+            }, mode);
+            assertEquals(3, calls[0]);
+        }
+    }
 }

@@ -1,0 +1,38 @@
+Starting a Gradle Daemon, 1 stopped Daemon could not be reused, use --status for details
+> Task :trading-orderbook:compileSchedulerLabJava UP-TO-DATE
+> Task :trading-orderbook:processSchedulerLabResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabClasses UP-TO-DATE
+> Task :trading-orderbook:compileSchedulerLabTestJava
+> Task :trading-orderbook:processSchedulerLabTestResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabTestClasses
+
+> Task :trading-orderbook:testSchedulerLab
+
+UdpMarketDataLabTest > readModesDrainAndTerminateWhenFinalDatagramIsMissing() FAILED
+    org.opentest4j.AssertionFailedError at UdpMarketDataLabTest.java:122
+        Caused by: java.lang.IllegalStateException at UdpMarketDataLabTest.java:123
+            Caused by: java.lang.IllegalStateException at UdpMarketDataLab.java:169
+
+27 tests completed, 1 failed
+
+> Task :trading-orderbook:testSchedulerLab FAILED
+
+[Incubating] Problems report is available at: file:///home/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-orderbook:testSchedulerLab'.
+> There were failing tests. See the report at: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build/reports/tests/testSchedulerLab/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 28s
+3 actionable tasks: 2 executed, 1 up-to-date

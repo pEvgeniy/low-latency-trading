@@ -7,6 +7,8 @@ import java.net.StandardSocketOptions;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.DatagramChannel;
+import java.nio.channels.SelectionKey;
+import java.nio.channels.Selector;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
@@ -19,6 +21,7 @@ import java.util.concurrent.locks.LockSupport;
  */
 public final class UdpMarketDataLab {
     static final int SIZE = 24;
+    enum WaitMode { BLOCKING, SELECTOR, SPIN }
 
     private UdpMarketDataLab() {
     }
@@ -75,7 +78,9 @@ public final class UdpMarketDataLab {
     static final class Control {
         volatile boolean done;
         volatile long doneAt;
+        volatile boolean stopRequested, receiverCpuFrozen;
         long start, sendEnd, sent, attempted, zeroSends, generatorCpu, receiverCpu;
+        long receiverCpuStart, emptyReads, selectCalls, readinessEvents;
     }
 
     record Result(MetricsCollector metrics, Control control, long wallNs, long processCpuNs,
@@ -85,6 +90,7 @@ public final class UdpMarketDataLab {
     interface RunObserver {
         void beforeTraffic(int receiverPort, int receiveBuffer, int sendBuffer) throws Exception;
         void afterTraffic() throws Exception;
+        default void beforeReceiverClose() throws Exception { }
     }
 
     static Result run(int count, int rate, int skip, int drainMs) throws Exception {
@@ -93,6 +99,12 @@ public final class UdpMarketDataLab {
 
     static Result run(int count, int rate, int skip, int drainMs, int requestedReceiveBuffer,
                       RunObserver observer) throws Exception {
+        return run(count, rate, skip, drainMs, requestedReceiveBuffer, observer, null);
+    }
+
+    // null retains the historical receive()-based baseline, without changing its CLI/CSV.
+    static Result run(int count, int rate, int skip, int drainMs, int requestedReceiveBuffer,
+                      RunObserver observer, WaitMode mode) throws Exception {
         if (count <= 0 || count > 1_000_000 || rate < 0 || skip < 0 || skip > count || drainMs <= 0
                 || requestedReceiveBuffer <= 0)
             throw new IllegalArgumentException("invalid run configuration");
@@ -103,20 +115,26 @@ public final class UdpMarketDataLab {
         CountDownLatch ready = new CountDownLatch(1);
         CountDownLatch parked = new CountDownLatch(2);
         CountDownLatch launch = new CountDownLatch(observer == null ? 0 : 1);
+        CountDownLatch receiverQuiesced = new CountDownLatch(1);
+        CountDownLatch receiverRelease = new CountDownLatch(1);
         var threads = ManagementFactory.getThreadMXBean();
         if (!threads.isCurrentThreadCpuTimeSupported()) throw new IllegalStateException("CPU clock unavailable");
         threads.setThreadCpuTimeEnabled(true);
         var os = (com.sun.management.OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
         try (DatagramChannel receiver = DatagramChannel.open(StandardProtocolFamily.INET);
-             DatagramChannel sender = DatagramChannel.open(StandardProtocolFamily.INET)) {
+             DatagramChannel sender = DatagramChannel.open(StandardProtocolFamily.INET);
+             Selector selector = mode == WaitMode.SELECTOR ? Selector.open() : null) {
             receiver.setOption(StandardSocketOptions.SO_RCVBUF, requestedReceiveBuffer);
             sender.setOption(StandardSocketOptions.SO_SNDBUF, 1 << 20);
             receiver.bind(new InetSocketAddress("127.0.0.1", 0));
             sender.bind(new InetSocketAddress("127.0.0.1", 0));
             receiver.connect(sender.getLocalAddress());
             sender.connect(receiver.getLocalAddress());
-            receiver.configureBlocking(false);
+            receiver.configureBlocking(mode == WaitMode.BLOCKING);
             sender.configureBlocking(false);
+            if (selector != null) receiver.register(selector, SelectionKey.OP_READ);
+            int actualReceiveBuffer = receiver.getOption(StandardSocketOptions.SO_RCVBUF);
+            int actualSendBuffer = sender.getOption(StandardSocketOptions.SO_SNDBUF);
             var target = receiver.getLocalAddress();
             // Extra byte detects oversized datagrams, including truncated larger packets.
             ByteBuffer rx = ByteBuffer.allocateDirect(SIZE + 1).order(ByteOrder.BIG_ENDIAN);
@@ -124,26 +142,45 @@ public final class UdpMarketDataLab {
             Thread feedReceiver = new Thread(() -> {
                 if (!awaitLaunch(parked, launch, failure)) return;
                 long cpu = threads.getCurrentThreadCpuTime();
+                control.receiverCpuStart = cpu;
                 long begin = System.nanoTime();
                 ready.countDown();
                 try {
-                    while (!Thread.currentThread().isInterrupted()) {
+                    while (!Thread.currentThread().isInterrupted() && !control.stopRequested) {
                         rx.clear();
-                        var source = receiver.receive(rx);
-                        long now = System.nanoTime(); // first timestamp after receive returns
-                        if (source != null) {
+                        boolean packet;
+                        if (mode == null) packet = receiver.receive(rx) != null;
+                        else packet = receiver.read(rx) > 0;
+                        long now = System.nanoTime(); // immediately after receive/read, before validation/decode
+                        if (packet) {
                             rx.flip();
                             if (!valid(rx, count, now, limit)) metrics.invalid++;
                             else metrics.record((int) rx.getLong(0), now - rx.getLong(8), now);
-                        } else Thread.onSpinWait();
+                        } else if (mode == WaitMode.SELECTOR) {
+                            if (control.stopRequested) break;
+                            control.selectCalls++;
+                            control.readinessEvents += selector.select();
+                            selector.selectedKeys().clear(); // one registered read key; drain reads until read()==0
+                        } else {
+                            if (mode == WaitMode.SPIN) control.emptyReads++;
+                            Thread.onSpinWait();
+                        }
                         if (now - begin >= TimeUnit.SECONDS.toNanos(limit))
                             throw new IllegalStateException("receiver hard deadline exceeded");
-                        if (control.done && now - control.doneAt >= TimeUnit.MILLISECONDS.toNanos(drainMs)) break;
+                        if (mode == null && control.done
+                                && now - control.doneAt >= TimeUnit.MILLISECONDS.toNanos(drainMs)) break;
                     }
                 } catch (Throwable ex) {
-                    failure.compareAndSet(null, ex);
+                    if (!(mode != null && control.stopRequested && ex instanceof java.nio.channels.ClosedChannelException))
+                        failure.compareAndSet(null, ex);
                 } finally {
-                    control.receiverCpu = threads.getCurrentThreadCpuTime() - cpu;
+                    if (!control.receiverCpuFrozen) control.receiverCpu = threads.getCurrentThreadCpuTime() - cpu;
+                    receiverQuiesced.countDown();
+                    if (mode != null) {
+                        // Keep the native TID alive for the external final context-switch snapshot.
+                        try { receiverRelease.await(); }
+                        catch (InterruptedException ex) { Thread.currentThread().interrupt(); }
+                    }
                 }
             }, "FeedReceiver");
             Thread feedGenerator = new Thread(() -> {
@@ -184,6 +221,7 @@ public final class UdpMarketDataLab {
                 }
             }, "FeedGenerator");
             long wall = System.nanoTime(), cpu = os.getProcessCpuTime();
+            long measuredWall = -1, measuredCpu = -1;
             feedReceiver.start();
             feedGenerator.start();
             try {
@@ -197,21 +235,45 @@ public final class UdpMarketDataLab {
                     launch.countDown();
                 }
                 feedGenerator.join(TimeUnit.SECONDS.toMillis(limit + 2));
+                if (mode != null && !feedGenerator.isAlive() && failure.get() == null) {
+                    long remaining;
+                    while ((remaining = TimeUnit.MILLISECONDS.toNanos(drainMs)
+                            - (System.nanoTime() - control.doneAt)) > 0) {
+                        if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+                        LockSupport.parkNanos(remaining);
+                    }
+                    control.stopRequested = true;
+                    if (selector != null) selector.wakeup();
+                    if (mode != WaitMode.BLOCKING && !receiverQuiesced.await(2, TimeUnit.SECONDS))
+                        throw new IllegalStateException("receiver did not quiesce");
+                    // Receiver remains alive: parked (SPIN/SELECTOR) or blocked in read (BLOCKING).
+                    control.receiverCpuFrozen = true;
+                    control.receiverCpu = threads.getThreadCpuTime(feedReceiver.threadId()) - control.receiverCpuStart;
+                    measuredWall = System.nanoTime() - wall;
+                    measuredCpu = os.getProcessCpuTime() - cpu;
+                    if (observer != null) observer.beforeReceiverClose();
+                    receiver.close(); // normal bounded cancellation of a blocking read, after kernel snapshots
+                    receiverRelease.countDown();
+                }
                 feedReceiver.join(TimeUnit.SECONDS.toMillis(limit + 2));
                 if (feedGenerator.isAlive() || feedReceiver.isAlive())
                     throw new IllegalStateException("worker timeout");
             } finally {
+                control.stopRequested = true;
+                receiverRelease.countDown();
+                if (mode != null) receiver.close();
                 feedGenerator.interrupt();
                 feedReceiver.interrupt();
                 feedGenerator.join(2000);
                 feedReceiver.join(2000);
             }
             if (failure.get() != null) throw new IllegalStateException("UDP run failed", failure.get());
-            long elapsed = System.nanoTime() - wall, processCpu = os.getProcessCpuTime() - cpu;
+            long elapsed = mode == null ? System.nanoTime() - wall : measuredWall;
+            long processCpu = mode == null ? os.getProcessCpuTime() - cpu : measuredCpu;
             if (observer != null) observer.afterTraffic(); // socket remains open for final drop/queue snapshot
             Arrays.sort(metrics.latency, 0, metrics.unique);
             return new Result(metrics, control, elapsed, processCpu,
-                    receiver.getOption(StandardSocketOptions.SO_RCVBUF), sender.getOption(StandardSocketOptions.SO_SNDBUF));
+                    actualReceiveBuffer, actualSendBuffer);
         }
     }
 
@@ -245,15 +307,22 @@ public final class UdpMarketDataLab {
     }
 
     static void printResult(String scenario, int count, Result r) {
+        printResult(scenario, count, r, null);
+    }
+
+    static void printResult(String scenario, int count, Result r, WaitMode mode) {
         MetricsCollector m = r.metrics();
         Control c = r.control();
         double sendRate = c.sent * 1e9 / (c.sendEnd - c.start);
         double receiveRate = m.unique == 0 ? 0 : m.unique * 1e9 / (m.lastReceive - c.start);
-        System.out.println("scenario,count,attempted,sent,received,unique,gaps,gap_events,duplicates,out_of_order,missing,invalid,zero_sends,send_msg_s,receive_msg_s,p50_ns,p90_ns,p99_ns,p999_ns,max_ns,process_cpu_percent,generator_cpu_ns,receiver_cpu_ns,wall_ns,rcvbuf,sndbuf");
-        System.out.printf(Locale.ROOT, "%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%d,%d,%d,%d,%d%n",
+        System.out.println("scenario,count,attempted,sent,received,unique,gaps,gap_events,duplicates,out_of_order,missing,invalid,zero_sends,send_msg_s,receive_msg_s,p50_ns,p90_ns,p99_ns,p999_ns,max_ns,process_cpu_percent,generator_cpu_ns,receiver_cpu_ns,wall_ns,rcvbuf,sndbuf"
+                + (mode == null ? "" : ",mode,empty_reads,select_calls,readiness_events"));
+        System.out.printf(Locale.ROOT, "%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%d,%d,%d,%d,%d",
                 scenario, count, c.attempted, c.sent, m.received, m.unique, m.gaps, m.gapEvents,
                 m.duplicates, m.outOfOrder, count - m.unique, m.invalid, c.zeroSends, sendRate, receiveRate,
                 m.percentile(.5), m.percentile(.9), m.percentile(.99), m.percentile(.999), m.percentile(1),
                 100.0 * r.processCpuNs() / r.wallNs(), c.generatorCpu, c.receiverCpu, r.wallNs(), r.receiveBuffer(), r.sendBuffer());
+        if (mode != null) System.out.printf(Locale.ROOT, ",%s,%d,%d,%d", mode, c.emptyReads, c.selectCalls, c.readinessEvents);
+        System.out.println();
     }
 }

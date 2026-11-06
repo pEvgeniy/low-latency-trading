@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.udp.UdpMarketDataLabTest" tests="9" skipped="0" failures="1" errors="0" timestamp="2026-11-06T12:48:14.557Z" hostname="llt-linux" time="17.773">
+  <properties/>
+  <testcase name="invalidCliAndConfigurationFailBeforeWarmup()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.005"/>
+  <testcase name="readModesDrainAndTerminateWhenFinalDatagramIsMissing()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="16.82">
+    <failure message="java.lang.IllegalStateException: UDP run failed" type="java.lang.IllegalStateException">java.lang.IllegalStateException: UDP run failed
+	at org.hft.experiments.udp.UdpMarketDataLab.run(UdpMarketDataLab.java:270)
+	at org.hft.experiments.udp.UdpMarketDataLabTest.readModesDrainAndTerminateWhenFinalDatagramIsMissing(UdpMarketDataLabTest.java:122)
+Caused by: java.lang.IllegalStateException: receiver hard deadline exceeded
+	at org.hft.experiments.udp.UdpMarketDataLab.lambda$run$0(UdpMarketDataLab.java:169)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="loopbackAndMissingFinalPacketTerminate()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.611"/>
+  <testcase name="wireFormatAndValidation()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.002"/>
+  <testcase name="readModeObserverSeesLiveReceiverBeforeCloseAndCompletedWorkersAfter()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.109"/>
+  <testcase name="observerFailureDoesNotLeaveParkedWorkers()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.006"/>
+  <testcase name="configuredBufferAndObserverBracketWorkers()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.208"/>
+  <testcase name="nearestRankAndEmptyDistribution()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.002"/>
+  <testcase name="sequenceDistinguishesLateFromDuplicateAndUnresolvedMissing()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

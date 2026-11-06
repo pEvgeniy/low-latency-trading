@@ -634,6 +634,17 @@ different vCPU — 0. Linux: 25 JUnit + 4 Python tests PASS; Windows clean build
 [Контракт и воспроизведение](docs/experiments/udp-loss/README.md),
 [таблицы, raw и ограничения](docs/experiments/udp-loss/analysis.md).
 
+**LLT-014.2 — Blocking vs Selector vs Application Busy Polling**: три режима
+connected DatagramChannel.read() в существующем UDP lab. Sender vCPU0,
+receiver vCPU2, Java receive buffer 256 KiB; 30 fresh JVM при 10K/100K msg/s,
+по 5 на mode/rate. Все 3 млн сообщений доставлены, kernel/socket drops: 0.
+SPIN снизил p50/p99 при receiver CPU около 100% vCPU; BLOCKING/SELECTOR дали
+меньший CPU cost. Отдельно выполнены 3 JVM с pidstat/perf по receiver TID.
+Linux latest: 27 JUnit + 2 Python tests PASS; Windows clean build: 321 tests PASS.
+Два исходных Linux deadline failures сохранены; причина пока не установлена.
+[Методика и воспроизведение](docs/experiments/udp-wait/README.md),
+[таблицы CPU/latency/context switches и raw](docs/experiments/udp-wait/analysis.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

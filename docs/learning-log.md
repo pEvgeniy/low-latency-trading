@@ -1349,6 +1349,57 @@
   [Полные таблицы и выводы](experiments/udp-loss/analysis.md).
 - Next learning step: остановиться после LLT-014.1, следующий этап по согласию.
 
+## 2026-11-06 — LLT-014.2 Blocking / Selector / Application Busy Polling
+
+- Topic / task ID: цена ожидания UDP в receiver CPU, context switches и latency.
+- Theory & primary sources: Java 21 DatagramChannel.read, Selector.select/wakeup,
+  Linux perf security; [контракт и ссылки](experiments/udp-wait/README.md).
+- What I personally implemented: расширение существующего UDP receiver, regression
+  tests, wrapper, Linux measurements и analysis — Codex по прямому запросу.
+  Самостоятельная реализация учащегося не проверялась.
+- Design alternatives and why: общий connected read path для BLOCKING/SELECTOR/
+  SPIN; sender/protocol/metrics прежние. SELECTOR читает до read0, затем select,
+  очищает selected keys; SPIN считает empty reads. Старый receive CLI сохранён.
+  Supervisor выдерживает drain, quiesces SPIN/SELECTOR, держит receiver TID живым,
+  фиксирует CPU/wall и даёт before-close hook для task/socket snapshots.
+  Channel close после snapshots разблокирует BLOCKING без sentinel packets.
+- Tests / invariants / edge cases: Windows clean build — 321 tests PASS, final
+  schedulerLab rerun PASS. Linux latest full schedulerLab — 27 tests (9 UDP / 9 TCP)
+  PASS; Python — 2 parsing tests PASS. Проверены пропуск финального datagram во
+  всех modes, counters, живой receiver перед close и отсутствие workers после.
+  Два первоначальных Linux full-suite запуска дали receiver hard deadline;
+  повтор с diagnostic message указал SPIN skip=0. Standalone probe всех шести
+  mode/skip cases, UDP-only, full-suite и cold-daemon rerun прошли. Причина
+  первых failures не установлена; логи сохранены, исправление причины не заявляется.
+- What I actually measured: 30 baseline JVM (3 modes × 10K/100K, по 5), прежние
+  2 warmup по 20000, measurement 100000, drain 300 ms. Sender0 / receiver2,
+  housekeeping1,3, Java buffer256KiB / kernel512KiB во всех runs. Все exit0,
+  received=sent=attempted=100000; missing/duplicates/invalid/out-of-order/zero_sends,
+  UdpRcvbufErrors и socket drops: 0. Median p99 ms при 10K: BLOCKING1,256 /
+  SELECTOR1,376 / SPIN0,165; при 100K: 0,574 / 0,874 / 0,217.
+  Receiver CPU % при 10K: 28,975 / 31,109 / 99,993; при 100K: 11,924 / 14,394 /
+  99,613. Context-switch deltas прочитаны по одному TID до GO и после DONE.
+  SPIN median empty reads: 29043997 / 3740196; SELECTOR select calls: 33024 / 7774.
+- Separate diagnostics: ещё 3 JVM при 100K с pidstat и sudo perf stat, без
+  изменения perf_event_paranoid4. Perf receiver context switches: 6224 / 6675 / 33,
+  task-clock: 207,56 / 193,33 / 1392,19 ms. Все events counted, missing0.
+  Credentials переданы через stdin, в repo/metadata не сохранялись.
+- Failure modes and limitations: latencies/CPU — medians пяти JVM, не pooled
+  samples. Task status включает небольшой boundary contribution финальной
+  парковки; perf/pidstat имеют более широкое окно и не входят в baseline.
+  Requested drain может продлеваться scheduling supervisor; actual wall сохранён.
+  Spin max при 100K не улучшился относительно BLOCKING; p99 ranges SPIN/BLOCKING
+  немного пересекаются. VM physical placement, JIT/GC и точная причина отдельных
+  tails не измерены. Два initial deadline failures остаются необъяснёнными.
+- Review notes: receiver-owned buffers/metrics; volatile stop/done, latch/ready/
+  quiesce/release/join publication и AtomicReference failure. Kernel drops снимаются
+  до channel close, CPU freezes до diagnostics, sender timestamp до encode/send,
+  receiver timestamp сразу после read. Проверены 33 runs, 99 affinity stages,
+  task identities/deltas, sysctl equality и source/test/runner SHA-256. Все Java/
+  perf/pidstat processes завершены. Raw/CSV/JUnit/perf/plots возвращены.
+  [Результаты и ограничения](experiments/udp-wait/analysis.md).
+- Next learning step: остановиться после LLT-014.2; следующий этап по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
