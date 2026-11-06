@@ -1,0 +1,690 @@
+{
+  "S1": {
+    "missing": {
+      "median": 89.0,
+      "min": 0.0,
+      "max": 1018.0,
+      "sum": 1258.0
+    },
+    "received": {
+      "median": 99911.0,
+      "min": 98982.0,
+      "max": 100000.0,
+      "sum": 498742.0
+    },
+    "send_msg_s": {
+      "median": 100000.852,
+      "min": 99994.062,
+      "max": 100000.874,
+      "sum": 499997.473
+    },
+    "receive_msg_s": {
+      "median": 99911.836,
+      "min": 98982.786,
+      "max": 99999.84,
+      "sum": 498714.47
+    },
+    "p50_ns": {
+      "median": 1589.0,
+      "min": 1571.0,
+      "max": 1631.0,
+      "sum": 8003.0
+    },
+    "p99_ns": {
+      "median": 171740.0,
+      "min": 142353.0,
+      "max": 675988.0,
+      "sum": 1417948.0
+    },
+    "p999_ns": {
+      "median": 1078397.0,
+      "min": 654035.0,
+      "max": 3798224.0,
+      "sum": 7795371.0
+    },
+    "max_ns": {
+      "median": 1975599.0,
+      "min": 1401625.0,
+      "max": 4589143.0,
+      "sum": 12110203.0
+    },
+    "process_cpu_percent": {
+      "median": 176.02,
+      "min": 169.878,
+      "max": 185.991,
+      "sum": 883.877
+    },
+    "udp_rcvbuf_errors": {
+      "median": 89.0,
+      "min": 0.0,
+      "max": 1018.0,
+      "sum": 1258.0
+    },
+    "udp_in_errors": {
+      "median": 89.0,
+      "min": 0.0,
+      "max": 1018.0,
+      "sum": 1258.0
+    },
+    "socket_drops": {
+      "median": 89.0,
+      "min": 0.0,
+      "max": 1018.0,
+      "sum": 1258.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 9.0,
+      "min": 6.0,
+      "max": 15.0,
+      "sum": 50.0
+    }
+  },
+  "S2": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 100000.0,
+      "max": 100000.0,
+      "sum": 500000.0
+    },
+    "send_msg_s": {
+      "median": 100000.866,
+      "min": 100000.856,
+      "max": 100000.872,
+      "sum": 500004.324
+    },
+    "receive_msg_s": {
+      "median": 100000.837,
+      "min": 100000.816,
+      "max": 100000.847,
+      "sum": 500004.174
+    },
+    "p50_ns": {
+      "median": 1591.0,
+      "min": 1582.0,
+      "max": 1605.0,
+      "sum": 7956.0
+    },
+    "p99_ns": {
+      "median": 155036.0,
+      "min": 53878.0,
+      "max": 216603.0,
+      "sum": 754659.0
+    },
+    "p999_ns": {
+      "median": 681413.0,
+      "min": 300301.0,
+      "max": 1097412.0,
+      "sum": 3708461.0
+    },
+    "max_ns": {
+      "median": 1506631.0,
+      "min": 1029928.0,
+      "max": 11330550.0,
+      "sum": 17181100.0
+    },
+    "process_cpu_percent": {
+      "median": 176.819,
+      "min": 175.209,
+      "max": 177.586,
+      "sum": 883.9159999999999
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 11.0,
+      "min": 7.0,
+      "max": 19.0,
+      "sum": 64.0
+    }
+  },
+  "S3": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 100000.0,
+      "max": 100000.0,
+      "sum": 500000.0
+    },
+    "send_msg_s": {
+      "median": 100000.86,
+      "min": 100000.855,
+      "max": 100000.868,
+      "sum": 500004.305
+    },
+    "receive_msg_s": {
+      "median": 100000.835,
+      "min": 100000.813,
+      "max": 100000.846,
+      "sum": 500004.164
+    },
+    "p50_ns": {
+      "median": 1593.0,
+      "min": 1578.0,
+      "max": 1629.0,
+      "sum": 7996.0
+    },
+    "p99_ns": {
+      "median": 188899.0,
+      "min": 83031.0,
+      "max": 252851.0,
+      "sum": 864722.0
+    },
+    "p999_ns": {
+      "median": 1137911.0,
+      "min": 283906.0,
+      "max": 1397156.0,
+      "sum": 5027537.0
+    },
+    "max_ns": {
+      "median": 1873189.0,
+      "min": 646164.0,
+      "max": 2009156.0,
+      "sum": 7627882.0
+    },
+    "process_cpu_percent": {
+      "median": 177.567,
+      "min": 175.254,
+      "max": 179.861,
+      "sum": 888.622
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 17.0,
+      "min": 9.0,
+      "max": 23.0,
+      "sum": 80.0
+    }
+  },
+  "S4": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 100000.0,
+      "max": 100000.0,
+      "sum": 500000.0
+    },
+    "send_msg_s": {
+      "median": 100000.863,
+      "min": 100000.857,
+      "max": 100000.873,
+      "sum": 500004.321
+    },
+    "receive_msg_s": {
+      "median": 100000.839,
+      "min": 100000.835,
+      "max": 100000.849,
+      "sum": 500004.204
+    },
+    "p50_ns": {
+      "median": 1606.0,
+      "min": 1582.0,
+      "max": 1621.0,
+      "sum": 8021.0
+    },
+    "p99_ns": {
+      "median": 233691.0,
+      "min": 103793.0,
+      "max": 4850906.0,
+      "sum": 5787664.0
+    },
+    "p999_ns": {
+      "median": 850768.0,
+      "min": 392515.0,
+      "max": 7052854.0,
+      "sum": 10276840.0
+    },
+    "max_ns": {
+      "median": 1788178.0,
+      "min": 812827.0,
+      "max": 7118661.0,
+      "sum": 12883763.0
+    },
+    "process_cpu_percent": {
+      "median": 177.546,
+      "min": 175.249,
+      "max": 177.572,
+      "sum": 883.938
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 16.0,
+      "min": 10.0,
+      "max": 24.0,
+      "sum": 81.0
+    }
+  },
+  "S5": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 679.0,
+      "sum": 679.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 99321.0,
+      "max": 100000.0,
+      "sum": 499321.0
+    },
+    "send_msg_s": {
+      "median": 678962.602,
+      "min": 650114.28,
+      "max": 708215.448,
+      "sum": 3409923.6319999998
+    },
+    "receive_msg_s": {
+      "median": 678961.837,
+      "min": 650112.611,
+      "max": 708213.427,
+      "sum": 3405358.8770000003
+    },
+    "p50_ns": {
+      "median": 1557.0,
+      "min": 1543.0,
+      "max": 1586.0,
+      "sum": 7817.0
+    },
+    "p99_ns": {
+      "median": 80402.0,
+      "min": 36091.0,
+      "max": 475157.0,
+      "sum": 837271.0
+    },
+    "p999_ns": {
+      "median": 381453.0,
+      "min": 230213.0,
+      "max": 1295954.0,
+      "sum": 2622915.0
+    },
+    "max_ns": {
+      "median": 1231006.0,
+      "min": 716362.0,
+      "max": 2093898.0,
+      "sum": 6593304.0
+    },
+    "process_cpu_percent": {
+      "median": 133.391,
+      "min": 131.55,
+      "max": 133.814,
+      "sum": 665.207
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 679.0,
+      "sum": 679.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 679.0,
+      "sum": 679.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 679.0,
+      "sum": 679.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 4.0,
+      "min": 3.0,
+      "max": 12.0,
+      "sum": 29.0
+    }
+  },
+  "S6": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 100000.0,
+      "max": 100000.0,
+      "sum": 500000.0
+    },
+    "send_msg_s": {
+      "median": 649938.574,
+      "min": 634446.52,
+      "max": 730802.685,
+      "sum": 3333954.3030000003
+    },
+    "receive_msg_s": {
+      "median": 649937.268,
+      "min": 634446.11,
+      "max": 727926.649,
+      "sum": 3331074.382
+    },
+    "p50_ns": {
+      "median": 1579.0,
+      "min": 1534.0,
+      "max": 1663.0,
+      "sum": 7932.0
+    },
+    "p99_ns": {
+      "median": 361424.0,
+      "min": 126469.0,
+      "max": 5628215.0,
+      "sum": 7228626.0
+    },
+    "p999_ns": {
+      "median": 1173243.0,
+      "min": 263814.0,
+      "max": 6591300.0,
+      "sum": 10444411.0
+    },
+    "max_ns": {
+      "median": 1724682.0,
+      "min": 778614.0,
+      "max": 6774401.0,
+      "sum": 12745645.0
+    },
+    "process_cpu_percent": {
+      "median": 133.733,
+      "min": 127.046,
+      "max": 134.085,
+      "sum": 661.167
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 7.0,
+      "min": 5.0,
+      "max": 9.0,
+      "sum": 36.0
+    }
+  },
+  "C1": {
+    "missing": {
+      "median": 46520.0,
+      "min": 43499.0,
+      "max": 55637.0,
+      "sum": 244844.0
+    },
+    "received": {
+      "median": 53480.0,
+      "min": 44363.0,
+      "max": 56501.0,
+      "sum": 255156.0
+    },
+    "send_msg_s": {
+      "median": 99974.432,
+      "min": 98688.81,
+      "max": 100000.886,
+      "sum": 498404.253
+    },
+    "receive_msg_s": {
+      "median": 52760.684,
+      "min": 44326.478,
+      "max": 56434.586,
+      "sum": 254161.605
+    },
+    "p50_ns": {
+      "median": 3813864.0,
+      "min": 3431661.0,
+      "max": 4914887.0,
+      "sum": 20161568.0
+    },
+    "p99_ns": {
+      "median": 10848999.0,
+      "min": 10488608.0,
+      "max": 25620111.0,
+      "sum": 68978399.0
+    },
+    "p999_ns": {
+      "median": 11206339.0,
+      "min": 10974145.0,
+      "max": 26440814.0,
+      "sum": 71245318.0
+    },
+    "max_ns": {
+      "median": 11252216.0,
+      "min": 11019304.0,
+      "max": 26484440.0,
+      "sum": 71479296.0
+    },
+    "process_cpu_percent": {
+      "median": 99.583,
+      "min": 98.41,
+      "max": 99.934,
+      "sum": 497.206
+    },
+    "udp_rcvbuf_errors": {
+      "median": 46520.0,
+      "min": 43499.0,
+      "max": 55637.0,
+      "sum": 244844.0
+    },
+    "udp_in_errors": {
+      "median": 46520.0,
+      "min": 43499.0,
+      "max": 55637.0,
+      "sum": 244844.0
+    },
+    "socket_drops": {
+      "median": 46520.0,
+      "min": 43499.0,
+      "max": 55637.0,
+      "sum": 244844.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 5.0,
+      "min": 3.0,
+      "max": 6.0,
+      "sum": 23.0
+    }
+  },
+  "C2": {
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "received": {
+      "median": 100000.0,
+      "min": 100000.0,
+      "max": 100000.0,
+      "sum": 500000.0
+    },
+    "send_msg_s": {
+      "median": 100000.862,
+      "min": 100000.841,
+      "max": 100000.871,
+      "sum": 500004.301
+    },
+    "receive_msg_s": {
+      "median": 100000.835,
+      "min": 100000.204,
+      "max": 100000.849,
+      "sum": 500003.564
+    },
+    "p50_ns": {
+      "median": 1583.0,
+      "min": 1568.0,
+      "max": 1603.0,
+      "sum": 7922.0
+    },
+    "p99_ns": {
+      "median": 224873.0,
+      "min": 85665.0,
+      "max": 461553.0,
+      "sum": 1235197.0
+    },
+    "p999_ns": {
+      "median": 986677.0,
+      "min": 747532.0,
+      "max": 2289170.0,
+      "sum": 5969139.0
+    },
+    "max_ns": {
+      "median": 2266358.0,
+      "min": 1875607.0,
+      "max": 3685573.0,
+      "sum": 12933588.0
+    },
+    "process_cpu_percent": {
+      "median": 176.786,
+      "min": 175.27,
+      "max": 179.877,
+      "sum": 885.51
+    },
+    "udp_rcvbuf_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "udp_in_errors": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "socket_drops": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "softnet_dropped": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "sum": 0.0
+    },
+    "time_squeeze": {
+      "median": 12.0,
+      "min": 10.0,
+      "max": 21.0,
+      "sum": 67.0
+    }
+  }
+}

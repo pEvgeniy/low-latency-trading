@@ -1,0 +1,2 @@
+rate,nodelay,count,sent,received,missing,send_msg_s,receive_msg_s,p50_ns,p90_ns,p99_ns,p999_ns,max_ns,process_cpu_percent,generator_cpu_ns,receiver_cpu_ns,wall_ns,rcvbuf,sndbuf
+100000,true,100000,100000,100000,0,99988.291,99994.964,55765,121509,992872,4517965,5512865,119.885,988966035,192750369,1000956437,1048576,1048576

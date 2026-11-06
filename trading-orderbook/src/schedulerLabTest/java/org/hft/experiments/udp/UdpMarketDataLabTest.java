@@ -76,5 +76,43 @@ class UdpMarketDataLabTest {
         assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.main(new String[]{"Z", "100000"}));
         assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.main(new String[]{"A", "0"}));
         assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.run(1, -1, 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.run(1, 1, 0, 1, 0, null));
+        assertThrows(IllegalArgumentException.class, () -> UdpDiagnosticsLab.main(new String[]{"0", "100000", "100000"}));
+    }
+
+    @Test @Timeout(15) void configuredBufferAndObserverBracketWorkers() throws Exception {
+        int[] calls = {0};
+        var observer = new UdpMarketDataLab.RunObserver() {
+            @Override public void beforeTraffic(int port, int receiveBuffer, int sendBuffer) {
+                assertEquals(0, calls[0]++);
+                assertTrue(port > 0);
+                assertTrue(receiveBuffer > 0);
+                assertTrue(sendBuffer > 0);
+                assertEquals(2, Thread.getAllStackTraces().keySet().stream().filter(t ->
+                        t.isAlive() && (t.getName().equals("FeedGenerator") || t.getName().equals("FeedReceiver"))).count());
+            }
+            @Override public void afterTraffic() {
+                assertEquals(1, calls[0]++);
+                assertTrue(Thread.getAllStackTraces().keySet().stream().noneMatch(t ->
+                        t.isAlive() && (t.getName().equals("FeedGenerator") || t.getName().equals("FeedReceiver"))));
+            }
+        };
+        var r = UdpMarketDataLab.run(1000, 10_000, 0, 100, 64 * 1024, observer);
+        assertEquals(2, calls[0]);
+        assertEquals(1000, r.control().sent);
+        assertTrue(r.metrics().unique > 0);
+        assertEquals(0, r.metrics().invalid);
+    }
+
+    @Test @Timeout(10) void observerFailureDoesNotLeaveParkedWorkers() {
+        assertThrows(java.io.IOException.class, () -> UdpMarketDataLab.run(1, 1, 0, 1, 65536,
+                new UdpMarketDataLab.RunObserver() {
+                    public void beforeTraffic(int p, int r, int s) throws java.io.IOException {
+                        throw new java.io.IOException("snapshot failed");
+                    }
+                    public void afterTraffic() { fail("traffic must not start"); }
+                }));
+        assertTrue(Thread.getAllStackTraces().keySet().stream().noneMatch(t ->
+                t.isAlive() && (t.getName().equals("FeedGenerator") || t.getName().equals("FeedReceiver"))));
     }
 }

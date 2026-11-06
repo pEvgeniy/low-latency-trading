@@ -1265,6 +1265,90 @@
   [Таблицы, методика и ограничения](experiments/udp-market-data/analysis.md).
 - Next learning step: остановиться после LLT-013.1; следующий этап по согласию.
 
+## 2026-11-06 — LLT-013.2 TCP Market Data Stream Decoder
+
+- Topic / task ID: blocking NIO TCP loopback, framing4+24bytes, streaming decode.
+- Theory & primary sources: Java21 SocketChannel/TCP_NODELAY/System.nanoTime;
+  [контракт и методика](experiments/tcp-market-data/README.md).
+- What I personally implemented: реализация, deterministic tests и Linux runner —
+  Codex по прямому запросу; самостоятельная работа учащегося не проверялась.
+- Design alternatives and why: фиксированный accumulator28bytes с проверкой prefix
+  до body, primitive callback, strict next sequence, single-owner buffers; без
+  dependency/Selector/event bus. O(bytes) decode/O(1) state; metrics O(N).
+- Tests / invariants / edge cases: Windows clean build PASS317tests (307основной
+  модуль+10memory lab), failures/errors/skips0; schedulerLab23, из них9TCP.
+  Linux testSchedulerLab PASS23tests, failures/errors/skips0, XML/log сохранены.
+  Chunks1/2/3/7/28/29/8192/seeded arbitrary, все поля и порядок257frames,
+  EOF offsets0..56, invalid lengths, sequence/count/payload/timestamps,
+  terminal callback failure, forced partial/zero writes и оба NODELAY loopback.
+- What I actually measured:30fresh JVM в LLT-Linux,4vCPU/8GiB, OpenJDK21.0.12.1,
+  taskset0,2: UDP/TCPtrue/TCPfalse ×10K/100K,5JVM каждый, всеexit0.
+  TCP received2000000/2000000; UDP10K missing0/500000, UDP100K missing5305/500000.
+  Median p99 ms при10K: UDP0,280/TCPtrue1,329/TCPfalse0,961; при100K:
+  UDP8,837/TCPtrue1,077/TCPfalse2,015. Диапазоны TCP100K сильно пересекаются.
+  Windows timing не используется как benchmark; source/test/runner verification
+  и raw/CSV/JUnit возвращены. [Разбор](experiments/tcp-market-data/analysis.md).
+- Failure modes and limitations: LLT-Linux найдена через VirtualBox registry,
+  NAT SSH127.0.0.1:2222; при старте Ubuntu долго не отвечает на SSH, ACPI request
+  не восстановил доступность. Автоматическая проверка отклонила hard reset;
+  пользователь запустил VM самостоятельно. Reset не выполнен. После запуска
+  Linux tests и benchmark завершены. UDP source имеет только formatting/import
+  differences с Windows, normalized source совпал; точный snapshot сохранён.
+  CPU busy UDP vs blocking TCP, timestamp boundaries и frame24vs28 различаются;
+  причина tails/Nagle/ACK не доказана, kernel drops/allocations не профилировались.
+- Review notes: malformed length не управляет allocation; EOF framing отдельно
+  от completeness known count; write loop сохраняет position; failure/timeout
+  закрывают channels и join workers. start/join публикуют state; AtomicReference
+  передаёт failures. Timestamp sender до encode frame, receiver после primitive
+  decode, до validation; включает ожидание полной сборки frame.
+- Next learning step: остановиться после LLT-013.2;
+  следующий этап только по отдельному согласию.
+
+## 2026-11-06 — LLT-014.1 Где теряются UDP datagrams
+
+- Topic / task ID: receive buffer size, kernel diagnostics и worker CPU placement.
+- Theory & primary sources: Linux UDP error path/softnet export и OpenJDK21
+  SO_RCVBUF normalization; [контракт и ссылки](experiments/udp-loss/README.md).
+- What I personally implemented: расширение прежнего UDP lab, tests, external
+  wrapper, Linux measurements и analysis — Codex по прямому запросу;
+  самостоятельная реализация учащегося не проверялась.
+- Design alternatives and why: старые encode/receive/sequence/pacing остаются;
+  overload задаёт buffer и READY/GO/DONE/ACK gates вне hot path. Внешний Python
+  собирает absolute nstat, raw softnet, mpstat с интервалом 1 s, receiver
+  port/inode/drops/rx_queue и ss rb. Per-thread sched_setaffinity перед каждым
+  W1/W2/M, masks проверяются. Wrapper/JVM housekeeping: 1,3; workers: 0/2 либо 0/0.
+  Sysctl не менялись.
+- Tests / invariants / edge cases: Windows clean build — 319 tests PASS; Linux
+  schedulerLab — 25 tests (7 UDP / 9 TCP) PASS, failures/errors/skips: 0. Python: 4 tests
+  PASS: zero/missing nstat, additional softnet columns, uint32 wrap/hotplug,
+  socket identity/drop/queue. Observer failure не оставляет workers; config
+  rejects nonpositive requested buffer. Pilot отдельно от основных 40 runs.
+- What I actually measured: 40 fresh JVM, по 5 для S1..S6 и C1/C2, count: 100000,
+  прежние 2 warmup. Все exit: 0, пять SHA-256 source/test/runner совпали. Все buffers
+  достигнуты: Java 64/256/1024/4096 KiB, kernel rb вдвое больше. При 100K/s:
+  missing для 64 KiB — 1258/500000; для 256 KiB / 1 MiB / 4 MiB — 0.
+  Unpaced: 256 KiB — 679 missing, 4 MiB — 0; median p99: 0,080→0,361 ms,
+  ranges пересекаются. При фиксированных actual 256 KiB / 100K: same vCPU —
+  244844 missing / 500000, median p99: 10,849 ms; different vCPU — missing: 0,
+  p99: 0,225 ms. Проверены 120 affinity stages.
+- Failure modes and limitations: в каждом run missing = ΔUdpRcvbufErrors =
+  ΔUdpInErrors = receiver Δdrops. Zero sends/invalid/duplicate/out-of-order,
+  final rx_queue и softnet dropped: 0. Time_squeeze растёт и без потерь; сам по себе
+  не объясняет missing. Counters общие для guest/namespace, socket drops
+  дополнительно локализуют место потерь. Reports mpstat перекрывают границы,
+  короткий unpaced включает idle padding; точное окно сохранено. Для исторических
+  LLT-013 runs причины задним числом не доказаны: прежних kernel counters нет,
+  а placement сменился с whole-JVM 0,2 на per-worker. Host placement неизвестен,
+  latency учитывает только delivered messages, unpaced rates различаются, JIT/GC
+  не профилировались. Единственная причина изменения latency не установлена.
+- Review notes: worker-owned state, latch/start/join publication, volatile
+  done/doneAt и AtomicReference failure. Diagnostics вне per-message path,
+  traffic помещён между snapshots; socket остаётся открытым до after snapshot.
+  Measurement CPU/wall исключают gates/snapshots/sorting. Sysctl before/after
+  равны, после suite Java/mpstat processes отсутствуют. Raw/CSV/JUnit/plot возвращены.
+  [Полные таблицы и выводы](experiments/udp-loss/analysis.md).
+- Next learning step: остановиться после LLT-014.1, следующий этап по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

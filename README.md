@@ -615,6 +615,25 @@ competitors для существующего SchedulerJitterLab spin, baseline/
 p50/p90/p99/p99.9/max, missing и CPU; recovery отсутствует.
 [Контракт, runner, raw и результаты](docs/experiments/udp-market-data/README.md).
 
+**LLT-013.2 — TCP Market Data Stream Decoder**: blocking ServerSocketChannel/
+SocketChannel, length-prefixed frames4+24bytes, reusable streaming decoder,
+strict sequence validation, partial writes и различение clean/truncated EOF.
+Детерминированные fragmentation/coalescing tests; сравнение UDP и TCP с обоими
+TCP_NODELAY settings при10K/100K msg/s, по5fresh JVM на сценарий.
+[Контракт, timestamp boundaries и runner](docs/experiments/tcp-market-data/README.md).
+Linux23tests PASS;30JVM завершены, TCP missing0, UDP100K missing5305/500000.
+[Результаты и ограничения](docs/experiments/tcp-market-data/analysis.md).
+
+**LLT-014.1 — Где теряются UDP datagrams**: существующий UDP lab расширен
+requested SO_RCVBUF, external measurement gates и per-thread affinity.
+Linux: 30 fresh JVM для 64 KiB..4 MiB / 100K / unpaced и 10 для same/different vCPU,
+по 5 на конфигурацию; nstat/softnet/mpstat/socket drops до/после measurement.
+Во всех 40 runs missing точно совпал с UdpRcvbufErrors и drops receiver socket;
+sysctl не менялись. Same vCPU при 256 KiB / 100K дал 244844 missing / 500000,
+different vCPU — 0. Linux: 25 JUnit + 4 Python tests PASS; Windows clean build: 319 tests PASS.
+[Контракт и воспроизведение](docs/experiments/udp-loss/README.md),
+[таблицы, raw и ограничения](docs/experiments/udp-loss/analysis.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

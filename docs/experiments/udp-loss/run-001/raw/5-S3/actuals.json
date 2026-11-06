@@ -1,0 +1,17 @@
+{
+  "W1": {
+    "port": 43559,
+    "java_rcvbuf": 1048576,
+    "java_sndbuf": 1048576
+  },
+  "W2": {
+    "port": 37859,
+    "java_rcvbuf": 1048576,
+    "java_sndbuf": 1048576
+  },
+  "M": {
+    "port": 46036,
+    "java_rcvbuf": 1048576,
+    "java_sndbuf": 1048576
+  }
+}
