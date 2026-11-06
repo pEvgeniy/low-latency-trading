@@ -1,0 +1,80 @@
+package org.hft.experiments.udp;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import static org.junit.jupiter.api.Assertions.*;
+
+class UdpMarketDataLabTest {
+    @Test void wireFormatAndValidation() {
+        ByteBuffer b = ByteBuffer.allocate(25);
+        UdpMarketDataLab.encode(b, 0x0102030405060708L, -10, 1234, 17);
+        assertEquals(24, b.remaining());
+        assertEquals(ByteOrder.BIG_ENDIAN, b.order());
+        assertEquals(1, b.get(0));
+        assertEquals(8, b.get(7));
+        assertEquals(-10, b.getLong(8));
+        assertEquals(1234, b.getInt(16));
+        assertEquals(17, b.getInt(20));
+        UdpMarketDataLab.encode(b, 1, -10, 1, 1);
+        assertTrue(UdpMarketDataLab.valid(b, 100, 5, 1));
+        assertEquals(0, b.position());
+        assertFalse(UdpMarketDataLab.valid(b, 100, -11, 1));
+        assertFalse(UdpMarketDataLab.valid(b, 100, 2_000_000_000L, 1));
+        for (int length : new int[]{0, 23, 25}) {
+            b.limit(length);
+            assertFalse(UdpMarketDataLab.valid(b, 100, 5, 1));
+        }
+        for (int offset : new int[]{0, 16, 20}) {
+            UdpMarketDataLab.encode(b, 1, 0, 1, 1);
+            if (offset == 0) b.putLong(0, 0); else b.putInt(offset, -1);
+            assertFalse(UdpMarketDataLab.valid(b, 100, 5, 1));
+        }
+        UdpMarketDataLab.encode(b, 101, 0, 1, 1);
+        assertFalse(UdpMarketDataLab.valid(b, 100, 5, 1));
+        assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.encode(b, 0, 0, 1, 1));
+    }
+
+    @Test void sequenceDistinguishesLateFromDuplicateAndUnresolvedMissing() {
+        var m = new UdpMarketDataLab.MetricsCollector(5);
+        for (int seq : new int[]{1, 3, 2, 3, 5}) m.record(seq, seq * 10, seq);
+        assertEquals(5, m.received);
+        assertEquals(4, m.unique);
+        assertEquals(1, m.duplicates);
+        assertEquals(1, m.outOfOrder);
+        assertEquals(2, m.gaps); // Missing observations at arrival of 3 and 5.
+        assertEquals(2, m.gapEvents);
+        assertTrue(m.seen[2]); // Late arrival fills first hole; gaps remain observations.
+        assertFalse(m.seen[4]);
+    }
+
+    @Test void nearestRankAndEmptyDistribution() {
+        var m = new UdpMarketDataLab.MetricsCollector(1000);
+        assertEquals(-1, m.percentile(.5));
+        for (int i = 1; i <= 1000; i++) m.record(i, i, i);
+        assertEquals(500, m.percentile(.5));
+        assertEquals(900, m.percentile(.9));
+        assertEquals(990, m.percentile(.99));
+        assertEquals(999, m.percentile(.999));
+        assertEquals(1000, m.percentile(1));
+    }
+
+    @Test @Timeout(15) void loopbackAndMissingFinalPacketTerminate() throws Exception {
+        for (int skip : new int[]{0, 500, 1000}) {
+            var r = UdpMarketDataLab.run(1000, 10_000, skip, 100);
+            assertEquals(skip == 0 ? 1000 : 999, r.control().sent);
+            assertEquals(0, r.metrics().invalid);
+            assertTrue(r.metrics().unique > 0);
+            assertEquals(0, r.metrics().duplicates);
+            if (skip != 0) assertFalse(r.metrics().seen[skip]);
+            assertTrue(r.metrics().unique <= r.control().sent);
+        }
+    }
+
+    @Test void invalidCliAndConfigurationFailBeforeWarmup() {
+        assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.main(new String[]{"Z", "100000"}));
+        assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.main(new String[]{"A", "0"}));
+        assertThrows(IllegalArgumentException.class, () -> UdpMarketDataLab.run(1, -1, 0, 1));
+    }
+}

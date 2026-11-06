@@ -1235,6 +1235,36 @@
 - Next learning step: остановиться после отчёта LLT-012.4;
   следующий этап только по отдельному согласию.
 
+## 2026-11-05 — LLT-013.1 UDP Market Data Receiver
+
+- Topic / task ID: UDP unicast loopback, binary decode, sequence tracking и latency.
+- Theory & primary sources: Java21 DatagramChannel и System.nanoTime;
+  [контракт и ссылки](experiments/udp-market-data/README.md).
+- Design alternatives and why: существующий schedulerLab, два platform workers,
+  direct buffers24/25bytes; long sequence/timestamp +int price/quantity, big-endian.
+  Exact samples/boolean seen O(N), без новой dependency и recovery.
+- What I personally implemented: реализация, tests, Linux runner и измерения —
+  Codex по прямому запросу; самостоятельная работа учащегося не проверялась.
+- Tests / invariants / edge cases: Linux testSchedulerLab PASS:14tests, failures/
+  errors/skipped0, включая5UDP tests. Wire offsets/length/ranges, negative nanoTime,
+  late-vs-duplicate, nearest rank, bounded loopback при пропуске последнего номера,
+  invalid CLI. Source/test/runner hashes совпали после переноса.
+- What I actually measured:17fresh JVM в LLT-Linux,4vCPU/8GiB, JDK21.0.12.1,
+  kernel7.0.0-42-generic, whole-JVM affinity0,2. По5 A/B/C +gap/tail после warmup.
+  Median send msg/s10000.099/100000.861/718773.701; median p99 ns73533/9651006/
+  4250148. A missing0, B total4144/500000, C39260/500000. Все17exit0.
+  Skip50000:sent/received99999,gaps1,missing1. Skip100000:gaps0,missing1,
+  receiver завершился через bounded drain. Duplicates/out-of-order/invalid0.
+- Failure modes and limitations: broad B/C tails, missing не доказывает сетевую
+  потерю; sampling только delivered uniques. CPU включает drain; no per-thread
+  pinning, VM/host placement не контролируется. Steady-state JIT не доказан,
+  allocations/GC и kernel drops не профилировались. Полный clean build не запускался.
+- Review notes: validation до state mutation, oversize detection, single-owner
+  buffers, start/latch/volatile/join publication, hard deadline и bounded joins.
+  Raw/CSV/metadata/JUnit возвращены в Windows, после suite Java workloads отсутствуют.
+  [Таблицы, методика и ограничения](experiments/udp-market-data/analysis.md).
+- Next learning step: остановиться после LLT-013.1; следующий этап по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

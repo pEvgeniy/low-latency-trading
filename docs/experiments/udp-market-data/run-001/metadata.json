@@ -1,0 +1,14 @@
+{
+  "affinity": "whole JVM taskset 0,2; workers may migrate within mask; no per-thread pinning",
+  "cpu_usage": "process CPU / run wall, 100% = one logical CPU, includes measurement drain and worker startup/join; excludes warmup",
+  "time": "2026-11-05T22:03:52+0300",
+  "hashes": {
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/UdpMarketDataLab.java": "4b14448e69463aeeb1e28bd6fcd8849fabc41609026ccfd0c3a2f7626358537b",
+    "trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/udp/UdpMarketDataLabTest.java": "866c75a472de9b898218c2fe3ae0e9ed98e69f216c370de9088b0261fa776dbc",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab.class": "fc27e3cbb1afa8f961289c5c3e95f6c34b7906525747269de15d59e8a6b78b0d",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Control.class": "a0210b237f3fe21f2dbd0e2fa1efd95662d039d786ceebeb669f5d0e225cf77b",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$MetricsCollector.class": "fe8411b06a1227b489ace82f4c362c16ff5cdf988d612f132bf908a30007b59c",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Result.class": "4b6c2f171b3c82aa2e6cb5b437e9bb0a45b9c36b0fed3ef822c7632194cbf6e4",
+    "docs/experiments/udp-market-data/run.py": "6cbebe704318b6166f9ec1707906396d37a7ee1ff78a381b3e2af02a36b2f6e2"
+  }
+}

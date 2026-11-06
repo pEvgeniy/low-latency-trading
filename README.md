@@ -608,6 +608,13 @@ competitors для существующего SchedulerJitterLab spin, baseline/
 сохраняются guest interrupts/softirqs. Все запуски в Linux VM.
 [Контракт, runner и результаты](docs/experiments/kernel-noise/README.md).
 
+**LLT-013.1 — UDP Market Data Receiver**: два platform threads, DatagramChannel,
+24-byte binary messages, sequence/gap/late/duplicate validation и bounded drain.
+В Linux VM прошли14 schedulerLab tests и17 fresh JVM: по5 A/B/C после warmup,
+плюс skip50000 и skip последнего номера. CSV содержит фактические throughput,
+p50/p90/p99/p99.9/max, missing и CPU; recovery отсутствует.
+[Контракт, runner, raw и результаты](docs/experiments/udp-market-data/README.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
