@@ -1,0 +1,155 @@
+diff --git a/trading-orderbook/src/aeronLab/java/org/hft/experiments/aeron/AeronIpcLab.java b/trading-orderbook/src/aeronLab/java/org/hft/experiments/aeron/AeronIpcLab.java
+index f9b1520..9dd2958 100644
+--- a/trading-orderbook/src/aeronLab/java/org/hft/experiments/aeron/AeronIpcLab.java
++++ b/trading-orderbook/src/aeronLab/java/org/hft/experiments/aeron/AeronIpcLab.java
+@@ -14,6 +14,8 @@ import java.lang.management.ManagementFactory;
+ import java.nio.ByteBuffer;
+ import java.util.Arrays;
+ import java.util.Locale;
++import java.util.LinkedHashMap;
++import java.util.Map;
+ import java.util.concurrent.CountDownLatch;
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.atomic.AtomicReference;
+@@ -39,6 +41,11 @@ public final class AeronIpcLab {
+         public long publisherWallNs, subscriberWallNs, pressurePosition, pressureLimit;
+         public int maxPayloadLength;
+         public boolean pauseReached;
++        public long applicationMissing, applicationGapEvents, firstGapExpected, firstGapObserved;
++        public int lossReportEntries;
++        public long lossObservations, lossBytes;
++        public Map<String, Long> driverBefore = Map.of(), driverAfter = Map.of();
++        public final Map<String, Long> driverDelta = new LinkedHashMap<>();
+         Result(int count) { latency = new long[count]; }
+         public double seconds() { return (lastReceive - firstSend) / 1e9; }
+         public long percentile(double p) { return latency[(int) Math.ceil(p * latency.length) - 1]; }
+@@ -53,34 +60,50 @@ public final class AeronIpcLab {
+ 
+     // Test seam: startup failure must stop the peer even before the traffic gate opens.
+     static Result run(Config c, Runnable subscriberStartup) throws Exception {
++        return run(c, subscriberStartup, false, 0);
++    }
++
++    public static Result runUdp(Config c, int skippedBusinessSequence) throws Exception {
++        if (c.mode() != Mode.OFFER || c.pauseSubscriber() || skippedBusinessSequence < 0
++                || skippedBusinessSequence == 1 || skippedBusinessSequence >= c.count())
++            throw new IllegalArgumentException("UDP lab supports offer and an optional interior business gap");
++        return run(c, () -> { }, true, skippedBusinessSequence);
++    }
++
++    private static Result run(Config c, Runnable subscriberStartup, boolean udp, int skip) throws Exception {
+         if (!BEAN.isCurrentThreadCpuTimeSupported() || !BEAN.isThreadAllocatedMemorySupported())
+             throw new IllegalStateException("Worker accounting unsupported");
+         BEAN.setThreadCpuTimeEnabled(true);
+         BEAN.setThreadAllocatedMemoryEnabled(true);
+-        Result r = new Result(c.count());
++        int expectedMessages = c.count() - (skip > 0 ? 1 : 0);
++        Result r = new Result(expectedMessages);
+         AtomicReference<Throwable> failure = new AtomicReference<>();
+         CountDownLatch ready = new CountDownLatch(2), go = new CountDownLatch(1);
+         CountDownLatch paused = new CountDownLatch(1), pressured = new CountDownLatch(1);
+         long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(c.timeoutMillis());
+         MediaDriver.Context context = new MediaDriver.Context().dirDeleteOnShutdown(true)
+                 .threadingMode(ThreadingMode.SHARED).ipcTermBufferLength(64 * 1024)
++                .publicationTermBufferLength(64 * 1024)
+                 .errorHandler(e -> failure.compareAndSet(null, e));
+         try (MediaDriver driver = MediaDriver.launchEmbedded(context);
+              Aeron aeron = Aeron.connect(new Aeron.Context().aeronDirectoryName(driver.aeronDirectoryName())
+                      .errorHandler(e -> failure.compareAndSet(null, e)));
+-             Subscription subscription = aeron.addSubscription("aeron:ipc", 161);
+-             Publication publication = aeron.addPublication("aeron:ipc", 161)) {
++             Subscription subscription = aeron.addSubscription(
++                     udp ? "aeron:udp?endpoint=127.0.0.1:0|reliable=true" : "aeron:ipc", 161);
++             Publication publication = aeron.addPublication(publicationChannel(subscription, udp, deadline, failure), 161)) {
+             r.maxPayloadLength = publication.maxPayloadLength();
+             if (MarketDataCodec.SIZE > r.maxPayloadLength) throw new IllegalStateException("Fragmentation possible");
+             Thread subscriber = worker("AeronSubscriber", failure, () -> {
+                 WorkerAffinity.pin(c.subscriberCpu());
+                 subscriberStartup.run();
++                BusinessSequenceValidator validator = udp ? new BusinessSequenceValidator(skip > 0) : null;
+                 FragmentHandler handler = (buffer, offset, length, header) -> {
+                     long now = System.nanoTime(); // endpoint: complete message enters FragmentHandler
+                     if ((header.flags() & FrameDescriptor.UNFRAGMENTED) != FrameDescriptor.UNFRAGMENTED)
+                         throw new IllegalStateException("Unexpected fragment");
+-                    long timestamp = MarketDataCodec.validate(buffer, offset, length, r.received + 1, now);
+-                    if (r.received >= c.count()) throw new IllegalStateException("Extra message");
++                    long timestamp = udp ? validator.validate(buffer, offset, length, now)
++                            : MarketDataCodec.validate(buffer, offset, length, r.received + 1, now);
++                    if (r.received >= expectedMessages) throw new IllegalStateException("Extra message");
+                     r.latency[(int) r.received++] = now - timestamp;
+                     r.lastReceive = now;
+                 };
+@@ -88,7 +111,7 @@ public final class AeronIpcLab {
+                 await(go, deadline, failure);
+                 long wall = System.nanoTime(), cpu = BEAN.getCurrentThreadCpuTime();
+                 long bytes = BEAN.getThreadAllocatedBytes(Thread.currentThread().threadId());
+-                while (r.received < c.count()) {
++                while (r.received < expectedMessages) {
+                     check(deadline, failure);
+                     if (c.pauseSubscriber() && !r.pauseReached && r.received >= 64) {
+                         r.pauseReached = true;
+@@ -102,6 +125,12 @@ public final class AeronIpcLab {
+                 r.subscriberBytes = BEAN.getThreadAllocatedBytes(Thread.currentThread().threadId()) - bytes;
+                 r.subscriberCpuNs = BEAN.getCurrentThreadCpuTime() - cpu;
+                 r.subscriberWallNs = System.nanoTime() - wall;
++                if (udp) {
++                    r.applicationMissing = validator.missing;
++                    r.applicationGapEvents = validator.gapEvents;
++                    r.firstGapExpected = validator.firstExpected;
++                    r.firstGapObserved = validator.firstObserved;
++                }
+             });
+             Thread publisher = worker("AeronPublisher", failure, () -> {
+                 WorkerAffinity.pin(c.publisherCpu());
+@@ -114,6 +143,7 @@ public final class AeronIpcLab {
+                 long bytes = BEAN.getThreadAllocatedBytes(Thread.currentThread().threadId());
+                 long schedule = System.nanoTime();
+                 for (long seq = 1; seq <= c.count(); seq++) {
++                    if (seq == skip) continue; // no bytes for this business ID ever enter Aeron's log
+                     if (c.rate() != 0) {
+                         long target = schedule + (seq - 1) * 1_000_000_000L / c.rate();
+                         long remaining;
+@@ -158,12 +188,14 @@ public final class AeronIpcLab {
+             subscriber.start(); publisher.start();
+             try {
+                 await(ready, deadline, failure);
++                if (udp) r.driverBefore = DriverCounters.snapshot(driver.context());
+                 go.countDown();
+                 while (publisher.isAlive() || subscriber.isAlive()) {
+                     check(deadline, failure);
+                     publisher.join(10); subscriber.join(10);
+                 }
+                 check(deadline, failure);
++                if (udp) DriverCounters.finish(driver, r);
+             } finally {
+                 go.countDown();
+                 publisher.interrupt(); subscriber.interrupt();
+@@ -171,14 +203,27 @@ public final class AeronIpcLab {
+                 if (publisher.isAlive() || subscriber.isAlive()) throw new IllegalStateException("Shutdown timeout");
+             }
+         }
+-        if (r.sent != c.count() || r.received != c.count() || r.fragments != c.count())
++        if (r.sent != expectedMessages || r.received != expectedMessages || r.fragments != expectedMessages)
+             throw new IllegalStateException("Incomplete drain / fragmentation");
++        if (udp && (r.applicationMissing != (skip > 0 ? 1 : 0)
++                || r.applicationGapEvents != (skip > 0 ? 1 : 0)))
++            throw new IllegalStateException("Unexpected application gaps");
+         if (c.pauseSubscriber() && (!r.pauseReached || r.pressureLimit == 0
+                 || r.negative[1] == 0 || r.pressureLimit - r.pressurePosition >= 96))
+             throw new IllegalStateException("Did not exhaust publication window while paused");
+         Arrays.sort(r.latency); // outside measurement
+         return r;
+     }
++    private static String publicationChannel(Subscription subscription, boolean udp, long deadline,
++                                             AtomicReference<Throwable> failure) {
++        if (!udp) return "aeron:ipc";
++        String endpoint;
++        while ((endpoint = subscription.resolvedEndpoint()) == null) {
++            check(deadline, failure);
++            LockSupport.parkNanos(100_000);
++        }
++        return "aeron:udp?endpoint=" + endpoint;
++    }
+     private static Thread worker(String name, AtomicReference<Throwable> failure, Runnable body) {
+         Thread thread = new Thread(() -> { try { body.run(); } catch (Throwable e) { failure.compareAndSet(null, e); } }, name);
+         thread.setDaemon(true); // deadline/interrupt/join still required; failure cannot keep the JVM alive

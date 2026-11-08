@@ -1,0 +1,14 @@
+﻿{
+    "transport":  "Aeron UDP unicast IPv4 loopback; ephemeral endpoint; subscription reliable=true; offer only",
+    "subscriberCpu":  2,
+    "publisherCpu":  0,
+    "placement":  "Per-worker SetThreadAffinityMask and verification; driver/conductor unpinned",
+    "os":  "Microsoft Windows NT 10.0.26200.0",
+    "driver":  "One embedded SHARED driver; publication term 64KiB; remaining transport defaults",
+    "date":  "2026-11-08T18:29:29.4372768+03:00",
+    "workload":  "U1:100K/500000 messages; U2:unpaced/5000000 messages; five JVMs per scenario",
+    "processor":  "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "injection":  "None; ordinary UDP runs, not a controlled transport-loss experiment",
+    "logicalProcessors":  20,
+    "warmup":  "2 x 200000 unpaced messages; fresh driver/workers for measurement"
+}

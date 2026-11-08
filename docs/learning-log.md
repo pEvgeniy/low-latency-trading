@@ -1561,6 +1561,49 @@
 - Next learning step: читать IpcExample → MarketDataCodec, затем lab и raw;
   следующий этап только по согласованию пользователя.
 
+## 2026-11-08 — LLT-016.2 Aeron UDP Reliability & Recovery
+
+- Topic / task ID: UDP reliable baseline U1/U2, application gap и доступность
+  isolated transport-loss experiment. Реализация Codex по прямому запросу.
+- Theory & primary sources: [delivery assurances](https://github.com/aeron-io/aeron/wiki/Message-Delivery-Assurances),
+  [transport protocol](https://github.com/aeron-io/aeron/wiki/Transport-Protocol-Specification),
+  [loss report](https://aeron.io/docs/cookbook-content/aeron-loss-stat/).
+- Design alternatives and why: `runUdp` переиспользует workers, timing, codec,
+  retry и lifecycle LLT-016.1. Только offer; subscription reliable=true, IPv4
+  loopback с OS-selected port; один embedded SHARED driver, term 64 KiB.
+  Driver counters/loss report снимаются вне worker measurement. Новых зависимостей нет.
+- What I personally implemented: Codex написал AeronUdpLab, BusinessSequenceValidator,
+  DriverCounters, пять tests, runner и отчёт. Domain и production graph не менялись.
+- Tests / invariants / edge cases: clean build PASS, 344 tests, skipped/failures/errors = 0.
+  UDP unpaced и 100K drain/full-field/sequence validation; реальные UDP bytes > 0.
+  Publisher пропускает sequence 50: 99 messages, gap expected 50/observed 51, missing 1,
+  NAK/retransmits/loss report/errors = 0. Strict validator fail-fast без мутации;
+  diagnostic mode считает gap, отвергает corruption/duplicates/out-of-order.
+  Diagnostic continuation — наблюдение tail, не business recovery.
+- What I actually measured: 10 fresh JVM, по 5 U1/U2, 27,5 млн measured messages,
+  received=fragments=count, maxPayload 1376, callbacks unfragmented.
+  Publisher CPU 0/subscriber CPU 2 affinity verified, driver/conductor unpinned.
+  U1 median throughput 99999,812 msg/s; p50 = 17,3 µs, p99 = 9773,8 µs,
+  p99.9 = 15212,7 µs. U2 throughput 1647296,329 msg/s; p50 = 164,3 µs,
+  p99 = 397,5 µs, p99.9 = 1233,8 µs.
+  Записаны max, CPU ns/%, worker heap B/s, все negative offer results,
+  driver before/after/delta и loss report. Во всей серии NAK/retransmits/
+  loss observations/ERRORS/INVALID_PACKETS = 0. [Raw и таблицы](experiments/aeron-udp/analysis.md).
+- Failure modes and limitations: Windows desktop loopback, не физическая сеть;
+  worker CPU не включает UDP sender/receiver driver work. Tails нельзя приписывать
+  recovery без transport-loss evidence. Snapshot counters не общий atomic snapshot.
+  Готового isolated Linux/veth/netns нет: только registered docker-desktop при
+  недоступном Docker Linux engine. По условию новый сложный стенд не создавался;
+  transport loss injection и reliable=false comparison не выполнены, причинных
+  выводов о recovery tails/control-packet loss нет. [Проверка среды](experiments/aeron-udp/environment-probe.md).
+- Review notes: application sequence внутри payload независим от transport positions;
+  Aeron не восстанавливает непубликованное сообщение. Поля проверяются до изменения
+  validator state. Mutable state thread-confined, gates/AtomicReference/join задают
+  visibility; O(1) validation, O(count) latency storage, sort вне measurement.
+  Исторический IPC отчёт сохранён, concurrent A/B с ним не проводился.
+- Next learning step: изучить application vs transport gap по тесту и driver CSV;
+  следующий этап только по согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

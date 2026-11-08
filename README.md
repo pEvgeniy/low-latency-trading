@@ -674,6 +674,15 @@ polling. [Читаемый пример без метрик](trading-orderbook/s
 [локальные результаты](docs/experiments/aeron-ipc/analysis.md).
 Изолированные source sets; domain и production dependency graph не меняются.
 
+**LLT-016.2 — Aeron UDP Reliability & Recovery**: те же workers/40-byte codec и
+latency boundaries с UDP reliable и `offer()`. U1 100K и U2 unpaced, по 5 fresh JVM,
+27,5 млн сообщений без gaps; driver errors/NAK/retransmits/loss reports = 0.
+Application-gap test обнаруживает пропуск business sequence при непрерывном
+transport log. Controlled transport loss/reliable=false не выполнены: готового
+isolated Linux/veth/netns окружения нет, новый стенд не создавался.
+[Контракт и воспроизведение](docs/experiments/aeron-udp/README.md),
+[результаты, raw и ограничения](docs/experiments/aeron-udp/analysis.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
