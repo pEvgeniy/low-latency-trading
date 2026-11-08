@@ -1459,6 +1459,65 @@
 - Next learning step: читать UdpReceiver → MarketDataCodec → TcpReceiver → TcpFrames;
   следующий учебный этап только по согласию.
 
+## 2026-11-07 — LLT-015.2: Netty UDP transport
+
+- Topic / task ID: Netty4.2.20.Final NIO против собственного NIO SELECTOR,
+  общий40-byte E2E path; без новой JMH-матрицы и без OrderBook integration.
+- Theory & primary sources: Netty autoRelease/PooledByteBufAllocator и JDK21
+  ThreadMXBean; [контракт, команды и источники](experiments/netty-udp/README.md).
+- What I personally implemented: Codex по прямому запросу написал receiver,
+  primitive decoder/consumer, tests, paired harness/runner и отчёт. Самостоятельная
+  реализация учащегося здесь не проверялась.
+- Design alternatives and why: Bootstrap/NioEventLoopGroup(1)/NioDatagramChannel,
+  pooled allocator, fixed rx41 для oversized detection. Decode/sequence checks и
+  callback на одном EventLoop. Duplicate suppressed, late unique delivered;
+  bounded seen[] считает missing включая tail. В callback только primitive fields.
+- Tests / invariants / edge cases: clean build PASS,338 tests, failures/errors/
+  skips0;5 новых tests: refCnt0 normal/invalid/exception, invalid fields/lengths,
+  nonzero readerIndex, sequence policy, NIO equivalence, actual UDP truncation и
+  EventLoop ownership. JDK write(empty) не послал пакет в initial fixture; ожидание
+  исправлено, empty input проверяется EmbeddedChannel. Consumer failure терминален.
+- What I actually measured: Windows/Corretto21.0.4, mask15 одинаков для всех JVM;
+  3forks/configuration,2×1s warmup,5s traffic+300ms drain,10K/s и100K/s.
+  12JVM,3300000 measured received, missing/invalid/duplicates/out-of-order0,
+  checksum совпал. Median p99 NIO/Netty:53.8/43.2µs на10K и38.2/32.5µs на100K;
+  ranges пересекаются. Receiver heap allocation estimate NIO/Netty:
+  47.949/54.687 и46.928/52.710B/received. CPU/time/rates/tails сохранены в
+  [raw и отчёте](experiments/netty-udp/analysis.md).
+- Failure modes and limitations: CPU counters дают15.625ms steps, у двух NIO10K
+  runs zero delta; причина не установлена, нулевой cost не следует. CPU ranges
+  широкие, overhead ratio не доказан. Desktop без per-role affinity; receiver
+  пересоздаётся после JIT warmups, local pool cache начинает cold. Allocation
+  accounting включает весь receiver heap path, не direct memory и не decoder JMH.
+- Review notes: O(1) decode/sequence lookup, O(count) diagnostics memory;
+  buffers thread-confined, autoRelease на всех ветках; AtomicReference failure,
+  NIO latch/join и Netty Future barriers публикуют counters. Исторический24-byte
+  benchmark сохранён. Netty предоставляет lifecycle/EventLoop/pipeline/buffer
+  ownership, но наблюдения не доказывают обязательного выигрыша по скорости.
+- Next learning step: остановиться после LLT-015.2; следующий шаг по согласию.
+
+## 2026-11-07 — Читаемый Netty UDP-пример отдельно от лабораторной
+
+- Topic / task ID: по прямому запросу добавлен самостоятельный `src/nettyExamples`,
+  аналог учебных NIO-примеров для текущего UDP transport.
+- What I personally implemented: Codex написал UdpReceiver, MarketDataCodec,
+  AddConsumer и ExampleSender; [порядок чтения и запуск](../trading-orderbook/src/nettyExamples/README.md).
+- Design alternatives and why: один файл показывает Bootstrap, EventLoop и handler;
+  отдельный decoder читает relative ByteBuf getters и вызывает primitive consumer.
+  Нет связи с domain, benchmark decoders и метриками. Sender также использует Netty.
+- Tests / invariants / edge cases: clean build PASS, 341 tests, failures/errors0;
+  три новых EmbeddedChannel tests проверяют поля обеих сторон, readerIndex=3,
+  invalid lengths/fields, release и channel close при ошибке decoder/consumer.
+  Два main на UDP9003 доставили три ADD; invalid datagram корректно закрыл receiver,
+  запущенные smoke processes завершены. Логи находятся в build/reports/netty-examples.
+- What I actually measured: performance не измерялся; результаты LLT-015.2 не менялись.
+- Review notes: O(1) decode, один EventLoop владеет callback; наружу только primitives.
+  Inbound autoRelease освобождает packet/content; outbound ownership передаётся
+  Netty при writeAndFlush. Main ожидает futures, shutdown hook завершает EventLoop.
+  Sequence только положительный, без gap recovery/deduplication; timestamp не timing.
+- Next learning step: читать UdpReceiver → MarketDataCodec → AddConsumer → ExampleSender;
+  следующий этап только по согласию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

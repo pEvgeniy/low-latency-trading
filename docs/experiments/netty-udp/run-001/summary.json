@@ -1,0 +1,502 @@
+[
+  {
+    "rate": 10000,
+    "mode": "NIO",
+    "forks": 3,
+    "count": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "sent": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "received": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "invalid": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "duplicates": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "out_of_order": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "zero_sends": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "send_msg_s": {
+      "median": 10000.184,
+      "min": 9999.912,
+      "max": 10000.186
+    },
+    "receive_msg_s": {
+      "median": 10000.177,
+      "min": 10000.02,
+      "max": 10000.178
+    },
+    "p50_ns": {
+      "median": 11000.0,
+      "min": 11000.0,
+      "max": 11000.0
+    },
+    "p99_ns": {
+      "median": 53800.0,
+      "min": 41100.0,
+      "max": 53900.0
+    },
+    "p999_ns": {
+      "median": 109100.0,
+      "min": 102500.0,
+      "max": 5048900.0
+    },
+    "max_ns": {
+      "median": 566000.0,
+      "min": 227900.0,
+      "max": 9980100.0
+    },
+    "receiver_cpu_ns": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 46875000.0
+    },
+    "generator_cpu_ns": {
+      "median": 4937500000.0,
+      "min": 4890625000.0,
+      "max": 4953125000.0
+    },
+    "process_cpu_ns": {
+      "median": 5046875000.0,
+      "min": 4968750000.0,
+      "max": 5156250000.0
+    },
+    "wall_ns": {
+      "median": 5306215400.0,
+      "min": 5302070600.0,
+      "max": 5314104000.0
+    },
+    "process_cpu_percent": {
+      "median": 94.971,
+      "min": 93.64,
+      "max": 97.25
+    },
+    "receiver_alloc_bytes": {
+      "median": 2397448.0,
+      "min": 2391304.0,
+      "max": 2398456.0
+    },
+    "alloc_bytes_per_received": {
+      "median": 47.949,
+      "min": 47.826,
+      "max": 47.969
+    },
+    "rcvbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "sndbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "checksum": {
+      "median": 4250650000.0,
+      "min": 4250650000.0,
+      "max": 4250650000.0
+    }
+  },
+  {
+    "rate": 10000,
+    "mode": "NETTY",
+    "forks": 3,
+    "count": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "sent": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "received": {
+      "median": 50000.0,
+      "min": 50000.0,
+      "max": 50000.0
+    },
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "invalid": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "duplicates": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "out_of_order": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "zero_sends": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "send_msg_s": {
+      "median": 10000.186,
+      "min": 10000.185,
+      "max": 10000.186
+    },
+    "receive_msg_s": {
+      "median": 10000.178,
+      "min": 10000.177,
+      "max": 10000.178
+    },
+    "p50_ns": {
+      "median": 11400.0,
+      "min": 11300.0,
+      "max": 11500.0
+    },
+    "p99_ns": {
+      "median": 43200.0,
+      "min": 40900.0,
+      "max": 47400.0
+    },
+    "p999_ns": {
+      "median": 110700.0,
+      "min": 110700.0,
+      "max": 117700.0
+    },
+    "max_ns": {
+      "median": 992800.0,
+      "min": 592600.0,
+      "max": 4387400.0
+    },
+    "receiver_cpu_ns": {
+      "median": 109375000.0,
+      "min": 78125000.0,
+      "max": 734375000.0
+    },
+    "generator_cpu_ns": {
+      "median": 4859375000.0,
+      "min": 4796875000.0,
+      "max": 4921875000.0
+    },
+    "process_cpu_ns": {
+      "median": 5250000000.0,
+      "min": 5015625000.0,
+      "max": 5718750000.0
+    },
+    "wall_ns": {
+      "median": 5307984100.0,
+      "min": 5306010900.0,
+      "max": 5310751100.0
+    },
+    "process_cpu_percent": {
+      "median": 98.856,
+      "min": 94.492,
+      "max": 107.779
+    },
+    "receiver_alloc_bytes": {
+      "median": 2734328.0,
+      "min": 2658552.0,
+      "max": 2737352.0
+    },
+    "alloc_bytes_per_received": {
+      "median": 54.687,
+      "min": 53.171,
+      "max": 54.747
+    },
+    "rcvbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "sndbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "checksum": {
+      "median": 4250650000.0,
+      "min": 4250650000.0,
+      "max": 4250650000.0
+    }
+  },
+  {
+    "rate": 100000,
+    "mode": "NIO",
+    "forks": 3,
+    "count": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "sent": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "received": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "invalid": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "duplicates": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "out_of_order": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "zero_sends": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "send_msg_s": {
+      "median": 100000.06,
+      "min": 100000.056,
+      "max": 100000.06
+    },
+    "receive_msg_s": {
+      "median": 99999.984,
+      "min": 99999.98,
+      "max": 99999.988
+    },
+    "p50_ns": {
+      "median": 10500.0,
+      "min": 10500.0,
+      "max": 10600.0
+    },
+    "p99_ns": {
+      "median": 38200.0,
+      "min": 28600.0,
+      "max": 48500.0
+    },
+    "p999_ns": {
+      "median": 185900.0,
+      "min": 156000.0,
+      "max": 4142900.0
+    },
+    "max_ns": {
+      "median": 3432700.0,
+      "min": 1659400.0,
+      "max": 6004200.0
+    },
+    "receiver_cpu_ns": {
+      "median": 703125000.0,
+      "min": 578125000.0,
+      "max": 2265625000.0
+    },
+    "generator_cpu_ns": {
+      "median": 4750000000.0,
+      "min": 4609375000.0,
+      "max": 4796875000.0
+    },
+    "process_cpu_ns": {
+      "median": 5593750000.0,
+      "min": 5390625000.0,
+      "max": 6921875000.0
+    },
+    "wall_ns": {
+      "median": 5306921200.0,
+      "min": 5303743000.0,
+      "max": 5308412300.0
+    },
+    "process_cpu_percent": {
+      "median": 105.468,
+      "min": 101.577,
+      "max": 130.394
+    },
+    "receiver_alloc_bytes": {
+      "median": 23464192.0,
+      "min": 23392048.0,
+      "max": 23525392.0
+    },
+    "alloc_bytes_per_received": {
+      "median": 46.928,
+      "min": 46.784,
+      "max": 47.051
+    },
+    "rcvbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "sndbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "checksum": {
+      "median": 380006500000.0,
+      "min": 380006500000.0,
+      "max": 380006500000.0
+    }
+  },
+  {
+    "rate": 100000,
+    "mode": "NETTY",
+    "forks": 3,
+    "count": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "sent": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "received": {
+      "median": 500000.0,
+      "min": 500000.0,
+      "max": 500000.0
+    },
+    "missing": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "invalid": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "duplicates": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "out_of_order": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "zero_sends": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "send_msg_s": {
+      "median": 100000.052,
+      "min": 99999.162,
+      "max": 100000.064
+    },
+    "receive_msg_s": {
+      "median": 99999.962,
+      "min": 99999.896,
+      "max": 99999.982
+    },
+    "p50_ns": {
+      "median": 11000.0,
+      "min": 11000.0,
+      "max": 11000.0
+    },
+    "p99_ns": {
+      "median": 32500.0,
+      "min": 19300.0,
+      "max": 41000.0
+    },
+    "p999_ns": {
+      "median": 112300.0,
+      "min": 50200.0,
+      "max": 116500.0
+    },
+    "max_ns": {
+      "median": 2162600.0,
+      "min": 2133900.0,
+      "max": 2183100.0
+    },
+    "receiver_cpu_ns": {
+      "median": 1890625000.0,
+      "min": 609375000.0,
+      "max": 2312500000.0
+    },
+    "generator_cpu_ns": {
+      "median": 4843750000.0,
+      "min": 4640625000.0,
+      "max": 4859375000.0
+    },
+    "process_cpu_ns": {
+      "median": 6593750000.0,
+      "min": 5593750000.0,
+      "max": 7203125000.0
+    },
+    "wall_ns": {
+      "median": 5307350900.0,
+      "min": 5305406400.0,
+      "max": 5312173000.0
+    },
+    "process_cpu_percent": {
+      "median": 124.284,
+      "min": 105.396,
+      "max": 135.597
+    },
+    "receiver_alloc_bytes": {
+      "median": 26355128.0,
+      "min": 26117512.0,
+      "max": 26473304.0
+    },
+    "alloc_bytes_per_received": {
+      "median": 52.71,
+      "min": 52.235,
+      "max": 52.947
+    },
+    "rcvbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "sndbuf": {
+      "median": 1048576.0,
+      "min": 1048576.0,
+      "max": 1048576.0
+    },
+    "checksum": {
+      "median": 380006500000.0,
+      "min": 380006500000.0,
+      "max": 380006500000.0
+    }
+  }
+]

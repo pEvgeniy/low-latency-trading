@@ -367,12 +367,21 @@ Reference checker больше не использует Long.MAX_VALUE как �
 Selector, управление buffer, TCP framing, decoder и callback; простой sender
 для запуска в двух терминалах. Они не зависят от measurement harness.
 
+Рядом есть [минимальный Netty UDP-пример](trading-orderbook/src/nettyExamples/README.md):
+Bootstrap, EventLoop, ByteBuf decoder, primitive callback и Netty sender.
+
 **LLT-015.1 — 40-byte event decoding**: heap/direct primitive fields и direct reusable
 flyweight, JMH с заранее подготовленными сообщениями и одинаковыми framing checks,
 без domain validation. Отдельный smoke test существующего UDP receiver передаёт
 `BookEvent.Add` в callback без изменения книги. Новый 40-byte layout согласован отдельно;
 исторический UDP/TCP формат остаётся 24-byte.
 [Контракт, команды и результаты](docs/benchmarks/event-decoding/README.md).
+
+**LLT-015.2 — Netty UDP receiver**: Java21/Netty4.2.20.Final, pooled ByteBuf,
+один EventLoop, 40-byte decode/sequence checks и synchronous primitive consumer.
+EmbeddedChannel lifetime tests и общий E2E harness для Netty/NIO SELECTOR на
+10K/s и100K/s, без BookEvent на пакет и без новой JMH-матрицы.
+[Контракт, команды и результаты](docs/experiments/netty-udp/README.md).
 
 **Heap vs Off-Heap Event Storage**: отдельная лабораторная в `memory-layout-lab`,
 четыре layout (preallocated objects / SoA / heap packed / direct packed),
