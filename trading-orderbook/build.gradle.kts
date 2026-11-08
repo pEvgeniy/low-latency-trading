@@ -2,6 +2,46 @@ plugins {
     java
 }
 
+// LLT-016.1: Aeron is confined to examples/lab; domain dependencies stay unchanged.
+val aeronExamples = sourceSets.create("aeronExamples")
+val aeronLab = sourceSets.create("aeronLab")
+val aeronTest = sourceSets.create("aeronTest")
+dependencies {
+    add(aeronExamples.implementationConfigurationName, "io.aeron:aeron-client:1.50.4")
+    add(aeronExamples.implementationConfigurationName, "io.aeron:aeron-driver:1.50.4")
+    add(aeronLab.implementationConfigurationName, aeronExamples.output)
+    add(aeronLab.implementationConfigurationName, aeronExamples.runtimeClasspath)
+    add(aeronLab.implementationConfigurationName, "net.java.dev.jna:jna:5.17.0")
+    add(aeronTest.implementationConfigurationName, aeronLab.output)
+    add(aeronTest.implementationConfigurationName, aeronLab.runtimeClasspath)
+    add(aeronTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(aeronTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(aeronTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+}
+val testAeron = tasks.register<Test>("testAeron") {
+    testClassesDirs = aeronTest.output.classesDirs
+    classpath = aeronTest.runtimeClasspath
+    useJUnitPlatform()
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+}
+tasks.named("check") { dependsOn(testAeron) }
+tasks.register<JavaExec>("aeronExample") {
+    classpath = aeronExamples.runtimeClasspath
+    mainClass = "org.hft.examples.aeron.IpcExample"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+    args(providers.gradleProperty("aeronMode").getOrElse("OFFER"))
+}
+tasks.register("prepareAeronLab") {
+    dependsOn(tasks.named(aeronLab.classesTaskName))
+    doLast {
+        layout.buildDirectory.file("aeron-classpath.txt").get().asFile.writeText(aeronLab.runtimeClasspath.asPath)
+        layout.buildDirectory.file("aeron-java.txt").get().asFile.writeText(
+            javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+                .get().executablePath.asFile.absolutePath)
+    }
+}
+
 repositories {
     mavenCentral()
 }

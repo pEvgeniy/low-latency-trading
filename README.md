@@ -666,6 +666,14 @@ Linux latest: 27 JUnit + 2 Python tests PASS; Windows clean build: 321 tests PAS
 [Методика и воспроизведение](docs/experiments/udp-wait/README.md),
 [таблицы CPU/latency/context switches и raw](docs/experiments/udp-wait/analysis.md).
 
+**LLT-016.1 — Aeron IPC**: по прямому запросу реализованы `Publication.offer()` и
+`tryClaim()` с reusable BufferClaim, прежним 40-byte format, strict sequence/full-field
+validation, bounded lifecycle и тестом заполнения publication window при остановке
+polling. [Читаемый пример без метрик](trading-orderbook/src/aeronExamples/README.md),
+[E2E методика и запуск](docs/experiments/aeron-ipc/README.md),
+[локальные результаты](docs/experiments/aeron-ipc/analysis.md).
+Изолированные source sets; domain и production dependency graph не меняются.
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |

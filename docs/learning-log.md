@@ -1518,6 +1518,49 @@
 - Next learning step: читать UdpReceiver → MarketDataCodec → AddConsumer → ExampleSender;
   следующий этап только по согласию пользователя.
 
+## 2026-11-08 — LLT-016.1 Aeron IPC
+
+- Topic / task ID: offer и tryClaim с прежним 40-byte wire format; отдельный
+  читаемый пример API без метрик. Код написал Codex по прямому запросу, это
+  не самостоятельная реализация учащегося.
+- Theory & primary sources: [Publications/Subscriptions](https://aeron.io/docs/aeron/publications-subscriptions/),
+  [BufferClaim](https://aeron.io/docs/cookbook-content/aeron-try-claim/),
+  [flow control](https://github.com/aeron-io/aeron/wiki/Flow-and-Congestion-Control).
+- Design alternatives and why: source sets aeronExamples/aeronLab/aeronTest;
+  Aeron client/driver 1.50.4 (transitive Agrona 2.4.0), JNA 5.17.0 только для
+  lab thread affinity. Production dependencies и domain не менялись.
+- What I personally implemented: Codex создал codec, два worker threads,
+  embedded driver, retry/counting всех пяти negative results, reusable buffer и
+  BufferClaim с commit/abort, bounded startup/traffic/drain, tests и runner.
+  [Порядок чтения примера](../trading-orderbook/src/aeronExamples/README.md).
+- Tests / invariants / edge cases: clean build PASS, 339 tests, failures/errors 0;
+  8 новых Aeron tests. Оба API: subscriber прекращает polling до реального
+  BACK_PRESSURED; position/limit подтверждают исчерпание окна, затем все 100000
+  сообщений проходят strict sequence/full-field validation. Тесты проверяют
+  corruption восьми полей, endian/offset, длину, startup failure и deadline.
+  Оба standalone example modes доставили по 10000 сообщений.
+- What I actually measured: 20 fresh JVM, 100K и unpaced, по 5 на API/rate;
+  publisher logical CPU0, subscriber CPU2, affinity проверена Windows API.
+  55 млн измеренных сообщений без gaps, fragments=messages, maxPayload=1376,
+  каждый callback unfragmented. Unpaced median throughput offer 673074 msg/s,
+  claim 1155470 msg/s; ranges пересекаются. Записаны p50/p99/p99.9/max, CPU и
+  heap allocations каждого worker, BACK_PRESSURED/ADMIN_ACTION и остальные коды.
+  [Таблицы, raw и методика](experiments/aeron-ipc/analysis.md).
+- Failure modes and limitations: Windows desktop; topology P/E/SMT не установлена,
+  driver/conductor unpinned. Term64KiB, default MTU/window; warmup 2x200K unpaced
+  с новыми workers перед measurement. Не доказан steady state. Timestamp до
+  первой попытки, одинаков при retry; scheduling lateness до timestamp не входит.
+  Allocation accounting исключает driver/direct/mapped memory. CPU resolution
+  Windows и шум среды ограничивают выводы; универсальное преимущество API не доказано.
+  Два предварительных сбоя PowerShell runner сохранены и описаны в analysis.
+- Review notes: O(1) encode/validation, O(count) samples; mutable buffers и counters
+  thread-confined. CountDownLatch/AtomicReference и join задают visibility.
+  poll считает fragments, проверка flags/length не позволяет принять fragment
+  за сообщение. Backpressure исчерпывает publication window, не обязательно
+  всю физическую ёмкость трёх term buffers. Нет per-message DTO.
+- Next learning step: читать IpcExample → MarketDataCodec, затем lab и raw;
+  следующий этап только по согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
