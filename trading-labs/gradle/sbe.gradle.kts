@@ -18,7 +18,8 @@ val generateSbe = tasks.register<JavaExec>("generateSbe") {
     classpath = sbeTool
     mainClass = "uk.co.real_logic.sbe.SbeTool"
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
-    val schemas = files("transport/sbe/schema/market-event-v0.xml", "transport/sbe/schema/market-event-v1.xml")
+    val schemas = files("transport/sbe/schema/market-event-v0.xml", "transport/sbe/schema/market-event-v1.xml",
+        "transport/book-pipeline/schema/l3-event.xml")
     inputs.files(schemas)
     outputs.dir(sbeGenerated)
     systemProperty("sbe.target.language", "Java")
@@ -29,8 +30,41 @@ val generateSbe = tasks.register<JavaExec>("generateSbe") {
 val sbeLab = sourceSets.create("sbeLab") { java.srcDir(sbeGenerated) }
 val sbeTest = sourceSets.create("sbeTest")
 val sbeJmh = sourceSets.create("sbeJmh")
+val bookPipeline = sourceSets.create("bookPipeline") {
+    java.srcDir("transport/book-pipeline/src/main/java")
+}
+val bookPipelineTest = sourceSets.create("bookPipelineTest") {
+    java.srcDir("transport/book-pipeline/src/test/java")
+}
+val bookPipelineMetrics = sourceSets.create("bookPipelineMetrics") {
+    java.srcDir("transport/book-pipeline/src/metrics/java")
+    // Reuse the existing Windows affinity adapter; do not duplicate native bindings.
+    java.srcDir("transport/aeron/src/lab/java")
+    java.include("org/hft/experiments/aeron/WorkerAffinity.java", "org/hft/experiments/aeron/BookPipeline*.java")
+}
+val bookPipelineMetricsTest = sourceSets.create("bookPipelineMetricsTest") {
+    java.srcDir("transport/book-pipeline/src/metricsTest/java")
+}
 tasks.named(sbeLab.compileJavaTaskName) { dependsOn(generateSbe) }
 dependencies {
+    add(bookPipelineMetrics.implementationConfigurationName, bookPipeline.output)
+    add(bookPipelineMetrics.implementationConfigurationName, bookPipeline.runtimeClasspath)
+    add(bookPipelineMetrics.implementationConfigurationName, "net.java.dev.jna:jna:5.17.0")
+    add(bookPipelineMetricsTest.implementationConfigurationName, bookPipelineMetrics.output)
+    add(bookPipelineMetricsTest.implementationConfigurationName, bookPipelineMetrics.runtimeClasspath)
+    add(bookPipelineMetricsTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(bookPipelineMetricsTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(bookPipelineMetricsTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+    add(bookPipeline.implementationConfigurationName, sbeLab.output)
+    add(bookPipeline.implementationConfigurationName, sbeLab.runtimeClasspath)
+    add(bookPipeline.implementationConfigurationName, project(":trading-orderbook"))
+    // Only the existing queue is used; do not import the quote pipeline's Agrona 2.6.1.
+    add(bookPipeline.implementationConfigurationName, project(":trading-market-data")) { isTransitive = false }
+    add(bookPipelineTest.implementationConfigurationName, bookPipeline.output)
+    add(bookPipelineTest.implementationConfigurationName, bookPipeline.runtimeClasspath)
+    add(bookPipelineTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
+    add(bookPipelineTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
+    add(bookPipelineTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
     add(sbeTool.name, "uk.co.real-logic:sbe-tool:1.40.2")
     add(sbeLab.implementationConfigurationName, "org.agrona:agrona:2.4.0") { version { strictly("2.4.0") } }
     add(sbeLab.implementationConfigurationName, "io.aeron:aeron-client:1.50.4")
@@ -53,6 +87,12 @@ val verifySbeDependencies = tasks.register("verifySbeDependencies") {
             sbeLab.runtimeClasspathConfigurationName to "2.4.0", sbeTest.runtimeClasspathConfigurationName to "2.4.0",
             sbeJmh.runtimeClasspathConfigurationName to "2.4.0", aeronExamples.runtimeClasspathConfigurationName to "2.4.0",
             aeronLab.runtimeClasspathConfigurationName to "2.4.0", aeronTest.runtimeClasspathConfigurationName to "2.4.0")
+            .plus(listOf(bookPipeline.compileClasspathConfigurationName to "2.4.0",
+                bookPipeline.runtimeClasspathConfigurationName to "2.4.0",
+                bookPipelineTest.runtimeClasspathConfigurationName to "2.4.0",
+                bookPipelineMetrics.compileClasspathConfigurationName to "2.4.0",
+                bookPipelineMetrics.runtimeClasspathConfigurationName to "2.4.0",
+                bookPipelineMetricsTest.runtimeClasspathConfigurationName to "2.4.0"))
             .forEach { (name, expectedAgrona) ->
                 // Inspect the effective classpath, including file-collection dependencies used by existing labs.
                 val jars = configurations.getByName(name).files.filter { it.extension == "jar" }.map { it.name }.distinct().sorted()
@@ -76,6 +116,38 @@ val testSbe = tasks.register<Test>("testSbe") {
     jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
 }
 tasks.named("check") { dependsOn(testSbe, verifySbeDependencies) }
+
+val testBookPipeline = tasks.register<Test>("testBookPipeline") {
+    group = "verification"
+    testClassesDirs = bookPipelineTest.output.classesDirs
+    classpath = bookPipelineTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testBookPipeline) }
+val testBookPipelineMetrics = tasks.register<Test>("testBookPipelineMetrics") {
+    group = "verification"
+    testClassesDirs = bookPipelineMetricsTest.output.classesDirs
+    classpath = bookPipelineMetricsTest.runtimeClasspath
+    useJUnitPlatform()
+}
+tasks.named("check") { dependsOn(testBookPipelineMetrics) }
+tasks.register("prepareBookPipelineMetrics") {
+    dependsOn(tasks.named(bookPipelineMetrics.classesTaskName), verifySbeDependencies)
+    doLast {
+        layout.buildDirectory.file("book-pipeline-classpath.txt").get().asFile
+            .writeText(bookPipelineMetrics.runtimeClasspath.asPath)
+        layout.buildDirectory.file("book-pipeline-java.txt").get().asFile.writeText(
+            javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+                .get().executablePath.asFile.absolutePath)
+    }
+}
+tasks.register<JavaExec>("bookPipelineDemo") {
+    group = "application"
+    classpath = bookPipeline.runtimeClasspath
+    mainClass = "org.hft.experiments.pipeline.BookPipelineDemo"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+}
 tasks.register<JavaExec>("sbeIpcSmoke") {
     classpath = sbeLab.runtimeClasspath
     mainClass = "org.hft.experiments.sbe.SbeIpcSmoke"

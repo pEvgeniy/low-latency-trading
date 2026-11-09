@@ -1,0 +1,236 @@
+diff --git a/README.md b/README.md
+index b719ff7..24f4571 100644
+--- a/README.md
++++ b/README.md
+@@ -68,3 +68,6 @@ Disruptor, Agrona, JIT, TCP/UDP, Netty, Aeron и SBE. Их выполнение
+ Это реконструкция public market data; автоматического matching при crossed/locked book нет.
+ Основные принципы: correctness before latency, single writer, явные инварианты,
+ измерения до оптимизаций. Подключения к реальной торговле и credentials отсутствуют.
++
++LLT-018.1: [Aeron IPC/UDP → SBE → L3 OrderBook](trading-labs/transport/book-pipeline/README.md)
++в single-thread и SPSC вариантах; реализована correctness-часть, до метрик.
+diff --git a/docs/architecture/repository-layout.md b/docs/architecture/repository-layout.md
+index 1a81e0e..a89749b 100644
+--- a/docs/architecture/repository-layout.md
++++ b/docs/architecture/repository-layout.md
+@@ -44,6 +44,7 @@ Java packages сохранены. Новые domain/application/infrastructure 
+ | Readable NIO / Netty examples | `trading-labs/transport/{nio,netty}` | `:trading-labs:testNioExamples`, `testNettyExamples` |
+ | Aeron | `trading-labs/transport/aeron` | `:trading-labs:testAeron`, `prepareAeronLab` |
+ | SBE schema / codec / tests / JMH | `trading-labs/transport/sbe` | `:trading-labs:testSbe`, `verifySbeDependencies`, `sbeJmhClasses` |
++| SBE → L3 book, single-thread / SPSC, без метрик | `trading-labs/transport/book-pipeline` | `:trading-labs:testBookPipeline`, `bookPipelineDemo` |
+ | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
+ | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
+ 
+@@ -62,7 +63,7 @@ system/network labs из двух физических каталогов. Их
+ | `queue-variants.gradle.kts` | Counted MPSC, contended/timestamp SPSC, affinity |
+ | `transports.gradle.kts` | Library labs, comparison harness, NIO/Netty/Aeron examples |
+ | `system.gradle.kts` | JIT, scheduler/system/network labs |
+-| `sbe.gradle.kts` | Generator, schema, codec, compatibility tests и SBE JMH |
++| `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
+ | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |
+ 
+ Source sets изолируют classpaths. В частности, Aeron/SBE runtime использует Agrona
+diff --git a/docs/learning-log.md b/docs/learning-log.md
+index 3c85a35..9b48420 100644
+--- a/docs/learning-log.md
++++ b/docs/learning-log.md
+@@ -1677,6 +1677,52 @@
+ - Next learning step: возвращаться к согласованной учебной задаче по запросу пользователя.
+   [Карта проекта](architecture/repository-layout.md), [ADR](decisions/0001-repository-layout.md).
+ 
++## 9 ноября 2026 — LLT-018.1: Network-to-Order-Book, до метрик
++
++- Topic / task ID: LLT-018.1, только часть A (correctness), по прямому запросу
++  «реализуй это и остановись перед метриками, чтобы я видел чистый код».
++- Theory & primary sources: действующие контракты §7 project-guide, исходники
++  OrderBook и SpscRingBuffer, существующие SBE schemas/generated codecs и Aeron smoke.
++  [Wire contract, ownership и порядок чтения](../trading-labs/transport/book-pipeline/README.md).
++- Design alternatives and why: отдельный schema 18, поскольку schema 17 имеет
++  только ADD, int quantity и не содержит newOrderId. Старые codec/JMH и архивы
++  сохранены. Generated codec/runtime остаются в текущем изолированном SBE graph.
++  Pipeline — отдельные source sets в trading-labs, без нового Gradle-модуля.
++- What I personally implemented: реализацию и тесты написал Codex по запросу;
++  это не самостоятельная работа учащегося. Использованы текущие domain OrderBook,
++  BookEvent и primitive SpscRingBuffer без изменения их семантики и кода.
++- Tests / invariants / edge cases: 11 новых JUnit tests; точные размеры/header,
++  границы буфера и полей, detached decoded payload, пять типов событий, FIFO,
++  same/different-price replacement, long quantities, ID reuse, full execution,
++  строгая частичная отмена, duplicate active ID, unknown ID, overflow.
++  Gap/duplicate/malformed/contextual-invalid events фиксируют DESYNCED и корректный
++  префикс; дальнейшие события не применяются. Sequence exhaustion отвергается до apply.
++  Четыре IPC/UDP × single/SPSC конфигурации сравнивают exact snapshot и checksum
++  с direct replay; capacity=1 вынуждает handoff backpressure/reuse. Проверены drain
++  после отказов, deadline и interrupt активного replay без оставшихся workers.
++- Review notes: domain validation и apply принадлежат одному book writer.
++  Decoder не передаёт flyweight/buffer другому потоку. Исходная очередь передаёт
++  только два long, поэтому ready публикует индекс payload slot, а вторая free-очередь
++  возвращает ownership после применения события. Release/acquire публикуют payload
++  и упорядочивают его reuse. AtomicBoolean завершения и повторный poll исключают
++  гонку пустой очереди с последним offer; join публикует финальный immutable Result.
++  Cleanup сохраняет interrupt и ограничивает ожидание workers двумя секундами.
++- Verification: `clean build` PASS, **376 tests**, failures/errors/skipped=0;
++  `verifySbeDependencies` PASS, в pipeline Agrona 2.4.0 и нет SBE tool.
++  `bookPipelineDemo` PASS во всех четырёх вариантах, одинаковый checksum
++  `410c73604023c19df7889ba1a1640cc154ac0683b72bdb2f1780dea4da5def78`.
++- What I actually measured: performance не измерялась. Timestamp fields, segment
++  instrumentation, histograms, performance runner и profiler не добавлены;
++  nanoTime используется только для lifecycle deadlines.
++- Failure modes and limitations: конечный synthetic single-instrument replay
++  внутри одной JVM, без reconnect/resync или реального feed protocol. При ошибке
++  возвращается корректный prefix, а не восстановленная книга. Immutable envelopes,
++  BookEvents и baseline книга могут создавать объекты; оптимизаций до измерений нет.
++  Подготовленный workload занимает O(events), handoff — O(capacity); decode/queue
++  operations O(1), мутации книги O(log P). JVM/resource failures не транзакционны.
++- Next learning step: пользователь читает чистый код. Части B (метрики) и C (анализ)
++  не начаты; переход только по новому согласованию.
++
+ ## Шаблон следующей записи
+ 
+ - Topic / task ID:
+diff --git a/docs/project-guide.md b/docs/project-guide.md
+index 84d3f07..c0cf7bc 100644
+--- a/docs/project-guide.md
++++ b/docs/project-guide.md
+@@ -325,6 +325,21 @@ Checksum — диагностическая операция через полн
+ 
+ Reference checker больше не использует Long.MAX_VALUE как отсутствие ask: ожидаемые цены вычисляются как OptionalLong min/max. Добавлены граничные тесты обеих сторон; генератор включает цены 1 и Long.MAX_VALUE. После каждого шага model-based replay сравниваются полные snapshots с независимой list-моделью и checksum двух книг. Негативные события дополнительно проверяют сохранение полного snapshot и checksum. Проверены depth, сортировка, FIFO, изоляция вложенных списков, поля заявок в checksum и независимость checksum от истории.
+ 
++### 7.9. LLT-018.1 — интеграция сети и книги (correctness)
++
++По прямому запросу Codex реализовал только часть A: synthetic SBE L3 feed →
++Aeron IPC / UDP loopback → decoder/adapter → sequence validation → существующий
++OrderBook. Single-thread вариант выполняет приём и книгу в одном receiver thread;
++SPSC вариант передаёт immutable payload через адаптер текущей очереди в book thread.
++Gap/duplicate/invalid event переводит реконструктор в DESYNCED без изменения книги
++ошибочным событием; восстановления без согласованного snapshot/replay нет.
++Реализованы finite drain, lifecycle deadlines и exact snapshot/checksum replay tests.
++Отдельный schema 18 содержит все пять событий и newOrderId; старый schema 17 сохранён.
++
++[Чистый код, wire contract, ownership и команды](../trading-labs/transport/book-pipeline/README.md).
++Проверка: `:trading-labs:testBookPipeline`, demo: `:trading-labs:bookPipelineDemo`.
++Метрики, performance runs и анализ (части B/C) не выполнялись и требуют нового запроса.
++
+ ## 8. Performance: что и как измерять
+ 
+ Для чтения сетевого кода отдельно от метрик есть
+diff --git a/trading-labs/README.md b/trading-labs/README.md
+index 8870539..1cc6c9f 100644
+--- a/trading-labs/README.md
++++ b/trading-labs/README.md
+@@ -29,6 +29,8 @@ source sets физическим каталогам явно задано в [bu
+ - [Контракты и результаты экспериментов по темам](../docs/README.md#эксперименты-по-темам).
+ - Readable examples: [NIO](transport/nio/src/examples/README.md),
+   [Netty](transport/netty/src/examples/README.md), [Aeron](transport/aeron/src/examples/README.md).
++- [LLT-018.1: network-to-book pipeline без метрик](transport/book-pipeline/README.md),
++  correctness: `:trading-labs:testBookPipeline`, demo: `:trading-labs:bookPipelineDemo`.
+ 
+ Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
+ SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,
+diff --git a/trading-labs/gradle/sbe.gradle.kts b/trading-labs/gradle/sbe.gradle.kts
+index 205f0df..bc3228f 100644
+--- a/trading-labs/gradle/sbe.gradle.kts
++++ b/trading-labs/gradle/sbe.gradle.kts
+@@ -18,7 +18,8 @@ val generateSbe = tasks.register<JavaExec>("generateSbe") {
+     classpath = sbeTool
+     mainClass = "uk.co.real_logic.sbe.SbeTool"
+     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+-    val schemas = files("transport/sbe/schema/market-event-v0.xml", "transport/sbe/schema/market-event-v1.xml")
++    val schemas = files("transport/sbe/schema/market-event-v0.xml", "transport/sbe/schema/market-event-v1.xml",
++        "transport/book-pipeline/schema/l3-event.xml")
+     inputs.files(schemas)
+     outputs.dir(sbeGenerated)
+     systemProperty("sbe.target.language", "Java")
+@@ -29,8 +30,41 @@ val generateSbe = tasks.register<JavaExec>("generateSbe") {
+ val sbeLab = sourceSets.create("sbeLab") { java.srcDir(sbeGenerated) }
+ val sbeTest = sourceSets.create("sbeTest")
+ val sbeJmh = sourceSets.create("sbeJmh")
++val bookPipeline = sourceSets.create("bookPipeline") {
++    java.srcDir("transport/book-pipeline/src/main/java")
++}
++val bookPipelineTest = sourceSets.create("bookPipelineTest") {
++    java.srcDir("transport/book-pipeline/src/test/java")
++}
++val bookPipelineMetrics = sourceSets.create("bookPipelineMetrics") {
++    java.srcDir("transport/book-pipeline/src/metrics/java")
++    // Reuse the existing Windows affinity adapter; do not duplicate native bindings.
++    java.srcDir("transport/aeron/src/lab/java")
++    java.include("org/hft/experiments/aeron/WorkerAffinity.java", "org/hft/experiments/aeron/BookPipeline*.java")
++}
++val bookPipelineMetricsTest = sourceSets.create("bookPipelineMetricsTest") {
++    java.srcDir("transport/book-pipeline/src/metricsTest/java")
++}
+ tasks.named(sbeLab.compileJavaTaskName) { dependsOn(generateSbe) }
+ dependencies {
++    add(bookPipelineMetrics.implementationConfigurationName, bookPipeline.output)
++    add(bookPipelineMetrics.implementationConfigurationName, bookPipeline.runtimeClasspath)
++    add(bookPipelineMetrics.implementationConfigurationName, "net.java.dev.jna:jna:5.17.0")
++    add(bookPipelineMetricsTest.implementationConfigurationName, bookPipelineMetrics.output)
++    add(bookPipelineMetricsTest.implementationConfigurationName, bookPipelineMetrics.runtimeClasspath)
++    add(bookPipelineMetricsTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
++    add(bookPipelineMetricsTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
++    add(bookPipelineMetricsTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
++    add(bookPipeline.implementationConfigurationName, sbeLab.output)
++    add(bookPipeline.implementationConfigurationName, sbeLab.runtimeClasspath)
++    add(bookPipeline.implementationConfigurationName, project(":trading-orderbook"))
++    // Only the existing queue is used; do not import the quote pipeline's Agrona 2.6.1.
++    add(bookPipeline.implementationConfigurationName, project(":trading-market-data")) { isTransitive = false }
++    add(bookPipelineTest.implementationConfigurationName, bookPipeline.output)
++    add(bookPipelineTest.implementationConfigurationName, bookPipeline.runtimeClasspath)
++    add(bookPipelineTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))
++    add(bookPipelineTest.implementationConfigurationName, "org.junit.jupiter:junit-jupiter")
++    add(bookPipelineTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
+     add(sbeTool.name, "uk.co.real-logic:sbe-tool:1.40.2")
+     add(sbeLab.implementationConfigurationName, "org.agrona:agrona:2.4.0") { version { strictly("2.4.0") } }
+     add(sbeLab.implementationConfigurationName, "io.aeron:aeron-client:1.50.4")
+@@ -53,6 +87,12 @@ val verifySbeDependencies = tasks.register("verifySbeDependencies") {
+             sbeLab.runtimeClasspathConfigurationName to "2.4.0", sbeTest.runtimeClasspathConfigurationName to "2.4.0",
+             sbeJmh.runtimeClasspathConfigurationName to "2.4.0", aeronExamples.runtimeClasspathConfigurationName to "2.4.0",
+             aeronLab.runtimeClasspathConfigurationName to "2.4.0", aeronTest.runtimeClasspathConfigurationName to "2.4.0")
++            .plus(listOf(bookPipeline.compileClasspathConfigurationName to "2.4.0",
++                bookPipeline.runtimeClasspathConfigurationName to "2.4.0",
++                bookPipelineTest.runtimeClasspathConfigurationName to "2.4.0",
++                bookPipelineMetrics.compileClasspathConfigurationName to "2.4.0",
++                bookPipelineMetrics.runtimeClasspathConfigurationName to "2.4.0",
++                bookPipelineMetricsTest.runtimeClasspathConfigurationName to "2.4.0"))
+             .forEach { (name, expectedAgrona) ->
+                 // Inspect the effective classpath, including file-collection dependencies used by existing labs.
+                 val jars = configurations.getByName(name).files.filter { it.extension == "jar" }.map { it.name }.distinct().sorted()
+@@ -76,6 +116,38 @@ val testSbe = tasks.register<Test>("testSbe") {
+     jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+ }
+ tasks.named("check") { dependsOn(testSbe, verifySbeDependencies) }
++
++val testBookPipeline = tasks.register<Test>("testBookPipeline") {
++    group = "verification"
++    testClassesDirs = bookPipelineTest.output.classesDirs
++    classpath = bookPipelineTest.runtimeClasspath
++    useJUnitPlatform()
++}
++tasks.named("check") { dependsOn(testBookPipeline) }
++val testBookPipelineMetrics = tasks.register<Test>("testBookPipelineMetrics") {
++    group = "verification"
++    testClassesDirs = bookPipelineMetricsTest.output.classesDirs
++    classpath = bookPipelineMetricsTest.runtimeClasspath
++    useJUnitPlatform()
++}
++tasks.named("check") { dependsOn(testBookPipelineMetrics) }
++tasks.register("prepareBookPipelineMetrics") {
++    dependsOn(tasks.named(bookPipelineMetrics.classesTaskName), verifySbeDependencies)
++    doLast {
++        layout.buildDirectory.file("book-pipeline-classpath.txt").get().asFile
++            .writeText(bookPipelineMetrics.runtimeClasspath.asPath)
++        layout.buildDirectory.file("book-pipeline-java.txt").get().asFile.writeText(
++            javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
++                .get().executablePath.asFile.absolutePath)
++    }
++}
++tasks.register<JavaExec>("bookPipelineDemo") {
++    group = "application"
++    classpath = bookPipeline.runtimeClasspath
++    mainClass = "org.hft.experiments.pipeline.BookPipelineDemo"
++    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
++    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
++}
+ tasks.register<JavaExec>("sbeIpcSmoke") {
+     classpath = sbeLab.runtimeClasspath
+     mainClass = "org.hft.experiments.sbe.SbeIpcSmoke"

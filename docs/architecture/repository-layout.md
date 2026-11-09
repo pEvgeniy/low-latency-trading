@@ -44,6 +44,8 @@ Java packages сохранены. Новые domain/application/infrastructure �
 | Readable NIO / Netty examples | `trading-labs/transport/{nio,netty}` | `:trading-labs:testNioExamples`, `testNettyExamples` |
 | Aeron | `trading-labs/transport/aeron` | `:trading-labs:testAeron`, `prepareAeronLab` |
 | SBE schema / codec / tests / JMH | `trading-labs/transport/sbe` | `:trading-labs:testSbe`, `verifySbeDependencies`, `sbeJmhClasses` |
+| SBE → L3 book, single-thread / SPSC, без метрик | `trading-labs/transport/book-pipeline` | `:trading-labs:testBookPipeline`, `bookPipelineDemo` |
+| Network-to-book measurements | `trading-labs/transport/book-pipeline/src/metrics` | `:trading-labs:testBookPipelineMetrics`, `prepareBookPipelineMetrics` |
 | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
 | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
 
@@ -62,12 +64,14 @@ system/network labs из двух физических каталогов. Их 
 | `queue-variants.gradle.kts` | Counted MPSC, contended/timestamp SPSC, affinity |
 | `transports.gradle.kts` | Library labs, comparison harness, NIO/Netty/Aeron examples |
 | `system.gradle.kts` | JIT, scheduler/system/network labs |
-| `sbe.gradle.kts` | Generator, schema, codec, compatibility tests и SBE JMH |
+| `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
 | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |
 
 Source sets изолируют classpaths. В частности, Aeron/SBE runtime использует Agrona
 2.4.0, основной quote channel — 2.6.1. SBE generator имеет отдельную configuration.
 `verifySbeDependencies` проверяет эффективные classpaths, включая file dependencies.
+`bookPipelineMetrics` использует тот же codec/book/queue и отдельно компилирует
+существующий WorkerAffinity; JNA не добавлена в читаемый bookPipeline source set.
 
 Baseline queue tests выполняются в market-data. Для инструментированных вариантов
 labs повторно компилирует тот же исходный test package в `queueBaselineTest`;

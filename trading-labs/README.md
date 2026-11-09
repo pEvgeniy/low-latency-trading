@@ -29,6 +29,10 @@ source sets физическим каталогам явно задано в [bu
 - [Контракты и результаты экспериментов по темам](../docs/README.md#эксперименты-по-темам).
 - Readable examples: [NIO](transport/nio/src/examples/README.md),
   [Netty](transport/netty/src/examples/README.md), [Aeron](transport/aeron/src/examples/README.md).
+- [LLT-018.1: network-to-book pipeline без метрик](transport/book-pipeline/README.md),
+  correctness: `:trading-labs:testBookPipeline`, demo: `:trading-labs:bookPipelineDemo`.
+- [LLT-018.1 measurements](../docs/experiments/book-pipeline/README.md): отдельные
+  `bookPipelineMetrics` sources; подготовка: `:trading-labs:prepareBookPipelineMetrics`.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

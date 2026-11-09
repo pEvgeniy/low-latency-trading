@@ -68,3 +68,7 @@ Disruptor, Agrona, JIT, TCP/UDP, Netty, Aeron и SBE. Их выполнение 
 Это реконструкция public market data; автоматического matching при crossed/locked book нет.
 Основные принципы: correctness before latency, single writer, явные инварианты,
 измерения до оптимизаций. Подключения к реальной торговле и credentials отсутствуют.
+
+LLT-018.1: [Aeron IPC/UDP → SBE → L3 OrderBook](trading-labs/transport/book-pipeline/README.md)
+в single-thread и SPSC вариантах; читаемый correctness-код и
+[отдельный measurement harness](docs/experiments/book-pipeline/README.md).

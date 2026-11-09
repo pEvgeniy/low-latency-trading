@@ -325,6 +325,25 @@ Checksum — диагностическая операция через полн
 
 Reference checker больше не использует Long.MAX_VALUE как отсутствие ask: ожидаемые цены вычисляются как OptionalLong min/max. Добавлены граничные тесты обеих сторон; генератор включает цены 1 и Long.MAX_VALUE. После каждого шага model-based replay сравниваются полные snapshots с независимой list-моделью и checksum двух книг. Негативные события дополнительно проверяют сохранение полного snapshot и checksum. Проверены depth, сортировка, FIFO, изоляция вложенных списков, поля заявок в checksum и независимость checksum от истории.
 
+### 7.9. LLT-018.1 — интеграция сети и книги (correctness)
+
+По прямому запросу Codex реализовал только часть A: synthetic SBE L3 feed →
+Aeron IPC / UDP loopback → decoder/adapter → sequence validation → существующий
+OrderBook. Single-thread вариант выполняет приём и книгу в одном receiver thread;
+SPSC вариант передаёт immutable payload через адаптер текущей очереди в book thread.
+Gap/duplicate/invalid event переводит реконструктор в DESYNCED без изменения книги
+ошибочным событием; восстановления без согласованного snapshot/replay нет.
+Реализованы finite drain, lifecycle deadlines и exact snapshot/checksum replay tests.
+Отдельный schema 18 содержит все пять событий и newOrderId; старый schema 17 сохранён.
+
+[Чистый код, wire contract, ownership и команды](../trading-labs/transport/book-pipeline/README.md).
+Проверка: `:trading-labs:testBookPipeline`, demo: `:trading-labs:bookPipelineDemo`.
+По следующему запросу пользователя части B/C вынесены в отдельный measurement
+source set; [методика, runner и анализ](experiments/book-pipeline/README.md).
+Читаемый correctness pipeline остаётся без instrumentation.
+Локальная Windows серия: 80 fresh JVM, 8млн measured events, missing/unapplied=0,
+exact snapshot/checksum equality. Clean build — 380 tests PASS.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

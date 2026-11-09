@@ -1677,6 +1677,105 @@
 - Next learning step: возвращаться к согласованной учебной задаче по запросу пользователя.
   [Карта проекта](architecture/repository-layout.md), [ADR](decisions/0001-repository-layout.md).
 
+## 9 ноября 2026 — LLT-018.1: Network-to-Order-Book, до метрик
+
+- Topic / task ID: LLT-018.1, только часть A (correctness), по прямому запросу
+  «реализуй это и остановись перед метриками, чтобы я видел чистый код».
+- Theory & primary sources: действующие контракты §7 project-guide, исходники
+  OrderBook и SpscRingBuffer, существующие SBE schemas/generated codecs и Aeron smoke.
+  [Wire contract, ownership и порядок чтения](../trading-labs/transport/book-pipeline/README.md).
+- Design alternatives and why: отдельный schema 18, поскольку schema 17 имеет
+  только ADD, int quantity и не содержит newOrderId. Старые codec/JMH и архивы
+  сохранены. Generated codec/runtime остаются в текущем изолированном SBE graph.
+  Pipeline — отдельные source sets в trading-labs, без нового Gradle-модуля.
+- What I personally implemented: реализацию и тесты написал Codex по запросу;
+  это не самостоятельная работа учащегося. Использованы текущие domain OrderBook,
+  BookEvent и primitive SpscRingBuffer без изменения их семантики и кода.
+- Tests / invariants / edge cases: 11 новых JUnit tests; точные размеры/header,
+  границы буфера и полей, detached decoded payload, пять типов событий, FIFO,
+  same/different-price replacement, long quantities, ID reuse, full execution,
+  строгая частичная отмена, duplicate active ID, unknown ID, overflow.
+  Gap/duplicate/malformed/contextual-invalid events фиксируют DESYNCED и корректный
+  префикс; дальнейшие события не применяются. Sequence exhaustion отвергается до apply.
+  Четыре IPC/UDP × single/SPSC конфигурации сравнивают exact snapshot и checksum
+  с direct replay; capacity=1 вынуждает handoff backpressure/reuse. Проверены drain
+  после отказов, deadline и interrupt активного replay без оставшихся workers.
+- Review notes: domain validation и apply принадлежат одному book writer.
+  Decoder не передаёт flyweight/buffer другому потоку. Исходная очередь передаёт
+  только два long, поэтому ready публикует индекс payload slot, а вторая free-очередь
+  возвращает ownership после применения события. Release/acquire публикуют payload
+  и упорядочивают его reuse. AtomicBoolean завершения и повторный poll исключают
+  гонку пустой очереди с последним offer; join публикует финальный immutable Result.
+  Cleanup сохраняет interrupt и ограничивает ожидание workers двумя секундами.
+- Verification: `clean build` PASS, **376 tests**, failures/errors/skipped=0;
+  `verifySbeDependencies` PASS, в pipeline Agrona 2.4.0 и нет SBE tool.
+  `bookPipelineDemo` PASS во всех четырёх вариантах, одинаковый checksum
+  `410c73604023c19df7889ba1a1640cc154ac0683b72bdb2f1780dea4da5def78`.
+- What I actually measured: performance не измерялась. Timestamp fields, segment
+  instrumentation, histograms, performance runner и profiler не добавлены;
+  nanoTime используется только для lifecycle deadlines.
+- Failure modes and limitations: конечный synthetic single-instrument replay
+  внутри одной JVM, без reconnect/resync или реального feed protocol. При ошибке
+  возвращается корректный prefix, а не восстановленная книга. Immutable envelopes,
+  BookEvents и baseline книга могут создавать объекты; оптимизаций до измерений нет.
+  Подготовленный workload занимает O(events), handoff — O(capacity); decode/queue
+  operations O(1), мутации книги O(log P). JVM/resource failures не транзакционны.
+- Next learning step: пользователь читает чистый код. Части B (метрики) и C (анализ)
+  не начаты; переход только по новому согласованию.
+
+## 9 ноября 2026 — LLT-018.1: отдельные metrics и локальная серия
+
+- Topic / task ID: части B/C Network-to-Order-Book после запроса «ладно продолжай».
+  [Методика](experiments/book-pipeline/README.md), [анализ](experiments/book-pipeline/analysis.md).
+- Design alternatives and why: читаемый correctness pipeline оставлен без clocks
+  и counters. Отдельный bookPipelineMetrics использует текущие L3Codec,
+  OrderBook.apply и SpscRingBuffer. Instrumented sequence policy проверяется
+  на совпадение с BookReconstructor. Существующий Windows WorkerAffinity
+  компилируется повторно для metrics без копии native bindings; JNA не проникает
+  в чистый pipeline. Generated SBE/runtime Agrona 2.4.0 остаются изолированными.
+- What I personally implemented: harness, tests, Python runner/summarizer и анализ
+  реализовал Codex по прямому запросу. Пользователь изучал маршрут чистого pipeline;
+  самостоятельная реализация этой части учащимся не заявляется.
+- Tests / invariants / edge cases: clean build PASS, **380 tests**, skipped/errors/
+  failures=0. Четыре новых measurement tests проверяют IPC/UDP × single/SPSC ×
+  E2E/SEGMENTS, exact replay, неотрицательные intervals, per-message telescoping
+  segment sum=E2E, parity freeze при gap/duplicate/malformed/domain error,
+  bounded cleanup при startup failure и nearest-rank quantiles. CPU/latency
+  thresholds в unit tests не задавались. verifySbeDependencies PASS.
+- What I actually measured: 80 последовательных fresh JVM по100000 measured events
+  (4 pipelines ×2rates ×2instrumentation ×5forks); каждая JVM имеет2unpaced warmups.
+  Sender/receiver/book закреплены CPU0/2/4 разных physical cores одного package
+  и efficiency class. Topology получена актуальным Windows API; native affinity
+  проверяется в worker до traffic. Correctness tests завершены до серии.
+  Во всех8млн measured events sent=received=applied, missing/unapplied=0,
+  exact snapshots совпали с reference, один checksum во всех80JVM.
+  Source snapshots/runtime hashes/raw stdout/stderr/commands сохранены в
+  experiments/book-pipeline/run-001; live/archive source hashes проверены.
+- Results: E2E unpaced IPC median throughput single5.32млн/SPSC3.11млн msg/s,
+  p50 latency5.59/14.89ms; UDP263K/256K msg/s, p50около188/190ms.
+  Worker allocations194.5/218.5B/event. Diagnostic apply median p50около0.1μs;
+  это clock-instrumented интервал, не intrinsic operation cost. При100K IPC
+  E2E p50 0.4/0.6μs; p99 существенно меняется между JVM. SPSC выигрыша
+  для этого workload не подтвердил. Decoder A/B не выполнялся: сравнивается
+  один strict generated decoder; старый manual benchmark имеет другой контракт.
+- Review notes: timestamps — sidecar arrays в одной JVM с release/acquire дляt0,
+  wire остаётся50bytes. t0до первогоoffer сохраняется через retries; t4сразу после
+  apply. Подробные boundary clocks отключены в E2E mode. Добавлен scheduled E2E
+  для paced lateness, без correction. Samples сортируются после traffic, histograms
+  в hot path нет. SPSC сохраняет Delivery allocations и ready/free ownership,
+  дополнительно фиксирует enqueue/consume, failed offers и handoff wait.
+- Failure modes and limitations: Windows desktop, unpinned driver/JIT/GC,
+  без CPU isolation/frequency control. Finite growing book, около1сек paced phase,
+  2warmup не доказывают JIT steady state. Under-load transport включает backlog;
+  сегментные quantiles не складываются. Короткие Windows CPU-time windows
+  квантованы: отдельные CPU/wall ratios >100% не интерпретируются как utilisation.
+  Allocation — per-worker traffic window; source preparation/samples/final checks
+  исключены, process CPU/GC сохранены отдельно. В12/80windows был GC, max6ms,
+  конкретные tail outliers без timeline не атрибутируются. Performance tuning,
+  recovery и новые decoder optimizations после результатов не добавлялись.
+- Next learning step: прочитать результаты и обсудить причины/ограничения;
+  следующий модуль или новая оптимизация только по запросу пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
