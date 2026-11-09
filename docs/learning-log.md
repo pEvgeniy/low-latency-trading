@@ -1604,6 +1604,53 @@
 - Next learning step: изучить application vs transport gap по тесту и driver CSV;
   следующий этап только по согласованию пользователя.
 
+## 2026-11-08 — LLT-017.1 SBE Market Data Codec
+
+- Topic / task ID: отдельный SBE codec, code generation, version compatibility,
+  lifetime и decode-only JMH. Код написал Codex по прямому запросу.
+- Theory & primary sources: [Java guide](https://github.com/aeron-io/simple-binary-encoding/wiki/Java-Users-Guide),
+  [versioning](https://github.com/aeron-io/simple-binary-encoding/wiki/Message-Versioning),
+  [changelog](https://github.com/aeron-io/simple-binary-encoding/blob/master/CHANGELOG.adoc).
+- Design alternatives and why: SBE 1.40.2 generator с Agrona 2.6.1 в отдельной
+  configuration/JavaExec. Generated Java компилируется и выполняется с Agrona 2.4.0;
+  отдельные sbeLab/sbeTest/sbeJmh не наследуют production Agrona 2.6.1.
+  verifySbeDependencies проверяет effective jars, включая прежние Aeron runtimes;
+  SbeTool отсутствует вне generator classpath. Совместимость доказана для текущих
+  schema/settings compile/tests/smoke, не для всех возможных generator options.
+- What I personally implemented: Codex написал XML v0/v1, Gradle tasks, strict
+  SbeMarketCodec boundary с primitive consumer, IPC smoke, 11 tests и JMH.
+  Generated sources находятся только в build, вручную не меняются. Aeron/NIO код сохранён.
+- Tests / invariants / edge cases: clean build PASS, 355 tests, skipped/failures/errors = 0.
+  Frame v0 = 48 bytes, независимо проверены все bytes и восемь decoded fields;
+  body BIG_ENDIAN сохраняет прежние 40 bytes. Wrong schema/template/version/block
+  length, все truncated lengths, bounds и invalid values отвергаются до callback.
+  Invalid encode не меняет bytes. Timestamp signed, Long.MIN_VALUE — SBE null.
+  V1 appended optional uint32 sourceId sinceVersion1: root44/frame52; v1 decoder
+  читает v0 с null tail, v0 decoder читает v1 и находит next frame через actingBlockLength.
+  Strict boundary принимает только v0; generated compatibility тестируется отдельно.
+  Flyweight overwrite/rewrap меняет старые aliases; copied primitive стабилен.
+  IPC smoke доставил 10000 events без per-event DTO с header/sequence/full-field checks.
+- What I actually measured: JMH 1.37, AverageTime, 3 forks на метод, 5x1s warmup и
+  5x1s measurement, GC profiler. Manual body 4,157 ±0,308 ns/op; SBE body
+  4,840 ±0,275 ns/op; header validation separately 3,429 ±0,268 ns/op (JMH 99.9%).
+  Одинаковый direct40 corpus, 256 различных events, восемь reads/checksum, без
+  header/value validation в обоих body methods. В этой серии body intervals не
+  пересекаются, SBE дороже; причина без assembly/profiling не установлена.
+  [Raw, dependency report и build evidence](experiments/sbe-codec/analysis.md).
+- Failure modes and limitations: Windows desktop без affinity/frequency control;
+  горячий corpus, ns-level sensitivity к JIT/index/checksum. Это не E2E или p99,
+  header score нельзя автоматически прибавлять к body для прогноза transport latency.
+  Tiny residual B/op не доказывает per-event allocation, его источник не профилировался.
+  XML min/max не заменяют application validation; raw generated flyweight не хранит
+  snapshot и не защищает от reuse. Groups/var-data/evolution transport не исследованы.
+- Review notes: O(1) fixed codec, reusable mutable flyweights thread-confined;
+  наружу только primitives. Код не зависит от domain; SBE header и transport framing
+  имеют разные границы. IPC worker failure AtomicReference и join публикуют результат.
+  При первой проверке dependencies проверка metadata не учитывала FileCollection
+  jars существующих labs; исправлена на effective classpath inspection до clean build.
+- Next learning step: XML → SbeMarketCodec → versioning/lifetime tests → body JMH;
+  следующий этап только по согласованию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

@@ -1,0 +1,11 @@
+{
+  "logicalProcessors": 20,
+  "command": ".\\gradlew.bat :trading-orderbook:sbeJmh -PsbeJmhOutputDir=docs/experiments/sbe-codec/jmh-001",
+  "affinity": "uncontrolled desktop",
+  "generator": "1.40.2 with Agrona 2.6.1",
+  "runtime": "Agrona 2.4.0, Aeron 1.50.4",
+  "schema": "17/1 version 0, BIG_ENDIAN 8+40",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "date": "2026-11-08T19:22:22.7828634+03:00",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+}

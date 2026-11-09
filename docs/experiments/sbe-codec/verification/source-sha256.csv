@@ -1,0 +1,8 @@
+"Path","Hash"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbe\schema\market-event-v0.xml","C3200D1F66762F2713162532E7AAE85490785CBB239F5213DA0D0289BB5A6F35"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbe\schema\market-event-v1.xml","CAC71660F295677ADE196B57A8C80A7D4D28D68F131CDD2C12D34E76E361C45E"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbeLab\java\org\hft\experiments\sbe\SbeIpcSmoke.java","3B44202B713684340F0F685791BFB3A8A5E515D90210EF091C1D55050738D033"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbeLab\java\org\hft\experiments\sbe\SbeMarketCodec.java","1962F993AEAB1C74AE565504A1FDD38AA671D2E0129B3FCF410AC4F4DB4E1A05"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbeTest\java\org\hft\experiments\sbe\SbeCodecTest.java","848B02B4557B853D0807D60402A6AB557DA6FC52174DDC866BBCF6D0A8474B3A"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\sbeJmh\java\org\hft\benchmarks\sbe\SbeDecodeBenchmark.java","621142268D1A7618CCFCB2D3FA15576E3555B86295B09EE998870B2DE7D26552"
+"C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\build.gradle.kts","67E83B321C34B8AC782FF54546D958F831653A588F2A939D0C7776B5E10298DE"

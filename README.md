@@ -683,6 +683,14 @@ isolated Linux/veth/netns окружения нет, новый стенд не 
 [Контракт и воспроизведение](docs/experiments/aeron-udp/README.md),
 [результаты, raw и ограничения](docs/experiments/aeron-udp/analysis.md).
 
+**LLT-017.1 — SBE Market Data Codec**: XML → generated Java codecs при build;
+v0 frame 48 bytes (8-byte header + прежний 40-byte BIG_ENDIAN body), strict
+header/value validation, v0/v1 compatibility и flyweight lifetime tests, IPC smoke.
+Generator SBE 1.40.2 / Agrona 2.6.1 изолирован в `sbeTool`; codec compile/runtime,
+отдельный SBE JMH и существующий Aeron сохраняют Agrona 2.4.0, effective classpaths
+проверяются сборкой. [Контракт и команды](docs/experiments/sbe-codec/README.md),
+[JMH body/header отдельно и verification](docs/experiments/sbe-codec/analysis.md).
+
 | Уровень | Инструмент | Что именно измеряем |
 |---|---|---|
 | Microbenchmarks | **JMH** | Стоимость отдельной операции/секции при контролируемом состоянии |
