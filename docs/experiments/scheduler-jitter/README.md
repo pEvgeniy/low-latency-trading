@@ -1,7 +1,7 @@
 # LLT-012.1 — Scheduler Jitter & CPU Affinity
 
 Реализация и измерения выполнены Codex по прямому запросу пользователя.
-Лабораторная изолирована в `trading-orderbook/src/schedulerLab`; production-код не меняется.
+Лабораторная изолирована в `trading-labs/jvm/system` и `trading-labs/transport/network`; production-код не меняется.
 Все compilation, tests и timing runs выполняются в Linux VM LLT-Linux.
 
 ## Контракт
@@ -37,7 +37,7 @@ Tests не проверяют latency thresholds в шумной среде.
 ```bash
 ./gradlew clean build --no-daemon --console=plain
 # Узкая correctness-проверка без прочих concurrency labs:
-./gradlew :trading-orderbook:testSchedulerLab --no-daemon --console=plain
+./gradlew :trading-labs:testSchedulerLab --no-daemon --console=plain
 ```
 
 Запускать suite после завершения build, без параллельных tests/benchmarks:
@@ -74,10 +74,10 @@ Sysctl и постоянные permissions не меняются. Exit status и
 Один ручной запуск после сборки:
 
 ```bash
-java -Xms256m -Xmx256m -cp trading-orderbook/build/classes/java/schedulerLab \
+java -Xms256m -Xmx256m -cp trading-labs/build/classes/java/schedulerLab \
   org.hft.experiments.scheduler.SchedulerJitterLab spin
 taskset -c 2 java -Xms256m -Xmx256m \
-  -cp trading-orderbook/build/classes/java/schedulerLab \
+  -cp trading-labs/build/classes/java/schedulerLab \
   org.hft.experiments.scheduler.SchedulerJitterLab park
 ```
 

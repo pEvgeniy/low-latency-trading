@@ -20,11 +20,11 @@ metadata = {'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'),
             'affinity': 'whole JVM taskset 0,2; no per-thread pinning',
             'count': 100000, 'warmup_runs': 2, 'warmup_count': 20000,
             'hashes': {}}
-for directory in ['trading-orderbook/src/schedulerLab/java/org/hft/experiments/tcp',
-                  'trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp',
-                  'trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/tcp',
-                  'trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp',
-                  'trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp']:
+for directory in ['trading-labs/transport/network/src/main/java/org/hft/experiments/tcp',
+                  'trading-labs/transport/network/src/main/java/org/hft/experiments/udp',
+                  'trading-labs/transport/network/src/test/java/org/hft/experiments/tcp',
+                  'trading-labs/build/classes/java/schedulerLab/org/hft/experiments/tcp',
+                  'trading-labs/build/classes/java/schedulerLab/org/hft/experiments/udp']:
     for p in sorted((ROOT / directory).glob('*')):
         if p.is_file():
             metadata['hashes'][str(p.relative_to(ROOT))] = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -45,7 +45,7 @@ for round_no in range(5):
         cli = ['org.hft.experiments.udp.UdpMarketDataLab', 'A' if rate == 10000 else 'B', '100000'] if transport == 'udp' else [
             'org.hft.experiments.tcp.TcpMarketDataLab', str(rate), '100000', flag]
         cmd = ['taskset', '-c', '0,2', 'java', '-Xms256m', '-Xmx256m', '-cp',
-               'trading-orderbook/build/classes/java/schedulerLab'] + cli
+               'trading-labs/build/classes/java/schedulerLab'] + cli
         (raw / (name + '.command.json')).write_text(json.dumps(cmd))
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=75)
         (raw / (name + '.stdout')).write_text(p.stdout)

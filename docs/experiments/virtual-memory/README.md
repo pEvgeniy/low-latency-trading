@@ -8,9 +8,9 @@
 
 ```bash
 getconf PAGESIZE # требуется 4096
-./gradlew clean build :trading-orderbook:schedulerLabClasses --no-daemon --console=plain
+./gradlew clean build :trading-labs:schedulerLabClasses --no-daemon --console=plain
 # Только correctness лабораторных:
-./gradlew :trading-orderbook:testSchedulerLab --no-daemon --console=plain
+./gradlew :trading-labs:testSchedulerLab --no-daemon --console=plain
 # После завершения build/tests; новый output directory:
 python3 docs/experiments/virtual-memory/run.py docs/experiments/virtual-memory/run-001
 ```
@@ -23,9 +23,9 @@ GC/JIT, политика THP и системные настройки сохра
 инструмент; timing не включён в Gradle build/check.
 
 ```bash
-java -Xms256m -Xmx256m -cp trading-orderbook/build/classes/java/schedulerLab \
+java -Xms256m -Xmx256m -cp trading-labs/build/classes/java/schedulerLab \
   org.hft.experiments.memory.VirtualMemoryLab faults 64
-java -Xms256m -Xmx256m -cp trading-orderbook/build/classes/java/schedulerLab \
+java -Xms256m -Xmx256m -cp trading-labs/build/classes/java/schedulerLab \
   org.hft.experiments.memory.VirtualMemoryLab chase 4096
 ```
 

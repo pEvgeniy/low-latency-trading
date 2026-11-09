@@ -94,7 +94,7 @@ State O(N) для samples/seen, O(1) decode и counters, sorting O(N log N) по
 ## Отдельная диагностика и воспроизведение
 
 ```sh
-./gradlew :trading-orderbook:testSchedulerLab --console=plain
+./gradlew :trading-labs:testSchedulerLab --console=plain
 python3 -B -m unittest discover -s docs/experiments/udp-wait -p test_modes.py -v
 ./gradlew --stop
 python3 -B docs/experiments/udp-wait/run.py docs/experiments/udp-wait/NEW-RUN

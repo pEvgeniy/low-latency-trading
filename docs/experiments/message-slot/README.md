@@ -7,7 +7,7 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
-.\gradlew.bat :trading-orderbook:messageSlot --console=plain
+.\gradlew.bat :trading-labs:messageSlot --console=plain
 ```
 
 Source set `experiments`, package `org.hft.experiments.messageslot`.
@@ -15,7 +15,7 @@ Source set `experiments`, package `org.hft.experiments.messageslot`.
 Параметры: `-PmessageSlotIterations=1000000`, `-PmessageSlotTimeoutMillis=30000`;
 оба — положительные int. Sequence — long, поэтому умножение на 10 не переполняется
 даже при максимальном разрешённом iterations.
-Результаты перезаписываются в `trading-orderbook/build/reports/message-slot/`:
+Результаты перезаписываются в `trading-labs/build/reports/message-slot/`:
 `correctness.txt`, `results.txt`, `environment.txt`, файлы и logs отдельных workers.
 Сохранённый полный прогон находится рядом с этим README.
 
@@ -103,7 +103,7 @@ Timed Processed=1000000 и Status=COMPLETED во всех режимах.
 Plain ошибки наблюдались; конкретная JIT/CPU причина не исследовалась.
 Ноль ошибок Opaque не меняет его гарантий. Результат не доказывает JMM сам по себе.
 
-`clean build :trading-orderbook:experimentsClasses` прошёл, затем эксперимент запускался отдельно.
+`clean build :trading-labs:experimentsClasses` прошёл, затем эксперимент запускался отдельно.
 Дополнительно: iterations=1 прошёл в обеих фазах всех режимов, iterations=0 отклонён.
 iterations=2147483647 с timeout=500 ms дал четыре bounded timeouts;
 гарантированные режимы перевели команду в ошибку, results.txt не создан (timing пропущен).

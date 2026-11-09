@@ -27,9 +27,9 @@ SchedulerJitterLab не меняется: spin, 100 μs independent intervals,
 ## Linux workflow
 
 ```bash
-./gradlew clean build :trading-orderbook:schedulerLabClasses --no-daemon --max-workers=1 --console=plain
+./gradlew clean build :trading-labs:schedulerLabClasses --no-daemon --max-workers=1 --console=plain
 # Отдельная проверка лабораторных:
-./gradlew :trading-orderbook:testSchedulerLab --no-daemon --max-workers=1 --console=plain
+./gradlew :trading-labs:testSchedulerLab --no-daemon --max-workers=1 --console=plain
 # После завершения всех build/tests, новый output directory:
 python3 docs/experiments/kernel-noise/run.py docs/experiments/kernel-noise/run-NEW --main-cpu 2 --other-cpu 0
 # Если perf требует root: тот же runner с --sudo-perf; пароль из stdin, не argv.

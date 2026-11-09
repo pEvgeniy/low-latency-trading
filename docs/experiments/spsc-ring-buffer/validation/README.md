@@ -100,7 +100,7 @@ python docs/experiments/spsc-ring-buffer/validation/run_validation.py `
 ```
 
 Python3 использует только standard library (ctypes, subprocess, csv, statistics).
-Default output: trading-orderbook/build/reports/spsc-validation. Каждый worker ограничен180s,
+Default output: trading-labs/build/reports/spsc-validation. Каждый worker ограничен180s,
 subprocess timeout завершает его; успешный summary не создаётся при ошибке.
 Доступны параметры --forks, --warmups, --measurements, --messages, --same-cpu-messages,
 --timeout, --output; --topology-only выводит топологию без запуска нагрузки.

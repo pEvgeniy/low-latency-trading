@@ -1,0 +1,35 @@
+# Лабораторные
+
+Этот модуль содержит учебные experiments, readable examples и измерительные harness.
+Они сгруппированы по теме; Java packages и source-set isolation сохранены.
+
+| Тема | Каталоги |
+|---|---|
+| [Concurrency](concurrency/) | `jmm`: publication/ABA/CAS/backpressure; `queues`: instrumented SPSC/MPSC и affinity; `agrona`, `disruptor`, `jctools`: library labs |
+| [JVM](jvm/) | `jit`: compiler experiments; `system`: scheduler/kernel/memory/topology; `benchmarks`: generic JVM JMH |
+| [Transport](transport/) | `network`: TCP/UDP/Netty/decoding; `nio`, `netty`: readable examples; `aeron`: IPC/UDP; `sbe`: schema/codec; `comparison`: queue harness |
+
+Внутри темы `src/<role>/java` содержит исходники. Соответствие старых имён
+source sets физическим каталогам явно задано в [build.gradle.kts](build.gradle.kts).
+Подробные настройки разделены по файлам в [gradle](gradle/).
+
+```powershell
+# Correctness tests, без performance experiments
+.\gradlew.bat :trading-labs:check
+
+# Компиляция harness без запуска JMH
+.\gradlew.bat :trading-labs:jmhClasses :trading-labs:sbeJmhClasses
+
+# Отдельные проверки и подготовка runners
+.\gradlew.bat :trading-labs:testSbe :trading-labs:verifySbeDependencies
+.\gradlew.bat :trading-labs:prepareAeronLab :trading-labs:prepareNettyUdpComparison
+```
+
+- [Карта задач и зависимостей](../docs/architecture/repository-layout.md).
+- [Контракты и результаты экспериментов по темам](../docs/README.md#эксперименты-по-темам).
+- Readable examples: [NIO](transport/nio/src/examples/README.md),
+  [Netty](transport/netty/src/examples/README.md), [Aeron](transport/aeron/src/examples/README.md).
+
+Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
+SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,
+основной quote channel использует 2.6.1.

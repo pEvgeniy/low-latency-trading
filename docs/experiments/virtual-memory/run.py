@@ -14,7 +14,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[3]
 CLASS = 'org.hft.experiments.memory.VirtualMemoryLab'
-SOURCE = ROOT / 'trading-orderbook/src/schedulerLab/java/org/hft/experiments/memory/VirtualMemoryLab.java'
+SOURCE = ROOT / 'trading-labs/jvm/system/src/main/java/org/hft/experiments/memory/VirtualMemoryLab.java'
 
 
 def main():
@@ -57,7 +57,7 @@ def main():
            [thp_root / 'enabled', thp_root / 'defrag', thp_root / 'shmem_enabled',
             *sorted(thp_root.glob('hugepages-*kB/enabled'))] if p.is_file()}
     (output / 'thp.json').write_text(json.dumps(thp, indent=2) + '\n')
-    classfile = ROOT / ('trading-orderbook/build/classes/java/schedulerLab/' + CLASS.replace('.', '/') + '.class')
+    classfile = ROOT / ('trading-labs/build/classes/java/schedulerLab/' + CLASS.replace('.', '/') + '.class')
     metadata = dict(started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                     page_bytes=4096, allowed_cpus=sorted(os.sched_getaffinity(0)), affinity='unmodified',
                     warmup_steps=2_000_000, measurement_steps=20_000_000, seed=42,
@@ -65,7 +65,7 @@ def main():
                     for p in (SOURCE, classfile, Path(__file__).resolve())})
     (output / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
     java = ['java', '-Xms256m', '-Xmx256m', '-Djava.io.tmpdir=/tmp']
-    cp = ['-cp', 'trading-orderbook/build/classes/java/schedulerLab', CLASS]
+    cp = ['-cp', 'trading-labs/build/classes/java/schedulerLab', CLASS]
     rows = []
     fields = ['round', 'position', 'mode', 'size', 'pass', 'ms', 'ns_per_access', 'minor', 'major', 'checksum']
     with (output / 'runs.csv').open('w', newline='') as stream:

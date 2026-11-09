@@ -15,7 +15,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-CP = 'trading-orderbook/build/classes/java/schedulerLab'
+CP = 'trading-labs/build/classes/java/schedulerLab'
 SCHEDULER = 'org.hft.experiments.scheduler.SchedulerJitterLab'
 NOISE = 'org.hft.experiments.kernel.KernelNoiseLab'
 
@@ -59,8 +59,8 @@ def main():
         (raw / (name + '.elapsed-seconds')).write_text(f'{time.monotonic() - started:.9f}\n')
         return result.returncode
 
-    paths = [Path(__file__), ROOT / 'trading-orderbook/src/schedulerLab/java/org/hft/experiments/kernel/KernelNoiseLab.java',
-             ROOT / 'trading-orderbook/src/schedulerLab/java/org/hft/experiments/scheduler/SchedulerJitterLab.java',
+    paths = [Path(__file__), ROOT / 'trading-labs/jvm/system/src/main/java/org/hft/experiments/kernel/KernelNoiseLab.java',
+             ROOT / 'trading-labs/jvm/system/src/main/java/org/hft/experiments/scheduler/SchedulerJitterLab.java',
              *[ROOT / CP / (c.replace('.', '/') + '.class') for c in (SCHEDULER, NOISE)]]
     save('metadata.json', dict(started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                               main_cpu=args.main_cpu, other_cpu=args.other_cpu, allowed=allowed,

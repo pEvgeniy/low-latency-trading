@@ -83,14 +83,14 @@ Counters приблизительные по контракту JDK; нулев�
 ```powershell
 $env:JAVA_HOME='C:/Users/progg/.jdks/openjdk-21'
 .\gradlew.bat clean build --console=plain
-.\gradlew.bat :trading-orderbook:mpscContention `
+.\gradlew.bat :trading-labs:mpscContention `
   '-PmpscContentionOutputDir=docs/experiments/mpsc-contention/NEW-run' --console=plain
 ```
 
 Output directory обязан быть новым. Benchmark не входит в build/check и запускается
 после завершения correctness tests, без одновременных тестов/benchmarks/profiling.
 Быстрая проверка runner и16 baseline deterministic/model executions на counted variant:
-`./gradlew.bat :trading-orderbook:testMpscContention` (входит в check).
+`./gradlew.bat :trading-labs:testMpscContention` (входит в check).
 
 Окружение: Intel Core i5-13600KF,20 logical processors, Windows11 amd64,
 OpenJDK21+35-2513 (Oracle Corporation), G1, без JVM args/affinity.

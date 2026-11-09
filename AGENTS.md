@@ -1,7 +1,7 @@
 # Правила работы с проектом
 
-Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 («Как учимся с Codex»).
-Перед изменениями прочитать README.md, эти инструкции и текущий код; уточнить у пользователя
+Source of truth — README.md (навигация) и docs/project-guide.md, особенно разделы 7 (LLT-001) и 9 («Как учимся с Codex»).
+Перед изменениями прочитать README.md, релевантные разделы docs/project-guide.md, эти инструкции и текущий код; уточнить у пользователя
 состояние реализации, если оно не ясно из текущего разговора и файлов.
 
 ## Формат обучения
@@ -36,7 +36,7 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
   Текущее решение создано Codex по прямому запросу, не считать его самостоятельной работой учащегося.
 - Внешние события изменяют публичный стакан. Matching и own-order management — отдельные задачи.
   Crossed/locked book не запускает самостоятельные исполнения.
-- Следовать точной семантике ADD, EXECUTE, CANCEL_PARTIAL, DELETE, REPLACE из README.md.
+- Следовать точной семантике ADD, EXECUTE, CANCEL_PARTIAL, DELETE, REPLACE из docs/project-guide.md.
 - EXECUTE: 0 < quantity <= remainingQuantity; при нуле удалить. CANCEL_PARTIAL:
   0 < quantity < remainingQuantity; полное снятие — DELETE. REPLACE сохраняет сторону,
   получает новый FIFO-приоритет и свободный положительный ID, отличный от старого.
@@ -64,8 +64,8 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
   Применять EXECUTE именно к указанному ID. Внутренний event bus сейчас не требуется.
 - Domain-код не зависит от транспорта, сериализации, UI и адаптеров. ReconstructionEngine
   выделять только при необходимости application orchestration, без дублирования правил книги.
-- Ориентир domain/orderbook, application, infrastructure/marketdata из README.md §5 не требует
-  немедленного переноса org.hft.orderbook, создания пустых пакетов или Gradle-модулей по слоям.
+- Пакет org.hft.orderbook сохраняется. Не создавать пустые domain/application/infrastructure
+  пакеты или Gradle-модули по слоям; ответственность модулей описана в docs/architecture/repository-layout.md.
 - Не вводить обязательные interfaces/factories/repositories/services, CQRS/event-sourcing framework,
   DI, Spring, REST, БД или микросервисы ради DDD.
 - Эволюция: читаемый immutable/object baseline → correctness tests → JMH и применимый E2E baseline →
@@ -85,11 +85,11 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
 - Gradle Kotlin DSL и Wrapper; основной предметный Java-модуль — trading-orderbook.
   По прямому запросу создан отдельный memory-layout-lab: Java21, jol-core0.17,
   только object-layout specimens; его Order не является доменным Order record.
-- Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, production
+- Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, в trading-market-data production
   dependency Disruptor 4.0.0 используется прикладным pipeline `org.hft.marketdata`
   (LLT-010.1); domain/orderbook от него не зависит. Fastutil 8.5.18 — только отдельная experimentalBook configuration
   для сохранённого primitive-long ID-index.
-  По прямому запросу Agrona 2.6.1 подключена в main для `org.hft.marketdata.agrona`:
+  По прямому запросу Agrona 2.6.1 подключена в trading-market-data/main для `org.hft.marketdata.agrona`:
   binary MPSC channel и service с одним consumer; Agrona lab/tests используют тот же канал.
   PriceLevel и ценовые TreeMap пока не менять; результаты — docs/benchmarks/2026-10-17-orderbook-fastutil.md.
 - LLT-002.5: JMH по умолчанию использует основной boxed baseline. Эксперимент собирается
@@ -97,11 +97,23 @@ Source of truth — README.md, особенно разделы 7 (LLT-001) и 9 
   `-PjmhBookVariant=boxed|primitive`. `compileBoxedBook`/`testBoxedBook` сохранены для
   исторического snapshot. Production sources между A/B не переключать. Результаты —
   docs/benchmarks/2026-10-17-orderbook-investigation.md; CPU-причина регрессии не доказана.
-- JMH 1.37 подключён только в source set jmh. Задача :trading-orderbook:jmh запускается
-  отдельно от test/build, с GC profiler и выводом в jmh.txt/results.json; параметры и единицы — README §8.
+- JMH 1.37 подключён только в benchmark source sets (jmh/sbeJmh). Задача :trading-orderbook:jmh запускается
+  отдельно от test/build, с GC profiler и выводом в jmh.txt/results.json; параметры и единицы — docs/project-guide.md §8.
   Не запускать unit tests/другие нагрузки одновременно с benchmark; не выдавать array-sum за latency книги.
 - Проверка: `./gradlew clean build` (Windows: `.\gradlew.bat clean build`).
 - OrderTest, PriceLevelTest, OrderBookTest, OrderBookModelTest и BookSnapshotTest реализованы.
   OrderBook применяет пять типов BookEvent; snapshot(depth) возвращает неизменяемые уровни
   каждой стороны от лучшей цены с FIFO; checksum() — SHA-256 полного canonical state v1.
-  См. README.md §7.7–7.8. Переход к следующему этапу только по согласию пользователя.
+  См. docs/project-guide.md §7.7–7.8. Переход к следующему этапу только по согласию пользователя.
+
+## Организация репозитория (9 ноября 2026)
+
+- `trading-orderbook`: только книга, её tests/JMH и сохранённые book A/B варианты.
+- `trading-market-data`: очереди `org.hft.concurrent`, Disruptor/Agrona pipelines и tests.
+- `trading-labs`: темы `concurrency`, `jvm`, `transport`; build scripts разделены в `gradle/`.
+- `memory-layout-lab`: JOL и event-storage упражнения; layout очереди использует trading-market-data.
+- Основные модули не зависят от labs. Пакеты и бизнес-семантику при переносе не менять.
+- В docs/architecture/repository-layout.md — владельцы задач и совместимость старых команд.
+- Архивные run directories, raw results, source snapshots и checksum manifests не переписывать.
+- SBE/Aeron source sets сохраняют Agrona 2.4.0, main quote channel — 2.6.1;
+  verifySbeDependencies проверяет effective classpaths. Не объединять их без отдельной задачи.

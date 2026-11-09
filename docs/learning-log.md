@@ -1651,6 +1651,32 @@
 - Next learning step: XML → SbeMarketCodec → versioning/lifetime tests → body JMH;
   следующий этап только по согласованию пользователя.
 
+## 9 ноября 2026 — организация репозитория
+
+- Topic / task ID: реорганизация существующего кода по прямому запросу пользователя.
+- Design alternatives and why: выделены trading-market-data и trading-labs; внутри
+  labs — темы concurrency/JVM/transport. Сохранены source sets для dependency isolation,
+  Java packages и существующие API. Модули по DDD-слоям и по каждой библиотеке не вводились.
+- What I personally implemented: пользователь согласовал реорганизацию; перенос,
+  Gradle scripts, aliases и документацию выполнил Codex. Новая бизнес-логика не добавлялась.
+- Tests / invariants / edge cases: clean build до и после переноса PASS; в обоих
+  случаях те же 365 tests, одинаковые suite names/counts, failures/errors/skipped = 0.
+  Дополнительно PASS: book boxed/primitive tests; contended SPSC с включённым и
+  restricted padding; timestamp SPSC tests; компиляция JMH обоих модулей и SBE JMH;
+  optional affinity helper; подготовка Aeron/Netty classpaths; verifySbeDependencies.
+- Review notes: все исходные Java files найдены после переноса; bytes сохранены,
+  кроме обновления путей source capture в TransportBenchmark. JFR helper используется
+  двумя независимыми JMH source sets. Проверены 150 legacy lab aliases и отсутствие
+  library dependencies у orderbook/main. Python/PowerShell runners проверены на syntax.
+- What I actually measured: новых performance-измерений нет. Benchmark harness
+  компилировались, измерительные запуски не выполнялись.
+- Failure modes and limitations: build outputs теперь у владельцев модулей; старые
+  task paths поддерживаются aliases, task-specific CLI options передаются новым tasks.
+  Архивные runs, raw results, source snapshots и manifests оставлены без изменений.
+  Gradle 9.6 продолжает сообщать о deprecations, уже присутствовавших до переноса.
+- Next learning step: возвращаться к согласованной учебной задаче по запросу пользователя.
+  [Карта проекта](architecture/repository-layout.md), [ADR](decisions/0001-repository-layout.md).
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

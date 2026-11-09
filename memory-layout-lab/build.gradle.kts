@@ -65,7 +65,7 @@ application {
 val spscLayout = sourceSets.create("spscLayout")
 dependencies {
     add(spscLayout.implementationConfigurationName, "org.openjdk.jol:jol-core:0.17")
-    add(spscLayout.implementationConfigurationName, project(":trading-orderbook"))
+    add(spscLayout.implementationConfigurationName, project(":trading-market-data"))
 }
 tasks.register<JavaExec>("spscLayout") {
     group = "verification"
@@ -80,8 +80,8 @@ listOf("spscContendedLayout" to true, "spscContendedLayoutRestricted" to false).
     tasks.register<JavaExec>(taskName) {
         group = "verification"
         description = "Inspects the @Contended SPSC variant; padding enabled=$enabled."
-        dependsOn(":trading-orderbook:compileContendedSpsc")
-        classpath = files(project(":trading-orderbook").layout.buildDirectory.dir("classes/java/contendedSpsc")) +
+        dependsOn(":trading-labs:compileContendedSpsc")
+        classpath = files(project(":trading-labs").layout.buildDirectory.dir("classes/java/contendedSpsc")) +
                 spscLayout.runtimeClasspath
         mainClass = "org.hft.experiments.layout.SpscLayoutDemo"
         javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }

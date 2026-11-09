@@ -4,10 +4,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
-$classes = Join-Path $repo 'trading-orderbook/build/classes/java/jitLab'
+$classes = Join-Path $repo 'trading-labs/build/classes/java/jitLab'
 $java = Join-Path $JdkHome 'bin/java.exe'
 $javap = Join-Path $JdkHome 'bin/javap.exe'
-if (!(Test-Path $classes)) { throw 'First run gradlew.bat :trading-orderbook:jitLabClasses' }
+if (!(Test-Path $classes)) { throw 'First run gradlew.bat :trading-labs:jitLabClasses' }
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 $out = (Resolve-Path $OutputDir).Path
 $main = 'org.hft.experiments.jit.JitCompilationLab'
@@ -48,6 +48,6 @@ Invoke-Worker 'compilation.log' @('-XX:+PrintCompilation')
 Invoke-Worker 'inlining.log' @('-Xbatch', '-XX:+UnlockDiagnosticVMOptions', '-XX:+PrintCompilation', '-XX:+PrintInlining')
 Select-String -Path (Join-Path $out 'compilation.log') -Pattern 'JitCompilationLab|PHASE|RESULT|CHECKSUM' |
     ForEach-Object { $_.Line } | Set-Content (Join-Path $out 'compilation-lab.txt')
-Get-FileHash (Join-Path $repo 'trading-orderbook/src/jitLab/java/org/hft/experiments/jit/JitCompilationLab.java') |
+Get-FileHash (Join-Path $repo 'trading-labs/jvm/jit/src/main/java/org/hft/experiments/jit/JitCompilationLab.java') |
     Format-List | Out-String | Set-Content (Join-Path $out 'source-sha256.txt')
 Write-Output "PASS: 9 timing workers + 2 diagnostic workers; results in $out"

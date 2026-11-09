@@ -7,14 +7,14 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:\Users\progg\.jdks\openjdk-21'
-.\gradlew.bat :trading-orderbook:testLinearizability --console=plain
+.\gradlew.bat :trading-labs:testLinearizability --console=plain
 .\gradlew.bat clean build --console=plain
 ```
 
 Тесты входят в `check`/`build`; benchmarks не запускаются. Для повторного исполнения
 при актуальном Gradle cache добавить `--rerun-tasks` к первой команде.
-XML и HTML: `trading-orderbook/build/test-results/testLinearizability/` и
-`trading-orderbook/build/reports/tests/testLinearizability/`.
+XML и HTML: `trading-labs/build/test-results/testLinearizability/` и
+`trading-labs/build/reports/tests/testLinearizability/`.
 Весь checker и recorder находятся в отдельном test source set `linearizabilityTest`,
 пакет `org.hft.experiments.linearizability`. Новых библиотек нет.
 

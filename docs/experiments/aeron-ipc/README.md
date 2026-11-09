@@ -57,7 +57,7 @@ startup failure propagation и deadline при невозможном темпе
 
 ```powershell
 $env:JAVA_HOME='C:/Users/progg/.jdks/corretto-21.0.4'
-.\gradlew.bat clean build :trading-orderbook:prepareAeronLab
+.\gradlew.bat clean build :trading-labs:prepareAeronLab
 powershell -NoProfile -ExecutionPolicy Bypass -File docs/experiments/aeron-ipc/run.ps1 -OutputDir docs/experiments/aeron-ipc/run-local-new
 python docs/experiments/aeron-ipc/summarize.py docs/experiments/aeron-ipc/run-local-new
 ```

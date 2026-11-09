@@ -109,7 +109,7 @@ reliable/unreliable workloads и latency относительно baseline. Од
 
 ```powershell
 $env:JAVA_HOME='C:/Users/progg/.jdks/corretto-21.0.4'
-.\gradlew.bat clean build :trading-orderbook:prepareAeronLab
+.\gradlew.bat clean build :trading-labs:prepareAeronLab
 powershell -NoProfile -ExecutionPolicy Bypass -File docs/experiments/aeron-udp/run.ps1 -OutputDir docs/experiments/aeron-udp/run-local-new
 python docs/experiments/aeron-udp/summarize.py docs/experiments/aeron-udp/run-local-new
 ```

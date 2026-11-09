@@ -99,8 +99,8 @@ push/pop, даже если цепочка остаётся ацикличной
 
 ```powershell
 $env:JAVA_HOME='C:\Users\progg\.jdks\openjdk-21'
-.\gradlew.bat clean build :trading-orderbook:treiberAba --console=plain
-.\gradlew.bat :trading-orderbook:testAba --console=plain
+.\gradlew.bat clean build :trading-labs:treiberAba --console=plain
+.\gradlew.bat :trading-labs:testAba --console=plain
 ```
 
 Выполнено на Windows11/OpenJDK21. Clean build и main прошли, всего165 JUnit executions,

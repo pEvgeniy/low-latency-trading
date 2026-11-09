@@ -15,7 +15,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = ROOT / 'trading-orderbook/src/schedulerLab/java/org/hft/experiments/scheduler/SchedulerJitterLab.java'
+SOURCE = ROOT / 'trading-labs/jvm/system/src/main/java/org/hft/experiments/scheduler/SchedulerJitterLab.java'
 CLASS = 'org.hft.experiments.scheduler.SchedulerJitterLab'
 METRICS = ('p50', 'p99', 'p99.9', 'max')
 
@@ -122,7 +122,7 @@ def main():
         if not args.resume:
             (output / 'metadata.json').write_text(json.dumps(metadata, indent=2) + '\n')
         java = ['java', '-Xms256m', '-Xmx256m', '-cp',
-                'trading-orderbook/build/classes/java/schedulerLab', CLASS]
+                'trading-labs/build/classes/java/schedulerLab', CLASS]
         rows = []
         configs = [('spin', False, False), ('park', False, False),
                    ('spin', True, False), ('park', True, False), ('spin', True, True)]

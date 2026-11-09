@@ -1,7 +1,7 @@
 # LLT-012.2 — CPU Placement & SMT Contention
 
 Реализовано Codex по прямому запросу пользователя. Workload находится в основном
-проекте, в существующем `trading-orderbook/src/schedulerLab`, отдельно от domain-кода.
+проекте, в существующем `trading-labs/jvm/system` и `trading-labs/transport/network`, отдельно от domain-кода.
 
 ## Контракт workload
 
@@ -28,9 +28,9 @@ GC/compiler/service threads: измерение относится к JVM с т�
 ## Запуск в Linux
 
 ```bash
-./gradlew clean build :trading-orderbook:schedulerLabClasses --no-daemon --console=plain
+./gradlew clean build :trading-labs:schedulerLabClasses --no-daemon --console=plain
 # Узкая проверка лабораторной:
-./gradlew :trading-orderbook:testSchedulerLab --no-daemon --console=plain
+./gradlew :trading-labs:testSchedulerLab --no-daemon --console=plain
 lscpu
 lscpu -e=CPU,CORE,SOCKET,NODE,ONLINE
 lscpu -C
@@ -74,7 +74,7 @@ MAIN на P-core, SMT его sibling, OTHER_P на другом P-core и E_CORE
 
 ```bash
 CLASS=org.hft.experiments.topology.TopologyComputeLab
-CP=trading-orderbook/build/classes/java/schedulerLab
+CP=trading-labs/build/classes/java/schedulerLab
 # MAIN/SMT/OTHER_P/E_CORE задаются по реальной topology, не по этим именам.
 taskset -c "$MAIN" java -Xms256m -Xmx256m -cp "$CP" "$CLASS" 5
 # В отдельном терминале: конкурент на SMT, затем OTHER_P, затем E_CORE.

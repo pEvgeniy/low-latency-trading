@@ -4,7 +4,7 @@
 вызывается. Реализация выполнена Codex по прямому запросу пользователя.
 Java 21; `io.netty:netty-transport:4.2.20.Final` и его transitive buffer/common/resolver.
 Дополнительных native transports нет. Основной код лабораторной находится в
-`trading-orderbook/src/schedulerLab/java/org/hft/experiments/netty`.
+`trading-labs/transport/network/src/main/java/org/hft/experiments/netty`.
 
 ## Контракт
 
@@ -60,7 +60,7 @@ datagrams и выполнение callback на EventLoop. Освобожден�
 
 ```powershell
 $env:JAVA_HOME='C:/Users/progg/.jdks/corretto-21.0.4' # либо свой JDK21
-.\gradlew.bat clean build :trading-orderbook:prepareNettyUdpComparison
+.\gradlew.bat clean build :trading-labs:prepareNettyUdpComparison
 powershell -NoProfile -File docs/experiments/netty-udp/run.ps1
 ```
 

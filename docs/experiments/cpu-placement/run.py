@@ -14,7 +14,7 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = ROOT / 'trading-orderbook/src/schedulerLab/java/org/hft/experiments/topology/TopologyComputeLab.java'
+SOURCE = ROOT / 'trading-labs/jvm/system/src/main/java/org/hft/experiments/topology/TopologyComputeLab.java'
 CLASS = 'org.hft.experiments.topology.TopologyComputeLab'
 
 
@@ -34,8 +34,8 @@ def main():
     raw = output / 'raw'
     raw.mkdir()
     java = ['java', '-Xms256m', '-Xmx256m', '-cp',
-            'trading-orderbook/build/classes/java/schedulerLab', CLASS]
-    classfile = ROOT / 'trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/topology/TopologyComputeLab.class'
+            'trading-labs/build/classes/java/schedulerLab', CLASS]
+    classfile = ROOT / 'trading-labs/build/classes/java/schedulerLab/org/hft/experiments/topology/TopologyComputeLab.class'
     metadata = dict(started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                     main_cpu=args.main_cpu, other_cpu=args.other_cpu, allowed_cpus=allowed,
                     source_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),

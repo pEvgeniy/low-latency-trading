@@ -12,11 +12,11 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
-.\gradlew.bat :trading-orderbook:storeBuffering --console=plain
+.\gradlew.bat :trading-labs:storeBuffering --console=plain
 ```
 
 Необязательный параметр: `-PstoreBufferingIterations=1000000`, строго положительный int.
-Результаты и окружение — `trading-orderbook/build/reports/store-buffering/`;
+Результаты и окружение — `trading-labs/build/reports/store-buffering/`;
 повторный запуск перезаписывает отчёт. Сохранённый полный прогон — в этой директории docs.
 Source set experiments изолирован от production; обычные test/build эксперимент не запускают.
 
@@ -55,7 +55,7 @@ Phaser может выделять служебные объекты ожида�
 | Всего | | | 1000000 | 1000000 |
 
 Полный прогон: OpenJDK 21+35-2513 / Oracle Corporation, Windows 11 10.0, amd64.
-Команда: `./gradlew.bat clean build :trading-orderbook:storeBuffering --console=plain`.
+Команда: `./gradlew.bat clean build :trading-labs:storeBuffering --console=plain`.
 Build и 96 JUnit tests прошли; benchmark одновременно не запускался.
 Дополнительно проверены один trial на вариант и отклонение iterations=0.
 

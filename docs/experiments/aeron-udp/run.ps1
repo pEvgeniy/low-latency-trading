@@ -8,8 +8,8 @@ $repo = (Resolve-Path "$PSScriptRoot/../../..").Path
 if (Test-Path $OutputDir) { throw 'Use a fresh output directory' }
 New-Item -ItemType Directory -Path $OutputDir | Out-Null
 $output = (Resolve-Path $OutputDir).Path
-$classpath = (Get-Content "$repo/trading-orderbook/build/aeron-classpath.txt" -Raw).Trim()
-$java = (Get-Content "$repo/trading-orderbook/build/aeron-java.txt" -Raw).Trim()
+$classpath = (Get-Content "$repo/trading-labs/build/aeron-classpath.txt" -Raw).Trim()
+$java = (Get-Content "$repo/trading-labs/build/aeron-java.txt" -Raw).Trim()
 @{
     date = (Get-Date -Format o)
     os = [Environment]::OSVersion.VersionString
@@ -29,10 +29,11 @@ git -C $repo rev-parse HEAD | Set-Content "$output/git-head.txt"
 git -C $repo diff | Set-Content "$output/working-tree.diff"
 git -C $repo status --short | Set-Content "$output/git-status.txt"
 $sources = @(
-    Get-ChildItem "$repo/trading-orderbook/src/aeronExamples" -Recurse -File
-    Get-ChildItem "$repo/trading-orderbook/src/aeronLab" -Recurse -File
-    Get-ChildItem "$repo/trading-orderbook/src/aeronTest" -Recurse -File
-    Get-Item "$repo/trading-orderbook/build.gradle.kts", $PSCommandPath
+    Get-ChildItem "$repo/trading-labs/transport/aeron/src/examples" -Recurse -File
+    Get-ChildItem "$repo/trading-labs/transport/aeron/src/lab" -Recurse -File
+    Get-ChildItem "$repo/trading-labs/transport/aeron/src/test" -Recurse -File
+    Get-ChildItem "$repo/trading-labs/gradle" -Filter "*.gradle.kts"
+    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-market-data/build.gradle.kts", "$repo/trading-orderbook/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
 )
 $sources | Get-FileHash -Algorithm SHA256 | Select-Object Path, Hash |
     Export-Csv "$output/source-sha256.csv" -NoTypeInformation

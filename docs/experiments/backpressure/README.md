@@ -122,7 +122,7 @@ worker failure injection, весь небольшой config matrix, CSV и perc
 ```powershell
 $env:JAVA_HOME='C:\Users\progg\.jdks\openjdk-21'
 .\gradlew.bat clean build --console=plain
-.\gradlew.bat :trading-orderbook:backpressure `
+.\gradlew.bat :trading-labs:backpressure `
   '-PbackpressureOutputDir=docs/experiments/backpressure/NEW-run' --console=plain
 python docs/experiments/backpressure/analyze.py docs/experiments/backpressure/NEW-run
 ```

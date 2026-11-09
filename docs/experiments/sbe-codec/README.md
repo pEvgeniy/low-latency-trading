@@ -2,7 +2,7 @@
 
 Код написал Codex по прямому запросу. Отдельные source sets `sbeLab`, `sbeTest` и
 `sbeJmh`; существующие Aeron/NIO реализации не меняются. Начать с XML в
-`trading-orderbook/src/sbe/schema`, затем `SbeMarketCodec`, tests и `SbeIpcSmoke`.
+`trading-labs/transport/sbe/schema`, затем `SbeMarketCodec`, tests и `SbeIpcSmoke`.
 
 ## Code generation и dependencies
 
@@ -17,7 +17,7 @@
 
 `generateSbe` — JavaExec с schema inputs, output directory и default Java codec
 generation. `compileSbeLabJava` зависит от него, а correctness tests входят в
-`check`/`build`. Output: `trading-orderbook/build/generated/sources/sbe`; generated
+`check`/`build`. Output: `trading-labs/build/generated/sources/sbe`; generated
 files не правятся вручную и не являются исходниками, поддерживаемыми в Git.
 Оба schema XML генерируются в разные Java packages v0/v1.
 
@@ -140,9 +140,9 @@ blockLength/length checks на48-byte frames, без body getters. Это дру
 
 ```powershell
 $env:JAVA_HOME='C:/Users/progg/.jdks/corretto-21.0.4'
-.\gradlew.bat clean build :trading-orderbook:sbeJmhClasses :trading-orderbook:sbeIpcSmoke
-.\gradlew.bat :trading-orderbook:verifySbeDependencies
-.\gradlew.bat :trading-orderbook:sbeJmh -PsbeJmhOutputDir=docs/experiments/sbe-codec/jmh-local-new
+.\gradlew.bat clean build :trading-labs:sbeJmhClasses :trading-labs:sbeIpcSmoke
+.\gradlew.bat :trading-labs:verifySbeDependencies
+.\gradlew.bat :trading-labs:sbeJmh -PsbeJmhOutputDir=docs/experiments/sbe-codec/jmh-local-new
 ```
 
 JMH output directory должна быть новой. Unit tests/build и прочие нагрузки не

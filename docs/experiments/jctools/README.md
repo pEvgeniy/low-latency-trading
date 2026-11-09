@@ -7,8 +7,8 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:\Users\progg\.jdks\openjdk-21'
-.\gradlew.bat :trading-orderbook:testJctools
-.\gradlew.bat :trading-orderbook:jctoolsAllocation
+.\gradlew.bat :trading-labs:testJctools
+.\gradlew.bat :trading-labs:jctoolsAllocation
 .\gradlew.bat clean build
 ```
 

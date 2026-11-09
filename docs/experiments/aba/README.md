@@ -53,9 +53,9 @@ Stamped reference не заменяет протокол владения/изм
 
 ```powershell
 $env:JAVA_HOME='C:\Users\progg\.jdks\openjdk-21'
-.\gradlew.bat clean build :trading-orderbook:aba --console=plain
+.\gradlew.bat clean build :trading-labs:aba --console=plain
 # Только проверки ABA:
-.\gradlew.bat :trading-orderbook:testAba --console=plain
+.\gradlew.bat :trading-labs:testAba --console=plain
 ```
 
 Выполнено на Windows11/OpenJDK21: build успешен,143 JUnit executions без ошибок,

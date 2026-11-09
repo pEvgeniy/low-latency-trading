@@ -19,9 +19,9 @@ raw.mkdir()
 metadata = {'affinity': 'whole JVM taskset 0,2; workers may migrate within mask; no per-thread pinning',
             'cpu_usage': 'process CPU / run wall, 100% = one logical CPU, includes measurement drain and worker startup/join; excludes warmup',
             'time': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'hashes': {}}
-for pattern in ['trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/*.java',
-                'trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/udp/*.java',
-                'trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/*.class',
+for pattern in ['trading-labs/transport/network/src/main/java/org/hft/experiments/udp/*.java',
+                'trading-labs/transport/network/src/test/java/org/hft/experiments/udp/*.java',
+                'trading-labs/build/classes/java/schedulerLab/org/hft/experiments/udp/*.class',
                 'docs/experiments/udp-market-data/run.py']:
     for p in ROOT.glob(pattern):
         metadata['hashes'][str(p.relative_to(ROOT))] = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -38,7 +38,7 @@ for round_no in range(5):
     for scenario in scenarios:
         name = f'{round_no + 1}-{scenario}'
         cmd = ['taskset', '-c', '0,2', 'java', '-Xms256m', '-Xmx256m', '-cp',
-               'trading-orderbook/build/classes/java/schedulerLab',
+               'trading-labs/build/classes/java/schedulerLab',
                'org.hft.experiments.udp.UdpMarketDataLab', scenario, '100000']
         (raw / (name + '.command.json')).write_text(json.dumps(cmd))
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=75)
@@ -53,7 +53,7 @@ for round_no in range(5):
         time.sleep(1)
 for scenario in ['gap', 'tail']:
     cmd = ['taskset', '-c', '0,2', 'java', '-Xms256m', '-Xmx256m', '-cp',
-           'trading-orderbook/build/classes/java/schedulerLab',
+           'trading-labs/build/classes/java/schedulerLab',
            'org.hft.experiments.udp.UdpMarketDataLab', scenario, '100000']
     (raw / (scenario + '.command.json')).write_text(json.dumps(cmd))
     p = subprocess.run(cmd, capture_output=True, text=True, timeout=75)

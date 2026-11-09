@@ -9,13 +9,13 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
-.\gradlew.bat :trading-orderbook:messagePassing --console=plain
+.\gradlew.bat :trading-labs:messagePassing --console=plain
 ```
 
 Необязательные параметры: `-PmessagePassingIterations=10000`,
 `-PmessagePassingThreadTimeoutMillis=1000`, `-PmessagePassingProcessTimeoutMillis=120000`.
 Все значения — положительные int; два последних — миллисекунды.
-Результаты нового запуска: `trading-orderbook/build/reports/message-passing/`.
+Результаты нового запуска: `trading-labs/build/reports/message-passing/`.
 Сохранённый здесь `results.txt` относится к основному прогону с 10 000 итераций на вариант;
 `environment.txt` фиксирует его окружение. Дополнительные JVM flags не задавались.
 
@@ -62,7 +62,7 @@ Source set `experiments` не входит в production JAR и обычный b
 
 JDK 21+35-2513, Oracle Corporation, Windows 11 10.0, amd64.
 Одновременно с экспериментом benchmark не запускался. Перед ним прошёл clean build:
-96 JUnit tests, failures/errors = 0. Команда: `./gradlew.bat clean build :trading-orderbook:messagePassing --console=plain`.
+96 JUnit tests, failures/errors = 0. Команда: `./gradlew.bat clean build :trading-labs:messagePassing --console=plain`.
 
 ## Гарантии JMM и интерпретация
 

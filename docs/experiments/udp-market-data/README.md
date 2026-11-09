@@ -67,7 +67,7 @@ Receiver nonblocking/spin. Завершение через300ms после sende
 ## Linux запуск
 
 ```bash
-./gradlew :trading-orderbook:testSchedulerLab --no-daemon --max-workers=1 --console=plain
+./gradlew :trading-labs:testSchedulerLab --no-daemon --max-workers=1 --console=plain
 # После завершения tests/build, новый directory:
 python3 docs/experiments/udp-market-data/run.py docs/experiments/udp-market-data/run-001
 ```

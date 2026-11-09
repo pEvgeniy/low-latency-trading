@@ -9,14 +9,14 @@ Java 21, Windows, platform threads; Agrona 2.6.1, JCTools 4.0.7, Disruptor 4.0.0
 ```powershell
 $env:JAVA_HOME = "$env:USERPROFILE\.jdks\corretto-21.0.4"
 .\gradlew.bat clean build --console=plain
-.\gradlew.bat :trading-orderbook:transportPreflight --console=plain
-.\gradlew.bat :trading-orderbook:transportBenchmark -PtransportOutputDir=docs/experiments/transport-comparison/run-001 --console=plain
+.\gradlew.bat :trading-labs:transportPreflight --console=plain
+.\gradlew.bat :trading-labs:transportBenchmark -PtransportOutputDir=docs/experiments/transport-comparison/run-001 --console=plain
 ```
 
 Для повторения выбрать новый `run-002` и т.д. Runner атомарно отказывает,
 если каталог уже существует; не перезаписывает предыдущие результаты.
 `build` включает correctness tests harness, но не performance benchmark.
-Отдельная проверка: `:trading-orderbook:testTransportBenchmark`.
+Отдельная проверка: `:trading-labs:testTransportBenchmark`.
 Тесты, profiling и другие benchmark не запускать одновременно с измерениями.
 
 Основной эксперимент: 4 транспорта × 1/2/4/8P × 2 отдельных JVM, последовательно;

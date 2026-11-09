@@ -9,8 +9,8 @@ if ($Forks -lt 1 -or $Seconds -lt 1 -or $Seconds -gt 10 -or $AffinityMask -le 0)
     throw 'Invalid run configuration'
 }
 $repo = (Resolve-Path "$PSScriptRoot/../../..").Path
-$classpath = (Get-Content "$repo/trading-orderbook/build/netty-udp-classpath.txt" -Raw).Trim()
-$java = (Get-Content "$repo/trading-orderbook/build/netty-udp-java.txt" -Raw).Trim()
+$classpath = (Get-Content "$repo/trading-labs/build/netty-udp-classpath.txt" -Raw).Trim()
+$java = (Get-Content "$repo/trading-labs/build/netty-udp-java.txt" -Raw).Trim()
 if (Test-Path $OutputDir) { throw 'Use a new output directory; raw results are never overwritten' }
 New-Item -ItemType Directory -Path $OutputDir | Out-Null
 $output = (Resolve-Path $OutputDir).Path
@@ -31,9 +31,10 @@ $output = (Resolve-Path $OutputDir).Path
 git -C $repo rev-parse HEAD | Set-Content "$output/git-head.txt"
 git -C $repo status --short | Set-Content "$output/git-status.txt"
 $sources = @(
-    Get-ChildItem "$repo/trading-orderbook/src/schedulerLab/java/org/hft/experiments/netty" -Filter '*.java'
-    Get-ChildItem "$repo/trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/netty" -Filter '*.java'
-    Get-Item "$repo/trading-orderbook/build.gradle.kts", $PSCommandPath
+    Get-ChildItem "$repo/trading-labs/transport/network/src/main/java/org/hft/experiments/netty" -Filter '*.java'
+    Get-ChildItem "$repo/trading-labs/transport/network/src/test/java/org/hft/experiments/netty" -Filter '*.java'
+    Get-ChildItem "$repo/trading-labs/gradle" -Filter "*.gradle.kts"
+    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-market-data/build.gradle.kts", "$repo/trading-orderbook/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
 )
 $sources | Get-FileHash -Algorithm SHA256 | Select-Object Path, Hash |
     Export-Csv "$output/source-sha256.csv" -NoTypeInformation

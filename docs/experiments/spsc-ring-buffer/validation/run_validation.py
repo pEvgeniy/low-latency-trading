@@ -103,7 +103,7 @@ def main():
     if min(args.forks, args.warmups, args.measurements, args.messages, args.same_cpu_messages, args.timeout) <= 0:
         parser.error("All counts and timeout must be positive")
     root = Path(__file__).resolve().parents[4]
-    output = (args.output or root / "trading-orderbook/build/reports/spsc-validation").resolve()
+    output = (args.output or root / "trading-labs/build/reports/spsc-validation").resolve()
     output.mkdir(parents=True, exist_ok=True)
     if not args.topology_only and (output / "summary.csv").exists():
         raise RuntimeError("Completed output already exists; choose a new --output directory")
@@ -115,8 +115,8 @@ def main():
     java = args.jdk / "bin/java.exe"
     if not java.is_file():
         raise RuntimeError("Provide a JDK 21 path with --jdk")
-    baseline = root / "trading-orderbook/src/main/java/org/hft/concurrent/SpscRingBuffer.java"
-    generated = root / "trading-orderbook/build/generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java"
+    baseline = root / "trading-market-data/src/main/java/org/hft/concurrent/SpscRingBuffer.java"
+    generated = root / "trading-labs/build/generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java"
     original, annotated = baseline.read_text(encoding="utf-8"), generated.read_text(encoding="utf-8")
     normalized = annotated.replace("import jdk.internal.vm.annotation.Contended;\n", "")
     for owner in ["producer", "consumer"]:
@@ -125,8 +125,8 @@ def main():
         normalized = normalized.replace(f'    @Contended("{owner}")\n', "")
     if normalized != original:
         raise RuntimeError("Variants differ beyond @Contended import/annotations")
-    classes = root / "trading-orderbook/build/classes/java"
-    classpath = os.pathsep.join(str(classes / part) for part in ["contendedSpsc", "experiments", "spscAffinity", "main"])
+    classes = root / "trading-labs/build/classes/java"
+    classpath = os.pathsep.join([*(str(classes / part) for part in ["contendedSpsc", "experiments", "spscAffinity"]), str(root / "trading-market-data/build/classes/java/main")])
     bytecode = classes / "contendedSpsc/org/hft/concurrent/SpscRingBuffer.class"
     manifest = {"same_annotated_bytecode_both_variants": True,
                 "class_sha256": hashlib.sha256(bytecode.read_bytes()).hexdigest(),

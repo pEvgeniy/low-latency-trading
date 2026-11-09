@@ -18,13 +18,13 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
-.\gradlew.bat :trading-orderbook:marketDataSnapshot --console=plain
+.\gradlew.bat :trading-labs:marketDataSnapshot --console=plain
 ```
 
 Необязательный параметр `-PmarketDataSnapshotUpdates=1000000` — положительный int.
 Исходник находится в source set experiments. Test/build не запускают эксперимент;
 новых dependencies и модулей нет. Отчёт и окружение перезаписываются в
-`trading-orderbook/build/reports/market-data-snapshot/`. Полный сохранённый прогон — рядом с этим README.
+`trading-labs/build/reports/market-data-snapshot/`. Полный сохранённый прогон — рядом с этим README.
 
 ## Синхронизация и завершение
 
@@ -62,7 +62,7 @@ Immutable volatile snapshot:
 ```
 
 OpenJDK21+35-2513 / Oracle Corporation, Windows11 10.0, amd64, availableProcessors=20.
-Команда проверки: `./gradlew.bat clean build :trading-orderbook:marketDataSnapshot --console=plain`.
+Команда проверки: `./gradlew.bat clean build :trading-labs:marketDataSnapshot --console=plain`.
 Clean build и 96 JUnit tests прошли; затем выполнен эксперимент. Дополнительные проверки:
 один update на вариант прошёл; updates=0 отклонён. Принудительный timeout не инъецировался.
 

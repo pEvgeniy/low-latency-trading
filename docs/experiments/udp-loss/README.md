@@ -97,7 +97,7 @@ workers; wrapper имеет protocol timeout и убирает собствен�
 Decode/sequence O(1) на datagram, samples/seen O(N), sorting O(N log N) после окна.
 
 ```sh
-./gradlew :trading-orderbook:testSchedulerLab --console=plain
+./gradlew :trading-labs:testSchedulerLab --console=plain
 python3 -B -m unittest discover -s docs/experiments/udp-loss -p test_run.py -v
 ./gradlew --stop
 python3 -B docs/experiments/udp-loss/run.py docs/experiments/udp-loss/NEW-RUN

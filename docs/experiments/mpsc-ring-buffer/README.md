@@ -3,7 +3,7 @@
 Реализовано Codex по прямому запросу пользователя 24 октября 2026 года.
 Отдельное concurrency-упражнение; domain OrderBook и roadmap exit criteria не меняются.
 
-Исходник: `trading-orderbook/src/main/java/org/hft/concurrent/MpscRingBuffer.java`.
+Исходник: `trading-market-data/src/main/java/org/hft/concurrent/MpscRingBuffer.java`.
 Java 21, default capacity 1024, четыре producers в нагрузочном тесте, один consumer.
 Новых dependencies и JVM flags нет.
 
@@ -101,7 +101,7 @@ transfer loop, включая проверки consumer, но без setup, latc
 framework. Счётчики приблизительные по контракту JDK; при отсутствии extension тесты
 проверяют correctness и явно сообщают, что allocations не измерены. Это локальное
 свидетельство после warmup, а не утверждение zero-GC для всей JVM. XML с counters:
-`trading-orderbook/build/test-results/test/TEST-org.hft.concurrent.MpscRingBufferStressTest.xml`.
+`trading-market-data/build/test-results/test/TEST-org.hft.concurrent.MpscRingBufferStressTest.xml`.
 Обычный Gradle clean удаляет этот генерируемый файл; таблица сохраняет полученное наблюдение.
 
 Throughput/latency и GC всей JVM не измерялись. Stress и deterministic interleaving

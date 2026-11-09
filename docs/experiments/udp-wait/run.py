@@ -42,7 +42,7 @@ def task_snapshot(directory, label, pid, tid):
 def one_run(directory, mode, rate, round_no, diagnostics, sudo_password):
     directory.mkdir()
     cmd = ['java', '-Xms256m', '-Xmx256m', '-cp',
-           'trading-orderbook/build/classes/java/schedulerLab',
+           'trading-labs/build/classes/java/schedulerLab',
            'org.hft.experiments.udp.UdpDiagnosticsLab', '262144', str(rate), '100000', mode]
     helpers.save_json(directory / 'command.json', cmd)
     timing, affinity, actuals, output = {}, {}, {}, []
@@ -177,9 +177,9 @@ def main():
     metadata = {'time': helpers.stamp(), 'scenarios': scenarios, 'rounds': args.rounds,
                 'count': 100000, 'diagnostics': args.diagnostics, 'sudo_perf': args.sudo_perf,
                 'housekeeping_mask': [1, 3], 'hashes': {}}
-    for pattern in ['trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/*.java',
-                    'trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/udp/*.java',
-                    'trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/*.class',
+    for pattern in ['trading-labs/transport/network/src/main/java/org/hft/experiments/udp/*.java',
+                    'trading-labs/transport/network/src/test/java/org/hft/experiments/udp/*.java',
+                    'trading-labs/build/classes/java/schedulerLab/org/hft/experiments/udp/*.class',
                     'docs/experiments/udp-wait/*.py', 'docs/experiments/udp-loss/run.py']:
         for p in ROOT.glob(pattern):
             metadata['hashes'][str(p.relative_to(ROOT))] = hashlib.sha256(p.read_bytes()).hexdigest()

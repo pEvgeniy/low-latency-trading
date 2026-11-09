@@ -6,7 +6,7 @@
 
 ## Реализация и измеряемая граница
 
-SpscLatencyBenchmark находится в trading-orderbook/src/spscLatency/java/org/hft/experiments/spsc/.
+SpscLatencyBenchmark находится в trading-labs/concurrency/queues/src/spscLatency/java/org/hft/experiments/spsc/.
 prepareLatencySpsc генерирует тот же SpscRingBuffer API/FQN из текущего cached+Contended
 варианта, добавляя третий long в каждой ячейке, offer(bid,ask,timestampNanos) и
 Message.timestampNanos(). Старый offer(bid,ask) делегирует с timestamp=0.
@@ -15,7 +15,7 @@ release/acquire и две @Contended owner groups сохраняются. Timest
 до release producer cursor и копируется до release consumer cursor вместе с bid/ask.
 
 Instrumented source/class отделены от production и двухполейного варианта. Generated source:
-trading-orderbook/build/generated/sources/latencySpsc/org/hft/concurrent/SpscRingBuffer.java.
+trading-labs/build/generated/sources/latencySpsc/org/hft/concurrent/SpscRingBuffer.java.
 Снимки queue/benchmark сохранены в raw/sources/. Payload array теперь24576B вместо16384B
 без header; дополнительный payload, clocks и validation могут менять производительность.
 Эксперимент использует HotSpot internal @Contended только с локальными compiler/runtime flags.
@@ -184,11 +184,11 @@ Coordinated Omission; коррекция и open-loop источник наме�
 
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
-.\gradlew.bat build :trading-orderbook:testSpscLatency `
-  :trading-orderbook:compileSpscAffinity --console=plain
+.\gradlew.bat build :trading-labs:testSpscLatency `
+  :trading-labs:compileSpscAffinity --console=plain
 python docs/experiments/spsc-latency/run_latency.py `
   --jdk C:/Users/progg/.jdks/openjdk-21 `
-  --output trading-orderbook/build/reports/spsc-latency-NEW
+  --output trading-labs/build/reports/spsc-latency-NEW
 ```
 
 Контроллер требует новый пустой output directory, запускает6 JVM с одинаковыми flags
@@ -200,8 +200,8 @@ startup deadline10s; threads daemon, cleanup joins bounded. Timeout/invalid payl
 Одна high/no-affinity JVM без Python/native helper:
 
 ```powershell
-.\gradlew.bat :trading-orderbook:spscLatencyBenchmark --console=plain `
-  -PlatencyOutputDir=trading-orderbook/build/reports/spsc-latency-single-NEW
+.\gradlew.bat :trading-labs:spscLatencyBenchmark --console=plain `
+  -PlatencyOutputDir=trading-labs/build/reports/spsc-latency-single-NEW
 ```
 
 Параметры: latencyMessages=10000000 (положительное кратное8), latencyWarmups>=5,

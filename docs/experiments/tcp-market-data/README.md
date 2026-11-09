@@ -72,7 +72,7 @@ TCP до EOF/joins. Внешний runner timeout75s; tests/build не пара�
 ## Воспроизведение на Linux
 
 ```sh
-./gradlew :trading-orderbook:testSchedulerLab --console=plain
+./gradlew :trading-labs:testSchedulerLab --console=plain
 # После окончания tests и остановки Gradle daemon:
 ./gradlew --stop
 python3 docs/experiments/tcp-market-data/run.py docs/experiments/tcp-market-data/NEW-RUN

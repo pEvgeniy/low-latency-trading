@@ -8,8 +8,8 @@
 
 ```powershell
 $env:JAVA_HOME = 'C:\Users\progg\.jdks\openjdk-21'
-.\gradlew.bat :trading-orderbook:testAgrona
-.\gradlew.bat :trading-orderbook:agronaAllocation
+.\gradlew.bat :trading-labs:testAgrona
+.\gradlew.bat :trading-labs:agronaAllocation
 .\gradlew.bat clean build
 ```
 
@@ -43,7 +43,7 @@ main test classes, теперь включающие прикладные Agrona
 - `AgronaQuotesDemo` — runnable wiring с четырьмя синтетическими adapters.
 
 ```powershell
-.\gradlew.bat :trading-orderbook:agronaQuotesDemo
+.\gradlew.bat :trading-market-data:agronaQuotesDemo
 ```
 
 Demo отправляет40000котировок,Consumer получает40000,rejected0.

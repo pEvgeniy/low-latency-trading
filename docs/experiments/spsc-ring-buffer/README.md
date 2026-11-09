@@ -12,7 +12,7 @@
 
 ## API и владение
 
-`trading-orderbook/src/main/java/org/hft/concurrent/SpscRingBuffer.java`.
+`trading-market-data/src/main/java/org/hft/concurrent/SpscRingBuffer.java`.
 Конструктор без аргументов создаёт capacity=1024. Конструктор с capacity принимает
 положительную степень двойки до 2^29 включительно; слишком большая допустимая
 ёмкость всё ещё может исчерпать heap. Неверные аргументы дают IllegalArgumentException.
@@ -83,8 +83,8 @@ JCStress, shutdown protocol и интеграция с OrderBook здесь не
 ```powershell
 $env:JAVA_HOME = 'C:/Users/progg/.jdks/openjdk-21'
 .\gradlew.bat clean build --console=plain
-.\gradlew.bat :trading-orderbook:spscRingBufferCorrectness --console=plain
-.\gradlew.bat :trading-orderbook:spscRingBuffer --console=plain
+.\gradlew.bat :trading-labs:spscRingBufferCorrectness --console=plain
+.\gradlew.bat :trading-labs:spscRingBuffer --console=plain
 ```
 
 Build запускает JUnit tests, но не load runner. Зависимостей не добавлено;
@@ -150,7 +150,7 @@ invalid payload или timeout прерывают запуск; успешный
 Параметры Gradle (положительные int): spscMessages=10000000, spscForks=3,
 spscWarmups=3, spscMeasurements=5, spscTimeoutMillis=180000. Capacity runner фиксирована 1024.
 Малые N допустимы для smoke tests, не для performance conclusions.
-Отчёт: `trading-orderbook/build/reports/spsc-ring-buffer/`; результаты перезаписываются.
+Отчёт: `trading-labs/build/reports/spsc-ring-buffer/`; результаты перезаписываются.
 Рядом с этим README сохранены raw CSV, environments и summary полного запуска.
 
 ## Локальный baseline

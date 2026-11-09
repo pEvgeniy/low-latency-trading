@@ -33,7 +33,7 @@ def main():
     if not 0 < args.batch_gap_nanos <= 1_000_000_000 or args.timeout <= 0:
         parser.error("Invalid gap or timeout")
     root = Path(__file__).resolve().parents[3]
-    output = (args.output or root / "trading-orderbook/build/reports/spsc-latency").resolve()
+    output = (args.output or root / "trading-labs/build/reports/spsc-latency").resolve()
     if output.exists() and any(output.iterdir()):
         raise RuntimeError("Choose a new, empty output directory")
     output.mkdir(parents=True, exist_ok=True)
@@ -43,7 +43,7 @@ def main():
     spec.loader.exec_module(topo_module)
     topology = topo_module.topology()
     (output / "topology.json").write_text(json.dumps(topology, indent=2), encoding="utf-8")
-    classes = root / "trading-orderbook/build/classes/java"
+    classes = root / "trading-labs/build/classes/java"
     classpath = os.pathsep.join(str(classes / name) for name in ["latencySpsc", "spscLatency", "spscAffinity"])
     manifest = {"parameters": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
                 "queue_sha256": hashlib.sha256((classes / "latencySpsc/org/hft/concurrent/SpscRingBuffer.class").read_bytes()).hexdigest(),

@@ -65,12 +65,12 @@ fork medians. Failed CAS — **сумма за 15 measured trials** для со�
 ```powershell
 $env:JAVA_HOME='C:\Users\progg\.jdks\openjdk-21'
 .\gradlew.bat clean build --console=plain
-.\gradlew.bat :trading-orderbook:casContention `
+.\gradlew.bat :trading-labs:casContention `
   '-PcasContentionOutputDir=docs/benchmarks/NEW-cas-contention' --console=plain
 ```
 
 Не запускать тесты и другие нагрузки параллельно с benchmark.
-Default output: `trading-orderbook/build/reports/cas-contention`; для повторения указать
+Default output: `trading-labs/build/reports/cas-contention`; для повторения указать
 новый каталог. Итог появляется в `results.yaml` только после всех 36 successful forks.
 
 ## Источники

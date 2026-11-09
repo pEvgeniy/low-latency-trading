@@ -10,7 +10,7 @@
 prepareContendedSpsc берёт текущий baseline source и генерирует копию того же FQN/API,
 добавляя только import и четыре field annotations. Producer group: producerSequence,
 cachedConsumerSequence; Consumer group: consumerSequence, cachedProducerSequence.
-Generated source: trading-orderbook/build/generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java.
+Generated source: trading-labs/build/generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java.
 Snapshot источников и raw результатов сохранён в baseline/ и enabled/.
 
 compileContendedSpsc компилирует только эту копию в build/classes/java/contendedSpsc.

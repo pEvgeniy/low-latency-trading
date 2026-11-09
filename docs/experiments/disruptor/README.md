@@ -10,8 +10,8 @@ Java 21, Gradle Wrapper. В PowerShell при необходимости сна�
 `$env:JAVA_HOME = 'C:\Users\progg\.jdks\openjdk-21'`.
 
 ```powershell
-.\gradlew.bat :trading-orderbook:testDisruptor
-.\gradlew.bat :trading-orderbook:disruptorAllocation
+.\gradlew.bat :trading-labs:testDisruptor
+.\gradlew.bat :trading-labs:disruptorAllocation
 .\gradlew.bat clean build
 ```
 
@@ -34,12 +34,12 @@ Disruptor 4.0.0 закреплён для лабораторных source sets �
   инструмента и вычисляет общий best bid/ask и количество crossed observations.
 
 ```powershell
-.\gradlew.bat :trading-orderbook:quotePipelineDemo
+.\gradlew.bat :trading-labs:quotePipelineDemo
 ```
 
 Demo wiring находится в `disruptorLab/QuotePipelineDemo`, использует прикладные
 классы main. Два синтетических источника публикуют по10000 котировок; файл создаётся
-в `trading-orderbook/build/quote-journals`, путь печатается после shutdown.
+в `trading-labs/build/quote-journals`, путь печатается после shutdown.
 Прогон: journaled=processed=20000,rejected=0,bestBid=10101,bestAsk=10100.
 Crossed count зависит от межпоточного interleaving и не является числом сделок.
 
