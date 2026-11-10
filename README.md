@@ -72,3 +72,6 @@ Disruptor, Agrona, JIT, TCP/UDP, Netty, Aeron и SBE. Их выполнение 
 LLT-018.1: [Aeron IPC/UDP → SBE → L3 OrderBook](trading-labs/transport/book-pipeline/README.md)
 в single-thread и SPSC вариантах; читаемый correctness-код и
 [отдельный measurement harness](docs/experiments/book-pipeline/README.md).
+
+LLT-018.2: [multicast 1→2 и deterministic snapshot/replay recovery](docs/experiments/multicast-recovery/README.md),
+correctness без новых benchmarks.

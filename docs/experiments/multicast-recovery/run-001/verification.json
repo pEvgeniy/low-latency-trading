@@ -1,0 +1,27 @@
+{
+  "recoveryCallbacks": 800,
+  "jdk": "Corretto 21.0.4+7-LTS",
+  "subscriberMessages": [
+    10000,
+    10000
+  ],
+  "multicastGroup": "239.255.18.1",
+  "date": "2026-11-09T16:14:03.8993641+03:00",
+  "missingMiddle": 403,
+  "applicationFaultInjection": true,
+  "publisherMessages": 10000,
+  "subscribers": "two independent MediaDrivers/sockets/clients",
+  "command": [
+    ".\\gradlew.bat",
+    "clean",
+    "build",
+    ":trading-labs:multicastSmoke",
+    "-PmulticastInterface=192.168.0.102",
+    ":trading-labs:recoverySmoke",
+    "--console=plain"
+  ],
+  "snapshotSequence": 397,
+  "networkPacketLossInjected": false,
+  "missingTail": 800,
+  "secondRecoveryGap": 410
+}

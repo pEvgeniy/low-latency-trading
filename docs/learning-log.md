@@ -1776,6 +1776,64 @@
 - Next learning step: прочитать результаты и обсудить причины/ограничения;
   следующий модуль или новая оптимизация только по запросу пользователя.
 
+## 9 ноября 2026 — LLT-018.2: multicast smoke и application recovery
+
+- Topic / task ID: финальная практика Stage5 по прямому запросу, ровно части A/B,
+  correctness без новых JMH/latency experiments.
+  [Контракт и источники](experiments/multicast-recovery/README.md),
+  [фактическая проверка](experiments/multicast-recovery/verification.md).
+- What I personally implemented: реализацию, tests и documentation написал Codex
+  по запросу пользователя. Самостоятельная реализация учащимся не заявляется.
+- Design alternatives and why: текущие OrderBook, BookEvent, SBE schema/codec и
+  DeterministicFeed переиспользованы без изменения. Предыдущий BookReconstructor
+  сохраняет строгий freeze контракт LLT-018.1; отдельный RecoveringBook вводит
+  явную application recovery orchestration и suppression уже применённых sequence.
+  Candidate строится из полного snapshot через apply(Add), проверяется exact state,
+  непрерывный replay применяется отдельно от замороженной active book. Promotion
+  выполняется только при достижении effective target; rollback после ошибок
+  snapshot loading не требуется, поскольку старые книги не менялись.
+- Tests / invariants / edge cases: 12 новых JUnit tests в существующем testBookPipeline;
+  clean build392tests PASS, failures/errors/skipped=0, verifySbeDependencies PASS.
+  Gap freeze, duplicates live/replay без двойного EXECUTE, FIFO/remaining amounts,
+  partial candidate isolation, corrupted snapshot sides/prices/totals/IDs/sorting/
+  empty levels/overflow с atomic rejection, repeat recovery gap и explicit restart,
+  incomplete replay, live horizon extension, missing tail с/без ordered watermark,
+  zero snapshot, sequence bounds, promotion и дальнейшие live events.
+  Проверены IPC full-field callback delivery и cleanup после handler exception.
+- What I actually ran: Windows Ethernet/Realtek192.168.0.102 сообщает multicast
+  support; Java flag/up и реальный DatagramChannel.join подтверждены. Aeron UDP
+  multicast239.255.18.1:40182 explicit interface/TTL1, publisher и2subscribers с
+  тремя независимыми MediaDrivers/sockets. Получено10000/10000 каждым subscriber,
+  sequence1..10000 и full-field equality. Полный clean build + оба smokes PASS;
+  фактический stdout/command, interface inventory, JUnit XML и source hashes
+  сохранены в новом experiments/multicast-recovery/run-001. Архивы не переписывались.
+- Recovery smoke: IPC доставил800/800 frames до verified callback; application
+  пропускает403 и, в отдельном сценарии,800. После внутреннего gap active остаётся
+  на402; snapshot397 + replay с пропуском410 оставляет RECOVERING на409.
+  После restart полный replay398..800 с duplicates каждого события восстанавливает
+  exact full snapshot и checksum direct replay. Пропущенный800 без watermark
+  оставляет SYNCED799; ordered watermark800 обнаруживает tail и инициирует recovery.
+- Review notes: один application writer; mutable books и flyweights не выдаются
+  наружу. Дубликат определяется sequence в trusted immutable epoch, конфликтующие
+  payloads с тем же sequence не отслеживаются. Snapshot provider гарантирует
+  полноту/соответствие S; структурная validation и checksum не доказывают историю.
+  Live events в recovery не буферизуются, но расширяют known horizon и должны
+  поступить повторно в replay. Повторный gap блокирует попытку до beginRecovery.
+  Thread.start/join публикуют callbacks/results, AtomicReference публикует failure,
+  cleanup workers bounded; книги single-threaded, VM/resource rollback не обещается.
+  Event apply O(logP), duplicates O(1), snapshot load O(NlogP)/O(N+P) memory;
+  recovery одновременно хранит active/candidate. Новых dependencies/modules нет.
+- Failure modes and limitations: multicast проверен локально на одном Windows host,
+  не cross-host routing. Без flag/join support task фиксирует UNAVAILABLE, но actual
+  delivery failure не маскируется skip. Проверка multicast не входит в build.
+  Application omission после callback не является controlled UDP loss и не
+  подтверждает retransmission. Для tail detection нужен внешний упорядоченный
+  сигнал; asynchronous heartbeat без fencing может обогнать ожидаемые события.
+  Linux laboratory, firewall changes, persistence/reconnect/replay server не нужны
+  для этого задания и не добавлялись. Performance не измерялась.
+- Next learning step: обсудить recovery state machine и доверие snapshot provider
+  по запросу; следующий модуль только с согласия пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

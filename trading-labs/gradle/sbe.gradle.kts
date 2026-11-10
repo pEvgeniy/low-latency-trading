@@ -148,6 +148,23 @@ tasks.register<JavaExec>("bookPipelineDemo") {
     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
     jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
 }
+
+tasks.register<JavaExec>("multicastSmoke") {
+    group = "verification"
+    description = "Optional interface-dependent 1 publisher / 2 subscribers multicast smoke"
+    classpath = bookPipeline.runtimeClasspath
+    mainClass = "org.hft.experiments.pipeline.MulticastSmoke"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+    args(providers.gradleProperty("multicastInterface").getOrElse(""))
+}
+tasks.register<JavaExec>("recoverySmoke") {
+    group = "verification"
+    classpath = bookPipeline.runtimeClasspath
+    mainClass = "org.hft.experiments.pipeline.RecoverySmoke"
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+}
 tasks.register<JavaExec>("sbeIpcSmoke") {
     classpath = sbeLab.runtimeClasspath
     mainClass = "org.hft.experiments.sbe.SbeIpcSmoke"

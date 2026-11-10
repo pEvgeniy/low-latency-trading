@@ -26,6 +26,7 @@
 ## Как читать результаты
 
 LLT-018.1: [Network-to-book pipeline и измерения](experiments/book-pipeline/README.md).
+LLT-018.2: [Multicast и application recovery](experiments/multicast-recovery/README.md).
 
 В каталоге эксперимента `README.md` описывает контракт и запуск, `analysis.md`
 (если есть) — интерпретацию. `run-*`, `raw`, `verification` и `sources` содержат

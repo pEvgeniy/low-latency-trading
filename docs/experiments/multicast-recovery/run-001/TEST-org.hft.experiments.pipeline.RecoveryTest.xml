@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.pipeline.RecoveryTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-09T13:12:40.808Z" hostname="DESKTOP-JKO15G4" time="0.517">
+  <properties/>
+  <testcase name="incompleteReplayCannotCompleteAndLowerRequestedTargetCannotHideKnownTail()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.002"/>
+  <testcase name="secondGapBlocksRecoveryUntilExplicitRestartAndNeverPublishesCandidate()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.001"/>
+  <testcase name="transportCallbackLossRecoverySmokeMatchesDirectReplay()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.136"/>
+  <testcase name="middleGapFreezesActiveBookAndDuplicateReplayRecoversExactFullState()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.001"/>
+  <testcase name="liveArrivalDuringRecoveryExtendsHorizonWithoutApplyingAndResumesAfterPromotion()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.001"/>
+  <testcase name="snapshotLoadPreservesBothSidesFifoAndRemainingAmountsAndSnapshotsStayDetached()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.001"/>
+  <testcase name="repeatedLiveExecuteIsIgnoredRatherThanSubtractingQuantityAgain()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.004"/>
+  <testcase name="invalidSnapshotCannotChangeActiveStateOrReplaceExistingCandidate()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.002"/>
+  <testcase name="missingTailIsInvisibleUntilOrderedPublishedWatermarkThenRecovers()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.001"/>
+  <testcase name="twoIndependentApplicationsReceiveFullFieldsOverIpcAndFailureStopsPeers()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.362"/>
+  <testcase name="invalidReplayOperationFreezesCandidateAndKeepsStateRecovering()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.0"/>
+  <testcase name="zeroSnapshotWorksAndSequenceBoundsDoNotOverflow()" classname="org.hft.experiments.pipeline.RecoveryTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -121,3 +121,7 @@ transitive зависимостей; здесь используется тол�
 После отдельного запроса продолжить добавлен самостоятельный `bookPipelineMetrics`
 source set. Читаемый код выше сохранён без instrumentation.
 [Части B/C: методика, runner и анализ](../../../docs/experiments/book-pipeline/README.md).
+
+LLT-018.2: [multicast smoke и deterministic application recovery](../../../docs/experiments/multicast-recovery/README.md).
+Новые correctness-классы RecoveringBook/RecoverySmoke/MulticastSmoke используют
+тот же source set; предыдущие pipelines и measurement harness не менялись.

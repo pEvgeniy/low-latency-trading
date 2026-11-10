@@ -344,6 +344,27 @@ source set; [методика, runner и анализ](experiments/book-pipeline
 Локальная Windows серия: 80 fresh JVM, 8млн measured events, missing/unapplied=0,
 exact snapshot/checksum equality. Clean build — 380 tests PASS.
 
+### 7.10. LLT-018.2 — multicast и application recovery
+
+По прямому запросу реализованы две correctness-части без новых benchmarks.
+Multicast smoke предварительно проверяет выбранный IPv4-интерфейс и join группы,
+затем один publisher отправляет10000 SBE frames двум независимым subscribers
+с отдельными MediaDrivers/sockets. На текущем Windows Ethernet проверка PASS:
+оба получили10000/10000 с sequence/full-field validation.
+
+RecoveringBook использует текущий OrderBook: live gap замораживает active book,
+full snapshot на S загружается в отдельную candidate через apply(Add), затем
+применяется только непрерывный replay после S. Duplicates не применяются дважды;
+repeat gap оставляет RECOVERING и требует явного restart. Promotion только после
+достижения известного target без ошибок. Пропуск tail без внешнего watermark
+не обнаруживается. Snapshot provider гарантирует full state/sequence/epoch;
+application omission не имитирует UDP packet loss или transport retransmission.
+
+[Код, контракты и команды](experiments/multicast-recovery/README.md),
+[результаты](experiments/multicast-recovery/verification.md).
+Clean build —392tests PASS; recovery full snapshot/FIFO/remaining amounts совпали
+с direct replay. Последующие этапы не запускались.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

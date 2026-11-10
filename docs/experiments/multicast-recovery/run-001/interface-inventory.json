@@ -1,0 +1,54 @@
+[
+  {
+    "Name": "browbox-tun-2fb4eef3-77f7-4128-843a-63afbd8d1938",
+    "Description": "sing-tun Tunnel #30",
+    "Status": "Up",
+    "SupportsMulticast": true,
+    "IPv4": [
+      "172.19.0.1"
+    ],
+    "Gateways": []
+  },
+  {
+    "Name": "Ethernet",
+    "Description": "Realtek Gaming 2.5GbE Family Controller",
+    "Status": "Up",
+    "SupportsMulticast": true,
+    "IPv4": [
+      "192.168.0.102"
+    ],
+    "Gateways": [
+      "192.168.0.1"
+    ]
+  },
+  {
+    "Name": "Ethernet 2",
+    "Description": "VirtualBox Host-Only Ethernet Adapter",
+    "Status": "Up",
+    "SupportsMulticast": true,
+    "IPv4": [
+      "192.168.56.1"
+    ],
+    "Gateways": []
+  },
+  {
+    "Name": "Loopback Pseudo-Interface 1",
+    "Description": "Software Loopback Interface 1",
+    "Status": "Up",
+    "SupportsMulticast": true,
+    "IPv4": [
+      "127.0.0.1"
+    ],
+    "Gateways": []
+  },
+  {
+    "Name": "vEthernet (Default Switch)",
+    "Description": "Hyper-V Virtual Ethernet Adapter",
+    "Status": "Up",
+    "SupportsMulticast": true,
+    "IPv4": [
+      "172.23.112.1"
+    ],
+    "Gateways": []
+  }
+]
