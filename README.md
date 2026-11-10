@@ -75,3 +75,6 @@ LLT-018.1: [Aeron IPC/UDP → SBE → L3 OrderBook](trading-labs/transport/book-
 
 LLT-018.2: [multicast 1→2 и deterministic snapshot/replay recovery](docs/experiments/multicast-recovery/README.md),
 correctness без новых benchmarks.
+
+LLT-019.1: [L3 → L2 projection и queue priority](trading-orderbook/README.md):
+агрегаты уровней, best prices, spread и видимый quantity ahead из immutable L3 snapshot.

@@ -1,9 +1,15 @@
 # Order book
 
-Однопоточная L3 market-data reconstruction: шесть domain classes в
+Однопоточная L3 market-data reconstruction и аналитическая L2 projection в
 [`src/main/java/org/hft/orderbook`](src/main/java/org/hft/orderbook).
 Внешние события меняют книгу через `apply(BookEvent)`; snapshot immutable,
 checksum описывает полный canonical state. Runtime dependencies — только JDK.
+
+LLT-019.1: `new L2Projection(book.snapshot(Integer.MAX_VALUE))` вычисляет detached
+L2 из L3 orders. `snapshot()` содержит best-first bids/asks: priceTicks,
+totalQuantity и orderCount. `bestBid()`, `bestAsk()`, `spreadTicks()` доступны
+на L2 snapshot; `quantityAhead(orderId)` — на проекции. Контракт и пример итогового
+состояния: [руководство §7.11](../docs/project-guide.md#711-llt-0191--l3--l2-projection-и-queue-priority).
 
 - [Контракт и инварианты](../docs/project-guide.md#7-llt-001--точное-техническое-задание-на-первую-задачу).
 - [Correctness tests](src/test/java/org/hft/orderbook).

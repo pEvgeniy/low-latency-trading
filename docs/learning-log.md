@@ -1834,6 +1834,44 @@
 - Next learning step: обсудить recovery state machine и доверие snapshot provider
   по запросу; следующий модуль только с согласия пользователя.
 
+## 10 ноября 2026 — LLT-019.1: L3 → L2 projection и queue priority
+
+- Topic / task ID: LLT-019.1, correctness analytics над существующим LLT-001.
+- What I personally implemented: production component, tests и documentation написал
+  Codex по прямому запросу. Самостоятельная работа учащегося не заявляется.
+- Design alternatives and why: immutable `L2Projection` принимает готовый L3 snapshot,
+  пересчитывает объёмы из remaining quantities и считает active orders на уровне.
+  Существующие OrderBook/PriceLevel, apply и sequence state machine не менялись.
+  Production incremental cache отложен согласно разрешённому baseline задания;
+  независимые incremental level deltas в тесте сравниваются с full projection
+  после каждого из 10 событий. Это test oracle, не второй OrderBook.
+- Tests / invariants / edge cases: 8 новых domain tests и 1 pipeline test (gap и
+  invalid-event варианты). Exact L2/L3, best prices, spread, локальный quantity ahead,
+  FIFO после partial execute/cancel и REPLACE, удаление пустого уровня, invalid-event
+  atomicity и DESYNCED freeze с последующими событиями; empty/one-sided/locked/crossed,
+  long bounds, unknown IDs, depth и immutable/detached snapshots.
+- What I understood: BID/ASK отображаются в существующие BUY/SELL. Лучшие цены
+  сортируют уровни; FIFO определяет порядок только внутри уровня. EXECUTE использует
+  feed ID, не выбирает голову. Quantity ahead исключает собственный остаток и
+  более выгодные уровни. После сценария bid100 qty90/count2, ask101 qty50/count1,
+  ask102 qty40/count1; spread1, ahead B2=50, A2=0.
+- Review notes: переполнение агрегата проверяет Math.addExact; ask−bid безопасен
+  для положительных long цен. Пустая сторона/неизвестный ID возвращают absence.
+  Создание O(P+N), дополнительная память O(P) плюс удержание L3 source O(P+N);
+  quantityAhead O(P+N)/O(1), L2 snapshot/best/spread O(1). Book snapshot снимает
+  один владелец; detached immutable projection допускает безопасную публикацию.
+- Failure modes and limitations: вход должен быть валидным OrderBook snapshot;
+  произвольные внешние snapshots не валидируются. Depth ограничивает область
+  проекции, старый snapshot не обновляется. Видимая FIFO-модель не оценивает скрытую
+  ликвидность и вероятность исполнения. Benchmarks/profiling не запускались.
+- Validation: targeted `:trading-orderbook:test :trading-labs:testBookPipeline` PASS.
+  Полный `clean build` PASS: 401 tests, failures/errors/skipped=0;
+  `verifySbeDependencies` PASS, `git diff --check` без ошибок whitespace.
+  Использован установленный Corretto21 через JAVA_HOME текущего процесса;
+  постоянные настройки JVM/проекта не менялись.
+- Next learning step: обсудить код/инварианты по запросу; следующий этап и
+  production incremental aggregates только по согласию пользователя.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

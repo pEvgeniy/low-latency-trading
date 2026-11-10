@@ -365,6 +365,50 @@ application omission не имитирует UDP packet loss или transport re
 Clean build —392tests PASS; recovery full snapshot/FIFO/remaining amounts совпали
 с direct replay. Последующие этапы не запускались.
 
+### 7.11. LLT-019.1 — L3 → L2 projection и queue priority
+
+По прямому запросу Codex добавил `L2Projection` в `trading-orderbook`, без новой книги
+или matching engine. Создание: `new L2Projection(book.snapshot(Integer.MAX_VALUE))`.
+Вход — валидный immutable `BookSnapshot` текущей книги; произвольные внешние snapshots
+этот компонент не валидирует. Depth-limited вход ограничивает и область проекции.
+Последующие события не меняют ранее созданную проекцию; для актуальных данных
+нужно получить новый L3 snapshot и создать новую проекцию.
+
+- `snapshot()` возвращает immutable L2: bids по убыванию цены, asks по возрастанию,
+  поля уровня `priceTicks`, `totalQuantity`, `orderCount`. Объём пересчитывается
+  суммированием remainingQuantity заявок с `Math.addExact`, не копируется из L3 aggregate.
+- `snapshot().bestBid()/bestAsk()` возвращают OptionalLong, пустая сторона — absence.
+  `spreadTicks()` = ask − bid; при отсутствии любой стороны — absence, locked = 0,
+  crossed < 0. Положительные long цены гарантируют отсутствие overflow разности.
+- `quantityAhead(orderId)` суммирует остатки строго перед ID в FIFO только его уровня
+  и стороны. Голова — OptionalLong.of(0); отсутствующий ID — OptionalLong.empty().
+  Более выгодные цены не входят в этот показатель. Это видимая очередь учебной
+  модели, без оценки скрытого объёма или вероятности исполнения.
+- FIFO сохраняется при partial EXECUTE/CANCEL_PARTIAL; REPLACE получает хвост.
+  EXECUTE по-прежнему изменяет указанный feed ID, даже если он не голова очереди.
+
+Детерминированный сценарий: B1/B2/B3 = IDs 1/2/3, A1/A2/A3 = 4/5/6,
+BID = BUY, ASK = SELL. После 10 событий задания L2 best-first:
+BUY 100: qty90/count2; SELL 101: qty50/count1, 102: qty40/count1.
+Best bid100, ask101, spread1; quantity ahead B2 = 50, A2 = 0.
+
+Создание проекции O(P + N) по времени и O(P) дополнительной памяти; сохранён
+immutable L3 source O(P + N). Захват полного snapshot дополнительно стоит
+O(P + N) времени/памяти. Запрос L2 snapshot/best/spread — O(1), quantityAhead —
+O(P + N) времени и O(1) памяти. Все обращения к живой книге выполняет её один
+владелец; готовая immutable проекция пригодна для безопасной публикации читателям.
+Новых потоков, зависимостей и JMH нет.
+
+Тесты: exact L2/L3 сценарий; независимые incremental deltas уровней сравниваются
+с full L3 projection после каждого события; FIFO/REPLACE, приоритет цен, удаление
+пустого уровня, invalid-event atomicity, empty/one-sided/locked/crossed и long bounds,
+detached snapshots. Production incremental cache пока не реализован: сравнение
+incremental/full относится к независимому test oracle. В `testBookPipeline`
+проверяется неизменность L2/queue после gap и invalid event, состояния DESYNCED
+и последующих событий. Sequence policy остаётся в существующем BookReconstructor.
+
+Команды: `:trading-orderbook:test`, `:trading-labs:testBookPipeline`, `clean build`.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть
