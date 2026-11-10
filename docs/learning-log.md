@@ -1872,6 +1872,71 @@
 - Next learning step: обсудить код/инварианты по запросу; следующий этап и
   production incremental aggregates только по согласию пользователя.
 
+## 10 ноября 2026 — LLT-020.1: MoldUDP64 + ITCH decoder и byte replay
+
+- Topic / task ID: LLT-020.1, correctness лабораторная без sockets/performance runs.
+- Theory & primary sources: официальные Nasdaq
+  [MoldUDP64 v1.00](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/moldudp64.pdf)
+  и [TotalView-ITCH 5.0](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf),
+  проверены offsets/lengths A/F/E/C/X/D/U, heartbeat/EOS и Request Packet.
+- What I personally implemented: decoder, tracker, adapter, pipeline, synthetic fixtures,
+  tests и documentation написал Codex по прямому запросу. Самостоятельная реализация
+  учащимся не заявляется.
+- What I understood: transport sequence относится ко всем messages, а не только
+  к изменениям целевого инструмента. Packet count задаёт число последовательных
+  messages; heartbeat сообщает next expected и выявляет missing tail. Re-request
+  response имеет обычный downstream format. U задаёт новый ID/полный displayed
+  остаток/цену и сохраняет сторону; C уменьшает исходный display level независимо
+  от printable и execution price. X при нулевом displayed size удаляет order.
+- Design alternatives and why: отдельные itchLab/itchTest в trading-labs/transport/itch,
+  runtime только JDK и существующий trading-orderbook. Decoder сначала проверяет
+  весь packet и копирует blocks, затем pipeline проверяет session/sequence/capacity.
+  Будущие messages хранятся в unsigned-sorted bounded count/byte buffer. Непрерывная
+  серия применяется к temporary candidate через существующий OrderBook; active book,
+  expected и buffer публикуются только после полного успеха. Новая реализация книги
+  не создавалась; copy-on-commit выбран ради явной atomicity в correctness baseline.
+- Tests / invariants / edge cases: 33 новых tests. Literal hex independently фиксирует
+  offsets, uint32/uint64, timestamp и multiple blocks; все truncations/extra bytes,
+  неправильные lengths/counts/regions/flags, direct/read-only buffers и detached bytes.
+  P1/P3→gap3..4→20-byte request→mock unicast P2→apply3,4,5; heartbeat6 выявляет
+  missing5. Partial responses, re-packetized overlap, duplicates, stale heartbeat,
+  out-of-order, admin/filter sequence, wrong session, count/byte buffer overflow,
+  buffered conflicts, invalid last event и invalid recovery candidate сохраняют view.
+  Signed boundary пересекается unsigned sequence корректно, uint64 wrap отклоняется.
+  EOS разрешает recovery, затем завершает session. Полный replay всех7book types
+  с admin/foreign messages совпал exact L3/L2 с direct и literal expected state:
+  BUY99 qty40/count2 FIFO7:10,8:30; SELL102 qty40/count1; ahead8=10, spread3.
+- Validation: `:trading-labs:testItch` PASS; полный `clean build` PASS,434tests,
+  failures/errors/skipped=0; `verifySbeDependencies` PASS, `git diff --check` без
+  whitespace ошибок. Использован JAVA_HOME текущего процесса Corretto21.0.4;
+  постоянные настройки JVM и существующие source-set dependencies не менялись.
+- Review notes: uint64 wire refs сохраняются без truncation, domain adapter принимает
+  только1..Long.MAX_VALUE по текущему Order контракту. Price(4) units per domain tick
+  заданы явно, неделимые цены отклоняются. Неизвестные ITCH types fail closed;
+  известные non-book types получают проверку длины/header без полной semantic decode.
+  Decoder O(D), staging O((B+M)log(B+M)), candidate rebuild O(Nlog(P+1)), view O(P+N).
+  Buffer bounds относятся к retained count/raw bytes, а не temporary packet/candidate
+  allocations. Один application owner; наружу только detached immutable snapshots.
+- Failure modes and limitations: mock использует in-memory unicast response path,
+  сетевой delivery/retransmission не проверялся. Session/locate/start должны быть
+  известны; mid-session replay требует предшествующее состояние. Уже применённые
+  duplicate payloads не сохраняются для conflict detection: trusted immutable history
+  является предпосылкой. Retry timers, server availability, directory discovery,
+  реальные tick tables и automatic session rollover отложены. Ошибки бросают exception
+  без изменения view; explicit retry/new agreed replay остаётся обязанностью caller.
+  Нет VM/resource-failure rollback гарантий. Benchmarks/profiling не запускались.
+- Next learning step: review protocol state machine и binary fixtures по запросу;
+  UDP/network layer только по отдельному согласию пользователя.
+
+## 10 ноября 2026 — LLT-020.1: имя обработчика feed
+
+- По запросу пользователя обработчик переименован в `ItchFeedHandler`: класс
+  обрабатывает packet bytes независимо от источника, а replay обозначает сценарий
+  воспроизведения записанных или подготовленных packets.
+- Обновлены имя файла, class/constructor, test references и текущая documentation.
+  `ReplayTest` сохраняет имя по своему сценарию. Поведение и контракты не менялись.
+- Validation: `:trading-labs:testItch` PASS, 33 tests; новых tests для rename не добавлено.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

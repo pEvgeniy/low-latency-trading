@@ -33,6 +33,8 @@ source sets физическим каталогам явно задано в [bu
   correctness: `:trading-labs:testBookPipeline`, demo: `:trading-labs:bookPipelineDemo`.
 - [LLT-018.1 measurements](../docs/experiments/book-pipeline/README.md): отдельные
   `bookPipelineMetrics` sources; подготовка: `:trading-labs:prepareBookPipelineMetrics`.
+- [LLT-020.1: MoldUDP64/ITCH byte replay и bounded recovery](transport/itch/README.md),
+  correctness: `:trading-labs:testItch`; sockets и benchmarks отсутствуют.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

@@ -47,6 +47,7 @@ Java packages сохранены. Новые domain/application/infrastructure �
 | SBE → L3 book, single-thread / SPSC, без метрик | `trading-labs/transport/book-pipeline` | `:trading-labs:testBookPipeline`, `bookPipelineDemo` |
 | Network-to-book measurements | `trading-labs/transport/book-pipeline/src/metrics` | `:trading-labs:testBookPipelineMetrics`, `prepareBookPipelineMetrics` |
 | Multicast / application recovery | `trading-labs/transport/book-pipeline/src/main` | `:trading-labs:multicastSmoke`, `recoverySmoke`, `testBookPipeline` |
+| MoldUDP64 / ITCH byte decoder и bounded replay recovery | `trading-labs/transport/itch` | `:trading-labs:testItch` |
 | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
 | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
 
@@ -64,6 +65,7 @@ system/network labs из двух физических каталогов. Их 
 | `concurrency.gradle.kts` | JMM experiments, correctness tests и launchers |
 | `queue-variants.gradle.kts` | Counted MPSC, contended/timestamp SPSC, affinity |
 | `transports.gradle.kts` | Library labs, comparison harness, NIO/Netty/Aeron examples |
+| `itch.gradle.kts` | JDK-only MoldUDP64/ITCH lab + existing book, isolated correctness tests |
 | `system.gradle.kts` | JIT, scheduler/system/network labs |
 | `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
 | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |

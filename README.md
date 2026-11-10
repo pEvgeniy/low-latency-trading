@@ -78,3 +78,6 @@ correctness без новых benchmarks.
 
 LLT-019.1: [L3 → L2 projection и queue priority](trading-orderbook/README.md):
 агрегаты уровней, best prices, spread и видимый quantity ahead из immutable L3 snapshot.
+
+LLT-020.1: [MoldUDP64 + ITCH decoder и bounded replay recovery](trading-labs/transport/itch/README.md)
+на synthetic byte packets, без UDP sockets и benchmarks.

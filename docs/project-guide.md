@@ -409,6 +409,42 @@ incremental/full относится к независимому test oracle. В 
 
 Команды: `:trading-orderbook:test`, `:trading-labs:testBookPipeline`, `clean build`.
 
+### 7.12. LLT-020.1 — MoldUDP64 + ITCH 5.0 decoder/replay
+
+По прямому запросу Codex реализовал byte-fixture лабораторную в изолированных
+`itchLab/itchTest` source sets `trading-labs/transport/itch`. Runtime — только JDK
+и существующий OrderBook; новые зависимости, сокеты, потоки и benchmarks не добавлены.
+
+MoldUdp64Decoder проверяет весь20-byte header и все length-prefixed blocks;
+Itch50Decoder декодирует A/F/E/C/X/D/U по официальным Nasdaq offsets/lengths.
+Известные administrative/non-book messages учитываются с проверкой длины/header.
+SessionSequenceTracker отделяет observed horizon от успешно применённого expected
+sequence; uint64 сравнение и запрет wrap явные. Heartbeat/EOS несут next expected.
+Session заранее задаётся, несовпадение отклоняется без автоматического reset книги.
+
+ItchOrderBookAdapter фильтрует Stock Locate и преобразует события в существующий
+apply API: U сохраняет сторону, меняет ID, задаёт полный новый остаток и новый FIFO;
+C уменьшает display quantity независимо от printable/execution price; X при нулевом
+остатке переводится в Delete. Price(4) units per domain tick задаются явно.
+Unsigned refs декодируются без потери битов, но domain adapter принимает только
+положительные signed-long IDs согласно текущему контракту Order.
+
+ItchFeedHandler сохраняет будущие сообщения в ограниченном count/byte buffer.
+Packet целиком проверяется до active mutation. Непрерывная серия применяется
+к temporary candidate через тот же OrderBook; active/sequence/buffer commit только
+после полного успеха. Ошибка или capacity overflow оставляет полный view прежним.
+Gap создаёт re-request первого missing run; mock server возвращает downstream bytes
+по in-memory unicast response path. Никаких заявлений о реальном UDP delivery нет.
+
+33 детерминированных tests: literal hex, truncations/bounds, unsigned fields,
+session/sequence/overlap/duplicates, gap P1/P3→request3..4→P2→apply3,4,5,
+heartbeat6→missing5, partial responses, admin/filter sequencing, buffer limits,
+atomic rejection и полный replay всех семи типов с exact L3/L2/FIFO comparison.
+
+Контракты, ограничения, complexity и команды — [README лабораторной](../trading-labs/transport/itch/README.md).
+Проверка: `:trading-labs:testItch`; входит в `check/build`. Следующий сетевой шаг
+только после отдельного согласования; performance пока не измеряется.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

@@ -38,6 +38,7 @@ tasks.withType<Test>().configureEach {
 }
 
 apply(from = "gradle/transports.gradle.kts")
+apply(from = "gradle/itch.gradle.kts")
 apply(from = "gradle/concurrency.gradle.kts")
 apply(from = "gradle/queue-variants.gradle.kts")
 apply(from = "gradle/system.gradle.kts")
