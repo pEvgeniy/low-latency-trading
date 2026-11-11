@@ -468,6 +468,36 @@ Foreign/retired packets отклоняются без смены epoch. Recovery
 Реализация Codex не считается самостоятельной работой учащегося. Следующий этап
 требует отдельного согласования; performance не измеряется.
 
+### 7.14. LLT-021.1 — FIX 4.4 own-order lifecycle simulator
+
+По прямому запросу Codex реализовал отдельную функциональную lab в
+`trading-labs/transport/fix`: independent immutable OwnOrder, New/Cancel/Replace,
+logical tag-value adapter, scripted Mock Exchange, lifecycle tracker и in-memory
+execution journal. Это не самостоятельная реализация учащегося. Own-order state
+не зависит от public market-data Order/OrderBook; новые production modules и layers
+не создаются. Оба context теперь представлены в проекте отдельно, без связи IDs.
+
+Status и pending action разделены. FIX4.4 Trade имеет ExecType=F; Replaced — ExecType=5,
+рабочий статус после него NEW/PARTIALLY_FILLED/FILLED. Pending Cancel/Replace допускает
+fills на прежних параметрах; CumQty сохраняется по chain, replacement qty — общий
+OrderQty. Canceled сохраняет executions при LeavesQty=0 и отдельном canceled remainder.
+Cancel/Replace rejection — CancelReject35=9, не отказ working order. Client request IDs
+уникальны, OrigClOrdID следует последней принятой версии. ExecID dedup защищает replay;
+CancelReject dedup использует уникальный request ID без выдуманного ExecID.
+
+Disconnect не означает отмену: quantities/pending сохраняются и требуют reconciliation.
+Reconnect не снимает uncertainty; все commands заблокированы до explicit authoritative
+application snapshot для всех неизвестных orders. Authority проверяется относительно
+известных версий и accounting; это доверенная fixture, не реализованный FIX status/session
+protocol. Полноценные TCP session, durable store, resend и reconnect engine отложены.
+
+28 deterministic tests и runnable demo проверяют основной итог60executed/0leaves/40canceled,
+cancel/fill, replace/fill, duplicates/conflicts, inconsistent transitions/accounting и journal
+replay. Runtime JDK21; testFix входит в check/build, JMH отсутствует. Точные ограничения
+профиля (включая один pending action и New Ack перед модификацией), первоисточники,
+complexity и команды — [README FIX lab](../trading-labs/transport/fix/README.md).
+OUCH codec — следующий отдельно согласуемый этап, не часть LLT-021.1.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

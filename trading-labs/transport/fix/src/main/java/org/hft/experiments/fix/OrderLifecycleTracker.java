@@ -1,0 +1,243 @@
+package org.hft.experiments.fix;
+
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.Optional;
+
+import static org.hft.experiments.fix.OwnOrder.*;
+
+/**
+ * Single-owner application tracker; all reads and writes require that owner.
+ * One simulated venue/trading-day execution namespace per instance. No FIX session engine.
+ * Validate a complete immutable candidate before committing indexes and journal; VM failures excluded.
+ */
+public final class OrderLifecycleTracker {
+    public record View(boolean connected, List<OwnOrder> orders, int journalEntries) {
+        public View { orders = List.copyOf(orders); }
+    }
+
+    private final Map<String, OwnOrder> orders = new LinkedHashMap<>();
+    private final Map<String, String> requestRoots = new HashMap<>();
+    private final Map<String, FixMessage> reports = new HashMap<>();
+    private final ExecutionJournal journal = new ExecutionJournal();
+    private boolean connected = true;
+
+    public OwnOrder order(String rootId) {
+        var order = orders.get(rootId);
+        if (order == null) throw new NoSuchElementException("unknown own order: " + rootId);
+        return order;
+    }
+    public View view() { return new View(connected, List.copyOf(orders.values()), journal.size()); }
+    public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
+
+    /** false means an exact duplicate report: no accounting change and no second journal entry. */
+    public boolean on(ExecutionJournal.Entry entry) {
+        Objects.requireNonNull(entry);
+        switch (entry) {
+            case OrderCommand command -> command(command);
+            case FixMessage message -> {
+                String key = switch (message) {
+                    case FixMessage.ExecutionReport report -> "exec:" + report.execId();
+                    case FixMessage.CancelReject reject -> "reject:" + reject.clOrdId();
+                };
+                var old = reports.get(key);
+                if (old != null) {
+                    require(old.equals(message), "conflicting duplicate report");
+                    return false;
+                }
+                String root = requestRoots.get(message.clOrdId());
+                if (root == null) throw new NoSuchElementException("unknown ClOrdID");
+                var current = order(root);
+                var candidate = switch (message) {
+                    case FixMessage.ExecutionReport report -> execution(current, report);
+                    case FixMessage.CancelReject reject -> cancelReject(current, reject);
+                };
+                orders.put(root, candidate);
+                reports.put(key, message);
+            }
+            case ExecutionJournal.Connection connection -> {
+                require(connection.connected() != connected, "duplicate connection transition");
+                if (!connection.connected()) {
+                    orders.replaceAll((id, order) -> order.terminal() && order.pending().isEmpty() ? order
+                            : withRecovery(order, true));
+                }
+                connected = connection.connected();
+            }
+            case ExecutionJournal.Reconciliation authority -> reconcile(authority);
+        }
+        journal.append(entry);
+        return true;
+    }
+
+    private void command(OrderCommand command) {
+        require(connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
+                "disconnected or unresolved reconciliation: commands blocked");
+        require(!requestRoots.containsKey(command.requestId()), "ClOrdID already used");
+        OwnOrder candidate;
+        switch (command) {
+            case OrderCommand.New request -> candidate = new OwnOrder(request.requestId(), request.requestId(), "",
+                    request.symbol(), request.side(), Status.PENDING_NEW, request.quantity(), 0, request.quantity(),
+                    request.price(), 0, java.math.BigDecimal.ZERO,
+                    Optional.of(new Pending(Action.NEW, request.requestId(), "", request.quantity(), request.price(), false)), false);
+            case OrderCommand.Cancel request -> {
+                var order = actionable(request.rootId());
+                candidate = withPending(order, new Pending(Action.CANCEL, request.requestId(), order.acceptedClOrdId(),
+                        order.orderQty(), order.price(), false));
+            }
+            case OrderCommand.Replace request -> {
+                var order = actionable(request.rootId());
+                candidate = withPending(order, new Pending(Action.REPLACE, request.requestId(), order.acceptedClOrdId(),
+                        request.quantity(), request.price(), false));
+            }
+        }
+        orders.put(candidate.rootId(), candidate);
+        requestRoots.put(command.requestId(), candidate.rootId());
+    }
+
+    private OwnOrder actionable(String root) {
+        var order = order(root);
+        require(!order.terminal() && order.status() != Status.PENDING_NEW && order.pending().isEmpty(),
+                "order not actionable or request already pending");
+        return order;
+    }
+
+    private OwnOrder execution(OwnOrder order, FixMessage.ExecutionReport report) {
+        require(order.symbol().equals(report.symbol()) && order.side() == report.side(), "instrument/side mismatch");
+        if (!order.exchangeOrderId().isEmpty()) require(order.exchangeOrderId().equals(report.orderId()), "OrderID mismatch");
+        else require(!report.orderId().equals("NONE") || report.execType() == FixMessage.ExecType.REJECTED, "missing OrderID");
+        if (!report.origClOrdId().isEmpty()) {
+            require(order.rootId().equals(requestRoots.get(report.origClOrdId())), "unknown OrigClOrdID");
+        }
+        var pending = order.pending();
+        String accepted = order.acceptedClOrdId();
+        long qty = order.orderQty();
+        long cum = order.cumQty();
+        long leaves = order.leavesQty();
+        var price = order.price();
+        var status = order.status();
+        long lastQty = order.lastQty();
+        var lastPx = order.lastPx();
+        switch (report.execType()) {
+            case NEW, REJECTED -> {
+                require(status == Status.PENDING_NEW && report.clOrdId().equals(accepted)
+                        && report.origClOrdId().isEmpty(), "unexpected New/Rejected");
+                status = report.execType() == FixMessage.ExecType.NEW ? Status.NEW : Status.REJECTED;
+                leaves = status == Status.REJECTED ? 0 : qty;
+                pending = Optional.empty();
+            }
+            case PENDING_CANCEL, PENDING_REPLACE -> {
+                Action action = report.execType() == FixMessage.ExecType.PENDING_CANCEL ? Action.CANCEL : Action.REPLACE;
+                var request = matchingPending(order, report.clOrdId(), report.origClOrdId(), action);
+                require(!request.acknowledged() && !order.terminal(), "unexpected pending acknowledgement");
+                pending = Optional.of(new Pending(action, request.requestId(), request.origClOrdId(),
+                        request.quantity(), request.price(), true));
+            }
+            case TRADE -> {
+                require(!order.terminal() && status != Status.PENDING_NEW && report.clOrdId().equals(accepted),
+                        "trade on inactive/unaccepted version");
+                require(report.lastQty() <= leaves, "overfill");
+                cum = Math.addExact(cum, report.lastQty());
+                leaves = qty - cum;
+                status = cum == qty ? Status.FILLED : Status.PARTIALLY_FILLED;
+                lastQty = report.lastQty(); lastPx = report.lastPx();
+            }
+            case CANCELED -> {
+                matchingPending(order, report.clOrdId(), report.origClOrdId(), Action.CANCEL);
+                require(!order.terminal(), "cancel cannot undo a completed fill");
+                status = Status.CANCELED;
+                leaves = 0;
+                pending = Optional.empty();
+            }
+            case REPLACED -> {
+                var request = matchingPending(order, report.clOrdId(), report.origClOrdId(), Action.REPLACE);
+                require(!order.terminal(), "replace on terminal order");
+                // A reduction below raced CumQty is a stop-executing request, never a negative LeavesQty.
+                qty = Math.max(request.quantity(), cum);
+                price = request.price();
+                accepted = request.requestId();
+                leaves = qty - cum;
+                status = leaves == 0 ? Status.FILLED : cum == 0 ? Status.NEW : Status.PARTIALLY_FILLED;
+                pending = Optional.empty();
+            }
+        }
+        var candidate = new OwnOrder(order.rootId(), accepted, report.orderId(), order.symbol(), order.side(),
+                status, qty, cum, leaves, price, lastQty, lastPx, pending, order.reconciliationRequired());
+        require(report.orderQty() == qty && report.cumQty() == cum && report.leavesQty() == leaves
+                && report.price().equals(price), "report quantity/price accounting mismatch");
+        require(report.ordStatus() == wireStatus(candidate), "OrdStatus mismatch");
+        return candidate;
+    }
+
+    private OwnOrder cancelReject(OwnOrder order, FixMessage.CancelReject report) {
+        matchingPending(order, report.clOrdId(), report.origClOrdId(), report.responseTo());
+        if (report.reason() == 1) { // Unknown Order is uncertainty, not evidence that it is canceled.
+            require(report.ordStatus() == FixMessage.OrdStatus.REJECTED, "unknown-order reject status");
+            require(report.orderId().equals("NONE") || report.orderId().equals(order.exchangeOrderId()), "OrderID mismatch");
+            return withRecovery(order, true);
+        }
+        require(report.orderId().equals(order.exchangeOrderId()), "OrderID mismatch");
+        var candidate = new OwnOrder(order.rootId(), order.acceptedClOrdId(), order.exchangeOrderId(), order.symbol(),
+                order.side(), order.status(), order.orderQty(), order.cumQty(), order.leavesQty(), order.price(),
+                order.lastQty(), order.lastPx(), Optional.empty(), order.reconciliationRequired());
+        require(report.ordStatus() == wireStatus(candidate), "Cancel Reject status disagrees with known fills");
+        return candidate;
+    }
+
+    private static Pending matchingPending(OwnOrder order, String requestId, String orig, Action action) {
+        var pending = order.pending().orElseThrow(() -> new IllegalArgumentException("no pending request"));
+        require(pending.action() == action && pending.requestId().equals(requestId)
+                && pending.origClOrdId().equals(orig), "request chain mismatch");
+        return pending;
+    }
+
+    private void reconcile(ExecutionJournal.Reconciliation authority) {
+        require(connected, "reconciliation requires connected authority");
+        var order = order(authority.rootId());
+        require(order.reconciliationRequired(), "order does not require reconciliation");
+        require(authority.status() != Status.PENDING_NEW, "authority must resolve pending state");
+        require(authority.cumQty() >= order.cumQty(), "authority loses known executions");
+        if (order.status() == Status.FILLED) {
+            require(authority.status() == Status.FILLED && authority.acceptedClOrdId().equals(order.acceptedClOrdId())
+                    && authority.orderQty() == order.orderQty(), "authority cannot resurrect a known completed version");
+        }
+        var price = order.price();
+        long quantity = order.orderQty();
+        if (!authority.acceptedClOrdId().equals(order.acceptedClOrdId())) {
+            var request = order.pending().orElseThrow(() -> new IllegalArgumentException("unknown authority version"));
+            require(request.action() == Action.REPLACE && request.requestId().equals(authority.acceptedClOrdId()),
+                    "unknown authority version");
+            price = request.price(); quantity = Math.max(request.quantity(), authority.cumQty());
+        }
+        require(authority.price().equals(price) && authority.orderQty() == quantity, "authority version parameters");
+        require(order.exchangeOrderId().isEmpty() || order.exchangeOrderId().equals(authority.exchangeOrderId()), "authority OrderID");
+        var candidate = new OwnOrder(order.rootId(), authority.acceptedClOrdId(), authority.exchangeOrderId(),
+                order.symbol(), order.side(), authority.status(), authority.orderQty(), authority.cumQty(), authority.leavesQty(),
+                authority.price(), order.lastQty(), order.lastPx(), Optional.empty(), false);
+        orders.put(order.rootId(), candidate);
+    }
+
+    private static OwnOrder withPending(OwnOrder order, Pending pending) {
+        return new OwnOrder(order.rootId(), order.acceptedClOrdId(), order.exchangeOrderId(), order.symbol(), order.side(),
+                order.status(), order.orderQty(), order.cumQty(), order.leavesQty(), order.price(), order.lastQty(),
+                order.lastPx(), Optional.of(pending), order.reconciliationRequired());
+    }
+    private static OwnOrder withRecovery(OwnOrder order, boolean required) {
+        return new OwnOrder(order.rootId(), order.acceptedClOrdId(), order.exchangeOrderId(), order.symbol(), order.side(),
+                order.status(), order.orderQty(), order.cumQty(), order.leavesQty(), order.price(), order.lastQty(),
+                order.lastPx(), order.pending(), required);
+    }
+    public static FixMessage.OrdStatus wireStatus(OwnOrder order) {
+        if (order.pending().isPresent() && order.pending().get().acknowledged()) {
+            return order.pending().get().action() == Action.CANCEL
+                    ? FixMessage.OrdStatus.PENDING_CANCEL : FixMessage.OrdStatus.PENDING_REPLACE;
+        }
+        return FixMessage.OrdStatus.valueOf(order.status().name());
+    }
+    private static void require(boolean condition, String message) {
+        if (!condition) throw new IllegalArgumentException(message);
+    }
+}

@@ -1973,6 +1973,51 @@
   Использован JAVA_HOME процесса Corretto21.0.4; постоянные JVM settings не менялись.
 - Next learning step: review лабораторной по запросу; следующий этап не начат.
 
+## 11 ноября 2026 — LLT-021.1: FIX 4.4 own-order lifecycle
+
+- What I personally implemented: по прямому запросу Codex создал реализацию, fixtures,
+  tests и demo; это не самостоятельная работа учащегося. Отдельная `transport/fix` lab
+  с JDK-only runtime, без зависимости от L3 OrderBook и без FIX session engine.
+- Theory & primary sources: QuickFIX/J FIX44.xml (теги/codes, без подключения библиотеки),
+  FIX Trading Community Order State Changes EP284 B.1/C.1/C.3 и Trade specification.
+  Ссылки и границы выбранного logical application subset — в README FIX lab.
+- Contract: own-order chain identity, globally unique request IDs на lab epoch;
+  acceptedClOrdID обновляется только по Replace Ack. Pending отдельно от working status,
+  fills до Replace Ack используют прежние terms, replacement quantity — полный OrderQty,
+  CumQty не сбрасывается. Canceled не теряет исполнения: итог основного сценария
+  status=CANCELED, CumQty60, LeavesQty0, canceledRemainder40.
+- Design alternatives and why: immutable candidate перед commit tracker/index/journal;
+  независимое состояние mock exchange и literal FIX fixtures. BigDecimal prices,
+  whole shares, один outstanding request на chain. In-memory journal хранит commands,
+  unique reports, connection и explicit authority decisions; replay не зависит от часов.
+  Exact duplicate ExecID не применяется повторно, conflict отклоняется. CancelReject
+  без ExecID dedup по уникальному client request ID; PossDupFlag не определяет accounting.
+- Tests / invariants / edge cases: 28 tests. Cancel/replace fills до/после pending ack,
+  complete fill перед modification ack, rejected New/Cancel/Replace, replace ниже raced
+  CumQty, old/new ClOrdID, invalid fields/codes/quantities/side/instrument/price/status,
+  conflicts после применения и между orders, literal core scenario, injected replay duplicates.
+  Atomic rejection сохраняет view/journal и не резервирует ошибочный ExecID.
+- Reconciliation: потеря соединения не переводит pending Cancel в CANCELED. Reconnect
+  не снимает uncertainty; входящие reports могут обновить quantities, но не очистить
+  reconciliationRequired. Пока хотя бы одна order неизвестна, все commands заблокированы.
+  Только явно доверенный ordered authority snapshot разрешает pending и accounting;
+  проверяются version/OrderID/terms, monotonic CumQty, запрет resurrect known full fill.
+  Unknown Order Cancel Reject сохраняет рабочую order и требует reconciliation.
+- Complexity / limitations: expected O(1) report lookup/dedup плюс decimal/string work,
+  O(N) command risk gate/disconnect; parser O(D), snapshots/journal copy O(N)/O(J).
+  Вся history/IDs хранятся весь epoch, не bounded/durable. Один owner; no threads/network.
+  Pending before New Ack, concurrent modification chains, fractional shares, trade
+  corrections/restatements и полный FIX wire/session protocol не поддержаны.
+  Authority — fixture/trust boundary; реальный reconciliation protocol не реализован.
+  VM/resource rollback не обещается. JMH/profiling не запускались.
+- Validation: `:trading-labs:testFix` PASS,28 tests. `fixLifecycleDemo` PASS:
+  CANCELED/CumQty60/LeavesQty0/canceledRemainder40/duplicateApplied=false,
+  deterministicReplayMatches=true. Полный `clean build` PASS:477 tests,
+  failures/errors/skipped=0, включая `verifySbeDependencies`. `git diff --check`
+  без whitespace ошибок. JAVA_HOME только текущего процесса — Corretto21.0.4;
+  постоянные JVM settings и существующие dependency versions не менялись.
+- Next learning step: review по запросу; OUCH codec не начат без нового согласования.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

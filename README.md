@@ -84,3 +84,7 @@ LLT-020.1: [MoldUDP64 + ITCH decoder и bounded replay recovery](trading-labs/tr
 
 LLT-020.2: в той же лабораторной — GLIMPSE-style late join, A/B arbitration и явный
 session lifecycle; exact L3/FIFO/L2 checks и атомарный bootstrap без новых benchmarks.
+
+LLT-021.1: [FIX 4.4 own-order lifecycle simulator](trading-labs/transport/fix/README.md):
+logical adapter, independent mock exchange, cancel/replace races и execution journal;
+отдельно от public L3 book, без FIX session engine и benchmarks.
