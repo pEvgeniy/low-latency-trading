@@ -2062,6 +2062,45 @@
   постоянные JVM settings и dependency versions не менялись.
 - Next learning step: review по запросу; следующий transport/session этап не начат.
 
+## 11 ноября 2026 — LLT-022.1: pre-trade risk и atomic exposure reservation
+
+- What I personally implemented: по прямому запросу из pasted attachment Codex создал
+  risk manager, capability gateway, tests и docs. Не самостоятельная работа учащегося.
+  Использованы прежние OwnOrder/OrderLifecycleTracker/ExecutionJournal; codecs не менялись.
+  OrderGateway ранее отсутствовал, добавлен минимальный synchronous mock contract.
+- Contract: maxOrderQty/Notional, maxPosition, maxOutstandingNotional на global/account/
+  instrument scopes. Price/money fixed-point long(scale10000), checked add/subtract/multiply/
+  abs без double. BUY/SELL pending не netting; position из initial position + signed CumQty.
+  Across account/symbol cells применяется conservative gross worst-position policy.
+- Design alternatives and why: private tracker с isolated copy candidate, одна monitor
+  transaction check+reserve+registration. Guarded RiskReservation требуется для gateway;
+  submit повторно проверяет gates и pending state. Синхронный mock dispatch под тем же lock,
+  mutating callbacks запрещены. Monitor unlock happens-before следующего lock по JLS21§17.4.5;
+  linearization — publication validated candidate. Два потока не видят общий бюджет свободным.
+- Lifecycle: Pending New резервирует full leaves, fills переводят CumQty в position.
+  Cancel Request не освобождает остаток. Pending Replace резервирует max old/proposed leaves
+  и max old/proposed notional; raced fills пересчитываются. Full old fill не освобождает
+  unresolved proposed remainder. Local not-sent снимает pending без потери raced executions;
+  unknown send/exception сохраняет obligation и блокирует commands до reconciliation.
+- Tests / invariants: 36 tests: required100→40→Cancel→20→Cancel Ack→duplicate даёт
+  position60/outstanding0; лимиты и exact boundaries, global/account/instrument aggregation,
+  BUY/SELL bounds, SELL fills/native partial C, replace/fill/price race и full fill,
+  duplicate commands/reports/current/historical state notifications, capability bypass,
+  readiness/stale/future quote/collar/kill и send-time recheck, typed local vs unknown send,
+  overflow без partial publication, mismatch/atomic authority batch, reconnect и
+  coordinated two-thread shared-budget reserve с ровно одним approval.
+- Failure modes / limitations: mismatch сохраняет last valid accounting и требует явно
+  доверенного ordered authority для всех orders. Unknown external orders требуют bootstrap,
+  не arbitrary state notification. Copy O(N+R+E+J), accounting O(N+A+I), histories/allocations
+  сохраняются весь epoch. Один shared budget manager, одна currency/whole shares; нет
+  durable risk store, FX/PnL, real gateway или network. VM/resource rollback не обещается.
+  Business journal replay проверен; bindings/quotes/token/send outcomes не durable.
+- Validation: `:trading-labs:testRisk` PASS,36 новых tests; исходные FIX28/OUCH28 tests
+  PASS. Полный `clean build` PASS:541 tests, failures/errors/skipped=0, включая
+  `verifySbeDependencies`. `git diff --check` без whitespace ошибок. JAVA_HOME текущего
+  процесса — Corretto21.0.4; постоянные JVM settings и dependency versions не менялись.
+- Next learning step: review по запросу; benchmarks и следующий этап не начаты.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

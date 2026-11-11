@@ -527,6 +527,34 @@ wire cursor/resend cache не является durable recovery store. Соке�
 timeouts и benchmarks не добавлены. Полный профиль, ограничения, complexity и команды —
 [README OUCH lab](../trading-labs/transport/ouch/README.md).
 
+### 7.16. LLT-022.1 — pre-trade risk и atomic exposure reservation
+
+По прямому запросу Codex создал functional `trading-labs/risk`, используя прежние
+OwnOrder/OrderLifecycleTracker/ExecutionJournal; не считать самостоятельной реализацией
+учащегося. OrderGateway ранее отсутствовал: добавлен минимальный guarded mock contract,
+FIX/OUCH codecs не переписываются. `testRisk` входит в check/build, JMH не нужен.
+
+MaxOrderQty/Notional, MaxPosition и MaxOutstandingNotional проверяются на instrument,
+account и global scopes. Money — fixed-point long(scale10000), checked arithmetic.
+BUY/SELL unfilled quantities не netting: worstLong=P+B, worstShort=P−S. Для независимых
+account/symbol cells aggregates — conservative gross worst magnitude. Position выводится
+из cumulative state, pending New уже резервируется, Cancel Request резерв не освобождает.
+Pending replace резервирует max(oldLeaves,proposedTotal−CumQty); notional — max двух
+возможных обязательств. Raced fills пересчитывают обе альтернативы без double accounting.
+
+Один monitor владеет tracker, budget, check+reserve и synchronous mock dispatch. Gateway
+проверяет issued capability перед отправкой. Send-time gates повторно проверяют readiness,
+freshness/collar и kill switch. Known local not-sent записывается LocalNotSent; неопределённый
+send не считается reject, сохраняет резерв и требует reconciliation. Unknown state/mismatch
+блокирует commands, atomic authority batch восстанавливает согласованное состояние.
+Duplicate execution/state notifications ничего повторно не учитывают.
+
+36 новых tests включают основной итогPosition60/outstanding0, все limits, replace/fill,
+scope hierarchy, native SELL/partial C, overflow, send outcomes и два потока на shared budget
+с не более чем одним approval. Happens-before/linearization argument, profile, complexity
+и команды — [README risk lab](../trading-labs/risk/README.md). Durable risk recovery и real
+transport остаются за границами этой lab.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

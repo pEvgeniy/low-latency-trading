@@ -7,7 +7,11 @@ import java.util.Objects;
 
 /** In-memory, ordered application journal: accepted commands, unique reports and local recovery decisions. */
 public final class ExecutionJournal {
-    public sealed interface Entry permits OrderCommand, FixMessage, Connection, Reconciliation, OrderUpdate, Halt, Resume { }
+    public sealed interface Entry permits OrderCommand, FixMessage, Connection, Reconciliation, OrderUpdate, Halt, Resume, LocalNotSent { }
+    /** Trusted proof that an outstanding local command never reached the transport. IDs remain consumed. */
+    public record LocalNotSent(String requestId) implements Entry {
+        public LocalNotSent { OwnOrder.id(requestId); }
+    }
     public record Connection(boolean connected) implements Entry { }
     /** Protocol failure or unsupported event: freeze processing until explicit authority and resume. */
     public record Halt(String reason) implements Entry {

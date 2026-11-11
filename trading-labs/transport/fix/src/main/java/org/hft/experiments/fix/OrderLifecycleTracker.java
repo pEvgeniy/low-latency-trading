@@ -36,11 +36,22 @@ public final class OrderLifecycleTracker {
     public View view() { return new View(connected, halted, List.copyOf(orders.values()), journal.size()); }
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
+    /** Isolated application transaction candidate. Values are immutable; indexes/journal are copied. */
+    public OrderLifecycleTracker copy() {
+        var candidate = new OrderLifecycleTracker();
+        candidate.orders.putAll(orders); candidate.requestRoots.putAll(requestRoots);
+        candidate.reports.putAll(reports); candidate.nativeReports.putAll(nativeReports);
+        journal.entries().forEach(candidate.journal::append);
+        candidate.connected = connected; candidate.halted = halted;
+        return candidate;
+    }
+
     /** false means an exact duplicate report: no accounting change and no second journal entry. */
     public boolean on(ExecutionJournal.Entry entry) {
         Objects.requireNonNull(entry);
         require(!halted || entry instanceof ExecutionJournal.Reconciliation || entry instanceof ExecutionJournal.Resume
-                || entry instanceof ExecutionJournal.Connection, "processing halted: reconciliation/resume required");
+                || entry instanceof ExecutionJournal.Connection || entry instanceof ExecutionJournal.LocalNotSent,
+                "processing halted: reconciliation/resume required");
         switch (entry) {
             case OrderCommand command -> command(command);
             case FixMessage message -> {
@@ -92,6 +103,20 @@ public final class OrderLifecycleTracker {
                 require(halted && connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
                         "authority has not resolved all orders");
                 halted = false;
+            }
+            case ExecutionJournal.LocalNotSent notSent -> {
+                String root = requestRoots.get(notSent.requestId());
+                require(root != null, "unknown local request");
+                var order = order(root);
+                var request = order.pending().orElseThrow(() -> new IllegalArgumentException("local request already resolved"));
+                require(request.requestId().equals(notSent.requestId()) && !request.acknowledged(), "local send proof disagrees with state");
+                boolean isNew = request.action() == Action.NEW;
+                require(!isNew || order.status() == Status.PENDING_NEW, "new request already acknowledged");
+                var candidate = new OwnOrder(order.rootId(), order.acceptedClOrdId(), order.exchangeOrderId(),
+                        order.symbol(), order.side(), isNew ? Status.REJECTED : order.status(), order.orderQty(), order.cumQty(),
+                        isNew ? 0 : order.leavesQty(), order.price(), order.lastQty(), order.lastPx(), Optional.empty(),
+                        order.reconciliationRequired());
+                orders.put(root, candidate);
             }
         }
         journal.append(entry);

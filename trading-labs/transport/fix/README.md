@@ -162,3 +162,9 @@ LLT-021.2 добавляет native `OrderUpdate` для incremental protocols �
 в Halt для восстановления после неподдерживаемого trade bust; ordinary reconciliation
 сохраняет прежнюю monotonic CumQty policy. Known pending replacement authority может
 подтвердить новый exchange orderRef и improved price. Исходные FIX scenarios сохраняются.
+
+LLT-022.1 добавляет isolated `tracker.copy()` для application transaction candidate
+и journal `LocalNotSent`: только доверенное доказательство, что pending command не попал
+в transport. Для New это локальный REJECTED, для Cancel/Replace снимается pending при
+сохранении working state/fills. Client ID не освобождается. Atomic reservation и gateway
+guard находятся в [risk lab](../../risk/README.md), codecs не меняются.

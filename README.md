@@ -92,3 +92,6 @@ logical adapter, independent mock exchange, cancel/replace races и execution jo
 LLT-021.2: [OUCH 5.0 binary codec и own-order lifecycle](trading-labs/transport/ouch/README.md):
 golden bytes, incremental accounting, replace chains, retransmission и reconciliation
 на том же tracker/journal, без SoupBinTCP и benchmarks.
+
+LLT-022.1: [Pre-trade risk и atomic exposure reservation](trading-labs/risk/README.md):
+fixed-point limits, replace/fill accounting, send uncertainty и synchronized shared-budget tests.

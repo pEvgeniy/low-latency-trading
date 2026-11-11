@@ -1,0 +1,446 @@
+package org.hft.experiments.risk;
+
+import org.hft.experiments.fix.ExecutionJournal;
+import org.hft.experiments.fix.FixMessage;
+import org.hft.experiments.fix.OrderCommand;
+import org.hft.experiments.fix.OrderLifecycleTracker;
+import org.hft.experiments.fix.OrderUpdate;
+import org.hft.experiments.fix.OwnOrder;
+
+import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.LongSupplier;
+
+import static org.hft.experiments.risk.RiskDecision.Reason.APPROVED;
+import static org.hft.experiments.risk.RiskDecision.Reason.ARITHMETIC_OVERFLOW;
+import static org.hft.experiments.risk.RiskDecision.Reason.DUPLICATE_REQUEST;
+import static org.hft.experiments.risk.RiskDecision.Reason.INVALID_ORDER_STATE;
+import static org.hft.experiments.risk.RiskDecision.Reason.KILL_SWITCH;
+import static org.hft.experiments.risk.RiskDecision.Reason.MAX_ORDER_NOTIONAL;
+import static org.hft.experiments.risk.RiskDecision.Reason.MAX_ORDER_QTY;
+import static org.hft.experiments.risk.RiskDecision.Reason.MAX_OUTSTANDING_NOTIONAL;
+import static org.hft.experiments.risk.RiskDecision.Reason.MAX_POSITION;
+import static org.hft.experiments.risk.RiskDecision.Reason.NOT_TRADING_READY;
+import static org.hft.experiments.risk.RiskDecision.Reason.PRICE_OUTSIDE_COLLAR;
+import static org.hft.experiments.risk.RiskDecision.Reason.RECONCILIATION_REQUIRED;
+import static org.hft.experiments.risk.RiskDecision.Reason.STALE_MARKET_DATA;
+import static org.hft.experiments.risk.RiskDecision.Reason.UNKNOWN_ACCOUNT;
+import static org.hft.experiments.risk.RiskDecision.Reason.UNKNOWN_INSTRUMENT;
+import static org.hft.experiments.risk.RiskSnapshot.Exposure;
+import static org.hft.experiments.risk.RiskSnapshot.OrderExposure;
+import static org.hft.experiments.risk.RiskSnapshot.PositionKey;
+import static org.hft.experiments.risk.RiskSnapshot.Scope;
+
+/**
+ * Correctness baseline. This monitor owns tracker, all accounting, gates and dispatch.
+ * Check + candidate reservation + publication are one linearizable transition.
+ * Gateway is synchronous, bounded lab work under the same monitor; no mutating callbacks.
+ * All monetary arithmetic is checked fixed-point long. BigDecimal exists only at the legacy model boundary.
+ */
+public final class PreTradeRiskManager {
+    public static final long MONEY_SCALE = 10_000;
+
+    public record MarketData(long bidUnits, long askUnits, long receivedNanos, boolean tradingReady) {
+        public MarketData {
+            if (bidUnits <= 0 || askUnits < bidUnits || receivedNanos < 0)
+                throw new IllegalArgumentException("market data");
+        }
+    }
+
+    private record Accounting(Map<PositionKey, Exposure> positions, Scope global, Map<String, Scope> accounts,
+                              Map<String, Scope> instruments, Map<String, OrderExposure> orders) {
+    }
+
+    private static final class Slot {
+        final RiskReservation token;
+        RiskReservation.State state = RiskReservation.State.RESERVED;
+
+        Slot(RiskReservation token) {
+            this.token = token;
+        }
+    }
+
+    private final RiskLimits limits;
+    private final OrderGateway gateway;
+    private final LongSupplier clock;
+    private final Map<PositionKey, Long> initialPositions;
+    private final Map<String, String> accountsByRoot = new LinkedHashMap<>();
+    private final Map<String, Slot> reservations = new LinkedHashMap<>();
+    private final Map<String, MarketData> marketData = new HashMap<>();
+    private final Set<OwnOrder> knownStates = new HashSet<>();
+    private OrderLifecycleTracker tracker = new OrderLifecycleTracker();
+    private Accounting accounting;
+    private boolean tradingReady;
+    private boolean killSwitch;
+    private boolean mismatch;
+    private RiskReservation dispatching;
+
+    public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock) {
+        this(limits, gateway, clock, Map.of());
+    }
+
+    public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock, Map<PositionKey, Long> initialPositions) {
+        this.limits = Objects.requireNonNull(limits);
+        this.gateway = Objects.requireNonNull(gateway);
+        this.clock = Objects.requireNonNull(clock);
+        this.initialPositions = Map.copyOf(initialPositions);
+        initialPositions.forEach((key, position) -> {
+            if (!limits.accounts().containsKey(key.account()) || !limits.instruments().containsKey(key.symbol())) {
+                throw new IllegalArgumentException("unknown initial position scope");
+            }
+            Math.absExact(position);
+        });
+        accounting = calculate(tracker, accountsByRoot);
+    }
+
+    public synchronized void tradingReady(boolean ready) {
+        notDispatching();
+        tradingReady = ready;
+    }
+
+    public synchronized void killSwitch(boolean enabled) {
+        notDispatching();
+        killSwitch = enabled;
+    }
+
+    public synchronized void marketData(String symbol, MarketData quote) {
+        notDispatching();
+        if (!limits.instruments().containsKey(symbol)) throw new IllegalArgumentException("unsupported instrument");
+        Math.addExact(quote.askUnits(), limits.priceCollarUnits());
+        marketData.put(symbol, quote);
+    }
+
+    public synchronized RiskDecision reserveNew(String account, OrderCommand.New command) {
+        return reserve(account, command);
+    }
+
+    public synchronized RiskDecision reserveReplace(OrderCommand.Replace command) {
+        String account = accountsByRoot.get(command.rootId());
+        return account == null ? reject(INVALID_ORDER_STATE, command.rootId()) : reserve(account, command);
+    }
+
+    /**
+     * Cancel retains the existing exposure and is available under market-data/kill-switch restrictions.
+     */
+    public synchronized RiskDecision reserveCancel(OrderCommand.Cancel command) {
+        String account = accountsByRoot.get(command.rootId());
+        return account == null ? reject(INVALID_ORDER_STATE, command.rootId()) : reserve(account, command);
+    }
+
+    private RiskDecision reserve(String account, OrderCommand command) {
+        notDispatching();
+        if (!limits.accounts().containsKey(account)) return reject(UNKNOWN_ACCOUNT, account);
+        if (reservations.containsKey(command.requestId())) return reject(DUPLICATE_REQUEST, command.requestId());
+        if (requiresReconciliation()) return reject(RECONCILIATION_REQUIRED, "account-state");
+        try {
+            String symbol = command instanceof OrderCommand.New n ? n.symbol() : tracker.order(root(command)).symbol();
+            if (!limits.instruments().containsKey(symbol)) return reject(UNKNOWN_INSTRUMENT, symbol);
+            long price = commandPrice(command);
+            long quantity = command instanceof OrderCommand.New n ? n.quantity()
+                    : command instanceof OrderCommand.Replace r ? r.quantity() : 0;
+            boolean increasing = increasing(command);
+            if (increasing) {
+                var gate = marketGate(symbol, price);
+                if (gate != APPROVED) return reject(gate, symbol);
+            }
+            if (!(command instanceof OrderCommand.Cancel)) {
+                long notional = Math.multiplyExact(quantity, price);
+                for (var budget : List.of(Map.entry("global", limits.global()),
+                        Map.entry("account:" + account, limits.accounts().get(account)),
+                        Map.entry("instrument:" + symbol, limits.instruments().get(symbol)))) {
+                    if (quantity > budget.getValue().maxOrderQty()) return reject(MAX_ORDER_QTY, budget.getKey());
+                    if (notional > budget.getValue().maxOrderNotional())
+                        return reject(MAX_ORDER_NOTIONAL, budget.getKey());
+                }
+            }
+            var candidate = tracker.copy();
+            candidate.on(command); // Validate identity, actionability and pending action BEFORE publication.
+            var bindings = new LinkedHashMap<>(accountsByRoot);
+            bindings.put(root(command), account);
+            var proposed = calculate(candidate, bindings);
+            if (!(command instanceof OrderCommand.Cancel)) {
+                var decision = portfolioLimits(proposed);
+                if (decision != null) return decision;
+            }
+            var token = new RiskReservation(this, account, command);
+            commit(candidate, bindings, proposed);
+            reservations.put(command.requestId(), new Slot(token));
+            return RiskDecision.approved(token);
+        } catch (ArithmeticException overflow) {
+            return reject(ARITHMETIC_OVERFLOW, "fixed-point");
+        } catch (IllegalArgumentException | java.util.NoSuchElementException invalid) {
+            return reject(INVALID_ORDER_STATE, command.requestId());
+        }
+    }
+
+    public synchronized OrderGateway.Outcome submit(RiskReservation token) {
+        notDispatching();
+        var slot = requireToken(token);
+        if (slot.state != RiskReservation.State.RESERVED)
+            throw new IllegalStateException("reservation already handled");
+        var order = tracker.order(root(token.command()));
+        if (order.pending().isEmpty() || !order.pending().get().requestId().equals(token.requestId())) {
+            slot.state = RiskReservation.State.NOT_SENT;
+            return OrderGateway.Outcome.DEFINITELY_NOT_SENT;
+        }
+        if (order.terminal()) {
+            notSent(slot);
+            return OrderGateway.Outcome.DEFINITELY_NOT_SENT;
+        }
+        // Time/readiness/kill can change BETWEEN reserve and submit. No transport call after a failed recheck.
+        if (requiresReconciliation() || (increasing(token.command())
+                && marketGate(order.symbol(), commandPrice(token.command())) != APPROVED)) {
+            notSent(slot);
+            return OrderGateway.Outcome.DEFINITELY_NOT_SENT;
+        }
+        slot.state = RiskReservation.State.SENDING;
+        dispatching = token;
+        OrderGateway.Outcome outcome;
+        try {
+            outcome = Objects.requireNonNull(gateway.submit(token));
+        } catch (OrderGateway.NotSentException knownLocalFailure) {
+            outcome = OrderGateway.Outcome.DEFINITELY_NOT_SENT;
+        } catch (RuntimeException uncertainFailure) {
+            outcome = OrderGateway.Outcome.UNKNOWN;
+        } finally {
+            dispatching = null;
+        }
+        switch (outcome) {
+            case SENT -> slot.state = RiskReservation.State.SENT;
+            case DEFINITELY_NOT_SENT -> notSent(slot);
+            case UNKNOWN -> {
+                slot.state = RiskReservation.State.UNKNOWN;
+                block("transport send outcome unknown"); // Retain both old and proposed obligations.
+            }
+        }
+        return outcome;
+    }
+
+    /**
+     * Called only by the synchronous gateway on the dispatching thread before any send.
+     */
+    void verifyDispatch(RiskReservation token) {
+        if (!Thread.holdsLock(this) || dispatching != token || requireToken(token).state != RiskReservation.State.SENDING) {
+            throw new IllegalStateException("gateway call without an active risk reservation");
+        }
+    }
+
+    private Slot requireToken(RiskReservation token) {
+        Objects.requireNonNull(token);
+        var slot = reservations.get(token.requestId());
+        if (slot == null || slot.token != token) throw new IllegalArgumentException("foreign/unreserved capability");
+        return slot;
+    }
+
+    private void notSent(Slot slot) {
+        var candidate = tracker.copy();
+        candidate.on(new ExecutionJournal.LocalNotSent(slot.token.requestId()));
+        var proposed = calculate(candidate, accountsByRoot);
+        commit(candidate, accountsByRoot, proposed);
+        slot.state = RiskReservation.State.NOT_SENT;
+    }
+
+    /**
+     * Reports enter once here. The tracker deduplicates executions; accounting derives from its cumulative state.
+     */
+    public synchronized boolean onEvent(ExecutionJournal.Entry event) {
+        notDispatching();
+        if (!(event instanceof FixMessage || event instanceof OrderUpdate || event instanceof ExecutionJournal.Connection
+                || event instanceof ExecutionJournal.Halt))
+            throw new IllegalArgumentException("use reservation/reconciliation APIs");
+        try {
+            String client = event instanceof FixMessage m ? m.clOrdId() : event instanceof OrderUpdate u ? u.clOrdId() : null;
+            if (client != null && reservations.containsKey(client)
+                    && reservations.get(client).state == RiskReservation.State.RESERVED) {
+                throw new IllegalArgumentException("report for a command never dispatched");
+            }
+            var candidate = tracker.copy();
+            if (!candidate.on(event)) return false;
+            var proposed = calculate(candidate, accountsByRoot);
+            commit(candidate, accountsByRoot, proposed);
+            return true;
+        } catch (RuntimeException inconsistent) {
+            block("inconsistent order event: " + inconsistent.getMessage());
+            throw inconsistent;
+        }
+    }
+
+    /**
+     * Audit notifications are not an alternate writer. Known historical repeats are harmless too.
+     */
+    public synchronized boolean onOrderStateChanged(OwnOrder notification) {
+        notDispatching();
+        if (knownStates.contains(Objects.requireNonNull(notification))) return false;
+        block("risk/order state mismatch");
+        return false;
+    }
+
+    /**
+     * Full trusted ordered boundary, atomic across ALL supplied orders. No release on an untrusted notification.
+     */
+    public synchronized void reconcile(List<ExecutionJournal.Reconciliation> authority) {
+        notDispatching();
+        var candidate = tracker.copy();
+        if (!candidate.view().halted()) candidate.on(new ExecutionJournal.Halt("explicit risk reconciliation"));
+        for (var snapshot : List.copyOf(authority)) candidate.on(snapshot);
+        candidate.on(new ExecutionJournal.Resume()); // All orders must be resolved and connection restored.
+        var proposed = calculate(candidate, accountsByRoot);
+        commit(candidate, accountsByRoot, proposed);
+        mismatch = false;
+        reservations.values().forEach(slot -> {
+            if (slot.state == RiskReservation.State.UNKNOWN || slot.state == RiskReservation.State.RESERVED) {
+                slot.state = RiskReservation.State.RECONCILED;
+            }
+        });
+    }
+
+    public synchronized OwnOrder order(String root) {
+        return tracker.order(root);
+    }
+
+    public synchronized List<ExecutionJournal.Entry> journal() {
+        return tracker.journal();
+    }
+
+    public synchronized RiskSnapshot snapshot() {
+        var states = new LinkedHashMap<String, RiskReservation.State>();
+        reservations.forEach((id, slot) -> states.put(id, slot.state));
+        return new RiskSnapshot(tradingReady, killSwitch, requiresReconciliation(), accounting.positions(), accounting.global(),
+                accounting.accounts(), accounting.instruments(), accounting.orders(), states);
+    }
+
+    private void block(String reason) {
+        var candidate = tracker.copy();
+        if (!candidate.view().halted()) candidate.on(new ExecutionJournal.Halt(reason));
+        commit(candidate, accountsByRoot, accounting); // Last valid risk quantities remain reserved.
+        mismatch = true;
+    }
+
+    private boolean requiresReconciliation() {
+        var state = tracker.view();
+        return mismatch || !state.connected() || state.halted() || state.orders().stream().anyMatch(OwnOrder::reconciliationRequired);
+    }
+
+    private void commit(OrderLifecycleTracker candidate, Map<String, String> bindings, Accounting proposed) {
+        var copy = new LinkedHashMap<>(bindings); // May be accountsByRoot itself.
+        tracker = candidate;
+        accountsByRoot.clear();
+        accountsByRoot.putAll(copy);
+        accounting = proposed;
+        knownStates.addAll(candidate.view().orders());
+    }
+
+    private void notDispatching() {
+        if (dispatching != null) throw new IllegalStateException("mutating gateway callback is forbidden");
+    }
+
+    private RiskDecision.Reason marketGate(String symbol, long price) {
+        if (killSwitch) return KILL_SWITCH;
+        var quote = marketData.get(symbol);
+        if (!tradingReady || quote == null || !quote.tradingReady()) return NOT_TRADING_READY;
+        long now = clock.getAsLong();
+        if (now < quote.receivedNanos() || now - quote.receivedNanos() > limits.maxMarketAgeNanos())
+            return STALE_MARKET_DATA;
+        long low = Math.max(1, quote.bidUnits() - Math.min(quote.bidUnits() - 1, limits.priceCollarUnits()));
+        long high = Math.addExact(quote.askUnits(), limits.priceCollarUnits());
+        return price < low || price > high ? PRICE_OUTSIDE_COLLAR : APPROVED;
+    }
+
+    private boolean increasing(OrderCommand command) {
+        if (command instanceof OrderCommand.New) return true;
+        if (command instanceof OrderCommand.Cancel) return false;
+        var replacement = (OrderCommand.Replace) command;
+        var old = tracker.order(replacement.rootId());
+        long proposedLeaves = Math.max(0, replacement.quantity() - old.cumQty());
+        return proposedLeaves > old.leavesQty() || Math.multiplyExact(proposedLeaves, units(replacement.price()))
+                > Math.multiplyExact(old.leavesQty(), units(old.price()));
+    }
+
+    private long commandPrice(OrderCommand command) {
+        return command instanceof OrderCommand.New n ? units(n.price()) : command instanceof OrderCommand.Replace r
+                ? units(r.price()) : units(tracker.order(root(command)).price());
+    }
+
+    private static String root(OrderCommand command) {
+        return command instanceof OrderCommand.New n ? n.requestId() : command instanceof OrderCommand.Replace r
+                ? r.rootId() : ((OrderCommand.Cancel) command).rootId();
+    }
+
+    private static long units(BigDecimal decimal) {
+        long units = decimal.movePointRight(4).longValueExact();
+        if (units <= 0) throw new IllegalArgumentException("invalid fixed-point price");
+        return units;
+    }
+
+    private static RiskDecision reject(RiskDecision.Reason reason, String scope) {
+        return RiskDecision.rejected(reason, scope);
+    }
+
+    private RiskDecision portfolioLimits(Accounting proposed) {
+        var checks = new LinkedHashMap<String, Map.Entry<RiskLimits.Budget, Scope>>();
+        checks.put("global", Map.entry(limits.global(), proposed.global()));
+        proposed.accounts().forEach((account, exposure) -> checks.put("account:" + account, Map.entry(limits.accounts().get(account), exposure)));
+        proposed.instruments().forEach((symbol, exposure) -> checks.put("instrument:" + symbol, Map.entry(limits.instruments().get(symbol), exposure)));
+        for (var check : checks.entrySet()) {
+            var budget = check.getValue().getKey();
+            var exposure = check.getValue().getValue();
+            if (exposure.grossWorstPosition() > budget.maxPosition()) return reject(MAX_POSITION, check.getKey());
+            if (exposure.outstandingNotional() > budget.maxOutstandingNotional())
+                return reject(MAX_OUTSTANDING_NOTIONAL, check.getKey());
+        }
+        return null;
+    }
+
+    private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings) {
+        // Cell: actual position, outstanding BUY, outstanding SELL, gross open notional.
+        var cells = new LinkedHashMap<PositionKey, long[]>();
+        initialPositions.forEach((key, position) -> cells.put(key, new long[]{position, 0, 0, 0}));
+        var orderExposures = new LinkedHashMap<String, OrderExposure>();
+        for (var order : source.view().orders()) {
+            String account = bindings.get(order.rootId());
+            if (account == null) throw new IllegalArgumentException("unbound own order");
+            var cell = cells.computeIfAbsent(new PositionKey(account, order.symbol()), ignored -> new long[4]);
+            cell[0] = Math.addExact(cell[0], order.side() == OwnOrder.Side.BUY ? order.cumQty() : Math.negateExact(order.cumQty()));
+            long quantity = order.leavesQty();
+            long notional = Math.multiplyExact(quantity, units(order.price()));
+            if (order.pending().filter(p -> p.action() == OwnOrder.Action.REPLACE).isPresent()) {
+                var pending = order.pending().orElseThrow();
+                long proposedLeaves = Math.max(0, pending.quantity() - order.cumQty());
+                quantity = Math.max(quantity, proposedLeaves);
+                notional = Math.max(notional, Math.multiplyExact(proposedLeaves, units(pending.price())));
+            }
+            int sideIndex = order.side() == OwnOrder.Side.BUY ? 1 : 2;
+            cell[sideIndex] = Math.addExact(cell[sideIndex], quantity);
+            cell[3] = Math.addExact(cell[3], notional);
+            orderExposures.put(order.rootId(), new OrderExposure(quantity, notional));
+        }
+        var positions = new LinkedHashMap<PositionKey, Exposure>();
+        var accounts = new LinkedHashMap<String, Scope>();
+        var instruments = new LinkedHashMap<String, Scope>();
+        limits.accounts().keySet().forEach(id -> accounts.put(id, new Scope(0, 0)));
+        limits.instruments().keySet().forEach(id -> instruments.put(id, new Scope(0, 0)));
+        Scope global = new Scope(0, 0);
+        for (var entry : cells.entrySet()) {
+            var cell = entry.getValue();
+            long worstLong = Math.addExact(cell[0], cell[1]), worstShort = Math.subtractExact(cell[0], cell[2]);
+            var exposure = new Exposure(cell[0], cell[1], cell[2], cell[3], worstLong, worstShort);
+            positions.put(entry.getKey(), exposure);
+            long worst = Math.max(Math.absExact(worstLong), Math.absExact(worstShort));
+            var scope = new Scope(worst, cell[3]);
+            global = sum(global, scope);
+            accounts.put(entry.getKey().account(), sum(accounts.get(entry.getKey().account()), scope));
+            instruments.put(entry.getKey().symbol(), sum(instruments.get(entry.getKey().symbol()), scope));
+        }
+        return new Accounting(Map.copyOf(positions), global, Map.copyOf(accounts), Map.copyOf(instruments), Map.copyOf(orderExposures));
+    }
+
+    private static Scope sum(Scope a, Scope b) {
+        return new Scope(Math.addExact(a.grossWorstPosition(), b.grossWorstPosition()), Math.addExact(a.outstandingNotional(), b.outstandingNotional()));
+    }
+}

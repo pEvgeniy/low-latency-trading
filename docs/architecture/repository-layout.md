@@ -10,6 +10,7 @@ low-latency-trading/
 │   ├── concurrency/         # JMM, queue variants, library experiments
 │   ├── jvm/                 # JIT, system effects, generic JMH
 │   ├── transport/           # NIO, Netty, Aeron, SBE, comparison harness
+│   ├── risk/                # pre-trade limits, atomic reservation, mock gateway
 │   └── gradle/              # build configuration by responsibility
 ├── memory-layout-lab/       # JOL + event storage
 └── docs/                    # contracts, learning, results and archives
@@ -50,6 +51,7 @@ Java packages сохранены. Новые domain/application/infrastructure �
 | MoldUDP64 / ITCH byte decoder и bounded replay recovery | `trading-labs/transport/itch` | `:trading-labs:testItch` |
 | FIX 4.4 own-order application lifecycle, mock exchange и journal | `trading-labs/transport/fix` | `:trading-labs:testFix`, `fixLifecycleDemo` |
 | OUCH 5.0 binary codec и adapter к тому же own-order tracker | `trading-labs/transport/ouch` | `:trading-labs:testOuch` |
+| Pre-trade risk и atomic exposure reservation | `trading-labs/risk` | `:trading-labs:testRisk` |
 | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
 | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
 
@@ -70,6 +72,7 @@ system/network labs из двух физических каталогов. Их 
 | `itch.gradle.kts` | JDK-only MoldUDP64/ITCH lab + existing book, isolated correctness tests |
 | `fix.gradle.kts` | JDK-only own-order lifecycle simulator, isolated tests/demo; без dependency на L3 book |
 | `ouch.gradle.kts` | OUCH codec/native adapter + existing fixLab output; isolated golden/lifecycle tests |
+| `risk.gradle.kts` | Fixed-point risk + existing fixLab tracker/journal; isolated accounting/concurrency tests |
 | `system.gradle.kts` | JIT, scheduler/system/network labs |
 | `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
 | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |
