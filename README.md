@@ -95,3 +95,6 @@ golden bytes, incremental accounting, replace chains, retransmission и reconcil
 
 LLT-022.1: [Pre-trade risk и atomic exposure reservation](trading-labs/risk/README.md):
 fixed-point limits, replace/fill accounting, send uncertainty и synchronized shared-budget tests.
+
+LLT-022.2: [Gateway control и fail-closed operations](trading-labs/gateway/README.md):
+kill/mass cancel, общий Token Bucket, bounded queue/deadlines и authorized reconciliation reset.

@@ -9,6 +9,7 @@
 | [JVM](jvm/) | `jit`: compiler experiments; `system`: scheduler/kernel/memory/topology; `benchmarks`: generic JVM JMH |
 | [Transport](transport/) | `network`: TCP/UDP/Netty/decoding; `nio`, `netty`: readable examples; `aeron`: IPC/UDP; `sbe`: schema/codec; `comparison`: queue harness |
 | [Risk](risk/README.md) | fixed-point limits, atomic reservations, own-order accounting и mock gateway |
+| [Gateway](gateway/README.md) | admission/kill, token bucket, priority cancels, queue и explicit recovery |
 
 Внутри темы `src/<role>/java` содержит исходники. Соответствие старых имён
 source sets физическим каталогам явно задано в [build.gradle.kts](build.gradle.kts).
@@ -43,6 +44,8 @@ source sets физическим каталогам явно задано в [bu
   correctness: `:trading-labs:testOuch`; reuse fixLab tracker/journal, без SoupBinTCP/JMH.
 - [LLT-022.1: Pre-trade risk и atomic reservation](risk/README.md),
   correctness: `:trading-labs:testRisk`; synchronized shared budget, без benchmarks.
+- [LLT-022.2: Gateway Control](gateway/README.md), correctness:
+  `:trading-labs:testGatewayControl`; fail-closed states и deterministic concurrency tests.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

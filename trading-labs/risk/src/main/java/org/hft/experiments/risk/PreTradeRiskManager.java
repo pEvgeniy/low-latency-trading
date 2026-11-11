@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 
 import static org.hft.experiments.risk.RiskDecision.Reason.APPROVED;
 import static org.hft.experiments.risk.RiskDecision.Reason.ARITHMETIC_OVERFLOW;
@@ -80,6 +81,8 @@ public final class PreTradeRiskManager {
     private boolean killSwitch;
     private boolean mismatch;
     private RiskReservation dispatching;
+    private Predicate<RiskReservation> dispatchGuard = ignored -> true;
+    private boolean dispatchGuardInstalled;
 
     public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock) {
         this(limits, gateway, clock, Map.of());
@@ -199,6 +202,10 @@ public final class PreTradeRiskManager {
             notSent(slot);
             return OrderGateway.Outcome.DEFINITELY_NOT_SENT;
         }
+        if (!dispatchGuard.test(token)) {
+            notSent(slot);
+            return OrderGateway.Outcome.DEFINITELY_NOT_SENT;
+        }
         slot.state = RiskReservation.State.SENDING;
         dispatching = token;
         OrderGateway.Outcome outcome;
@@ -244,6 +251,29 @@ public final class PreTradeRiskManager {
         var proposed = calculate(candidate, accountsByRoot);
         commit(candidate, accountsByRoot, proposed);
         slot.state = RiskReservation.State.NOT_SENT;
+    }
+
+    /** Local queue expiry/admission failure: only a NEVER-DISPATCHED reservation can be released. */
+    public synchronized void releaseIfSafe(RiskReservation token) {
+        notDispatching();
+        var slot = requireToken(token);
+        if (slot.state != RiskReservation.State.RESERVED) throw new IllegalStateException("send outcome is not locally unsent");
+        var order = tracker.order(root(token.command()));
+        if (order.pending().filter(p -> p.requestId().equals(token.requestId())).isPresent()) notSent(slot);
+        else slot.state = RiskReservation.State.NOT_SENT;
+    }
+
+    /** Read-only bridges for admission control; all are governed by this same monitor. */
+    public synchronized boolean increasesRisk(OrderCommand command) { return increasing(command); }
+    public synchronized boolean connected() { return tracker.view().connected(); }
+    public synchronized List<OwnOrder> orders() { return tracker.view().orders(); }
+
+    /** Optional one-time owner binding; checked under this monitor at the final dispatch boundary. */
+    public synchronized void installDispatchGuard(Predicate<RiskReservation> guard) {
+        notDispatching();
+        if (dispatchGuardInstalled) throw new IllegalStateException("dispatch control already installed");
+        dispatchGuard = Objects.requireNonNull(guard);
+        dispatchGuardInstalled = true;
     }
 
     /**

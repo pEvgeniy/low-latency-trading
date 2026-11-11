@@ -143,3 +143,8 @@ latency обещаний. Все monetary calculations checked; performance не
 36 risk tests: core60/0 scenario, все limits/scopes, BUY/SELL boundaries, SELL fills,
 replace/fill/price race и full fill, send outcomes/gates, native partial C, duplicates,
 mismatch/atomic authority batch, overflow и конкурентный shared-budget reserve.
+
+LLT-022.2: отдельный [GatewayControl](../gateway/README.md) использует этот же monitor.
+Добавлены только safe `releaseIfSafe` для RESERVED tokens, readonly lifecycle bridges
+и optional one-time `installDispatchGuard`. После установки guard raw risk submit
+не обходит control admission. Candidate accounting и исходные36 tests сохранены.

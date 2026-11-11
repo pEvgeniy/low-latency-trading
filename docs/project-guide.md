@@ -555,6 +555,31 @@ scope hierarchy, native SELL/partial C, overflow, send outcomes и два пот
 и команды — [README risk lab](../trading-labs/risk/README.md). Durable risk recovery и real
 transport остаются за границами этой lab.
 
+### 7.17. LLT-022.2 — gateway control и fail-closed operations
+
+По прямому запросу Codex создал отдельную `trading-labs/gateway`, сохранив LLT-022.1
+accounting, FIX/OUCH и own-order tracker/journal. Не считать самостоятельной реализацией
+учащегося. Risk получил только safe local release/readonly bridges/one-time dispatch guard.
+
+GatewayControl реализует ACTIVE/HALTED/CANCELLING/RECONCILING и explicit authorized reset.
+Выбрана корректная синхронизация на прежнем risk monitor: kill, queue admission и actual
+dispatch сериализованы. Final guard проверяет private permit/state/deadline; raw risk submit
+и advisory evaluate не обходят контроль. Уже начатый dispatch линеаризуется до kill.
+
+Token Bucket5tokens/10tokens/s на monotonic fake clock общий для ordinary/emergency
+messages, без неограниченного cancel bypass. Queue bounded, deadlines проверяются также
+после risk preflight. Incident targets по root не создают новые отмены при повторном kill;
+pending New/Replace/Cancel продолжают наблюдаться. Full/partial fills корректируют прежний
+risk accounting. Unknown outcomes сохраняют reserve и требуют authority.
+
+Reconnect, successful cancel и timeout не возвращают ACTIVE. Trusted reconciliation
+привязана к текущему epoch, использует atomic risk batch, затем требуется authorized reset.
+Mismatch/stale result сохраняет блокировку. Успешный result тоже не снимает risk kill сам.
+29 новых deterministic tests покрывают burst/refill, kill/New race, queued expiry,
+pending/mass cancel/fill, partial failure, unknown send, полный mixed-state reconciliation
+и запрет автоматического resume. JMH/load tests не добавлены. Подробности safety/accounting/
+recovery proof, retry policy, complexity и команды — [README gateway lab](../trading-labs/gateway/README.md).
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

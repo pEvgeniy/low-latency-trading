@@ -2101,6 +2101,46 @@
   процесса — Corretto21.0.4; постоянные JVM settings и dependency versions не менялись.
 - Next learning step: review по запросу; benchmarks и следующий этап не начаты.
 
+## 11 ноября 2026 — LLT-022.2: Order Gateway Control & Fail-Closed Operations
+
+- What I personally implemented: Codex по прямому запросу создал отдельную gateway lab,
+  не считать самостоятельной работой учащегося. Сохранены FIX/OUCH, OwnOrder tracker/journal
+  и risk accounting LLT-022.1; добавлены только safe local release/readonly/dispatch-guard APIs.
+- Design / concurrency: correct synchronization alternative, все control transitions
+  используют прежний risk monitor. Kill linearization — risk.killSwitch(true) под lock;
+  final private dispatch permit/state/deadline проверяются внутри guarded risk submit.
+  Unlock happens-before следующего lock (JLS21§17.4.5). Raw risk submit не обходит control.
+  Gateway остаётся synchronous bounded mock; отдельного worker/transport не добавлено.
+- States: ACTIVE/HALTED/CANCELLING/RECONCILING. Queue known-unsent освобождается безопасно,
+  SENT/UNKNOWN liabilities остаются. Pending New ждёт Ack, pending Replace — разрешения,
+  pending Cancel не дублируется. Partial/failed/unknown cancellation не считается отменой.
+  Incident registry исключает автоматические повторные Cancel Requests при повторном kill.
+  Explicit retry новым ID возможен только для known/actionable order, не UNKNOWN.
+- Throttle: единый Token Bucket capacity5/refill10/s для всех messages, emergency cancels
+  приоритетны и ждут общий budget. Integer nano-token units, fractions сохранены, long idle
+  saturates до capacity без overflow. Queue bounded; original deadline повторно проверяется
+  при actual dispatch, включая expiry во время risk preflight. Reset не пополняет budget.
+- Recovery: disconnect/reconnect, успешный mass cancel, refill и timeout не дают ACTIVE.
+  Authority привязана к epoch и прежнему atomic risk.reconcile; partial batch не публикуется.
+  Exact duplicate result идемпотентен, stale/mismatch блокирует, protocol failure после
+  success инвалидирует epoch. Только отдельный trusted authorized reset при ready state
+  снимает kill. Authorization — fixture, не реализованная auth система.
+- Tests / invariants: 29 новых tests. Burst20→5sent/15queued, fake-clock refill/fractions,
+  long idle/overflow/backward clock, queue full/stale deadline, kill/New latch race,
+  повторные kill/reports, pending cancels, mass cancel/fill/partial failures, late Ack/Reject,
+  pending replace, known retry/unknown outcome, reconnect, FILLED+PENDING_CANCEL+unknown New
+  reconciliation, mismatch/stale epoch, explicit reset, rate/raw-risk bypass prevention.
+- Limitations / complexity: bucket O(1), queue/targets scan O(Q+N) на pass плюс прежний
+  risk candidate cost; in-memory history не bounded/durable, explicit queues bounded.
+  Actual mock submit под lock; blocking IO/event loop и persistent recovery отложены.
+  VM/resource rollback не обещается. Performance не измерялся; load/JMH не запускались.
+- Validation: `:trading-labs:testGatewayControl` PASS,29 новых tests; исходные risk36,
+  FIX28 и OUCH28 tests PASS. Полный `clean build` PASS:570 tests,
+  failures/errors/skipped=0, включая `verifySbeDependencies`. `git diff --check` без
+  whitespace ошибок. JAVA_HOME текущего процесса — Corretto21.0.4; постоянные JVM
+  settings и dependency versions не менялись.
+- Next learning step: review по запросу; следующий этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
