@@ -605,6 +605,28 @@ quantity conservation и independent list-model oracle, плюс 1500 seeded к�
 Подробности, ограничения и первоисточники — [matching README](../trading-labs/matching/README.md).
 JMH и нагрузочные серии не добавлялись.
 
+### 7.19. LLT-023.2 — Pro-Rata и pluggable allocation policies
+
+По прямому запросу Codex расширил matching lab; не считать самостоятельной реализацией
+учащегося. Прежний engine выбирает лучшую цену и изменяет книгу, AllocationPolicy
+планирует исполнения только внутри одного immutable Level snapshot. FIFO остаётся default;
+Pro-Rata задаётся constructor на весь epoch. Existing L3 reconstruction/own-order tracker
+и adapters не менялись. Plan membership/order/caps/sum проверяются до применения fills.
+
+Pro-Rata фиксирует source remaining quantities, match=min(incoming,levelTotal), floor долей,
+потом по одному контракту FIFO residual. Пример 30/50/20, incoming37 → 12/18/7, FIFO →30/7/0.
+Ценовые уровни обрабатываются последовательно, каждый отдельным step. Partial products
+используют Math.multiplyExact, overflow отклоняет всю команду без частичной mutation,
+включая ранее обработанные цены и crossing Replace. Full-level match не требует умножения.
+
+22 новых tests: 3000 seeded уровней с independent BigInteger oracle, edge cases, multiple
+partial fills и journal dedup; один stream1204 команд дважды под каждой policy с exact
+state/trades/IDs/journals и L3/FIFO/L2 reconstruction. Между policies L3 может отличаться
+при одинаковом L2; orderCount существующей L2 projection учитывается отдельно.
+QuantityAhead не задаёт Pro-Rata probability; policy необходимо знать отдельно.
+Complexity, supported ranges, API и limitations — [matching README](../trading-labs/matching/README.md).
+JMH, thresholds/TOP/LMM и новые transport/session implementations не добавлены.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

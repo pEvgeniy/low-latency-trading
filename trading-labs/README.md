@@ -49,6 +49,8 @@ source sets физическим каталогам явно задано в [bu
   `:trading-labs:testGatewayControl`; fail-closed states и deterministic concurrency tests.
 - [LLT-023.1: FIFO matching engine](matching/README.md), correctness:
   `:trading-labs:testMatching`; отдельная matching book, L3/own-order adapters и exact replay.
+  LLT-023.2: pluggable FIFO/Pro-Rata allocation внутри уровня, independent BigInteger oracle
+  и тот же replay под обеими policies; прежний engine и adapters сохранены.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

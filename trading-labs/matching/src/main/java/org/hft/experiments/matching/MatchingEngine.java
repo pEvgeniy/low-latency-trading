@@ -77,19 +77,29 @@ public final class MatchingEngine {
 
     private final String symbol;
     private final int maxPendingBatches;
+    private final AllocationPolicy allocationPolicy;
     private State state = new State();
     private final LinkedHashMap<Long, MatchResult> outbox = new LinkedHashMap<>();
-    private boolean publishing, publicationFailed;
+    private boolean publishing, publicationFailed, applying;
 
     public MatchingEngine(String symbol) {
         this(symbol, 4096);
     }
 
     public MatchingEngine(String symbol, int maxPendingBatches) {
+        this(symbol, maxPendingBatches, new FifoAllocationPolicy());
+    }
+
+    public MatchingEngine(String symbol, AllocationPolicy allocationPolicy) {
+        this(symbol, 4096, allocationPolicy);
+    }
+
+    public MatchingEngine(String symbol, int maxPendingBatches, AllocationPolicy allocationPolicy) {
         MatchingOrder.text(symbol);
         if (maxPendingBatches < 1) throw new IllegalArgumentException("outbox capacity");
         this.symbol = symbol;
         this.maxPendingBatches = maxPendingBatches;
+        this.allocationPolicy = Objects.requireNonNull(allocationPolicy);
     }
 
     public MatchResult submit(MatchingCommand.NewOrder command) {
@@ -105,6 +115,16 @@ public final class MatchingEngine {
     }
 
     public MatchResult apply(MatchingCommand command) {
+        if (applying) throw new IllegalStateException("no reentrant matching command");
+        applying = true;
+        try {
+            return applyCommand(command);
+        } finally {
+            applying = false;
+        }
+    }
+
+    private MatchResult applyCommand(MatchingCommand command) {
         Objects.requireNonNull(command);
         if (publishing || publicationFailed)
             throw new IllegalStateException("publication retry required/no reentrant mutation");
@@ -166,25 +186,31 @@ public final class MatchingEngine {
         return node;
     }
 
-    private static void match(State state, PriceLevel.Node incoming, List<MatchingEvent> events) {
+    private void match(State state, PriceLevel.Node incoming, List<MatchingEvent> events) {
         var opposite = state.levels(incoming.side == Side.BUY ? Side.SELL : Side.BUY);
         while (incoming.remaining > 0 && !opposite.isEmpty()) {
             var level = incoming.side == Side.BUY ? opposite.firstEntry().getValue() : opposite.lastEntry().getValue();
             if (incoming.side == Side.BUY ? incoming.price < level.price : incoming.price > level.price) break;
-            var resting = level.head;
-            long quantity = Math.min(incoming.remaining, resting.remaining);
-            incoming.remaining -= quantity;
-            incoming.cum = Math.addExact(incoming.cum, quantity);
-            resting.remaining -= quantity;
-            resting.cum = Math.addExact(resting.cum, quantity);
-            level.total -= quantity;
-            var trade = new Trade(state.trade(), resting.id, incoming.id, incoming.side, quantity, resting.price);
-            events.add(new MatchingEvent.Traded(state.event(), trade, resting.snapshot(), incoming.snapshot()));
-            if (resting.remaining == 0) {
-                level.unlink(resting);
-                state.index.remove(resting.id);
-                if (level.head == null) opposite.remove(level.price);
+            var source = snapshot(level);
+            var plan = Objects.requireNonNull(allocationPolicy.allocate(source, incoming.remaining));
+            validatePlan(source, Math.min(incoming.remaining, level.total), plan);
+            for (var allocation : plan.allocations()) {
+                long quantity = allocation.quantity();
+                if (quantity == 0) continue;
+                var resting = state.index.get(allocation.orderId());
+                incoming.remaining -= quantity;
+                incoming.cum = Math.addExact(incoming.cum, quantity);
+                resting.remaining -= quantity;
+                resting.cum = Math.addExact(resting.cum, quantity);
+                level.total -= quantity;
+                var trade = new Trade(state.trade(), resting.id, incoming.id, incoming.side, quantity, resting.price);
+                events.add(new MatchingEvent.Traded(state.event(), trade, resting.snapshot(), incoming.snapshot()));
+                if (resting.remaining == 0) {
+                    level.unlink(resting);
+                    state.index.remove(resting.id);
+                }
             }
+            if (level.head == null) opposite.remove(level.price);
         }
         if (incoming.remaining > 0) {
             var own = state.levels(incoming.side);
@@ -193,6 +219,20 @@ public final class MatchingEngine {
             state.index.put(incoming.id, incoming);
             events.add(new MatchingEvent.Rested(state.event(), incoming.snapshot()));
         }
+    }
+
+    private static void validatePlan(MatchingEngineSnapshot.Level source, long match, AllocationResult plan) {
+        if (plan.allocations().size() != source.orders().size())
+            throw new IllegalArgumentException("allocation membership");
+        long sum = 0;
+        for (int i = 0; i < source.orders().size(); i++) {
+            var order = source.orders().get(i);
+            var allocation = plan.allocations().get(i);
+            if (allocation.orderId() != order.orderId() || allocation.quantity() > order.remainingQuantity())
+                throw new IllegalArgumentException("allocation membership/order/cap");
+            sum = Math.addExact(sum, allocation.quantity());
+        }
+        if (sum != match) throw new IllegalArgumentException("allocation must conserve matched quantity");
     }
 
     private static void remove(State state, PriceLevel.Node node) {
@@ -210,11 +250,15 @@ public final class MatchingEngine {
     private static List<MatchingEngineSnapshot.Level> snapshot(NavigableMap<Long, PriceLevel> levels) {
         var result = new ArrayList<MatchingEngineSnapshot.Level>();
         for (var level : levels.values()) {
-            var orders = new ArrayList<MatchingOrder>();
-            for (var node = level.head; node != null; node = node.next) orders.add(node.snapshot());
-            result.add(new MatchingEngineSnapshot.Level(level.price, level.total, orders));
+            result.add(snapshot(level));
         }
         return List.copyOf(result);
+    }
+
+    private static MatchingEngineSnapshot.Level snapshot(PriceLevel level) {
+        var orders = new ArrayList<MatchingOrder>();
+        for (var node = level.head; node != null; node = node.next) orders.add(node.snapshot());
+        return new MatchingEngineSnapshot.Level(level.price, level.total, orders);
     }
 
     public List<MatchResult> pendingResults() {
@@ -230,7 +274,7 @@ public final class MatchingEngine {
      */
     public boolean publishNext(Consumer<MatchResult> sink) {
         Objects.requireNonNull(sink);
-        if (publishing) throw new IllegalStateException("reentrant publication");
+        if (publishing || applying) throw new IllegalStateException("reentrant publication");
         if (outbox.isEmpty()) return false;
         var result = outbox.firstEntry().getValue();
         publishing = true;

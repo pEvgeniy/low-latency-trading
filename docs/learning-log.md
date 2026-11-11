@@ -2188,6 +2188,44 @@
   постоянные JVM settings/dependency versions не менялись.
 - Next learning step: review по запросу; следующий этап не начат.
 
+## 11 ноября 2026 — LLT-023.2: Pro-Rata & Pluggable Matching Policies
+
+- What I personally implemented: Codex по прямому запросу добавил AllocationPolicy,
+  AllocationResult, FifoAllocationPolicy и ProRataAllocationPolicy в прежний matching engine;
+  не считать самостоятельной работой учащегося. Default FIFO и старые constructors сохранены.
+  Output adapters, public L3 book, tracker/journal, risk/gateway/FIX/OUCH не менялись.
+- Contract / arithmetic: immutable FIFO Level snapshot перед mutation, match=min(incoming,
+  source level total), все floors из исходных remaining sizes, затем FIFO residual по одному
+  контракту. Пример30/50/20 и incoming37 →12/18/7 против FIFO30/7/0. Trades emitted FIFO,
+  zero allocations не создают execution events. Price priority прежняя, каждый уровень
+  планируется отдельно. Policy final за epoch, pure/stateless/deterministic contract.
+- Atomicity: engine проверяет весь plan membership/order/caps/sum до mutation; неправильная
+  policy не создаёт overfill/underfill loop. Reentrant commands/publication блокируются.
+  Partial multiplication Math.multiplyExact, unsupported intermediate long product вызывает
+  ArithmeticException. Full-level allocation прямой, без произведения. Candidate commit
+  сохраняет atomicity всей New/Replace команды при overflow на следующей цене, counters,
+  request/order IDs и outbox не расходуются. Double/floating fallback отсутствуют.
+- Tests: 22 новых tests, прежние24 сохранены. Independent BigInteger oracle на3000 seeded
+  уровнях проверяет точное округление/FIFO residual/caps/conservation и overflow rejection.
+  Literal examples, incoming1/100/150, обе стороны, multiple levels, updated Cancel/Replace,
+  repeated partial fills, duplicate results/journal replay, bad plans и reentry покрыты.
+  Stream1204 New/Cancel/Replace дважды под FIFO и Pro-Rata: exact events/trades/order/execution
+  IDs/journals/states совпадают внутри policy. После каждой команды authoritative exact
+  L3/FIFO/L2 совпадает с independently reconstructed book; bought CumQty=sold CumQty.
+- Review finding: existing L2 содержит orderCount. После incoming37 volume63 совпадает,
+  но FIFO count2, Pro-Rata count3, full L2 различается. Отдельный incoming17 сохраняет
+  count3 в обеих книгах: full L2 одинаков, L3 различен. Не подменять exact L2 только volumes.
+- Complexity / limits: snapshot/plan/validation O(M) времени/памяти на touched level даже
+  для FIFO; candidate-copy/history cost прежний. Только single owner, policy replay config
+  задаётся отдельно от snapshots. quantityAhead не модель Pro-Rata probability. Нет TOP,
+  LMM, minimum thresholds, durable transport/recovery, новых JMH и latency claims.
+- Source: [Java21 Math.multiplyExact](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#multiplyExact(long,long)).
+  Pro-Rata/residual — заданный учебный контракт, не полная реплика алгоритма площадки.
+- Validation: targeted testMatching PASS:46 tests. Полный clean build PASS:616 tests,
+  failures/errors/skipped=0, включая verifySbeDependencies. git diff --check без whitespace
+  ошибок. JAVA_HOME процесса — Corretto21.0.4, постоянные JVM/dependency settings не менялись.
+- Next learning step: review по запросу; следующий этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

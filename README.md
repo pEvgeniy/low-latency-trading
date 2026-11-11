@@ -101,3 +101,6 @@ kill/mass cancel, общий Token Bucket, bounded queue/deadlines и authorized
 
 LLT-023.1: [Single-threaded FIFO matching engine](trading-labs/matching/README.md):
 resting-price trades, atomic Cancel/Replace, независимые L3/own-order adapters и deterministic replay.
+
+LLT-023.2: в той же [matching lab](trading-labs/matching/README.md#llt-0232--pro-rata-и-pluggable-policies)
+добавлены FIFO/Pro-Rata allocation policies, integer rounding с FIFO residual и BigInteger oracle.
