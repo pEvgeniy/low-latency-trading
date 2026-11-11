@@ -1,0 +1,278 @@
+package org.hft.experiments.matching;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.NavigableMap;
+import java.util.NoSuchElementException;
+import java.util.Objects;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.function.Consumer;
+
+import static org.hft.experiments.matching.MatchingOrder.Side;
+
+/**
+ * One-instrument, single-owner DAY limit matching. Resting-price executions; no hidden liquidity/STP.
+ * Domain validation/overflow errors leave active state, IDs, counters and pending batches unchanged.
+ * Copy-on-commit is deliberate correctness infrastructure, not a latency claim. No VM failure rollback.
+ */
+public final class MatchingEngine {
+    private record RequestKey(String participant, String request) {
+    }
+
+    private static final class State {
+        final NavigableMap<Long, PriceLevel> bids = new TreeMap<>(), asks = new TreeMap<>();
+        final Map<Long, PriceLevel.Node> index = new HashMap<>();
+        final Set<Long> usedIds = new HashSet<>();
+        final Set<RequestKey> requests = new HashSet<>();
+        long nextEvent = 1, nextTrade = 1, nextPriority = 1, nextBatch = 1;
+
+        NavigableMap<Long, PriceLevel> levels(Side side) {
+            return side == Side.BUY ? bids : asks;
+        }
+
+        State copy() {
+            var copy = new State();
+            copy.usedIds.addAll(usedIds);
+            copy.requests.addAll(requests);
+            copy.nextEvent = nextEvent;
+            copy.nextTrade = nextTrade;
+            copy.nextPriority = nextPriority;
+            copy.nextBatch = nextBatch;
+            for (var map : List.of(bids, asks))
+                for (var level : map.values()) {
+                    var target = new PriceLevel(level.side, level.price);
+                    for (var node = level.head; node != null; node = node.next) {
+                        var cloned = new PriceLevel.Node(node.snapshot());
+                        target.append(cloned);
+                        copy.index.put(cloned.id, cloned);
+                    }
+                    copy.levels(level.side).put(level.price, target);
+                }
+            return copy;
+        }
+
+        long event() {
+            long id = nextEvent;
+            nextEvent = Math.incrementExact(nextEvent);
+            return id;
+        }
+
+        long priority() {
+            long id = nextPriority;
+            nextPriority = Math.incrementExact(nextPriority);
+            return id;
+        }
+
+        long trade() {
+            long id = nextTrade;
+            nextTrade = Math.incrementExact(nextTrade);
+            return id;
+        }
+    }
+
+    private final String symbol;
+    private final int maxPendingBatches;
+    private State state = new State();
+    private final LinkedHashMap<Long, MatchResult> outbox = new LinkedHashMap<>();
+    private boolean publishing, publicationFailed;
+
+    public MatchingEngine(String symbol) {
+        this(symbol, 4096);
+    }
+
+    public MatchingEngine(String symbol, int maxPendingBatches) {
+        MatchingOrder.text(symbol);
+        if (maxPendingBatches < 1) throw new IllegalArgumentException("outbox capacity");
+        this.symbol = symbol;
+        this.maxPendingBatches = maxPendingBatches;
+    }
+
+    public MatchResult submit(MatchingCommand.NewOrder command) {
+        return apply(command);
+    }
+
+    public MatchResult cancel(MatchingCommand.CancelOrder command) {
+        return apply(command);
+    }
+
+    public MatchResult replace(MatchingCommand.ReplaceOrder command) {
+        return apply(command);
+    }
+
+    public MatchResult apply(MatchingCommand command) {
+        Objects.requireNonNull(command);
+        if (publishing || publicationFailed)
+            throw new IllegalStateException("publication retry required/no reentrant mutation");
+        if (outbox.size() >= maxPendingBatches) throw new IllegalStateException("matching outbox full");
+        var candidate = state.copy();
+        if (!candidate.requests.add(new RequestKey(command.participant(), command.requestId())))
+            throw new IllegalArgumentException("duplicate client request");
+        var events = new ArrayList<MatchingEvent>();
+        PriceLevel.Node affected;
+        switch (command) {
+            case MatchingCommand.NewOrder n -> {
+                if (!candidate.usedIds.add(n.orderId()))
+                    throw new IllegalArgumentException("order ID already used in this engine epoch");
+                affected = new PriceLevel.Node(new MatchingOrder(n.orderId(), n.participant(), n.requestId(), n.requestId(),
+                        n.side(), n.priceTicks(), n.totalQuantity(), 0, n.totalQuantity(), candidate.priority()));
+                events.add(new MatchingEvent.Accepted(candidate.event(), n, affected.snapshot()));
+                match(candidate, affected, events);
+            }
+            case MatchingCommand.CancelOrder c -> {
+                affected = active(candidate, c);
+                var before = affected.snapshot();
+                remove(candidate, affected);
+                affected.remaining = 0;
+                events.add(new MatchingEvent.Canceled(candidate.event(), c, before, affected.snapshot()));
+            }
+            case MatchingCommand.ReplaceOrder r -> {
+                affected = active(candidate, r);
+                if (r.totalQuantity() <= affected.cum)
+                    throw new IllegalArgumentException("replacement total must exceed known CumQty; full cancel uses Cancel");
+                var before = affected.snapshot();
+                boolean retained = r.priceTicks() == affected.price && r.totalQuantity() <= affected.total;
+                if (retained) affected.level.total -= affected.total - r.totalQuantity();
+                else {
+                    remove(candidate, affected);
+                    affected.priority = candidate.priority();
+                }
+                affected.price = r.priceTicks();
+                affected.total = r.totalQuantity();
+                affected.remaining = affected.total - affected.cum;
+                affected.client = r.requestId();
+                events.add(new MatchingEvent.Replaced(candidate.event(), r, before, affected.snapshot(), retained));
+                if (!retained) match(candidate, affected, events);
+            }
+        }
+        verify(candidate);
+        long batchId = candidate.nextBatch;
+        candidate.nextBatch = Math.incrementExact(candidate.nextBatch);
+        var result = new MatchResult(batchId, symbol, command, affected.snapshot(), events);
+        state = candidate;
+        outbox.put(batchId, result);
+        return result;
+    }
+
+    private static PriceLevel.Node active(State state, MatchingCommand command) {
+        var node = state.index.get(command.orderId());
+        if (node == null) throw new NoSuchElementException("unknown active order ID");
+        if (!node.participant.equals(command.participant()))
+            throw new IllegalArgumentException("order belongs to another participant");
+        return node;
+    }
+
+    private static void match(State state, PriceLevel.Node incoming, List<MatchingEvent> events) {
+        var opposite = state.levels(incoming.side == Side.BUY ? Side.SELL : Side.BUY);
+        while (incoming.remaining > 0 && !opposite.isEmpty()) {
+            var level = incoming.side == Side.BUY ? opposite.firstEntry().getValue() : opposite.lastEntry().getValue();
+            if (incoming.side == Side.BUY ? incoming.price < level.price : incoming.price > level.price) break;
+            var resting = level.head;
+            long quantity = Math.min(incoming.remaining, resting.remaining);
+            incoming.remaining -= quantity;
+            incoming.cum = Math.addExact(incoming.cum, quantity);
+            resting.remaining -= quantity;
+            resting.cum = Math.addExact(resting.cum, quantity);
+            level.total -= quantity;
+            var trade = new Trade(state.trade(), resting.id, incoming.id, incoming.side, quantity, resting.price);
+            events.add(new MatchingEvent.Traded(state.event(), trade, resting.snapshot(), incoming.snapshot()));
+            if (resting.remaining == 0) {
+                level.unlink(resting);
+                state.index.remove(resting.id);
+                if (level.head == null) opposite.remove(level.price);
+            }
+        }
+        if (incoming.remaining > 0) {
+            var own = state.levels(incoming.side);
+            var level = own.computeIfAbsent(incoming.price, price -> new PriceLevel(incoming.side, price));
+            level.append(incoming);
+            state.index.put(incoming.id, incoming);
+            events.add(new MatchingEvent.Rested(state.event(), incoming.snapshot()));
+        }
+    }
+
+    private static void remove(State state, PriceLevel.Node node) {
+        var level = node.level;
+        level.total -= node.remaining;
+        level.unlink(node);
+        state.index.remove(node.id);
+        if (level.head == null) state.levels(level.side).remove(level.price);
+    }
+
+    public MatchingEngineSnapshot snapshot() {
+        return new MatchingEngineSnapshot(symbol, snapshot(state.bids.descendingMap()), snapshot(state.asks));
+    }
+
+    private static List<MatchingEngineSnapshot.Level> snapshot(NavigableMap<Long, PriceLevel> levels) {
+        var result = new ArrayList<MatchingEngineSnapshot.Level>();
+        for (var level : levels.values()) {
+            var orders = new ArrayList<MatchingOrder>();
+            for (var node = level.head; node != null; node = node.next) orders.add(node.snapshot());
+            result.add(new MatchingEngineSnapshot.Level(level.price, level.total, orders));
+        }
+        return List.copyOf(result);
+    }
+
+    public List<MatchResult> pendingResults() {
+        return List.copyOf(outbox.values());
+    }
+
+    public boolean publicationFailed() {
+        return publicationFailed;
+    }
+
+    /**
+     * A sink may partially deliver then throw. Keep the SAME batch and block commands until the outbox is drained.
+     */
+    public boolean publishNext(Consumer<MatchResult> sink) {
+        Objects.requireNonNull(sink);
+        if (publishing) throw new IllegalStateException("reentrant publication");
+        if (outbox.isEmpty()) return false;
+        var result = outbox.firstEntry().getValue();
+        publishing = true;
+        try {
+            sink.accept(result);
+            outbox.remove(result.batchId());
+            if (outbox.isEmpty()) publicationFailed = false;
+            return true;
+        } catch (RuntimeException failure) {
+            publicationFailed = true;
+            throw failure;
+        } finally {
+            publishing = false;
+        }
+    }
+
+    public void assertInvariants() {
+        verify(state);
+    }
+
+    private static void verify(State state) {
+        var seen = new HashSet<Long>();
+        for (var side : Side.values())
+            for (var level : state.levels(side).values()) {
+                if (level.head == null || level.tail == null || level.head.previous != null || level.tail.next != null)
+                    throw new IllegalStateException("empty/broken level");
+                long total = 0, lastPriority = 0;
+                PriceLevel.Node previous = null;
+                for (var node = level.head; node != null; node = node.next) {
+                    if (!seen.add(node.id) || node.previous != previous || node.level != level || state.index.get(node.id) != node
+                            || node.side != side || node.price != level.price || node.remaining <= 0 || node.remaining != node.total - node.cum
+                            || node.priority <= lastPriority || !state.usedIds.contains(node.id))
+                        throw new IllegalStateException("index/FIFO/order invariant");
+                    total = Math.addExact(total, node.remaining);
+                    previous = node;
+                    lastPriority = node.priority;
+                }
+                if (previous != level.tail || total != level.total)
+                    throw new IllegalStateException("level aggregate/tail");
+            }
+        if (seen.size() != state.index.size()) throw new IllegalStateException("orphan index nodes");
+        if (!state.bids.isEmpty() && !state.asks.isEmpty() && state.bids.lastKey() >= state.asks.firstKey())
+            throw new IllegalStateException("crossed resting book");
+    }
+}

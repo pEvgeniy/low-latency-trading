@@ -10,6 +10,7 @@
 | [Transport](transport/) | `network`: TCP/UDP/Netty/decoding; `nio`, `netty`: readable examples; `aeron`: IPC/UDP; `sbe`: schema/codec; `comparison`: queue harness |
 | [Risk](risk/README.md) | fixed-point limits, atomic reservations, own-order accounting и mock gateway |
 | [Gateway](gateway/README.md) | admission/kill, token bucket, priority cancels, queue и explicit recovery |
+| [Matching](matching/README.md) | single-owner FIFO limit book, Cancel/Replace, L3/own-order outputs и replay |
 
 Внутри темы `src/<role>/java` содержит исходники. Соответствие старых имён
 source sets физическим каталогам явно задано в [build.gradle.kts](build.gradle.kts).
@@ -46,6 +47,8 @@ source sets физическим каталогам явно задано в [bu
   correctness: `:trading-labs:testRisk`; synchronized shared budget, без benchmarks.
 - [LLT-022.2: Gateway Control](gateway/README.md), correctness:
   `:trading-labs:testGatewayControl`; fail-closed states и deterministic concurrency tests.
+- [LLT-023.1: FIFO matching engine](matching/README.md), correctness:
+  `:trading-labs:testMatching`; отдельная matching book, L3/own-order adapters и exact replay.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

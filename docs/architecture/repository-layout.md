@@ -12,6 +12,7 @@ low-latency-trading/
 │   ├── transport/           # NIO, Netty, Aeron, SBE, comparison harness
 │   ├── risk/                # pre-trade limits, atomic reservation, mock gateway
 │   ├── gateway/             # admission/kill, rate budget, queues, reconciliation/reset
+│   ├── matching/            # single-owner FIFO engine, independent output adapters, replay
 │   └── gradle/              # build configuration by responsibility
 ├── memory-layout-lab/       # JOL + event storage
 └── docs/                    # contracts, learning, results and archives
@@ -54,6 +55,7 @@ Java packages сохранены. Новые domain/application/infrastructure �
 | OUCH 5.0 binary codec и adapter к тому же own-order tracker | `trading-labs/transport/ouch` | `:trading-labs:testOuch` |
 | Pre-trade risk и atomic exposure reservation | `trading-labs/risk` | `:trading-labs:testRisk` |
 | Gateway control, kill/throttle и fail-closed recovery | `trading-labs/gateway` | `:trading-labs:testGatewayControl` |
+| FIFO matching и L3/own-order output adapters | `trading-labs/matching` | `:trading-labs:testMatching` |
 | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
 | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
 
@@ -76,6 +78,7 @@ system/network labs из двух физических каталогов. Их 
 | `ouch.gradle.kts` | OUCH codec/native adapter + existing fixLab output; isolated golden/lifecycle tests |
 | `risk.gradle.kts` | Fixed-point risk + existing fixLab tracker/journal; isolated accounting/concurrency tests |
 | `gateway.gradle.kts` | GatewayControl + existing riskLab/fixLab; deterministic operational tests |
+| `matching.gradle.kts` | JDK-only matching domain; adapters use existing orderbook/fixLab; `testMatching` |
 | `system.gradle.kts` | JIT, scheduler/system/network labs |
 | `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
 | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |

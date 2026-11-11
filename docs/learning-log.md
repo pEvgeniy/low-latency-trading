@@ -2141,6 +2141,53 @@
   settings и dependency versions не менялись.
 - Next learning step: review по запросу; следующий этап не начат.
 
+## 11 ноября 2026 — LLT-023.1: Single-Threaded FIFO Matching Engine
+
+- What I personally implemented: Codex по прямому запросу создал matching lab; не считать
+  самостоятельной работой учащегося. Public L3 reconstruction и FIX/OUCH/risk/gateway
+  implementations не менялись. Gradle source sets matchingLab/matchingTest используют
+  existing orderbook/fixLab только в output adapters; domain engine зависит от JDK.
+- Contract: один symbol/owner, integer BUY/SELL limit DAY текущего epoch. Best price/FIFO,
+  resting-price executions. Partial fill и same-price reduction сохраняют priority;
+  increase/price change теряют priority; crossing Replace сразу исполняется. Replace total
+  включает CumQty, stable order ID, новый client request ID. Used IDs не переиспользуются
+  в epoch, rejected requests не потребляют counters/IDs. Arbitrary cancel идёт через
+  HashMap к intrusive doubly linked node, без FIFO scan.
+- Correctness: candidate copy/verify/commit сохраняет API atomicity при validation,
+  ownership, duplicate/unknown ID и overflow errors. Active total=cum+remaining,
+  positive remaining, index/links/aggregates/FIFO согласованы, bestBid<bestAsk после команды.
+  Immutable ordered batches включают deterministic event/trade/batch IDs и обе стороны fill.
+- Outputs / recovery: независимые MD и participant own-order adapters применяют целый
+  batch через candidate commit. Existing BookEvent.Execute относится только к maker;
+  residual Add, reduction CancelPartial, reprioritization Delete/eventual Add с тем же ID.
+  Own adapter использует прежний OrderLifecycleTracker/native OrderUpdate и journal;
+  synchronous command/confirmation bridge не имитирует network pending races.
+  Bounded outbox сохраняет committed batch при partial downstream failure и блокирует
+  новые команды; retry exact batch не дублирует public mutations и executions. Gap,
+  symbol/payload conflict и last-event failure не меняют состояние adapter.
+- Tests: 24 новых tests; основной BUY120 даёт 30@101/70@101/20@102, остаток ask20.
+  Покрыты обе стороны, better-price priority, partial FIFO, cancel head/middle/tail,
+  reduction/increase/no-op/repricing/crossing Replace, self-trade double-sided accounting,
+  duplicate/invalid/overflow, detached snapshots, outbox full/reentrant/partial fan-out.
+  Replay 2753 команд дважды: exact results/events/trade/order/execution IDs, own journals,
+  L3/FIFO/L2 совпадают. Куплено=продано=36250 shares. Independent unsorted-list model
+  сверяет этот поток и ещё 1500 seeded mixed commands после каждого шага.
+  Own journal replay также даёт идентичное состояние.
+- Sources: [Nasdaq market model](https://www.nasdaqtrader.com/trader.aspx?id=TradingUSEquities),
+  [CME FIFO](https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457218521).
+  Replace policy — учебный контракт, не универсальные правила площадок.
+- Limitations / complexity: direct unlink O(1), level removal O(log P), но full command
+  включает candidate copy/verify O(N log P+H+K log P). Histories IDs/batches/journals
+  in-memory и не bounded; bounded pending outbox. Нет durable transport/recovery,
+  real sessions, day-close timer, STP, routing и latency claims. Один tick=currency unit
+  fixture. VM/resource rollback не обещается; adapters могут отставать после fan-out failure.
+  JMH/load runs не добавлялись и не запускались.
+- Validation: targeted testMatching PASS. Полный clean build PASS:594 tests,
+  failures/errors/skipped=0, включая 24 matching tests и verifySbeDependencies.
+  git diff --check без whitespace ошибок. JAVA_HOME процесса — Corretto21.0.4;
+  постоянные JVM settings/dependency versions не менялись.
+- Next learning step: review по запросу; следующий этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

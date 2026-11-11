@@ -580,6 +580,31 @@ pending/mass cancel/fill, partial failure, unknown send, полный mixed-stat
 и запрет автоматического resume. JMH/load tests не добавлены. Подробности safety/accounting/
 recovery proof, retry policy, complexity и команды — [README gateway lab](../trading-labs/gateway/README.md).
 
+### 7.18. LLT-023.1 — single-threaded FIFO matching engine
+
+По прямому запросу Codex создал `trading-labs/matching`; не считать самостоятельной
+реализацией учащегося. Matching book отделена от неизменённой public L3 reconstruction.
+Один symbol/owner, BUY/SELL limit DAY, resting-price fills, New/Cancel/Replace.
+Индекс ведёт прямо к linked FIFO node; цена имеет приоритет перед временем.
+
+Partial fill и same-price reduction сохраняют FIFO; quantity increase/price change
+теряют priority, replacement может сразу пересечь рынок. Replace total включает CumQty,
+стабильный order ID сохраняется; request ID новый. Validation/overflow атомарны через
+candidate commit, counters не расходуются при ошибке; после операции BestBid < BestAsk.
+
+Ordered immutable batches питают независимые adapters в прежние OrderBook и
+OrderLifecycleTracker/ExecutionJournal. Exact L3/FIFO/L2 сравниваются после каждого шага.
+Bounded in-memory outbox сохраняет batch при partial fan-out failure, блокирует новые
+команды до успешной доставки; adapters проверяют порядок/конфликты и дедуплицируют retry.
+Это не durable transport и не новая FIX/OUCH session.
+
+24 tests включают replay 2753 команд дважды с exact events/trades/IDs/journals,
+quantity conservation и independent list-model oracle, плюс 1500 seeded команд.
+Копирование candidate/history — correctness baseline, public Cancel не O(1),
+несмотря на direct node unlink. Команда `:trading-labs:testMatching` входит в build.
+Подробности, ограничения и первоисточники — [matching README](../trading-labs/matching/README.md).
+JMH и нагрузочные серии не добавлялись.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

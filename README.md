@@ -98,3 +98,6 @@ fixed-point limits, replace/fill accounting, send uncertainty и synchronized sh
 
 LLT-022.2: [Gateway control и fail-closed operations](trading-labs/gateway/README.md):
 kill/mass cancel, общий Token Bucket, bounded queue/deadlines и authorized reconciliation reset.
+
+LLT-023.1: [Single-threaded FIFO matching engine](trading-labs/matching/README.md):
+resting-price trades, atomic Cancel/Replace, независимые L3/own-order adapters и deterministic replay.
