@@ -38,6 +38,8 @@ source sets физическим каталогам явно задано в [bu
 - [LLT-021.1: FIX 4.4 own-order lifecycle](transport/fix/README.md),
   correctness: `:trading-labs:testFix`, demo: `:trading-labs:fixLifecycleDemo`.
   Logical messages и journal, без FIX TCP/session/resend engine и JMH.
+- [LLT-021.2: OUCH 5.0 codec и own-order lifecycle](transport/ouch/README.md),
+  correctness: `:trading-labs:testOuch`; reuse fixLab tracker/journal, без SoupBinTCP/JMH.
 
 Benchmarks запускаются отдельно от tests. Generated Java остаётся в `build/`;
 SBE generator не входит в codec runtime. Aeron/SBE сохраняют Agrona 2.4.0,

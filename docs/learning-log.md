@@ -2018,6 +2018,50 @@
   постоянные JVM settings и существующие dependency versions не менялись.
 - Next learning step: review по запросу; OUCH codec не начат без нового согласования.
 
+## 11 ноября 2026 — LLT-021.2: OUCH 5.0 binary codec и own-order lifecycle
+
+- What I personally implemented: по прямому запросу реализацию/tests/docs создал Codex;
+  не считать самостоятельной реализацией учащегося. Новый ouchLab зависит только от
+  JDK21 и existing fixLab output. OwnOrder и OrderLifecycleTracker повторно используются.
+- Primary source: Nasdaq OUCH5.0 specification, header October2025/revision1.05;
+  ссылка и exact wire offsets — в README OUCH lab. Binary O/X/U и server A/E/C/U/J/P/I/B;
+  Big Endian, strict lengths/enums/alpha, uint32 widening, uint64 bits preserved.
+  Appendage Length=0, optional omitted length где разрешено; nonzero extensions отвергаются.
+- What I understood: U request — total chain liability, U response — remaining; E/C —
+  incremental quantities. X использует текущий ref и intended total, ноль снимает balance.
+  C может оставить working order. P/I — cross-specific, не универсальный ack/reject отмены.
+  Match number общий у сторон сделки; dedup key включает ref. Для duplicate C нужна
+  delivery position, timestamp/bytes сами по себе не являются уникальным event ID.
+- Design: native OrderUpdate в прежнем tracker/journal без фиктивных FIX CumQty/ExecID.
+  Root постоянен; accepted client version и exchange orderRef меняются по U Ack.
+  Partial C уменьшает working OrderQty, full C сохраняет final canceled remainder.
+  Новый O/U ref строго возрастает; X не расходует новый ref. Exact resend использует
+  сохранённые bytes outstanding command, не регистрирует второй command/exposure.
+- Tests / invariants: 28 новых tests. Независимые literal hex goldens O/X/U/A/E/C/U/J/P/I/B,
+  все truncations/extra bytes, malformed appendage, enums/ASCII, uint32/uint64 boundaries,
+  caller buffer state/detached records. Main scenario CANCELED/60/0/40 равен полному FIX
+  OwnOrder. U120 после E40→remaining80, fill во время pending replace, duplicates E/C,
+  partial/unsolicited/dead-state C/A, accepted improvement, J New/Replace, cross P/I,
+  same match у обеих собственных сторон, ref reuse/monotonicity, unknown reference/gap,
+  lost Accepted/exact resend, lost U Ack/new orderRef, protocol Halt/B и authority resume.
+- Recovery: invalid inbound/unsupported B останавливает reports/new commands и помечает
+  все orders, включая terminal, для reconciliation. Last known accounting не меняется.
+  Ordinary authority сохраняет monotonic CumQty; explicit executionCorrection только
+  в Halt допускает trusted correction и очищает неизвестные LastQty/LastPx. Auto bust
+  не реализован. После authority требуется отдельный Resume с trusted stream cutoff.
+  Reconnect до A остаётся uncertain; сам A не снимает флаг.
+- Limitations / complexity: codec O(D), lookups expected O(1), risk gate/Halt O(N),
+  snapshot/journal O(N)/O(J). Все indexes/history/resend bytes in-memory на epoch,
+  не bounded/durable. Business journal восстанавливает model и dedup; adapter wire
+  cursor/ref allocation/resend cache требует отдельного recovery store для process restart.
+  Один owner, no sockets/SoupBinTCP/threads/JMH. VM/resource rollback не обещается.
+- Validation: `:trading-labs:testOuch` PASS,28 новых tests; `:trading-labs:testFix`
+  PASS,28 существующих tests. Полный `clean build` PASS:505 tests,
+  failures/errors/skipped=0; `verifySbeDependencies` PASS. `git diff --check`
+  без whitespace ошибок. JAVA_HOME текущего процесса — Corretto21.0.4;
+  постоянные JVM settings и dependency versions не менялись.
+- Next learning step: review по запросу; следующий transport/session этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

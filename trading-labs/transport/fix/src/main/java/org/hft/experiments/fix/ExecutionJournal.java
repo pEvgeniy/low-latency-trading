@@ -7,8 +7,13 @@ import java.util.Objects;
 
 /** In-memory, ordered application journal: accepted commands, unique reports and local recovery decisions. */
 public final class ExecutionJournal {
-    public sealed interface Entry permits OrderCommand, FixMessage, Connection, Reconciliation { }
+    public sealed interface Entry permits OrderCommand, FixMessage, Connection, Reconciliation, OrderUpdate, Halt, Resume { }
     public record Connection(boolean connected) implements Entry { }
+    /** Protocol failure or unsupported event: freeze processing until explicit authority and resume. */
+    public record Halt(String reason) implements Entry {
+        public Halt { Objects.requireNonNull(reason); }
+    }
+    public record Resume() implements Entry { }
 
     /**
      * Explicit trusted application snapshot, NOT a FIX wire message or an inferred cancel.
@@ -16,7 +21,11 @@ public final class ExecutionJournal {
      */
     public record Reconciliation(String rootId, String acceptedClOrdId, String exchangeOrderId,
                                  OwnOrder.Status status, long orderQty, long cumQty, long leavesQty,
-                                 BigDecimal price) implements Entry {
+                                 BigDecimal price, boolean executionCorrection) implements Entry {
+        public Reconciliation(String rootId, String acceptedClOrdId, String exchangeOrderId, OwnOrder.Status status,
+                              long orderQty, long cumQty, long leavesQty, BigDecimal price) {
+            this(rootId, acceptedClOrdId, exchangeOrderId, status, orderQty, cumQty, leavesQty, price, false);
+        }
         public Reconciliation {
             OwnOrder.id(rootId); OwnOrder.id(acceptedClOrdId); OwnOrder.id(exchangeOrderId);
             Objects.requireNonNull(status); price = OwnOrder.positivePrice(price);

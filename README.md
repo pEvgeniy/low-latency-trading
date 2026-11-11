@@ -88,3 +88,7 @@ session lifecycle; exact L3/FIFO/L2 checks и атомарный bootstrap бе�
 LLT-021.1: [FIX 4.4 own-order lifecycle simulator](trading-labs/transport/fix/README.md):
 logical adapter, independent mock exchange, cancel/replace races и execution journal;
 отдельно от public L3 book, без FIX session engine и benchmarks.
+
+LLT-021.2: [OUCH 5.0 binary codec и own-order lifecycle](trading-labs/transport/ouch/README.md):
+golden bytes, incremental accounting, replace chains, retransmission и reconciliation
+на том же tracker/journal, без SoupBinTCP и benchmarks.

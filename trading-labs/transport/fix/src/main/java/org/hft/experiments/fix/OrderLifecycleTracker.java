@@ -16,27 +16,31 @@ import static org.hft.experiments.fix.OwnOrder.*;
  * Validate a complete immutable candidate before committing indexes and journal; VM failures excluded.
  */
 public final class OrderLifecycleTracker {
-    public record View(boolean connected, List<OwnOrder> orders, int journalEntries) {
+    public record View(boolean connected, boolean halted, List<OwnOrder> orders, int journalEntries) {
         public View { orders = List.copyOf(orders); }
     }
 
     private final Map<String, OwnOrder> orders = new LinkedHashMap<>();
     private final Map<String, String> requestRoots = new HashMap<>();
     private final Map<String, FixMessage> reports = new HashMap<>();
+    private final Map<String, OrderUpdate> nativeReports = new HashMap<>();
     private final ExecutionJournal journal = new ExecutionJournal();
     private boolean connected = true;
+    private boolean halted;
 
     public OwnOrder order(String rootId) {
         var order = orders.get(rootId);
         if (order == null) throw new NoSuchElementException("unknown own order: " + rootId);
         return order;
     }
-    public View view() { return new View(connected, List.copyOf(orders.values()), journal.size()); }
+    public View view() { return new View(connected, halted, List.copyOf(orders.values()), journal.size()); }
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
     /** false means an exact duplicate report: no accounting change and no second journal entry. */
     public boolean on(ExecutionJournal.Entry entry) {
         Objects.requireNonNull(entry);
+        require(!halted || entry instanceof ExecutionJournal.Reconciliation || entry instanceof ExecutionJournal.Resume
+                || entry instanceof ExecutionJournal.Connection, "processing halted: reconciliation/resume required");
         switch (entry) {
             case OrderCommand command -> command(command);
             case FixMessage message -> {
@@ -68,6 +72,27 @@ public final class OrderLifecycleTracker {
                 connected = connection.connected();
             }
             case ExecutionJournal.Reconciliation authority -> reconcile(authority);
+            case OrderUpdate update -> {
+                var old = nativeReports.get(update.eventId());
+                if (old != null) {
+                    require(old.equals(update), "conflicting native update");
+                    return false;
+                }
+                String root = requestRoots.get(update.clOrdId());
+                if (root == null) throw new NoSuchElementException("unknown native client reference");
+                var candidate = nativeUpdate(order(root), update);
+                orders.put(root, candidate);
+                nativeReports.put(update.eventId(), update);
+            }
+            case ExecutionJournal.Halt ignored -> {
+                orders.replaceAll((id, order) -> withRecovery(order, true));
+                halted = true;
+            }
+            case ExecutionJournal.Resume ignored -> {
+                require(halted && connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
+                        "authority has not resolved all orders");
+                halted = false;
+            }
         }
         journal.append(entry);
         return true;
@@ -103,6 +128,79 @@ public final class OrderLifecycleTracker {
         require(!order.terminal() && order.status() != Status.PENDING_NEW && order.pending().isEmpty(),
                 "order not actionable or request already pending");
         return order;
+    }
+
+    private OwnOrder nativeUpdate(OwnOrder order, OrderUpdate update) {
+        require(order.symbol().equals(update.symbol()) && order.side() == update.side(), "native instrument/side");
+        var pending = order.pending();
+        var status = order.status();
+        String accepted = order.acceptedClOrdId();
+        String exchangeId = order.exchangeOrderId();
+        long qty = order.orderQty(), cum = order.cumQty(), leaves = order.leavesQty(), lastQty = order.lastQty();
+        var price = order.price();
+        var lastPx = order.lastPx();
+        switch (update.kind()) {
+            case ACCEPTED -> {
+                require(status == Status.PENDING_NEW && update.clOrdId().equals(accepted) && update.quantity() == qty,
+                        "unexpected native acceptance");
+                require(!update.exchangeOrderId().isEmpty(), "native OrderID");
+                improvedPrice(order.side(), update.price(), price);
+                price = update.price(); exchangeId = update.exchangeOrderId();
+                status = update.dead() ? Status.CANCELED : Status.NEW;
+                leaves = update.dead() ? 0 : qty;
+                pending = Optional.empty();
+            }
+            case FILL, REDUCED -> {
+                require(!order.terminal() && status != Status.PENDING_NEW && update.clOrdId().equals(accepted),
+                        "native update on inactive version");
+                require(update.quantity() > 0 && update.quantity() <= leaves, "native overfill/decrement");
+                leaves -= update.quantity();
+                if (update.kind() == OrderUpdate.Kind.FILL) {
+                    require(update.price().signum() > 0, "native fill price");
+                    cum += update.quantity(); lastQty = update.quantity(); lastPx = update.price();
+                    status = leaves == 0 ? Status.FILLED : Status.PARTIALLY_FILLED;
+                } else {
+                    // A partial reduction amends current total liability; a full cancel preserves its final remainder.
+                    if (leaves == 0) status = Status.CANCELED;
+                    else { qty -= update.quantity(); status = cum == 0 ? Status.NEW : Status.PARTIALLY_FILLED; }
+                    if (leaves == 0 || pending.filter(p -> p.action() == Action.CANCEL).isPresent()) pending = Optional.empty();
+                }
+            }
+            case REPLACED -> {
+                var request = matchingPending(order, update.clOrdId(), update.origClOrdId(), Action.REPLACE);
+                require(!order.terminal(), "native replace on terminal order");
+                qty = Math.max(request.quantity(), cum);
+                require(update.quantity() == qty - cum || (update.dead() && update.quantity() == 0), "native remaining quantity");
+                improvedPrice(order.side(), update.price(), request.price());
+                require(!update.exchangeOrderId().isEmpty(), "native replacement OrderID");
+                exchangeId = update.exchangeOrderId(); accepted = request.requestId(); price = update.price();
+                leaves = update.dead() ? 0 : update.quantity();
+                status = update.dead() ? Status.CANCELED : leaves == 0 ? Status.FILLED : cum == 0 ? Status.NEW : Status.PARTIALLY_FILLED;
+                pending = Optional.empty();
+            }
+            case REJECTED -> {
+                var request = pending.orElseThrow(() -> new IllegalArgumentException("native rejection without request"));
+                require(request.requestId().equals(update.clOrdId()), "native rejection request");
+                require(request.action() != Action.CANCEL, "OUCH J is not Cancel Reject");
+                if (request.action() == Action.NEW) { status = Status.REJECTED; leaves = 0; exchangeId = "NONE"; }
+                pending = Optional.empty();
+            }
+            case CANCEL_PENDING, CANCEL_REJECTED -> {
+                var request = matchingPending(order, update.clOrdId(), update.origClOrdId(), Action.CANCEL);
+                if (update.kind() == OrderUpdate.Kind.CANCEL_PENDING) {
+                    require(!request.acknowledged() && !order.terminal(), "native pending cancel");
+                    pending = Optional.of(new Pending(Action.CANCEL, request.requestId(), request.origClOrdId(),
+                            request.quantity(), request.price(), true));
+                } else pending = Optional.empty();
+            }
+        }
+        return new OwnOrder(order.rootId(), accepted, exchangeId, order.symbol(), order.side(), status,
+                qty, cum, leaves, price, lastQty, lastPx, pending, order.reconciliationRequired());
+    }
+
+    private static void improvedPrice(Side side, java.math.BigDecimal accepted, java.math.BigDecimal requested) {
+        require(accepted.signum() > 0 && (side == Side.BUY ? accepted.compareTo(requested) <= 0
+                : accepted.compareTo(requested) >= 0), "accepted price is worse than requested");
     }
 
     private OwnOrder execution(OwnOrder order, FixMessage.ExecutionReport report) {
@@ -199,24 +297,31 @@ public final class OrderLifecycleTracker {
         var order = order(authority.rootId());
         require(order.reconciliationRequired(), "order does not require reconciliation");
         require(authority.status() != Status.PENDING_NEW, "authority must resolve pending state");
-        require(authority.cumQty() >= order.cumQty(), "authority loses known executions");
-        if (order.status() == Status.FILLED) {
+        require(!authority.executionCorrection() || halted, "execution correction requires halted authority boundary");
+        require(authority.executionCorrection() || authority.cumQty() >= order.cumQty(), "authority loses known executions");
+        if (order.status() == Status.FILLED && !authority.executionCorrection()) {
             require(authority.status() == Status.FILLED && authority.acceptedClOrdId().equals(order.acceptedClOrdId())
                     && authority.orderQty() == order.orderQty(), "authority cannot resurrect a known completed version");
         }
         var price = order.price();
         long quantity = order.orderQty();
-        if (!authority.acceptedClOrdId().equals(order.acceptedClOrdId())) {
+        boolean newVersion = !authority.acceptedClOrdId().equals(order.acceptedClOrdId());
+        if (newVersion) {
             var request = order.pending().orElseThrow(() -> new IllegalArgumentException("unknown authority version"));
             require(request.action() == Action.REPLACE && request.requestId().equals(authority.acceptedClOrdId()),
                     "unknown authority version");
             price = request.price(); quantity = Math.max(request.quantity(), authority.cumQty());
         }
+        if (newVersion || order.status() == Status.PENDING_NEW) {
+            improvedPrice(order.side(), authority.price(), price);
+            price = authority.price();
+        }
         require(authority.price().equals(price) && authority.orderQty() == quantity, "authority version parameters");
-        require(order.exchangeOrderId().isEmpty() || order.exchangeOrderId().equals(authority.exchangeOrderId()), "authority OrderID");
+        require(newVersion || order.exchangeOrderId().isEmpty() || order.exchangeOrderId().equals(authority.exchangeOrderId()), "authority OrderID");
         var candidate = new OwnOrder(order.rootId(), authority.acceptedClOrdId(), authority.exchangeOrderId(),
                 order.symbol(), order.side(), authority.status(), authority.orderQty(), authority.cumQty(), authority.leavesQty(),
-                authority.price(), order.lastQty(), order.lastPx(), Optional.empty(), false);
+                authority.price(), authority.executionCorrection() ? 0 : order.lastQty(),
+                authority.executionCorrection() ? java.math.BigDecimal.ZERO : order.lastPx(), Optional.empty(), false);
         orders.put(order.rootId(), candidate);
     }
 

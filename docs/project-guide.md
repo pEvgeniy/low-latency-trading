@@ -496,7 +496,36 @@ cancel/fill, replace/fill, duplicates/conflicts, inconsistent transitions/accoun
 replay. Runtime JDK21; testFix входит в check/build, JMH отсутствует. Точные ограничения
 профиля (включая один pending action и New Ack перед модификацией), первоисточники,
 complexity и команды — [README FIX lab](../trading-labs/transport/fix/README.md).
-OUCH codec — следующий отдельно согласуемый этап, не часть LLT-021.1.
+OUCH codec — отдельная LLT-021.2 ниже, не часть LLT-021.1.
+
+### 7.15. LLT-021.2 — OUCH 5.0 binary codec и own-order lifecycle
+
+По прямому запросу Codex реализовал `transport/ouch` с encoder O/X/U, decoder
+A/E/C/U/J/P/I и распознаванием B по Nasdaq specification revision1.05. Проверены
+fixed offsets/lengths, Big Endian, enums/ASCII, unsigned values и Appendage Length=0.
+Nonzero appendages fail closed; optional omitted-length формы C/J/P/I/B поддержаны.
+Независимые literal golden bytes не генерируются тестируемым encoder.
+
+Используются прежние OwnOrder, OrderLifecycleTracker и ExecutionJournal из FIX lab.
+Native OrderUpdate представляет incremental fill/decrement и remaining в Replace Ack,
+не создавая фиктивные FIX reports. O/U refs возрастают по account/day; X использует
+current ref. Total quantity в U request включает CumQty; U response задаёт remaining.
+C может быть partial: working liability уменьшается, заявка остаётся активной.
+Main scenario совпадает полным OwnOrder с FIX: CANCELED/CumQty60/LeavesQty0/remainder40.
+
+Adapter требует внешний delivery sequence (synthetic metadata, не OUCH field), чтобы
+не путать duplicate C с двумя отдельными decrements. E дополнительно dedup по ref/match.
+Exact command retransmission возвращает исходные bytes/ID без новой exposure.
+Protocol failure/B останавливает обработку и commands до trusted reconciliation и
+explicit stream cutoff/resume. B не меняет исполненное количество автоматически.
+Execution correction snapshot допустим только явно во время Halt; обычная authority
+не уменьшает известный CumQty. Reconnect до Accepted сохраняет uncertainty.
+
+28 новых tests + прежние FIX tests проверяют wire/domain/recovery correctness.
+Business journal replay сохраняет native updates и Halt/authority decisions; adapter
+wire cursor/resend cache не является durable recovery store. Сокеты, SoupBinTCP,
+timeouts и benchmarks не добавлены. Полный профиль, ограничения, complexity и команды —
+[README OUCH lab](../trading-labs/transport/ouch/README.md).
 
 ## 8. Performance: что и как измерять
 

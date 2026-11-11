@@ -49,6 +49,7 @@ Java packages сохранены. Новые domain/application/infrastructure �
 | Multicast / application recovery | `trading-labs/transport/book-pipeline/src/main` | `:trading-labs:multicastSmoke`, `recoverySmoke`, `testBookPipeline` |
 | MoldUDP64 / ITCH byte decoder и bounded replay recovery | `trading-labs/transport/itch` | `:trading-labs:testItch` |
 | FIX 4.4 own-order application lifecycle, mock exchange и journal | `trading-labs/transport/fix` | `:trading-labs:testFix`, `fixLifecycleDemo` |
+| OUCH 5.0 binary codec и adapter к тому же own-order tracker | `trading-labs/transport/ouch` | `:trading-labs:testOuch` |
 | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
 | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
 
@@ -68,6 +69,7 @@ system/network labs из двух физических каталогов. Их 
 | `transports.gradle.kts` | Library labs, comparison harness, NIO/Netty/Aeron examples |
 | `itch.gradle.kts` | JDK-only MoldUDP64/ITCH lab + existing book, isolated correctness tests |
 | `fix.gradle.kts` | JDK-only own-order lifecycle simulator, isolated tests/demo; без dependency на L3 book |
+| `ouch.gradle.kts` | OUCH codec/native adapter + existing fixLab output; isolated golden/lifecycle tests |
 | `system.gradle.kts` | JIT, scheduler/system/network labs |
 | `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
 | `jmh.gradle.kts` | Общие JVM / decoding benchmarks |

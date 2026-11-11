@@ -14,7 +14,8 @@ adapter → independent Mock Exchange → Order Lifecycle Tracker → Execution 
 с ITCH lab. Runtime только JDK21; test dependency — существующий JUnit Jupiter.
 `testFix` входит в `check/build`. Зависимостей на public L3 book, Agrona, Aeron или
 QuickFIX/J нет. Нового Gradle-модуля ради небольшого simulator не требуется.
-OUCH codec, FIX TCP session, persistence/resend и reconnect engine сюда не входят.
+OUCH codec находится в [следующей lab](../ouch/README.md), которая использует этот же
+OwnOrder/tracker/journal. FIX TCP session, persistence/resend и reconnect engine сюда не входят.
 JMH, measurements, реальные биржевые подключения и threads не добавлены.
 
 ## Источники и профиль лабораторной
@@ -154,3 +155,10 @@ retention O(N+R+E+Djournal), где R — requests, E — уникальные r
 копируют O(N)/O(J); replay повторяет исходные transitions, включая O(N) command risk checks.
 Все методы требуют одного owner, thread-safety не заявляется; snapshots immutable.
 Latency/throughput не измерялись.
+
+LLT-021.2 добавляет native `OrderUpdate` для incremental protocols и explicit journal
+`Halt/Resume`. При Halt новые commands/reports блокируются до authority для всех orders
+и отдельного Resume. Trusted `Reconciliation.executionCorrection=true` разрешён только
+в Halt для восстановления после неподдерживаемого trade bust; ordinary reconciliation
+сохраняет прежнюю monotonic CumQty policy. Known pending replacement authority может
+подтвердить новый exchange orderRef и improved price. Исходные FIX scenarios сохраняются.
