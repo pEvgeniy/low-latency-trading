@@ -1937,6 +1937,42 @@
   `ReplayTest` сохраняет имя по своему сценарию. Поведение и контракты не менялись.
 - Validation: `:trading-labs:testItch` PASS, 33 tests; новых tests для rename не добавлено.
 
+## 11 ноября 2026 — LLT-020.2: late join, A/B arbitration и session lifecycle
+
+- What I personally implemented: по прямому запросу реализацию и tests создал Codex;
+  это не самостоятельная работа учащегося. Новый `ItchSessionReceiver` оркестрирует
+  существующие Mold/ITCH decoders, sequence tracker и transactional recovery handler.
+- Contract: GLIMPSE-style nextLiveSequence — первое неприменённое событие. Mock source
+  строит snapshot полным prefix replay. Live401..1000 + snapshot1..600/next601 совпадает
+  exact L3/FIFO/L2 с direct1..1000; отдельно проверен commit до поступления601..1000.
+- Design alternatives and why: snapshot/catch-up остаются private candidate до единого
+  commit; один application owner, immutable views. Для точного A/B conflict detection
+  сохранена вся полученная raw history session, включая applied sequence. Это O(H)
+  памяти, а не bounded history; count/bytes limits отдельно ограничивают live bootstrap
+  и gap recovery. Префикс snapshot, который не получали live, доверенный.
+- Tests / invariants / edge cases: 15 новых tests. A/B100..104 с loss/delay, overlapping
+  packets, duplicates, buffered/applied conflicts, default mismatch и explicit aliases.
+  SESSION_A1..1000/EOS→SESSION_B с новым locate/tick mapping, late old packets,
+  EOS с gap и EOS при bootstrap. Count/byte overflow, missing601/missing tail,
+  snapshot session/locate/tick mismatch, inconsistent aggregate и invalid candidate event.
+  При recovery failure active snapshot не заменяется частичным, tradingReady=false.
+- Review notes: raw conflicts проверяются для всего packet до передачи handler.
+  Foreign/retired session отклоняется без переключения epoch. EOS не закрывает gap:
+  до полного replay состояние RECOVERING, после — ENDED. Новая session возможна
+  только через явный bootstrap с новым ID; mapping не наследуется автоматически.
+- Complexity / limitations: arbitration expected O(M) плюс сравнение payload bytes;
+  bootstrap sorting O(B log B), затем отдельные copy-on-commit для B messages:
+  O(B × Nmax × log(Pmax+1)) плюс mutations/views. Temporary allocations не ограничены
+  raw-byte budget. Нет сети, async snapshot loader, timers или same-session restart
+  после FAILED; на точке installSnapshot известный missing sequence означает отказ.
+  VM/resource failure rollback не гарантируется. Performance не измерялся.
+- Validation: `clean build` PASS (448 tests на момент полной сборки), включая
+  `verifySbeDependencies`. После добавления последнего snapshot aggregate test —
+  `:trading-labs:testItch` PASS,48 tests/15 новых. Совокупные актуальные XML reports:
+  449 tests, failures/errors/skipped=0. `git diff --check` без whitespace ошибок.
+  Использован JAVA_HOME процесса Corretto21.0.4; постоянные JVM settings не менялись.
+- Next learning step: review лабораторной по запросу; следующий этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

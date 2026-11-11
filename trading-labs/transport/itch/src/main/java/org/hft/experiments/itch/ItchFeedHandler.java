@@ -62,7 +62,11 @@ public final class ItchFeedHandler {
     }
 
     private void onPacket(ByteBuffer bytes) {
-        var packet = mold.decode(bytes);
+        onPacket(mold.decode(bytes));
+    }
+
+    // Internal orchestration entry: packets originate from the existing Mold decoder.
+    void onPacket(MoldUdp64Decoder.Packet packet) {
         var decoded = new ArrayList<Buffered>();
         for (var message : packet.messages()) decoded.add(new Buffered(message, itch.decode(message.buffer())));
         var nextTracker = tracker.copy();
@@ -99,6 +103,15 @@ public final class ItchFeedHandler {
         tracker = nextTracker;
         pending = nextPending;
         lastDisposition = disposition;
+    }
+
+    static ItchFeedHandler fromSnapshot(String session, long nextLiveSequence, int stockLocate,
+                                       long priceUnitsPerTick, int maxMessages, long maxBytes,
+                                       BookSnapshot snapshot) {
+        var candidate = new ItchFeedHandler(session, nextLiveSequence, stockLocate, priceUnitsPerTick,
+                maxMessages, maxBytes);
+        candidate.adapter = ItchOrderBookAdapter.fromSnapshot(stockLocate, priceUnitsPerTick, snapshot);
+        return candidate;
     }
 
     /**

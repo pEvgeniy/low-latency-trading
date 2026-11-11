@@ -1,4 +1,4 @@
-# LLT-020.1 — MoldUDP64 + ITCH 5.0
+# LLT-020.1–020.2 — MoldUDP64 + ITCH 5.0
 
 Детерминированная лабораторная на synthetic byte fixtures и `ByteBuffer`.
 Сокеты, threads и benchmarks не добавлены. Используется существующий LLT-001
@@ -138,7 +138,73 @@ records и всех полей administrative messages не является к�
   SELL102 qty40/count1; ahead8=10, spread3.
 
 Mock не доказывает сетевой unicast delivery/retransmission и не подменяет UDP тест.
-Retry timeouts, replay server availability и взаимодействие нескольких sessions отложены.
+Retry timeouts и replay server availability отложены. Явный session lifecycle — ниже.
+
+## LLT-020.2 — late join, A/B arbitration и session lifecycle
+
+`ItchSessionReceiver` — single-owner orchestration поверх существующих
+`MoldUdp64Decoder`, `Itch50Decoder`, `SessionSequenceTracker`, `ItchFeedHandler`.
+Новые decoder, transport, threads, зависимости и benchmarks не добавлены.
+`SessionReceiverTest.MockSnapshotSource` строит snapshot полным replay префикса.
+Это in-memory GLIMPSE-style bootstrap, не реализация GLIMPSE wire protocol.
+
+`BootstrapSnapshot.nextLiveSequence` — первое **ещё не применённое** событие.
+Receiver сначала находится в BOOTSTRAPPING и сохраняет distinct live messages
+с лимитом по count/raw bytes. `installSnapshot` проверяет canonical session,
+Stock Locate и units/tick, восстанавливает FIFO snapshot в candidate, отбрасывает
+из replay sequence ниже nextLiveSequence и применяет оставшиеся в unsigned-порядке
+через существующий recovery handler. Проверяется также heartbeat/EOS horizon.
+Candidate публикуется один раз, только после полного закрытия известных gaps.
+В этом mock загрузка snapshot — явная синхронная точка завершения bootstrap:
+отсутствующий необходимый sequence означает FAILED, ожидание/retry не моделируется.
+Snapshot, опережающий live horizon, допустим: его prefix считается достоверным.
+
+Оба `onFeed(A|B, packet)` образуют один логический sequence stream. Overlaps
+проверяются по каждому message, а не по packet start. Совпадающие bytes подавляются;
+конфликт одинакового sequence в buffer или уже применённой истории переводит receiver
+в FAILED до применения packet. Для точной проверки хранится вся полученная raw history
+текущей session, включая covered-by-snapshot messages; она освобождается при новом epoch.
+Это **не bounded history**: O(H) памяти по полученным session bytes, отдельно от bounded
+bootstrap/recovery buffer. Snapshot prefix, который не поступал live, не имеет raw history
+для сравнения: доверяем snapshot source. У bare `ItchFeedHandler` прежний контракт
+trusted applied history сохраняется.
+
+По умолчанию оба feeds требуют ровно один session ID. `Session.feedSessions` позволяет
+явно объявить alias IDs эквивалентными canonical session: одинаковые payloads, sequence
+и end horizon. Автоматического вывода эквивалентности нет. Foreign/retired session packet
+отклоняется без изменения текущего epoch; malformed Mold framing тоже отклоняется до
+его обработки. Accepted-session sequencing/domain/capacity/conflict errors — FAILED.
+
+`view().tradingReady` истинен только в LIVE. BOOTSTRAPPING, RECOVERING, ENDED и FAILED
+непригодны для торговли в контракте лабораторной; это не подключение к торговой системе.
+EOS при открытом gap остаётся RECOVERING, существующий re-request закрывает gap и переводит
+receiver сразу в ENDED. `beginSession` разрешён из ENDED/FAILED и всегда запускает новый
+bootstrap с новым session ID и явно переданным instrument mapping. Старые aliases нельзя
+использовать повторно. Старый immutable active snapshot остаётся доступен с прежним
+`activeSession` для диагностики до успешного commit; флаг готовности при этом false.
+Сброса книги или продолжения старого mapping по приходу нового ID нет. После FAILED
+нужен новый epoch/bootstrap; автоматический restart той же session не реализован.
+
+15 дополнительных deterministic tests:
+
+- 1000 messages со всеми book mutations, общими ценовыми уровнями и FIFO: live401..1000,
+  snapshot replay1..600/next601, exact L3/FIFO/L2 равны direct1..1000. Отдельно snapshot
+  commits до прихода601..1000; поздний duplicate B не применяет исполнения повторно.
+- A/B100..104 с lost101 на A и delayed103/104, overlapping multi-message packets,
+  buffered/applied conflicts, duplicate capacity и default/explicit session equivalence.
+- SESSION_A1..1000/EOS1001 → SESSION_B1..N: явный bootstrap, новый locate/tick mapping,
+  поздние старые duplicates до/после нового commit, EOS с gap и EOS во время bootstrap.
+- Count/byte overflow, missing601/missing tail, snapshot session/locate/tick mismatch,
+  invalid candidate event: active не публикуется частично, tradingReady=false.
+
+Arbitration lookup — expected O(M) на M messages плюс сравнение raw bytes;
+bootstrap сортировка — O(B log B), raw storage O(H) после commit и bounded B до него.
+Затем correctness baseline подаёт candidate сообщения по одному: каждый commit копирует
+книгу, суммарно O(B × Nmax × log(Pmax+1)) плюс стоимость mutations/views, где Nmax/Pmax —
+максимальные orders/levels на этом replay. Peak temporary allocations не ограничены
+raw-byte budget. Это явно читаемый функциональный baseline, без latency утверждений.
+Все методы, включая queries, требуют одного owner; внешним readers передаются только
+immutable detached views. Гарантий rollback после VM/resource failure нет.
 
 ## Стоимость baseline
 

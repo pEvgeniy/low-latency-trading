@@ -445,6 +445,29 @@ atomic rejection и полный replay всех семи типов с exact L3
 Проверка: `:trading-labs:testItch`; входит в `check/build`. Следующий сетевой шаг
 только после отдельного согласования; performance пока не измеряется.
 
+### 7.13. LLT-020.2 — late join, A/B arbitration и session lifecycle
+
+По прямому запросу Codex добавил функциональную лабораторную поверх LLT-020.1,
+без новых decoder/transport/JMH. `ItchSessionReceiver` использует существующий
+sequence tracker и transactional recovery handler. Mock snapshot — replay первых600
+из1000 сообщений; live начинается с401, snapshot nextLiveSequence=601 означает
+первое неприменённое событие. Commit только после полной проверки candidate и
+закрытия известных gaps; exact L3/FIFO/L2 сравниваются с direct replay.
+
+A/B объединяются по message sequence с exact raw-payload conflict detection,
+включая уже применённую полученную историю. History хранится весь session epoch
+и не имеет bounded-memory гарантии; live bootstrap/recovery buffer ограничен отдельно.
+Session IDs по умолчанию должны совпадать; equivalence aliases задаются явно.
+EOS с gap остаётся RECOVERING до закрытия gap, затем ENDED. Новая session требует
+явного bootstrap и нового session-dependent Stock Locate/tick mapping.
+Foreign/retired packets отклоняются без смены epoch. Recovery failure оставляет
+прежний active snapshot, но receiver не считается tradingReady. Только LIVE готов.
+
+15 дополнительных tests и ограничения baseline — в
+[README лабораторной](../trading-labs/transport/itch/README.md#llt-0202--late-join-ab-arbitration-и-session-lifecycle).
+Реализация Codex не считается самостоятельной работой учащегося. Следующий этап
+требует отдельного согласования; performance не измеряется.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

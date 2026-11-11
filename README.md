@@ -81,3 +81,6 @@ LLT-019.1: [L3 → L2 projection и queue priority](trading-orderbook/README.md)
 
 LLT-020.1: [MoldUDP64 + ITCH decoder и bounded replay recovery](trading-labs/transport/itch/README.md)
 на synthetic byte packets, без UDP sockets и benchmarks.
+
+LLT-020.2: в той же лабораторной — GLIMPSE-style late join, A/B arbitration и явный
+session lifecycle; exact L3/FIFO/L2 checks и атомарный bootstrap без новых benchmarks.

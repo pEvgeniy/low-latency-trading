@@ -64,8 +64,11 @@ public final class ItchOrderBookAdapter {
      * Same existing OrderBook, rebuilt from immutable snapshots for transaction isolation.
      */
     ItchOrderBookAdapter copy() {
+        return fromSnapshot(stockLocate, priceUnitsPerTick, snapshot());
+    }
+
+    static ItchOrderBookAdapter fromSnapshot(int stockLocate, long priceUnitsPerTick, BookSnapshot source) {
         var candidate = new ItchOrderBookAdapter(stockLocate, priceUnitsPerTick);
-        var source = snapshot();
         for (var levels : java.util.List.of(source.bids(), source.asks())) {
             for (var level : levels) {
                 for (var order : level.orders()) {
@@ -74,6 +77,7 @@ public final class ItchOrderBookAdapter {
                 }
             }
         }
+        if (!candidate.snapshot().equals(source)) throw new IllegalArgumentException("inconsistent L3 snapshot");
         return candidate;
     }
 
