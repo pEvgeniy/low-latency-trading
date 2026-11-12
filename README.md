@@ -104,3 +104,7 @@ resting-price trades, atomic Cancel/Replace, независимые L3/own-order
 
 LLT-023.2: в той же [matching lab](trading-labs/matching/README.md#llt-0232--pro-rata-и-pluggable-policies)
 добавлены FIFO/Pro-Rata allocation policies, integer rounding с FIFO residual и BigInteger oracle.
+
+LLT-023.3: [Inventory-aware market making strategy](trading-labs/strategy/README.md):
+half-tick quotes, Cancel/Ack/New, прежний guarded gateway и risk reservations,
+matching-only executions, cash/MTM/markout accounting и deterministic S1–S3 replay.

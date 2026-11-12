@@ -2226,6 +2226,53 @@
   ошибок. JAVA_HOME процесса — Corretto21.0.4, постоянные JVM/dependency settings не менялись.
 - Next learning step: review по запросу; следующий этап не начат.
 
+## 11 ноября 2026 — LLT-023.3: Inventory-Aware Market Making Strategy
+
+- What I personally implemented: Codex по прямому запросу создал отдельную strategy lab;
+  не считать самостоятельной работой учащегося. Pure evaluator/immutable snapshots,
+  Quote Manager, checked strategy ledger и explicit-receipt MatchingExchange используют
+  прежние FIX tracker/journal, atomic Risk Manager, GatewayControl и matching engine.
+  Их исходники/semantics не менялись; source sets strategyLab/strategyTest включены в build.
+- Quote contract: target0/max100/size10/halfSpread2/skew1tick per40/requote2. Half-tick mid,
+  floorDiv signed skew и outward floor/ceil rounding сохраняют полтика. Observed passivity,
+  positive/noncrossed desired quotes, gross outstanding capacity, managed current slot
+  учитывается как total target. Current pending leaves не освобождаются: new quote только
+  после terminal/pending resolution и нового atomic reserve. Position95+outstanding BUY5
+  не создаёт второй BUY10, включая own managed remainder5.
+- Lifecycle: Cancel/Ack/New, Pending New/Cancel/UNKNOWN держат слот; меньше2ticks не requote.
+  Partial/full fill during Cancel сохраняет CumQty и risk. Independent Cancel Ack не позволяет
+  новой стороне пересечь старую pending opposite quote. Все commands идут через gateway,
+  shared capacity5/refill10msg/s; strategy ждёт tokens. Submit только записывает bounded mock
+  send, receipt/executions позже, callbacks под risk monitor нет. Kill/stale запрещают новые
+  quotes, старые liability сохраняются до подтверждения; UNKNOWN не локальная отмена.
+- Accounting: unique matching event/order IDs, checked candidate ledger + existing risk
+  accounting. Cash/PnL half-tick×share, mid half-ticks, quantities shares; Risk MONEY_SCALE
+  конвертируется отдельно точно, units не смешиваются. First subsequent market update —
+  explicit markout horizon; sell/buy sign symmetric. Native duplicate не меняет cash/position;
+  conflict/overflow fail closed. Market touch не execution.
+- Recovery: trusted authority + priced matching execution journal для missing CumQty.
+  Candidate ledger deltas должны точно совпасть с authority; status-only не создаёт cash.
+  Risk reconciliation атомарна; late duplicate recovered fill не применяется снова.
+  Reconnect/successful reconciliation не дают ACTIVE, только explicit authorized reset.
+  Execution corrections/durable checkpoint не реализованы.
+- Tests:25 новых tests. Required quotes0/±40, odd mid/negative skew, capacity/bounds,
+  arithmetic, no-op requote, pending races/self-cross prevention, dedup/conflict, kill/stale,
+  throttle, risk rejects, unknown New/Cancel, priced reconciliation/reset и current95+5.
+  S1/S2/S3 дважды под FIFO и Pro-Rata дают exact reports/matching events/IDs/books/journals/
+  position/cash/PnL. L3/FIFO/L2 reconstruction и risk worst bounds проверяются по ходу.
+  S1 buys50/sells50 position0 cash/MTM+200 tick×share; S2 position100, negative MTM;
+  S3 BUY10@9999 then mid9981 →MTM−180 tick×share, negativeMarkouts1; SELL symmetric.
+- Complexity / limits: evaluate O(1), manager scans O(N), ledger copy O(F), markout O(Fpending)
+  плюс прежние risk/matching copy costs. Single-owner dedicated zero-initial-state account,
+  in-memory histories, exogenous observed reference market + execution mini-book без ambient
+  depth. Нет fees/slippage/реальной profitability модели. VM/resource rollback не обещается;
+  performance/JMH не измерялись. [Java21 Math](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html)
+  — primary source округления/checked arithmetic; торговые правила заданы lab contract.
+- Validation: targeted testStrategy PASS:25 tests. Полный clean build PASS:641 tests,
+  failures/errors/skipped=0, включая verifySbeDependencies. git diff --check без whitespace
+  ошибок. JAVA_HOME процесса — Corretto21.0.4; постоянные JVM/dependency settings не менялись.
+- Next learning step: review по запросу; следующий этап не начат.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

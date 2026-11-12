@@ -627,6 +627,33 @@ QuantityAhead не задаёт Pro-Rata probability; policy необходим�
 Complexity, supported ranges, API и limitations — [matching README](../trading-labs/matching/README.md).
 JMH, thresholds/TOP/LMM и новые transport/session implementations не добавлены.
 
+### 7.20. LLT-023.3 — inventory-aware market making strategy
+
+По прямому запросу Codex создал strategy lab; не считать самостоятельной реализацией
+учащегося. Pure MarketMakingStrategy.evaluate использует integer half-tick midpoint,
+floorDiv inventory skew и outward tick rounding. Defaults0/100/10/2/40/2; quotes пассивны
+относительно observed market, capacity учитывает gross outstanding и managed slot отдельно.
+Все arithmetic checked, нового risk accounting внутри strategy нет.
+
+Quote Manager разделяет desired и actual own-order state, pending/unknown занимает слот.
+Cancel→Ack→New; opposite pending quote также не может быть пересечена новым quote.
+Existing atomic risk + GatewayControl дают admission, message budget, kill, stale protection,
+reconciliation и explicit authorized reset. Callback в submit под risk lock отсутствует.
+
+MatchingExchange подаёт New/Cancel и external aggressors в прежний FIFO/Pro-Rata engine.
+Только реальные matching executions меняют cash/position; observed touch ничего не исполняет.
+StrategySnapshot хранит cash/MTM в half-tick×share и mid в half-ticks; execution ID dedup
+исключает double accounting. Missing executions требуют priced journal вместе с authority,
+status-only CumQty не даёт восстановить cash. Reconciliation сама не разрешает котирование.
+
+25 tests проверяют quotes, races, capacity95+5, throttle/kill/stale, unknown sends,
+priced recovery, overflow и S1/S2/S3 replay под обеими policies. Stable synthetic fixture
+даёт position0/MTM+200 tick×share, falling market ограничивает position100, adverse BUY
+даёт MTM−180 tick×share и negative markout. Это результаты fixtures, не заявление доходности.
+Exact book/trades/execution reports/accounting повторяются; L3/FIFO/L2 совпадают с reconstruction.
+Контракты, markout horizon, units и ограничения — [strategy README](../trading-labs/strategy/README.md).
+Новые JMH/network/profitability targets не добавлены.
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть
