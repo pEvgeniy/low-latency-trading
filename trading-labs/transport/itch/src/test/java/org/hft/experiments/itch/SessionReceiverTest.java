@@ -1,7 +1,7 @@
 package org.hft.experiments.itch;
 
-import org.hft.orderbook.L2Projection;
-import org.hft.orderbook.Order;
+import org.hft.experiments.orderbook.L2Projection;
+import org.hft.experiments.orderbook.Order;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -322,7 +322,7 @@ class SessionReceiverTest {
         var receiver = new ItchSessionReceiver(CONFIG, 1, 10, 10000);
         var source = new MockSnapshotSource(new byte[][]{add(1, 'B', 100, 10)}).load(1);
         var level = source.l3().bids().getFirst();
-        var corrupt = new org.hft.orderbook.BookSnapshot(List.of(new org.hft.orderbook.BookSnapshot.Level(
+        var corrupt = new org.hft.experiments.orderbook.BookSnapshot(List.of(new org.hft.experiments.orderbook.BookSnapshot.Level(
                 level.priceTicks(), 999, level.orders())), List.of());
         assertThrows(IllegalArgumentException.class, () -> receiver.installSnapshot(
                 new ItchSessionReceiver.BootstrapSnapshot(SESSION, TARGET, 1, 2, corrupt)));

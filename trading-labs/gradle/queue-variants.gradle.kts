@@ -7,7 +7,7 @@ val javaToolchains = extensions.getByType<JavaToolchainService>()
 // Instrumented MPSC is isolated from production: return local failed-CAS count to the caller.
 val countedMpscDir = layout.buildDirectory.dir("generated/sources/countedMpsc")
 val prepareCountedMpsc = tasks.register("prepareCountedMpsc") {
-    val baseline = layout.projectDirectory.file("../trading-market-data/src/main/java/org/hft/concurrent/MpscRingBuffer.java")
+    val baseline = layout.projectDirectory.file("src/main/java/org/hft/concurrent/MpscRingBuffer.java")
     inputs.file(baseline)
     outputs.dir(countedMpscDir)
     doLast {
@@ -78,7 +78,7 @@ tasks.register<JavaExec>("mpscContention") {
 // Experimental same-API variant: add only field annotations to the current baseline source.
 val contendedSpscSource = layout.buildDirectory.file("generated/sources/contendedSpsc/org/hft/concurrent/SpscRingBuffer.java")
 val prepareContendedSpsc = tasks.register("prepareContendedSpsc") {
-    val baseline = layout.projectDirectory.file("../trading-market-data/src/main/java/org/hft/concurrent/SpscRingBuffer.java")
+    val baseline = layout.projectDirectory.file("src/main/java/org/hft/concurrent/SpscRingBuffer.java")
     inputs.file(baseline)
     outputs.file(contendedSpscSource)
     doLast {

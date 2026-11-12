@@ -1,7 +1,7 @@
 package org.hft.experiments.itch;
 
-import org.hft.orderbook.Order;
-import org.hft.orderbook.Side;
+import org.hft.experiments.orderbook.Order;
+import org.hft.experiments.orderbook.Side;
 import org.junit.jupiter.api.Test;
 
 import java.nio.ByteBuffer;

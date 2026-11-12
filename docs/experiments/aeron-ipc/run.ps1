@@ -30,7 +30,7 @@ git -C $repo status --short | Set-Content "$output/git-status.txt"
     Get-ChildItem "$repo/trading-labs/transport/aeron/src/lab" -Recurse -File
     Get-ChildItem "$repo/trading-labs/transport/aeron/src/test" -Recurse -File
     Get-ChildItem "$repo/trading-labs/gradle" -Filter "*.gradle.kts"
-    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-market-data/build.gradle.kts", "$repo/trading-orderbook/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
+    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-labs/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
 ) | Get-FileHash -Algorithm SHA256 | Select-Object Path, Hash | Export-Csv "$output/source-sha256.csv" -NoTypeInformation
 $rows = @()
 foreach ($rate in @(100000, 0)) {

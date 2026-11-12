@@ -57,9 +57,8 @@ dependencies {
     add(bookPipelineMetricsTest.runtimeOnlyConfigurationName, "org.junit.platform:junit-platform-launcher")
     add(bookPipeline.implementationConfigurationName, sbeLab.output)
     add(bookPipeline.implementationConfigurationName, sbeLab.runtimeClasspath)
-    add(bookPipeline.implementationConfigurationName, project(":trading-orderbook"))
-    // Only the existing queue is used; do not import the quote pipeline's Agrona 2.6.1.
-    add(bookPipeline.implementationConfigurationName, project(":trading-market-data")) { isTransitive = false }
+    // Local book/queue classes only: main runtime would leak Agrona 2.6.1 into codec 2.4.0.
+    add(bookPipeline.implementationConfigurationName, sourceSets.getByName("main").output)
     add(bookPipelineTest.implementationConfigurationName, bookPipeline.output)
     add(bookPipelineTest.implementationConfigurationName, bookPipeline.runtimeClasspath)
     add(bookPipelineTest.implementationConfigurationName, platform("org.junit:junit-bom:6.0.0"))

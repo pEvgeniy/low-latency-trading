@@ -2,8 +2,8 @@ package org.hft.experiments.udp;
 
 import org.hft.experiments.decoding.Event40;
 import org.hft.experiments.decoding.FlyweightEventDecoder;
-import org.hft.orderbook.BookEvent;
-import org.hft.orderbook.Side;
+import org.hft.experiments.orderbook.BookEvent;
+import org.hft.experiments.orderbook.Side;
 
 import java.nio.ByteBuffer;
 import java.util.Objects;

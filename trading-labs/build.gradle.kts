@@ -13,18 +13,18 @@ dependencies {
 }
 tasks.test { useJUnitPlatform() }
 
-// Shared runtime for labs that exercise the baseline components. Aeron/SBE do not inherit it.
+// Baseline implementations belong to this module. Aeron/SBE keep separate dependencies.
 dependencies {
-    implementation(project(":trading-orderbook"))
-    implementation(project(":trading-market-data"))
     implementation("com.lmax:disruptor:4.0.0")
     implementation("org.agrona:agrona:2.6.1")
     implementation("io.netty:netty-transport:4.2.20.Final")
 }
-// Recompile baseline queue tests for instrumented variants; baseline execution belongs to market-data.
+// Recompile local baseline queue tests for instrumented variants.
 val queueBaselineTest = sourceSets.create("queueBaselineTest") {
-    java.srcDir("../trading-market-data/src/test/java")
+    java.setSrcDirs(listOf("src/test/java"))
     java.include("org/hft/concurrent/**")
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
 }
 configurations.named(queueBaselineTest.implementationConfigurationName) {
     extendsFrom(configurations.testImplementation.get(), configurations.implementation.get())
@@ -38,13 +38,8 @@ tasks.withType<Test>().configureEach {
 }
 
 apply(from = "gradle/transports.gradle.kts")
-apply(from = "gradle/itch.gradle.kts")
-apply(from = "gradle/fix.gradle.kts")
-apply(from = "gradle/ouch.gradle.kts")
-apply(from = "gradle/risk.gradle.kts")
-apply(from = "gradle/gateway.gradle.kts")
-apply(from = "gradle/matching.gradle.kts")
-apply(from = "gradle/strategy.gradle.kts")
+apply(from = "gradle/component-tasks.gradle.kts")
+apply(from = "gradle/book-benchmarks.gradle.kts")
 apply(from = "gradle/concurrency.gradle.kts")
 apply(from = "gradle/queue-variants.gradle.kts")
 apply(from = "gradle/system.gradle.kts")

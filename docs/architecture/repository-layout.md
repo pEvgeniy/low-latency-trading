@@ -1,117 +1,96 @@
-# Исходники, зависимости и команды
+# Структура проекта: система отдельно, лабы отдельно
 
-## Модули
+Три Gradle-модуля в одном workspace. Trading-system и trading-labs — независимые
+программы со своими исходниками, tests и classpaths. Root build только агрегирует checks.
 
 ```text
 low-latency-trading/
-├── trading-orderbook/       # domain + tests + book JMH / A/B
-├── trading-market-data/     # queues + quote pipelines + tests
+├── trading-system/
+│   ├── src/main/java/org/hft/
+│   │   ├── orderbook/         # системная книга
+│   │   ├── orders/
+│   │   ├── marketdata/itch/
+│   │   ├── orderentry/fix/
+│   │   ├── orderentry/ouch/
+│   │   ├── risk/
+│   │   ├── gateway/
+│   │   ├── matching/
+│   │   ├── strategy/
+│   │   └── simulation/
+│   └── src/test/java/org/hft/simulation/ # системные tests
 ├── trading-labs/
-│   ├── concurrency/         # JMM, queue variants, library experiments
-│   ├── jvm/                 # JIT, system effects, generic JMH
-│   ├── transport/           # NIO, Netty, Aeron, SBE, comparison harness
-│   ├── risk/                # pre-trade limits, atomic reservation, mock gateway
-│   ├── gateway/             # admission/kill, rate budget, queues, reconciliation/reset
-│   ├── matching/            # single-owner FIFO engine, independent output adapters, replay
-│   ├── strategy/            # inventory-aware quotes, guarded lifecycle, matching simulation
-│   └── gradle/              # build configuration by responsibility
-├── memory-layout-lab/       # JOL + event storage
-└── docs/                    # contracts, learning, results and archives
+│   ├── src/main/java/org/hft/
+│   │   ├── concurrent/
+│   │   ├── marketdata/        # учебные quote exercises
+│   │   └── experiments/      # orderbook, itch, fix, ouch, risk, gateway, matching, strategy
+│   ├── src/test/java/        # прежние unit/component tests
+│   ├── src/jmh/java/         # book JMH (bookJmh source set)
+│   ├── concurrency/
+│   ├── jvm/
+│   ├── transport/
+│   ├── docs/                 # учебные контракты
+│   └── gradle/               # experimental build configurations
+├── memory-layout-lab/        # JOL/event storage; использует только учебную queue
+└── docs/                     # roadmap, learning log, decisions, reports и archives
 ```
 
-`trading-orderbook/main` зависит только от JDK. `trading-market-data` содержит
-самостоятельные очереди и quote pipelines; прямой зависимости от книги сейчас нет.
-`trading-labs` использует оба модуля. `memory-layout-lab` использует
-`trading-market-data` для JOL текущей очереди. Опциональные layout tasks для
-`@Contended` используют сгенерированный вариант из labs.
+## Границы
 
-Java packages сохранены. Новые domain/application/infrastructure слои, интерфейсы
-и бизнес-правила при переносе не добавлялись.
+- В системе собственные runtime components и E2E tests, нет lab demos, fixtures,
+  исторических component suites или JMH/A-B. Main — только JDK.
+- Labs имеют собственные versions компонентов. Учебные implementations восстановлены
+  из исходного Git tree; изменены только package учебной книги и imports.
+- System book — org.hft.orderbook, lab book — org.hft.experiments.orderbook.
+  Main jars не содержат пересекающихся FQCN. System не импортирует experiments.
+- Нет project dependencies между system/labs, общих sources, aliases, symlinks,
+  shared test output или автоматического обновления одной версии из другой.
+- Перенос результата lab в систему — отдельная согласованная задача. Системные
+  изменения проверяются собственными system tests; lab tests не заменяют их.
+- Memory-layout-lab зависит от учебной queue из labs, не от системы.
 
-## Где искать задачу
+verifyIsolation входит в check обоих модулей. Он запрещает ProjectDependency и
+source/classpath files вне своего модуля внутри репозитория. Проверен отрицательный
+случай с injected labs→system dependency. Build task graph одного не запускает задачи другого.
 
-| Ищу | Исходники | Gradle project / task |
-|---|---|---|
-| Книгу и её contracts | `trading-orderbook/src/main/java/org/hft/orderbook` | `:trading-orderbook:test` |
-| Book model-based tests | `trading-orderbook/src/test/java/org/hft/orderbook` | `:trading-orderbook:test` |
-| Book benchmarks | `trading-orderbook/src/jmh` | `:trading-orderbook:jmhClasses`, `jmh` с `-PjmhInclude=OrderBook` |
-| Fastutil A/B | `trading-orderbook/build.gradle.kts`; frozen sources в docs | `:trading-orderbook:testPrimitiveBook` |
-| SPSC/MPSC baseline | `trading-market-data/src/main/java/org/hft/concurrent` | `:trading-market-data:test` |
-| Quote pipelines | `trading-market-data/src/main/java/org/hft/marketdata` | `:trading-market-data:test`, `agronaQuotesDemo` |
-| JMM / ABA / backpressure | `trading-labs/concurrency/jmm` | `:trading-labs:testAba`, `testLinearizability`, `testBackpressure` |
-| Instrumented queue variants | `trading-labs/concurrency/queues`; generated Java в build | `:trading-labs:testMpscContention`, `testContendedSpsc`, `testSpscLatency` |
-| Agrona / Disruptor / JCTools labs | `trading-labs/concurrency/{agrona,disruptor,jctools}` | `:trading-labs:testAgrona`, `testDisruptor`, `testJctools` |
-| JIT | `trading-labs/jvm/jit` | `:trading-labs:testJitLab`, `jitCompilationLab` |
-| Scheduler / memory / kernel / topology | `trading-labs/jvm/system` | `:trading-labs:schedulerLabClasses`, `testSchedulerLab` |
-| Generic JVM benchmarks | `trading-labs/jvm/benchmarks` | `:trading-labs:jmhClasses`, `jmh` |
-| TCP / UDP / decoder / Netty comparison | `trading-labs/transport/network` | `:trading-labs:testSchedulerLab`, `prepareNettyUdpComparison` |
-| Readable NIO / Netty examples | `trading-labs/transport/{nio,netty}` | `:trading-labs:testNioExamples`, `testNettyExamples` |
-| Aeron | `trading-labs/transport/aeron` | `:trading-labs:testAeron`, `prepareAeronLab` |
-| SBE schema / codec / tests / JMH | `trading-labs/transport/sbe` | `:trading-labs:testSbe`, `verifySbeDependencies`, `sbeJmhClasses` |
-| SBE → L3 book, single-thread / SPSC, без метрик | `trading-labs/transport/book-pipeline` | `:trading-labs:testBookPipeline`, `bookPipelineDemo` |
-| Network-to-book measurements | `trading-labs/transport/book-pipeline/src/metrics` | `:trading-labs:testBookPipelineMetrics`, `prepareBookPipelineMetrics` |
-| Multicast / application recovery | `trading-labs/transport/book-pipeline/src/main` | `:trading-labs:multicastSmoke`, `recoverySmoke`, `testBookPipeline` |
-| MoldUDP64 / ITCH byte decoder и bounded replay recovery | `trading-labs/transport/itch` | `:trading-labs:testItch` |
-| FIX 4.4 own-order application lifecycle, mock exchange и journal | `trading-labs/transport/fix` | `:trading-labs:testFix`, `fixLifecycleDemo` |
-| OUCH 5.0 binary codec и adapter к тому же own-order tracker | `trading-labs/transport/ouch` | `:trading-labs:testOuch` |
-| Pre-trade risk и atomic exposure reservation | `trading-labs/risk` | `:trading-labs:testRisk` |
-| Gateway control, kill/throttle и fail-closed recovery | `trading-labs/gateway` | `:trading-labs:testGatewayControl` |
-| FIFO matching и L3/own-order output adapters | `trading-labs/matching` | `:trading-labs:testMatching` |
-| Inventory-aware quotes и cash/MTM simulation | `trading-labs/strategy` | `:trading-labs:testStrategy` |
-| Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
-| JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
+## Команды
 
-`schedulerLab` — сохранённое имя source set и tasks: оно компилирует связанные
-system/network labs из двух физических каталогов. Их разделение по темам помогает
-навигации и сохраняет существующий общий harness. Это не отдельный сетевой модуль.
+```powershell
+# Система
+.\gradlew.bat :trading-system:build
+.\gradlew.bat :trading-system:simulationDemo
+# Учебные лабы
+.\gradlew.bat :trading-labs:build
+.\gradlew.bat :trading-labs:testBook :trading-labs:testFix :trading-labs:testItch
+.\gradlew.bat :trading-labs:testOuch :trading-labs:testRisk :trading-labs:testGatewayControl
+.\gradlew.bat :trading-labs:testMatching :trading-labs:testStrategy
+.\gradlew.bat :trading-labs:fixLifecycleDemo
+# Все независимые проверки
+.\gradlew.bat clean build
+```
 
-## Сборка labs
+Focused lab tasks фильтруют собственный test output, не создают component source roots.
+Учебные FIX tracker/mock exchange, MatchingExchange и MarketDataOutputAdapter принадлежат labs.
+В системе публикация matching events использует stateless MatchingMarketData.
 
-Главный build script задаёт Java 21, общие зависимости и соответствие source sets
-каталогам тем. Файлы в `trading-labs/gradle/` содержат настройки:
+## Benchmarks и dependency isolation
 
-| Script | Ответственность |
-|---|---|
-| `concurrency.gradle.kts` | JMM experiments, correctness tests и launchers |
-| `queue-variants.gradle.kts` | Counted MPSC, contended/timestamp SPSC, affinity |
-| `transports.gradle.kts` | Library labs, comparison harness, NIO/Netty/Aeron examples |
-| `itch.gradle.kts` | JDK-only MoldUDP64/ITCH lab + existing book, isolated correctness tests |
-| `fix.gradle.kts` | JDK-only own-order lifecycle simulator, isolated tests/demo; без dependency на L3 book |
-| `ouch.gradle.kts` | OUCH codec/native adapter + existing fixLab output; isolated golden/lifecycle tests |
-| `risk.gradle.kts` | Fixed-point risk + existing fixLab tracker/journal; isolated accounting/concurrency tests |
-| `gateway.gradle.kts` | GatewayControl + existing riskLab/fixLab; deterministic operational tests |
-| `matching.gradle.kts` | JDK-only matching domain; adapters use existing orderbook/fixLab; `testMatching` |
-| `strategy.gradle.kts` | Pure quotes + existing gateway/risk/fix/matching integration; `testStrategy` |
-| `system.gradle.kts` | JIT, scheduler/system/network labs |
-| `sbe.gradle.kts` | Generator, schema, codec, compatibility tests, book pipeline и SBE JMH |
-| `jmh.gradle.kts` | Общие JVM / decoding benchmarks |
+```powershell
+.\gradlew.bat :trading-labs:bookJmhClasses :trading-labs:jmhClasses :trading-labs:sbeJmhClasses
+.\gradlew.bat :trading-labs:testBoxedBook :trading-labs:testPrimitiveBook
+.\gradlew.bat :trading-labs:verifySbeDependencies
+```
 
-Source sets изолируют classpaths. В частности, Aeron/SBE runtime использует Agrona
-2.4.0, основной quote channel — 2.6.1. SBE generator имеет отдельную configuration.
-`verifySbeDependencies` проверяет эффективные classpaths, включая file dependencies.
-`bookPipelineMetrics` использует тот же codec/book/queue и отдельно компилирует
-существующий WorkerAffinity; JNA не добавлена в читаемый bookPipeline source set.
+Book JMH/A-B — trading-labs/gradle/book-benchmarks.gradle.kts, task bookJmh.
+Generic JVM JMH — task jmh. Frozen source snapshots не редактируются; package
+меняется только в generated lab A/B source. Main sources не переключаются.
+JMH не запускается в test/build. Aeron/SBE Agrona2.4.0 и quote exercises2.6.1
+сохраняют isolated classpaths; book pipeline использует только собственные lab classes.
 
-Baseline queue tests выполняются в market-data. Для инструментированных вариантов
-labs повторно компилирует тот же исходный test package в `queueBaselineTest`;
-вариант стоит первым на runtime classpath. Копий test sources нет.
+## История
 
-## Совместимость команд
+Ошибочное объединение labs/system и последующие исправления зафиксированы в ADR,
+learning log и reports. Предыдущие configs и source copies сохранены в docs/archive.
+Raw results/source snapshots/checksum manifests не переписывались.
 
-Старые пути `:trading-orderbook:testAeron`, `prepareAeronLab`, `schedulerLabClasses`
-и прочие перенесённые lab tasks доступны через aliases в
-`trading-orderbook/gradle/legacy-labs.gradle.kts`. Новые инструкции используют
-`:trading-labs:...`; quote demo принадлежит `:trading-market-data:agronaQuotesDemo`.
-
-Aliases перенаправляют выполнение задач. Выходные файлы и classpath manifests
-находятся в `trading-labs/build`, а не в старом `trading-orderbook/build`.
-Поддерживаемые runner scripts обновлены; raw и архивные source snapshots сохранены.
-CLI task options вроде `--args` следует передавать самой задаче в новом модуле;
-Gradle properties `-P...` доступны и при запуске alias.
-
-Book A/B tasks и `-PjmhBookVariant=boxed|primitive` остаются у `trading-orderbook`.
-Общий JMH для JVM/decoding принадлежит labs. Benchmarks не входят в `build`;
-их нельзя запускать одновременно с unit tests или другой измерительной нагрузкой.
-Старый `:trading-orderbook:jmh` без фильтра сохраняет запуск ArraySum через labs;
-фильтры, содержащие `OrderBook`, запускают book harness. Для новых команд используйте
-владельца benchmark и явный `-PjmhInclude`.
+[ADR0003](../decisions/0003-independent-labs-and-system.md) ·
+[Проверка разделения](../experiments/trading-system/2026-11-12-labs-system-separation/verification.md).

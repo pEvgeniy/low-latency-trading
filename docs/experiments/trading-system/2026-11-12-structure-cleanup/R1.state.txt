@@ -1,0 +1,12 @@
+configuration=SimulationConfiguration[seed=2401, policy=FIFO, faults=false, steps=10000, queueCapacity=30000, eventLimit=500000, marketDelay=1, ownDelay=2]
+accounting=StrategySnapshot[cash=2003132, position=-100, midPrice=20000, markToMarketPnL=3132, totalBuyQty=288, totalSellQty=388, fillCount=102, quoteUpdates=190, riskRejects=0, cancelRequests=155, negativeMarkouts=18]
+reference=Snapshot[position=-100, cash=2003132, buyQuantity=288, sellQuantity=388, fillCount=102, mtm=3132]
+riskPositions={PositionKey[account=A, symbol=TEST]=Exposure[position=-100, outstandingBuyQty=10, outstandingSellQty=0, outstandingNotional=1000100000, worstLong=-90, worstShort=-100]}
+riskGlobal=Scope[grossWorstPosition=100, outstandingNotional=1000100000]
+gateway=GatewayStatus[state=ACTIVE, tradingReady=true, transportConnected=true, reconciled=true, reconciliationEpoch=1, queued=0, availableTokens=5, killReason=Optional.empty, cancels={}]
+authoritative=BookSnapshot[bids=[Level[priceTicks=10001, totalQuantity=10, orders=[Order[orderId=1000190, side=BUY, priceTicks=10001, remainingQuantity=10]]], Level[priceTicks=9990, totalQuantity=999579, orders=[Order[orderId=1, side=BUY, priceTicks=9990, remainingQuantity=999579]]]], asks=[Level[priceTicks=10010, totalQuantity=999660, orders=[Order[orderId=2, side=SELL, priceTicks=10010, remainingQuantity=999660]]]]]
+reconstructed=BookSnapshot[bids=[Level[priceTicks=10001, totalQuantity=10, orders=[Order[orderId=1000190, side=BUY, priceTicks=10001, remainingQuantity=10]]], Level[priceTicks=9990, totalQuantity=999579, orders=[Order[orderId=1, side=BUY, priceTicks=9990, remainingQuantity=999579]]]], asks=[Level[priceTicks=10010, totalQuantity=999660, orders=[Order[orderId=2, side=SELL, priceTicks=10010, remainingQuantity=999660]]]]]
+L2=Snapshot[bids=[Level[priceTicks=10001, totalQuantity=10, orderCount=1], Level[priceTicks=9990, totalQuantity=999579, orderCount=1]], asks=[Level[priceTicks=10010, totalQuantity=999660, orderCount=1]]]
+counters={authorizedResets=1, cancelDispatch=155, checkpoints=1, duplicateReports=0, evaluations=9401, events=42506, externalCommands=702, ignoredOldSession=0, marketDelivered=11405, marketPublished=1304, ownDelivered=447, ownPublished=447, processed=42506, reconciliationSucceeded=1, reconnects=1, riskIncreasingDispatch=190, sourceSteps=10000}
+logicalTime=10002000001000
+SHA256=3646ef47a98967f2ca5c87a195fb172a5a7f18bbab20372e9d89c02efd614038

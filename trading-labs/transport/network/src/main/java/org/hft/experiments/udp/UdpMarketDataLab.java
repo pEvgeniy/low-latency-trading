@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.LockSupport;
 import java.util.function.Consumer;
 import org.hft.experiments.decoding.Event40;
-import org.hft.orderbook.BookEvent;
+import org.hft.experiments.orderbook.BookEvent;
 
 /**
  * Two platform workers, one JVM clock; standalone UDP loopback experiment.

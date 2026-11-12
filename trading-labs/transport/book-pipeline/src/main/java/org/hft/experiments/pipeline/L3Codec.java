@@ -2,8 +2,8 @@ package org.hft.experiments.pipeline;
 
 import org.agrona.DirectBuffer;
 import org.agrona.MutableDirectBuffer;
-import org.hft.orderbook.BookEvent;
-import org.hft.orderbook.Side;
+import org.hft.experiments.orderbook.BookEvent;
+import org.hft.experiments.orderbook.Side;
 import org.hft.sbe.generated.l3.*;
 
 /** One codec per receiver/sender thread. Generated flyweights never escape. */

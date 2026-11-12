@@ -3,8 +3,8 @@ package org.hft.examples.nio;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import org.hft.orderbook.BookEvent;
-import org.hft.orderbook.Side;
+import org.hft.experiments.orderbook.BookEvent;
+import org.hft.experiments.orderbook.Side;
 
 /** Our educational ADD format; independent of the benchmark decoders. */
 public final class MarketDataCodec {

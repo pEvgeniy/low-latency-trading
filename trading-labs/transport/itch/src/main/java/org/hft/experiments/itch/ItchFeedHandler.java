@@ -1,7 +1,7 @@
 package org.hft.experiments.itch;
 
-import org.hft.orderbook.BookSnapshot;
-import org.hft.orderbook.L2Projection;
+import org.hft.experiments.orderbook.BookSnapshot;
+import org.hft.experiments.orderbook.L2Projection;
 
 import java.nio.ByteBuffer;
 import java.util.ArrayList;

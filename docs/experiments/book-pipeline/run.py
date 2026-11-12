@@ -59,8 +59,8 @@ def main():
     (output / "working-tree.diff").write_bytes(subprocess.check_output(["git", "diff"], cwd=root))
     sources = list((root / "trading-labs/transport/book-pipeline").rglob("*.java"))
     sources += list((root / "trading-labs/transport/book-pipeline").rglob("*.xml"))
-    sources += list((root / "trading-orderbook/src/main/java").rglob("*.java"))
-    sources += [root / "trading-market-data/src/main/java/org/hft/concurrent/SpscRingBuffer.java",
+    sources += list((root / "trading-labs/src/main/java/org/hft/experiments/orderbook").rglob("*.java"))
+    sources += [root / "trading-labs/src/main/java/org/hft/concurrent/SpscRingBuffer.java",
                 root / "trading-labs/transport/aeron/src/lab/java/org/hft/experiments/aeron/WorkerAffinity.java",
                 root / "trading-labs/gradle/sbe.gradle.kts", root / "trading-labs/build.gradle.kts",
                 Path(__file__).resolve(), Path(__file__).with_name("summarize.py"),

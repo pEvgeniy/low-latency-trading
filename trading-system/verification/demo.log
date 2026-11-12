@@ -1,0 +1,25 @@
+> Task :trading-orderbook:compileJava UP-TO-DATE
+> Task :trading-orderbook:processResources NO-SOURCE
+> Task :trading-orderbook:classes UP-TO-DATE
+> Task :trading-orderbook:jar UP-TO-DATE
+> Task :trading-simulation:compileJava UP-TO-DATE
+> Task :trading-simulation:processResources NO-SOURCE
+> Task :trading-simulation:classes UP-TO-DATE
+
+> Task :trading-simulation:simulationDemo
+R1 FIFO faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=2474b05a43e7c7a9c71df80d7a6d58c44f34079d94c9b24b38926990e4f6e806 exact replay/oracles PASS
+R2 PRO_RATA faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=1eed2306f3a848f550e4672fce680492b8c65df2abb4eb333c63b58155c1a40d exact replay/oracles PASS
+R3 FIFO faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=00830256a8cebfa995a37bfcb0fee2b2fbfef338c4c2ffad16922bac07dfbf82 exact replay/oracles PASS
+R4 PRO_RATA faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=09eee98f056241cf13f4ca7974fa966e62bae7ed1f0d0dc10749dea1faf067d2 exact replay/oracles PASS
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5s
+4 actionable tasks: 1 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

@@ -65,7 +65,7 @@ application {
 val spscLayout = sourceSets.create("spscLayout")
 dependencies {
     add(spscLayout.implementationConfigurationName, "org.openjdk.jol:jol-core:0.17")
-    add(spscLayout.implementationConfigurationName, project(":trading-market-data"))
+    add(spscLayout.implementationConfigurationName, project(":trading-labs"))
 }
 tasks.register<JavaExec>("spscLayout") {
     group = "verification"

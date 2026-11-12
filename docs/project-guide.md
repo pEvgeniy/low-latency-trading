@@ -1,4 +1,9 @@
 > Полное руководство: контракты книги (§7), методика измерений (§8), формат обучения (§9).
+
+Текущая структура проекта (12 ноября 2026): три модуля — trading-system,
+trading-labs, memory-layout-lab. System и labs независимы: завершённые учебные sources/tests/demos/benchmarks находятся
+в trading-labs, у trading-system собственные runtime components и E2E tests. [Актуальная карта](architecture/repository-layout.md)
+имеет приоритет над историческими описаниями каталогов в записях пройденных labs.
 > [Главная страница](../README.md) · [Карта документации](README.md) · [Структура](architecture/repository-layout.md)
 > Команды в исторических отчётах отражают структуру на момент измерения. Актуальные владельцы задач — в карте структуры.
 
@@ -139,15 +144,15 @@ Immutable records не объявляем заранее медленными, �
 
 | Модуль | Ответственность |
 |---|---|
-| `trading-orderbook` | `org.hft.orderbook`, correctness tests, book JMH и сохранённый fastutil A/B |
-| `trading-market-data` | `org.hft.concurrent`, Disruptor/Agrona quote pipelines и их tests |
-| `trading-labs` | Учебные experiments, examples и измерительные harness по темам concurrency/JVM/transport |
-| `memory-layout-lab` | JOL specimens, heap/off-heap event stores и их benchmarks |
+| `trading-system` | Самостоятельная система, её runtime components и E2E/scheduler tests |
+| `trading-labs` | Все учебные implementations, unit/component tests, demos, fixtures, JMH/A-B и experiments |
+| `memory-layout-lab` | JOL specimens, event stores и их benchmarks |
 
-[Карта исходников и сборки](architecture/repository-layout.md). Пакеты Java сохранены;
-domain-код не зависит от очередей, транспорта или библиотек pipeline. Labs используют
-основные модули; основные модули не зависят от labs. Каталоги тем внутри labs не являются
-отдельными Gradle-модулями. Изоляция source sets, в том числе версий Agrona, сохраняется.
+[Карта исходников и сборки](architecture/repository-layout.md). System/labs не имеют
+общих sources, project dependencies или пересекающихся class names. У каждого свои
+main/test roots. System org.hft.orderbook и lab org.hft.experiments.orderbook — отдельные
+версии. Перенос изученного решения в систему — отдельная согласованная задача.
+verifyIsolation защищает эти границы в check. Memory layout использует только учебную queue.
 
 JOL: `.\gradlew.bat :memory-layout-lab:run --console=plain`.
 Layout SPSC: `.\gradlew.bat :memory-layout-lab:spscLayout`;
@@ -407,7 +412,7 @@ incremental/full относится к независимому test oracle. В 
 проверяется неизменность L2/queue после gap и invalid event, состояния DESYNCED
 и последующих событий. Sequence policy остаётся в существующем BookReconstructor.
 
-Команды: `:trading-orderbook:test`, `:trading-labs:testBookPipeline`, `clean build`.
+Команды: `:trading-system:test`, `:trading-labs:testBookPipeline`, `clean build`.
 
 ### 7.12. LLT-020.1 — MoldUDP64 + ITCH 5.0 decoder/replay
 
@@ -441,7 +446,7 @@ session/sequence/overlap/duplicates, gap P1/P3→request3..4→P2→apply3,4,5,
 heartbeat6→missing5, partial responses, admin/filter sequencing, buffer limits,
 atomic rejection и полный replay всех семи типов с exact L3/L2/FIFO comparison.
 
-Контракты, ограничения, complexity и команды — [README лабораторной](../trading-labs/transport/itch/README.md).
+Контракты, ограничения, complexity и команды — [README лабораторной](../trading-system/docs/itch.md).
 Проверка: `:trading-labs:testItch`; входит в `check/build`. Следующий сетевой шаг
 только после отдельного согласования; performance пока не измеряется.
 
@@ -464,7 +469,7 @@ Foreign/retired packets отклоняются без смены epoch. Recovery
 прежний active snapshot, но receiver не считается tradingReady. Только LIVE готов.
 
 15 дополнительных tests и ограничения baseline — в
-[README лабораторной](../trading-labs/transport/itch/README.md#llt-0202--late-join-ab-arbitration-и-session-lifecycle).
+[README лабораторной](../trading-system/docs/itch.md#llt-0202--late-join-ab-arbitration-и-session-lifecycle).
 Реализация Codex не считается самостоятельной работой учащегося. Следующий этап
 требует отдельного согласования; performance не измеряется.
 
@@ -495,7 +500,7 @@ protocol. Полноценные TCP session, durable store, resend и reconnect
 cancel/fill, replace/fill, duplicates/conflicts, inconsistent transitions/accounting и journal
 replay. Runtime JDK21; testFix входит в check/build, JMH отсутствует. Точные ограничения
 профиля (включая один pending action и New Ack перед модификацией), первоисточники,
-complexity и команды — [README FIX lab](../trading-labs/transport/fix/README.md).
+complexity и команды — [README FIX lab](../trading-system/docs/orders-and-fix.md).
 OUCH codec — отдельная LLT-021.2 ниже, не часть LLT-021.1.
 
 ### 7.15. LLT-021.2 — OUCH 5.0 binary codec и own-order lifecycle
@@ -525,7 +530,7 @@ Execution correction snapshot допустим только явно во вре
 Business journal replay сохраняет native updates и Halt/authority decisions; adapter
 wire cursor/resend cache не является durable recovery store. Сокеты, SoupBinTCP,
 timeouts и benchmarks не добавлены. Полный профиль, ограничения, complexity и команды —
-[README OUCH lab](../trading-labs/transport/ouch/README.md).
+[README OUCH lab](../trading-system/docs/ouch.md).
 
 ### 7.16. LLT-022.1 — pre-trade risk и atomic exposure reservation
 
@@ -552,7 +557,7 @@ Duplicate execution/state notifications ничего повторно не уч�
 36 новых tests включают основной итогPosition60/outstanding0, все limits, replace/fill,
 scope hierarchy, native SELL/partial C, overflow, send outcomes и два потока на shared budget
 с не более чем одним approval. Happens-before/linearization argument, profile, complexity
-и команды — [README risk lab](../trading-labs/risk/README.md). Durable risk recovery и real
+и команды — [README risk lab](../trading-system/docs/risk.md). Durable risk recovery и real
 transport остаются за границами этой lab.
 
 ### 7.17. LLT-022.2 — gateway control и fail-closed operations
@@ -578,7 +583,7 @@ Mismatch/stale result сохраняет блокировку. Успешный 
 29 новых deterministic tests покрывают burst/refill, kill/New race, queued expiry,
 pending/mass cancel/fill, partial failure, unknown send, полный mixed-state reconciliation
 и запрет автоматического resume. JMH/load tests не добавлены. Подробности safety/accounting/
-recovery proof, retry policy, complexity и команды — [README gateway lab](../trading-labs/gateway/README.md).
+recovery proof, retry policy, complexity и команды — [README gateway lab](../trading-system/docs/gateway.md).
 
 ### 7.18. LLT-023.1 — single-threaded FIFO matching engine
 
@@ -602,7 +607,7 @@ Bounded in-memory outbox сохраняет batch при partial fan-out failure
 quantity conservation и independent list-model oracle, плюс 1500 seeded команд.
 Копирование candidate/history — correctness baseline, public Cancel не O(1),
 несмотря на direct node unlink. Команда `:trading-labs:testMatching` входит в build.
-Подробности, ограничения и первоисточники — [matching README](../trading-labs/matching/README.md).
+Подробности, ограничения и первоисточники — [matching README](../trading-system/docs/matching.md).
 JMH и нагрузочные серии не добавлялись.
 
 ### 7.19. LLT-023.2 — Pro-Rata и pluggable allocation policies
@@ -624,7 +629,7 @@ partial fills и journal dedup; один stream1204 команд дважды п
 state/trades/IDs/journals и L3/FIFO/L2 reconstruction. Между policies L3 может отличаться
 при одинаковом L2; orderCount существующей L2 projection учитывается отдельно.
 QuantityAhead не задаёт Pro-Rata probability; policy необходимо знать отдельно.
-Complexity, supported ranges, API и limitations — [matching README](../trading-labs/matching/README.md).
+Complexity, supported ranges, API и limitations — [matching README](../trading-system/docs/matching.md).
 JMH, thresholds/TOP/LMM и новые transport/session implementations не добавлены.
 
 ### 7.20. LLT-023.3 — inventory-aware market making strategy
@@ -651,8 +656,44 @@ priced recovery, overflow и S1/S2/S3 replay под обеими policies. Stabl
 даёт position0/MTM+200 tick×share, falling market ограничивает position100, adverse BUY
 даёт MTM−180 tick×share и negative markout. Это результаты fixtures, не заявление доходности.
 Exact book/trades/execution reports/accounting повторяются; L3/FIFO/L2 совпадают с reconstruction.
-Контракты, markout horizon, units и ограничения — [strategy README](../trading-labs/strategy/README.md).
+Контракты, markout horizon, units и ограничения — [strategy README](../trading-system/docs/strategy.md).
 Новые JMH/network/profitability targets не добавлены.
+
+### 7.21. LLT-024.1 — deterministic end-to-end simulation
+
+По прямому запросу Codex добавил [trading-system](../trading-system/README.md):
+одна JVM, один logical event loop, независимые exchange и client state.
+Runtime системы находится в `trading-system/src/main/java/org/hft`, собственные
+E2E tests — в src/test/java. Учебные implementations и исторические component tests
+сохранены отдельно в trading-labs; system/labs не зависят друг от друга.
+OrderBook сохраняет package org.hft.orderbook и JDK-only domain contract внутри
+единого trading module. Актуальные команды заменяют прежние module/source-set names;
+archived runs сохранены.
+
+Scheduler упорядочивает immutable event payloads по logical nanoseconds/enqueue sequence,
+проверяет past scheduling, time/sequence overflow, queue capacity и processing budget.
+Успешный matching сохраняется прежним transactional engine/outbox до fault injection.
+Market data проходит synthetic ITCH/MoldUDP64 через прежние decoding/recovery/A-B/session API;
+own reports идут отдельным sequenced stream в прежние tracker/risk/QuoteManager/accounting.
+Pricing исключает свои подтверждённые public IDs из client L3 согласно exogenous
+MarketSnapshot contract; authoritative engine для решений стратегии недоступен.
+
+Oracle сравнивают exact L3/FIFO/L2 и lifecycle/risk commitments. Независимый BigInteger
+ledger получает уникальные authoritative trades и immutable observed market input,
+не использует accounting position/cash/mid для вычисления ожидаемых значений.
+Shared tracker сохраняет доказательство LocalNotSent New через account-wide Halt;
+SENT/UNKNOWN остаются unresolved до authority. Есть отдельные regression tests.
+
+S1–S3 и same-price FIFO/Pro-Rata competition, duplicate/gap/delay, cancel/fill и
+replace/fill races, unknown accepted send/idempotent retransmission, kill/queued New,
+failed/successful reconciliation, authorized reset, rollover и overflow проверяются
+отдельно. R1–R4: 10 000 исходных шагов, два чистых run на config,
+exact structural equality, canonical v1 и SHA-256. Heartbeats подтверждают feed freshness
+при неизменном рынке. Generated events не засчитываются в исходные steps.
+
+Контракт, source navigation, команды и ограничения — [README](../trading-system/README.md),
+фактическая проверка и checksums — [verification](../trading-system/verification.md).
+Performance, JVM tuning и следующий LLT-024.2 не начинались.
 
 ## 8. Performance: что и как измерять
 
@@ -702,7 +743,7 @@ Throughput в ops/us, AverageTime в us/op. Массив 0..9999 подгото�
 
 OrderBook baseline: отдельный `OrderBookBenchmark`, 10 000 исходных заявок и 1 000 заранее
 подготовленных событий с seed 20261017. Запуск только этого класса:
-`gradlew.bat :trading-orderbook:jmh -PjmhInclude=org.hft.benchmarks.OrderBookBenchmark.* -PjmhOutputDir=docs/benchmarks/2026-10-17-orderbook-baseline`.
+`gradlew.bat :trading-labs:bookJmh -PjmhInclude=org.hft.benchmarks.OrderBookBenchmark.* -PjmhOutputDir=docs/benchmarks/2026-10-17-orderbook-baseline`.
 Опциональный jmhInclude выбирает regex benchmark; без него по-прежнему запускается ArraySumBenchmark.
 Batch состоит из 200 замкнутых цепочек ADD→EXECUTE→CANCEL_PARTIAL→REPLACE→DELETE временной заявки,
 каждая восстанавливает исходные заявки и FIFO. Пересоздания книги между invocation нет; повторяемость
@@ -741,7 +782,7 @@ AverageTime в **ms/op полного обхода**, 3forks, 5×1s warmup/measu
 нулевые служебные allocations/GC всей JVM; существующий GC profiler позволит проверить их.
 
 ```powershell
-.\gradlew.bat :trading-orderbook:jmh `
+.\gradlew.bat :trading-labs:bookJmh `
   '-PjmhInclude=org.hft.benchmarks.MemoryLocalityBenchmark.*' `
   '-PjmhOutputDir=docs/benchmarks/NEW-memory-locality' --console=plain
 ```
@@ -825,7 +866,7 @@ capacity1024,10 млн сообщений, каждый восьмой sampled,5
 
 **Bounded MPSC Ring Buffer**: CAS reservations, publication tickets через release/acquire,
 `SUCCESS`/`EMPTY`/`PENDING`, capacity 1024, четыре producers и один consumer.
-Проверка: `./gradlew.bat :trading-orderbook:test --tests 'org.hft.concurrent.MpscRingBuffer*'`;
+Проверка: `./gradlew.bat :trading-system:test --tests 'org.hft.concurrent.MpscRingBuffer*'`;
 также входит в build. Deterministic delayed publication, 10 млн сообщений и allocation counters:
 [контракт, happens-before, результаты и ограничения](experiments/mpsc-ring-buffer/README.md).
 
@@ -871,7 +912,7 @@ capacity boundary и wrap-around проверены. В5warmed trials allocation
 [API, JMM, capacity в bytes, тесты и raw](experiments/agrona/README.md).
 Production queues/Disruptor не менялись; часть B JCTools описана отдельно ниже.
 Прикладной канал и сервис: `src/main/java/org/hft/marketdata/agrona`;
-demo4источника→1consumer: `./gradlew.bat :trading-market-data:agronaQuotesDemo`.
+demo4источника→1consumer: `./gradlew.bat :trading-labs:agronaQuotesDemo`.
 Лабораторные тесты используют тот же канал из main;сервис обрабатывает обычные цены,
 имеет backpressure,drain и immutable summary после close.
 

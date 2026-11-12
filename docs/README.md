@@ -6,11 +6,13 @@
 |---|---|
 | [Полное руководство](project-guide.md) | Архитектура, roadmap, контракты книги (§7), измерения (§8), формат обучения (§9) |
 | [Learning log](learning-log.md) | Пройденные задачи, review и выводы |
-| [Решение о структуре](decisions/0001-repository-layout.md) | Границы модулей и причины разделения |
-| [Benchmarks](benchmarks/) | Book baseline/A/B, JVM и event-storage измерения |
-| [Experiments](experiments/) | Контракты labs, команды, анализ и raw results |
-| [Research](research/) | Исследования и разбор материалов |
+| [Текущая структура и границы](decisions/0003-independent-labs-and-system.md) | Границы модулей и причины разделения |
+| [Benchmarks](benchmarks) | Book baseline/A/B, JVM и event-storage измерения |
+| [Experiments](experiments) | Контракты labs, команды, анализ и raw results |
+| [Research](research) | Исследования и разбор материалов |
 | [Исходный roadmap](Java_Low_Latency_HFT_Roadmap_v1.0.md) | Исторический документ; его статусы сохранены |
+
+[Trading system: текущие runs, correctness и структура](experiments/trading-system/README.md).
 
 ## Эксперименты по темам
 
@@ -35,4 +37,4 @@ LLT-018.2: [Multicast и application recovery](experiments/multicast-recovery/RE
 
 Raw results, source snapshots и checksum manifests не перемещаются при реорганизации.
 Исторические команды могут содержать старые пути; актуальные task owners указаны
-в [карте структуры](architecture/repository-layout.md#совместимость-команд).
+в [карте структуры](architecture/repository-layout.md#команды-из-корня).

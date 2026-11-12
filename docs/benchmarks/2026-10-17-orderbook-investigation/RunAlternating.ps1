@@ -22,7 +22,7 @@ try {
         $name = $run.name
         $started = [DateTimeOffset]::Now.ToString('o')
         Write-Output "START $name $started"
-        & .\gradlew.bat :trading-orderbook:jmh `
+        & .\gradlew.bat :trading-labs:bookJmh `
             '-PjmhInclude=org.hft.benchmarks.OrderBook.*Benchmark.*' `
             "-PjmhOutputDir=$OutputRoot/$name" `
             "-PjmhBookVariant=$($run.variant)" --console=plain *> "$OutputRoot/$name-launcher.txt"

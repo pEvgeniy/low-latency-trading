@@ -939,7 +939,7 @@
 - Theory & primary sources: существующий MpscRingBuffer; pinned Agrona2.6.1,
   JCTools4.0.7, Disruptor4.0.0; локальные исходники BatchEventProcessor,
   ProcessingSequenceBarrier и MultiProducerSequencer сохранены с checksums
-  в [run-001](experiments/transport-comparison/run-001/raw/disruptor-source-inspection/).
+  в [run-001](experiments/transport-comparison/run-001/raw/disruptor-source-inspection).
 - What I understood: одинаковые два long не дают одинаковую стоимость передачи
   при разных layout/ownership; byte capacity не равна slots. FULL retries не
   измеряют internal CAS contention. Throughput не доказывает причинность.
@@ -1864,7 +1864,7 @@
   произвольные внешние snapshots не валидируются. Depth ограничивает область
   проекции, старый snapshot не обновляется. Видимая FIFO-модель не оценивает скрытую
   ликвидность и вероятность исполнения. Benchmarks/profiling не запускались.
-- Validation: targeted `:trading-orderbook:test :trading-labs:testBookPipeline` PASS.
+- Validation: targeted `:trading-simulation:test :trading-labs:testBookPipeline` PASS.
   Полный `clean build` PASS: 401 tests, failures/errors/skipped=0;
   `verifySbeDependencies` PASS, `git diff --check` без ошибок whitespace.
   Использован установленный Corretto21 через JAVA_HOME текущего процесса;
@@ -1906,7 +1906,7 @@
   EOS разрешает recovery, затем завершает session. Полный replay всех7book types
   с admin/foreign messages совпал exact L3/L2 с direct и literal expected state:
   BUY99 qty40/count2 FIFO7:10,8:30; SELL102 qty40/count1; ahead8=10, spread3.
-- Validation: `:trading-labs:testItch` PASS; полный `clean build` PASS,434tests,
+- Validation: `:trading-simulation:testItch` PASS; полный `clean build` PASS,434tests,
   failures/errors/skipped=0; `verifySbeDependencies` PASS, `git diff --check` без
   whitespace ошибок. Использован JAVA_HOME текущего процесса Corretto21.0.4;
   постоянные настройки JVM и существующие source-set dependencies не менялись.
@@ -1935,7 +1935,7 @@
   воспроизведения записанных или подготовленных packets.
 - Обновлены имя файла, class/constructor, test references и текущая documentation.
   `ReplayTest` сохраняет имя по своему сценарию. Поведение и контракты не менялись.
-- Validation: `:trading-labs:testItch` PASS, 33 tests; новых tests для rename не добавлено.
+- Validation: `:trading-simulation:testItch` PASS, 33 tests; новых tests для rename не добавлено.
 
 ## 11 ноября 2026 — LLT-020.2: late join, A/B arbitration и session lifecycle
 
@@ -1968,7 +1968,7 @@
   VM/resource failure rollback не гарантируется. Performance не измерялся.
 - Validation: `clean build` PASS (448 tests на момент полной сборки), включая
   `verifySbeDependencies`. После добавления последнего snapshot aggregate test —
-  `:trading-labs:testItch` PASS,48 tests/15 новых. Совокупные актуальные XML reports:
+  `:trading-simulation:testItch` PASS,48 tests/15 новых. Совокупные актуальные XML reports:
   449 tests, failures/errors/skipped=0. `git diff --check` без whitespace ошибок.
   Использован JAVA_HOME процесса Corretto21.0.4; постоянные JVM settings не менялись.
 - Next learning step: review лабораторной по запросу; следующий этап не начат.
@@ -2010,7 +2010,7 @@
   corrections/restatements и полный FIX wire/session protocol не поддержаны.
   Authority — fixture/trust boundary; реальный reconciliation protocol не реализован.
   VM/resource rollback не обещается. JMH/profiling не запускались.
-- Validation: `:trading-labs:testFix` PASS,28 tests. `fixLifecycleDemo` PASS:
+- Validation: `:trading-simulation:testOrders` PASS,28 tests. `fixLifecycleDemo` PASS:
   CANCELED/CumQty60/LeavesQty0/canceledRemainder40/duplicateApplied=false,
   deterministicReplayMatches=true. Полный `clean build` PASS:477 tests,
   failures/errors/skipped=0, включая `verifySbeDependencies`. `git diff --check`
@@ -2055,7 +2055,7 @@
   не bounded/durable. Business journal восстанавливает model и dedup; adapter wire
   cursor/ref allocation/resend cache требует отдельного recovery store для process restart.
   Один owner, no sockets/SoupBinTCP/threads/JMH. VM/resource rollback не обещается.
-- Validation: `:trading-labs:testOuch` PASS,28 новых tests; `:trading-labs:testFix`
+- Validation: `:trading-simulation:testOuch` PASS,28 новых tests; `:trading-simulation:testOrders`
   PASS,28 существующих tests. Полный `clean build` PASS:505 tests,
   failures/errors/skipped=0; `verifySbeDependencies` PASS. `git diff --check`
   без whitespace ошибок. JAVA_HOME текущего процесса — Corretto21.0.4;
@@ -2095,7 +2095,7 @@
   сохраняются весь epoch. Один shared budget manager, одна currency/whole shares; нет
   durable risk store, FX/PnL, real gateway или network. VM/resource rollback не обещается.
   Business journal replay проверен; bindings/quotes/token/send outcomes не durable.
-- Validation: `:trading-labs:testRisk` PASS,36 новых tests; исходные FIX28/OUCH28 tests
+- Validation: `:trading-simulation:testRisk` PASS,36 новых tests; исходные FIX28/OUCH28 tests
   PASS. Полный `clean build` PASS:541 tests, failures/errors/skipped=0, включая
   `verifySbeDependencies`. `git diff --check` без whitespace ошибок. JAVA_HOME текущего
   процесса — Corretto21.0.4; постоянные JVM settings и dependency versions не менялись.
@@ -2134,7 +2134,7 @@
   risk candidate cost; in-memory history не bounded/durable, explicit queues bounded.
   Actual mock submit под lock; blocking IO/event loop и persistent recovery отложены.
   VM/resource rollback не обещается. Performance не измерялся; load/JMH не запускались.
-- Validation: `:trading-labs:testGatewayControl` PASS,29 новых tests; исходные risk36,
+- Validation: `:trading-simulation:testGateway` PASS,29 новых tests; исходные risk36,
   FIX28 и OUCH28 tests PASS. Полный `clean build` PASS:570 tests,
   failures/errors/skipped=0, включая `verifySbeDependencies`. `git diff --check` без
   whitespace ошибок. JAVA_HOME текущего процесса — Corretto21.0.4; постоянные JVM
@@ -2272,6 +2272,298 @@
   failures/errors/skipped=0, включая verifySbeDependencies. git diff --check без whitespace
   ошибок. JAVA_HOME процесса — Corretto21.0.4; постоянные JVM/dependency settings не менялись.
 - Next learning step: review по запросу; следующий этап не начат.
+
+## 12 ноября 2026 — LLT-024.1: Deterministic End-to-End Trading Simulation
+
+- Topic / task ID: LLT-024.1, одна JVM / один logical event loop; [код и контракт](../trading-simulation/README.md), [verification](../trading-simulation/verification.md).
+- Theory & primary sources: отдельного урока не проводили, по выбранному режиму здесь практика.
+  Контракт — переданное пользователем ТЗ и прежние LLT-020–023 contracts проекта.
+- What I understood / закрепление: exchange/client state независимы, transport delivery и
+  authoritative matching commit — разные границы. ITCH sequence не execution ID.
+  Сравнение книг корректно после согласованной delivery/recovery boundary, не при намеренной задержке.
+- Design alternatives and why: вместо копий бизнес-логики физически собраны 66 main Java files
+  в trading-simulation/components. Старые source sets используют те же roots, domain artifact
+  остаётся JDK-only. 65 файлов содержательно неизменны; historical tests/archives сохранены.
+  Новый harness — 13 main files и 2 test files, без новых runtime dependencies.
+- What I personally implemented: всю интеграцию создал Codex по прямому запросу; это не
+  самостоятельная работа учащегося. Пользователь сначала попросил изолированное место чтения,
+  затем явно разрешил менять старые модули при необходимости хорошей структуры.
+- Tests / invariants / edge cases: 33 новых JUnit invocations. Scheduler ordering/limits/overflow,
+  S1–S3 под обеими policies, same-price competition, exact L3/FIFO/L2, independent BigInteger
+  ledger, risk/notional/reserves, duplicate/gap/delay, pending Cancel/Replace + real matching fill,
+  accepted UNKNOWN/retransmission, queued New + kill, bad/good reconciliation и authorized reset,
+  rollover/late session, delivery/recovery overflow, journal replay.
+- Review notes: единственная business fix в прежних компонентах — OrderLifecycleTracker.Halt
+  сохраняет LocalNotSent proof для локально отклонённого New без exchange identity. Иначе
+  recovery требовал у exchange неизвестную ему заявку. Без proof UNKNOWN остаётся unresolved.
+  Добавлены regression для обычного случая и disconnect до LocalNotSent.
+  MarketSnapshot — exogenous contract: pricing фильтрует свои acknowledged public IDs из
+  клиентского L3, не читает authoritative engine. Полный L3/L2 сохраняется для oracle.
+  Feed heartbeats подтверждают freshness неизменного рынка; missing sequence всё равно блокирует.
+  Independent MTM mark — immutable market input, не production accounting field.
+- What I actually measured: performance не измеряли. R1–R4, seed2401, 10 000 исходных шагов
+  каждый, по два чистых запуска: exact ordered journals/books/state/canonical/SHA-256 PASS.
+  R1/R2: 42 506 events; R3/R4: 42 529. Independent ledger: buy288/sell388, position−100,
+  cash2003132, MTM3132 half-tick×share, 102fills. Outstanding BUY10/SELL0, unresolved0,
+  ACTIVE только после reset. Checksums и полные итоговые state — в verification.
+- Validation: финальный clean build PASS, 674 tests = прежние641 + новые33;
+  failures/errors/skipped=0. verifySbeDependencies PASS. Integration demo PASS для R1–R4,
+  exact reproducibility и checksum фактических canonical bytes. JDK процесса Corretto21.0.4,
+  постоянные JVM flags/dependencies не менялись. git diff --check PASS.
+- Failure modes and limitations: FIX/OUCH E2E использует normalized OrderUpdate; binary wire
+  hop и полноценные FIX/SoupBinTCP sessions не проверены этим harness, codecs/adapters проходят
+  прежние suites. In-memory trusted snapshot/reconciliation, finite histories, single symbol,
+  fees0; нет durable restart/production latency guarantees. Queue overflow aborts run fail-closed.
+- Next learning step: review и разбор по запросу. LLT-024.2 не начат; performance только после
+  отдельного согласования boundaries/workload.
+
+## 12 ноября 2026 — исправление структуры проекта по замечанию пользователя
+
+- Topic / task ID: нормализация Gradle modules, source roots и Java packages после LLT-024.1.
+- What I personally implemented: Codex по прямому запросу исправил своё прежнее решение
+  с components source roots и повторной компиляцией. Это инфраструктурная реорганизация,
+  бизнес-логика не переписывалась; самостоятельной работой учащегося не считается.
+- Design alternatives and why: три модуля вместо пяти — trading-simulation, trading-labs,
+  memory-layout-lab. Весь trading code/test — стандартные src/main/java и src/test/java,
+  одно org.hft tree по ответственности. Book JMH — стандартный src/jmh/java.
+  Trading components больше не создают отдельных source sets; потребители используют один jar.
+- What I understood: физическое соседство каталогов не даёт удобного Java project.
+  Несколько source roots с одинаковым org prefix и повторная компиляция скрывали ownership.
+  Теперь package tree и Gradle ownership совпадают; isolated source sets остаются у experiments.
+- Tests / invariants / edge cases: все 674 tests сохранены (377 trading + 287 labs + 10 layout),
+  failures/errors/skipped0. Boxed/primitive A/B отдельно по104 tests PASS, JMH harness compile
+  PASS без измерений. Effective Agrona classpaths 2.4.0/2.6.1 PASS. R1–R4 и logical FIX demo PASS.
+- Review notes: поправлен compile classpath queueBaselineTest: baseline queue теперь в labs/main,
+  поэтому нужен явный main output вместо зависимости на удалённый market-data project.
+  MatchingExchange/MockOrderGateway оставлены только test fixtures; main jar без experiments namespace.
+  У77 main и31 test Java files package/path alignment корректный, дубликатов FQCN нет.
+- What I actually measured: performance не измеряли. Полные readable demo states/counters R1–R4
+  до/после реорганизации совпали exactly, кроме SHA. Hash изменился из-за Java type names,
+  которые входят в canonical representation; повторные runs новой версии детерминированны.
+- Failure modes and limitations: первый clean run встретил существующий Aeron pause/window failure;
+  отдельный повтор и финальный полный build прошли. Причина единичного failure не установлена,
+  Aeron code не менялся. Второй run выявил описанную compile dependency, она исправлена.
+  Старые configs сохранены в новом архиве, historical raw/source/checksum artifacts не переписывались.
+- Validation: final clean build PASS, 72 executed tasks; evidence и новые hashes —
+  [structure-verification](../trading-simulation/structure-verification.md). git diff --check PASS.
+- Next learning step: review по запросу; новый roadmap/performance этап не начинался.
+
+## 12 ноября 2026 — читаемость trading-system и граница order entry
+
+- Topic / task ID: согласованные улучшения структуры после нормализации source roots.
+- What I personally implemented: Codex по прямому запросу переименовал основной модуль
+  trading-simulation → trading-system, отделил orderentry.fix/ouch и examples.fix.
+  Самостоятельной работой учащегося не считается; следующий roadmap этап не начинался.
+- Design alternatives and why: lifecycle принимает protocol-neutral OrderReport (прежний
+  FixMessage) с прежними cumulative report/cancel-reject contracts. FIX codes остаются
+  в Fix44Adapter, OUCH — в своём adapter. Sealed journal hierarchy и все её model types
+  остаются в orders. Domain/tracker/risk не зависят от order-entry codecs или examples.
+- What I understood: перенос одного adapter файла не убрал бы зависимость tracker от FIX.
+  Нужна явная общая report model на границе нормализации при сохранении валидаций.
+  Cumulative OrderReport и incremental OrderUpdate сохраняют разные формы входных данных.
+- Review notes: прежние shared ID/BigDecimal checks перенесены в OrderValidation без
+  дублирования условий и изменения exceptions. Пример StrategySimulator переименован в
+  FixLifecycleExample и вместе с mock exchange находится в examples.fix.
+  Основной Gradle-файл —47 строк, book JMH/A-B конфигурация —отдельный gradle script.
+  README показывает точку входа, pipeline и маршрут чтения; новые runs централизованы
+  в docs/experiments/trading-system/<дата>-<run>. Старые reports/source/checksums сохранены.
+- Tests / invariants / edge cases: clean build PASS:674 tests (377 trading/287 labs/10 layout),
+  failures/errors/skipped0. Literal FIX/OUCH, lifecycle races/dedup/reconciliation и risk tests
+  сохранены. Boxed/primitive отдельно по104 tests PASS, JMH harness compilation PASS.
+  Effective Agrona dependencies изолированы как прежде.
+- What I actually measured: performance не измеряли. R1–R4 по два чистых run, exact replay/oracles
+  PASS. Полные readable state/counters и SHA-256 совпали с предыдущей версией: затронутый
+  FIX report type не входит в native-update journals этих четырёх E2E runs.
+  JDK jdeps по собранному jar подтверждает orders→только orders/JDK и отсутствие зависимостей
+  application code на examples. Это compiled dependency check, не доказательство для reflection.
+- Validation: clean build PASS,72 executed tasks; оба demo и A/B/JMH checks PASS.
+  Evidence — [verification](experiments/trading-system/2026-11-12-structure-cleanup/verification.md).
+  Решение — [ADR0002](decisions/0002-trading-system-structure.md). git diff --check PASS.
+- Failure modes and limitations: source API/type imports и Gradle project name изменены без
+  compatibility wrappers. Старые отчёты содержат прежние names. Full protocol sessions,
+  binary OUCH hop в E2E и performance guarantees по-прежнему не проверяются.
+- Next learning step: review и разбор по запросу пользователя.
+
+## 12 ноября 2026 — исправление границы: лабы не являются системой
+
+- Topic / task ID: явное уточнение пользователя — завершённые labs находятся в labs,
+  trading-system — самостоятельная система, они не пересекаются.
+- What I personally implemented: Codex исправил ошибочную консолидацию/зависимость labs→system.
+  Восстановлены96 original Java files из Git (lab main/tests/book JMH), ownership перенесён
+  обратно в trading-labs. Не считать самостоятельной работой учащегося.
+- Design alternatives and why: учебные versions сохраняют org.hft.experiments.*,
+  включая отдельную experiments.orderbook; у системы свои runtime components и domain types.
+  Нет общих source roots, symlinks, classpaths, ProjectDependency или автоматического sync.
+  Перенос результата lab в систему требует отдельной согласованной задачи.
+- Review notes: для96 восстановленных файлов проверено точное соответствие Git содержимому
+  после замены только book namespace/imports; алгоритмы и contracts не переписывались.
+  Учебные fixtures/component suites/demos/JMH-A-B исключены из system и сохранены в новом архиве.
+  Система использует stateless MatchingMarketData без book/tracker/history из lab adapter.
+- Tests / invariants / edge cases: все674 tests PASS (631 labs +33 system +10 layout),
+  failures/errors/skipped0; lab boxed/primitive отдельно по104 PASS. Book/generic/SBE JMH
+  compilation и учебный FIX demo PASS; benchmarks не запускались. Effective Agrona classpaths PASS.
+- What I actually measured: performance не измеряли. Системные R1–R4 по два run на10000 исходных
+  шагов дают exact replay/oracles PASS; state/counters/SHA-256 совпали с предыдущей system version.
+  Main jars не имеют общих class names. Независимые build task plans не запускают чужой модуль.
+- Validation: clean build PASS,74 executed tasks. verifyIsolation включён в check system/labs,
+  запрещает ProjectDependency и чужие sources/classpath files. Negative init script с injected
+  labs→system dependency отклонён ожидаемым diagnostic, основные configs не изменялись.
+  Manifest restored sources, logs, counts и SHA — [verification](experiments/trading-system/2026-11-12-labs-system-separation/verification.md).
+- What I understood: одинаковые изученные идеи не означают общий runtime или единый source owner.
+  Учебные tests доказывают поведение учебной версии, а система нуждается в собственных tests.
+- Failure modes and limitations: предыдущая рекомендация объединить весь trading code и подключить
+  labs к system не соответствовала намерению пользователя; ADR0003 заменяет эту часть ADR0002.
+  Старые reports/source/raw/checksum artifacts сохранены. Code портируется явно, не синхронизируется.
+- Next learning step: review по запросу; новый roadmap/performance этап не начинался.
+
+## 12 ноября 2026 — очистка методов trading-system
+
+- Topic / task ID: по прямому запросу пользователя оставить в runtime только необходимый API.
+- What I personally implemented: Codex удалил27 unused methods/forwarding constructors в13 system
+  Java files и связанное неиспользуемое состояние; labs и существующие tests не менялись.
+- Review notes: calls и method references проверялись внутри main/test всей системы. Protocol
+  contracts, equals/hashCode/callbacks и диагностика не удалялись по одному счётчику вызовов.
+  Matching aliases заменены одним apply; ITCH framing остаётся на SessionReceiver boundary.
+  Убраны live-book queries/queue-ahead analytics, которые runtime не использует; L3/L2/FIFO
+  snapshots и checksum сохранены. Неиспользуемый audit bridge убран вместе с knownStates history,
+  но authoritative event validation/reconciliation/mismatch handling остаются.
+- Design alternatives and why: risk начинает flat, initialPositions overload не использовался
+  и не подходил dedicated zero-initial-state QuoteManager. Constructor объединён без изменения
+  рабочего flow. Response cache всегда содержит один batch: List заменён на Publication.
+  Возврат значения из private remove и присваивание root=null, которые никто не читал, убраны.
+- Tests / invariants / edge cases:33 system tests PASS, failures/errors/skipped0, verifyIsolation PASS;
+  все R1–R4 exact replay/oracles PASS, полные states/counters/SHA-256 прежние. Tests не отключались
+  и не переписывались под удалённые API. Guards, atomic risk checks, pending/UNKNOWN reserves,
+  Cancel/Ack/New, checked arithmetic и transactional failure handling сохранены.
+- Validation: обычная Gradle конфигурация заблокирована текущими lab dependencies на отсутствующие
+  :trading-orderbook/:trading-market-data. Lab scripts вне scope не менялись. Изолированный command
+  --configure-on-demand :trading-system:clean :trading-system:build :trading-system:simulationDemo
+  PASS; полный root build в этой задаче не заявляется. git diff --check PASS.
+- What I actually measured: performance не измеряли. Удалённое состояние не было частью snapshots;
+  namespace/record schemas и canonical data не менялись, итоговые hashes совпали exactly.
+- Failure modes and limitations: system source API уже; учебные lab APIs сохранены. Общий Gradle
+  configuration error требует отдельного исправления. Реальный protocol/network E2E не расширялся.
+- Evidence: [verification](experiments/trading-system/2026-11-12-runtime-cleanup/verification.md),
+  removed-methods.csv и cleanup.patch содержат перечень и точный diff.
+- Next learning step: review по запросу пользователя; новый roadmap этап не начинался.
+
+## 12 ноября 2026 — пошаговый сквозной trading flow
+
+- Запрос: сделать процесс работы системы прозрачным через читаемый сквозной тест.
+- Codex создал TradingFlowWalkthroughTest по прямому запросу; пользователь бизнес-логику
+  в этой задаче не писал. Runtime и labs не изменены, новых dependencies нет.
+- Один FIFO happy path: ITCH → client L3/L2 → strategy → gateway/risk reservation →
+  scheduled dispatch → matching → public EXECUTE → own reports → lifecycle/accounting.
+  Assertions разделяют exchange commit, public delivery и own report; position/cash
+  обновляются только own fill. Покупка 4@9998 и продажа 4@10002: position0/cash+32 half-tick×share.
+- 11 видимых checkpoints; тест управляет logical time, без sleeps/mocks/новых threads.
+  В конце две живые заявки по6, exposure6/6; flat position не означает отсутствие риска.
+- Добавлена Gradle task tradingWalkthrough с stdout, инструкция и карта runtime methods:
+  trading-system/docs/trading-flow-walkthrough.md. В debugger можно проходить по одному событию.
+- Focused test PASS; :trading-system:build PASS, 34 tests, failures/errors/skipped0,
+  verifyIsolation PASS. Root build ограничен текущей
+  lab configuration error; используется --configure-on-demand. Performance не измерялся.
+- Snapshot/oracles вызываются только на drained границах; промежуточное расхождение
+  exchange/client ожидаемо. Full FIX/OUCH/network/recovery этот walkthrough не показывает.
+- Следующий учебный этап не начинался.
+
+## 12 ноября 2026 — исправление Gradle Sync
+
+- Пользователь показал ошибку Sync: labs зависели от удалённого :trading-orderbook.
+- Codex исправил активную конфигурацию: локальные baseline source/test roots,
+  focused component tasks вместо прежних component source sets, local queue variant
+  inputs и local book-pipeline main output без протаскивания Agrona2.6.1 в SBE2.4.0.
+- В 22 lab Java files изменены только references к учебному book namespace.
+  Старые component build scripts сохранены без изменений в новом архиве.
+  Существующий book-benchmarks script подключён; исправлен FQCN JMH runner.
+- Обычный clean build PASS: 675 cases (labs631/system34/layout10), failures/errors/skipped0;
+  verifyIsolation и verifySbeDependencies PASS. Все восемь focused tasks, три JMH
+  source-set compilations и walkthrough без configure-on-demand PASS.
+- Runtime системы не менялся. IDE UI reload не запускался; проверен Wrapper build.
+  Performance experiments не запускались. Historical raw/snapshots/manifests не менялись.
+- Evidence: [verification](experiments/trading-system/2026-11-12-gradle-sync-fix/verification.md).
+
+## 12 ноября 2026 — интерактивный Debug walkthrough в IntelliJ
+
+- По запросу пользователя Codex через computer-use поставил три line breakpoints:
+  TradingFlowWalkthroughTest:24 и :149, TradingSimulation:107.
+- Запущен Debug выбранного walkthrough test непосредственно в IDE. Наблюдалась
+  остановка перед seed на строке24, доступны simulation/config и debugger variables.
+  Сессия оставлена на паузе для пользователя; проходить сценарий за него не стали.
+- Добавлена shared Gradle run configuration .run/Trading Flow Walkthrough.run.xml
+  для последующих Debug запусков. Проверенный запуск в UI использовал уже выбранную
+  временную конфигурацию этого же теста. Новый shared XML отдельно не запускался.
+- Breakpoints локальны для workspace IDE; документация содержит точки и F7/F8/F9.
+  Java-код не менялся, повторный suite не требовался.
+
+## 12 ноября 2026 — читаемые методы на сквозном пути системы
+
+- Запрос пользователя: разбить большие методы и дать понятные имена, объяснить влияние на performance.
+  Рефакторинг выполнен Codex; labs и IDE не менялись, computer-use не использовался.
+- В шести runtime classes выделены шаги command handling/commit, market/own publication,
+  recovery, risk validation/reservation/accounting, quote cancellation/submission,
+  own-report duplicate/buffer/contiguous delivery. Private имена вроде convert/maintain/id
+  заменены на buildPublication/maintainQuote/nextRequestId. Внешние entry points сохранены.
+- Copy-on-commit, порядок проверок/публикаций, locks, reentrancy guards, checked arithmetic,
+  pending/UNKNOWN obligations, FIFO/Pro-Rata и error handling сохранены.
+  Не добавлены новые потоки, queues, dependency layers или heap context objects.
+- Проверка: :trading-system:build :trading-system:simulationDemo PASS; 34 tests,
+  failures/errors/skipped0, verifyIsolation PASS. R1–R4 по два run/config, 10000 steps:
+  exact replay/oracles PASS. Hashes совпали с baseline runtime-cleanup; дополнительно
+  SHA-256 проверен по фактическим canonical bytes. Tests не менялись.
+- Invariants/thread safety: helpers работают внутри прежних owner/monitor boundaries.
+  Асимптотическая сложность операций не менялась. Performance не измерялся.
+  HotSpot inlining включён по умолчанию, но extraction может менять решения компилятора;
+  отсутствие регрессии latency из correctness/replay tests не следует.
+- Primary source: https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html
+  (Inline/FreqInlineSize/MaxInlineSize). JVM flags и benchmarks не менялись.
+- Карта вызовов и debugger инструкция обновлены: trading-system/docs/trading-flow-walkthrough.md.
+  Номера breakpoint lines после правок могут измениться; компьютер не контролировался.
+
+## 12 ноября 2026 — читаемые ITCH session/feed handlers
+
+- Прямой запрос пользователя: аналогично разобрать ItchSessionReceiver.java и ItchFeedHandler.java.
+  Codex выделил private шаги, runtime entry points и record schemas сохранены.
+- Session receiver: decode/explicit session validation, payload history checks,
+  bounded bootstrap retention, active delivery, snapshot mapping/sequence validation,
+  retained replay/horizon и final commit. Уточнены decoder names и имя startBootstrapEpoch.
+- Feed handler: decodePacketMessages, copyAndBufferMessages, removeContiguousMessages,
+  validateRecoveryCapacity, applyContiguousMessagesToCandidate и commitPacket.
+  Mutable candidate state принадлежит прежнему owner; новые context objects/locks/threads не введены.
+- Сохранены границы ошибок: framing/foreign session не переводят receiver в FAILED;
+  payload/sequence/domain/capacity failures делают это, сохраняя прежний active state.
+  Handler candidate commit только после validation и tracker.advanceTo; unsigned ordering,
+  sequence overflow checks, EOS horizon и A/B conflict checks прежние.
+- Добавлены 8 system regression tests: reordered/duplicate bootstrap, live A/B conflict,
+  foreign/framing rejection, EOS with gap/recovery, failed rollover bootstrap, bootstrap
+  capacity failure, domain failure посреди contiguous batch и recovery buffer overflow.
+  Tests используют system SyntheticItch, не lab fixtures.
+- При проверке исправлено ожидание нового duplicate test: full diagnostic View может
+  менять lastDisposition на DUPLICATE. Book/sequence неизменны; после следующей ошибки
+  весь active View должен совпасть с состоянием после duplicate. Runtime под test не менялся.
+- :trading-system:build :trading-system:simulationDemo PASS; 42 tests,
+  failures/errors/skipped0, verifyIsolation PASS. R1–R4 exact replay/oracles PASS,
+  SHA-256 прежние. Labs/IDE не менялись, computer-use не использовался.
+- Complexity/storage прежние: packet validation линейна по messages; snapshot replay
+  использует unsigned TreeMap, history по-прежнему O(session bytes), bootstrap/recovery
+  отдельно bounded. Performance не измерялся, JVM flags и следующий этап не менялись.
+- Карта debugger methods обновлена в trading-system/docs/trading-flow-walkthrough.md.
+
+## 12 ноября 2026 — читаемый ItchOrderBookAdapter
+
+- По прямому запросу пользователя Codex выделил обработку Add/Execute/Cancel/Delete/Replace
+  в applyAdd/applyExecution/applyCancellation/applyDeletion/applyReplacement.
+  apply оставлен entry point: фильтрация Stock Locate и dispatch по типу message.
+- Названия преобразований: toBookSide, toPriceTicks, requirePositiveOrderReference.
+  fromSnapshot создаёт candidate, вызывает restoreOrdersFromSnapshot и проверяет exact equality.
+- Сохранены порядок валидации аргументов, FIFO reconstruction, tick/reference constraints,
+  полное снятие через Delete, частичное через CancelPartial и игнорирование non-target messages.
+  Новых allocations/context objects/threads/dependencies не добавлено; single-owner contract
+  и асимптотическая сложность прежние. Performance не измерялся.
+- :trading-system:build :trading-system:simulationDemo PASS: 42 tests, failures/errors/skipped0,
+  verifyIsolation PASS; R1–R4 exact replay/oracles PASS, SHA-256 совпали с прежним baseline.
+  Existing tests не менялись. Labs/IDE не затронуты, computer-use не использовался.
+- Карта методов обновлена в trading-system/docs/trading-flow-walkthrough.md.
 
 ## Шаблон следующей записи
 

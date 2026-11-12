@@ -82,14 +82,14 @@ Source of truth — README.md (навигация) и docs/project-guide.md, о�
 
 ## Сборка
 
-- Gradle Kotlin DSL и Wrapper; основной предметный Java-модуль — trading-orderbook.
+- Gradle Kotlin DSL и Wrapper; основной Java-модуль торговой системы — trading-system.
   По прямому запросу создан отдельный memory-layout-lab: Java21, jol-core0.17,
   только object-layout specimens; его Order не является доменным Order record.
-- Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, в trading-market-data production
+- Java toolchain 21, JUnit Jupiter; основной OrderBook использует HashMap, в trading-labs/main
   dependency Disruptor 4.0.0 используется прикладным pipeline `org.hft.marketdata`
   (LLT-010.1); domain/orderbook от него не зависит. Fastutil 8.5.18 — только отдельная experimentalBook configuration
   для сохранённого primitive-long ID-index.
-  По прямому запросу Agrona 2.6.1 подключена в trading-market-data/main для `org.hft.marketdata.agrona`:
+  По прямому запросу Agrona 2.6.1 подключена в trading-labs/main для `org.hft.marketdata.agrona`:
   binary MPSC channel и service с одним consumer; Agrona lab/tests используют тот же канал.
   PriceLevel и ценовые TreeMap пока не менять; результаты — docs/benchmarks/2026-10-17-orderbook-fastutil.md.
 - LLT-002.5: JMH по умолчанию использует основной boxed baseline. Эксперимент собирается
@@ -97,7 +97,7 @@ Source of truth — README.md (навигация) и docs/project-guide.md, о�
   `-PjmhBookVariant=boxed|primitive`. `compileBoxedBook`/`testBoxedBook` сохранены для
   исторического snapshot. Production sources между A/B не переключать. Результаты —
   docs/benchmarks/2026-10-17-orderbook-investigation.md; CPU-причина регрессии не доказана.
-- JMH 1.37 подключён только в benchmark source sets (jmh/sbeJmh). Задача :trading-orderbook:jmh запускается
+- JMH 1.37 подключён только в benchmark source sets (jmh/sbeJmh). Задача :trading-labs:bookJmh запускается
   отдельно от test/build, с GC profiler и выводом в jmh.txt/results.json; параметры и единицы — docs/project-guide.md §8.
   Не запускать unit tests/другие нагрузки одновременно с benchmark; не выдавать array-sum за latency книги.
 - Проверка: `./gradlew clean build` (Windows: `.\gradlew.bat clean build`).
@@ -106,14 +106,32 @@ Source of truth — README.md (навигация) и docs/project-guide.md, о�
   каждой стороны от лучшей цены с FIFO; checksum() — SHA-256 полного canonical state v1.
   См. docs/project-guide.md §7.7–7.8. Переход к следующему этапу только по согласию пользователя.
 
-## Организация репозитория (9 ноября 2026)
+## Организация репозитория (12 ноября 2026)
 
-- `trading-orderbook`: только книга, её tests/JMH и сохранённые book A/B варианты.
-- `trading-market-data`: очереди `org.hft.concurrent`, Disruptor/Agrona pipelines и tests.
-- `trading-labs`: темы `concurrency`, `jvm`, `transport`; build scripts разделены в `gradle/`.
-- `memory-layout-lab`: JOL и event-storage упражнения; layout очереди использует trading-market-data.
-- Основные модули не зависят от labs. Пакеты и бизнес-семантику при переносе не менять.
-- В docs/architecture/repository-layout.md — владельцы задач и совместимость старых команд.
+- `trading-system`: самостоятельная runnable система со своими runtime components и
+  system integration/scheduler tests. Main JDK-only, imports org.hft.experiments запрещены.
+  Здесь нет учебных demos/fixtures/component suites/JMH/A-B. Код системы не зависит от labs.
+- `trading-labs`: все завершённые учебные implementations, unit/component suites,
+  fixtures, demos, book A/B/JMH и concurrency/JVM/transport experiments.
+  Учебные trading packages — org.hft.experiments.*, включая org.hft.experiments.orderbook.
+  Labs не зависят от trading-system и не компилируют её sources/jar/tests.
+- Системная книга сохраняет org.hft.orderbook; учебная книга использует собственный lab namespace.
+  Перенос результата lab в систему — отдельная согласованная задача, без shared source roots,
+  symlinks, автоматической синхронизации, project dependencies или использования system jar из labs.
+  Самостоятельные версии могут развиваться по-разному; изменения системы не переписывают историю labs.
+- orders системы содержит OwnOrder/OrderCommand/OrderReport/OrderUpdate, lifecycle и journal;
+  не зависит от orderentry. FIX/OUCH parsing/encoding — только в system orderentry.
+  Учебные FIX simulator/mock exchange принадлежат labs, не system examples.
+- Book benchmarks/A-B — trading-labs/gradle/book-benchmarks.gradle.kts, task bookJmh.
+  Новые system run reports — docs/experiments/trading-system/<дата>-<run>.
+- `memory-layout-lab`: JOL и event-storage упражнения; spscLayout читает учебную queue из labs.
+- Gradle-модулей три. System/labs используют свои стандартные main/test roots.
+  verifyIsolation включён в check обоих модулей и запрещает project dependencies,
+  source roots/classpaths вне владельца. Пустые compatibility modules не добавлять.
+- Конфиги удалённых из активной сборки trading-orderbook/trading-market-data сохранены
+  в docs/archive/2026-11-12-project-structure; не подключать этот архив как Gradle project.
+- Актуальные paths/commands — docs/architecture/repository-layout.md. Старые reports могут
+  показывать историческую структуру. Изменения структуры выполнены по прямому запросу пользователя.
 - Архивные run directories, raw results, source snapshots и checksum manifests не переписывать.
 - SBE/Aeron source sets сохраняют Agrona 2.4.0, main quote channel — 2.6.1;
   verifySbeDependencies проверяет effective classpaths. Не объединять их без отдельной задачи.

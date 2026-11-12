@@ -1,7 +1,7 @@
 package org.hft.experiments.pipeline;
 
-import org.hft.orderbook.BookEvent;
-import org.hft.orderbook.Side;
+import org.hft.experiments.orderbook.BookEvent;
+import org.hft.experiments.orderbook.Side;
 import java.util.ArrayList;
 import java.util.List;
 

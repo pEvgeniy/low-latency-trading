@@ -1,6 +1,6 @@
 package org.hft.experiments.itch;
 
-import org.hft.orderbook.BookSnapshot;
+import org.hft.experiments.orderbook.BookSnapshot;
 
 import java.nio.ByteBuffer;
 import java.util.HashMap;

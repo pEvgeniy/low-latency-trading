@@ -34,7 +34,7 @@ $sources = @(
     Get-ChildItem "$repo/trading-labs/transport/network/src/main/java/org/hft/experiments/netty" -Filter '*.java'
     Get-ChildItem "$repo/trading-labs/transport/network/src/test/java/org/hft/experiments/netty" -Filter '*.java'
     Get-ChildItem "$repo/trading-labs/gradle" -Filter "*.gradle.kts"
-    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-market-data/build.gradle.kts", "$repo/trading-orderbook/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
+    Get-Item "$repo/trading-labs/build.gradle.kts", "$repo/trading-labs/build.gradle.kts", "$repo/settings.gradle.kts", $PSCommandPath
 )
 $sources | Get-FileHash -Algorithm SHA256 | Select-Object Path, Hash |
     Export-Csv "$output/source-sha256.csv" -NoTypeInformation
