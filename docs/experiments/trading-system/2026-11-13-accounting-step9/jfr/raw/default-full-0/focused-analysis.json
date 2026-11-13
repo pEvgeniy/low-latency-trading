@@ -1,0 +1,301 @@
+{
+  "phases": [
+    {
+      "run": "measurement-0",
+      "wall_ms": 960.849,
+      "cpu_ms": 953.125,
+      "cpu_fraction": 0.9919612759132809,
+      "owner_exact_allocated_bytes": 1430849240,
+      "gc_reported_ms": 22,
+      "compilation_ms": 40,
+      "cpu_samples": 53,
+      "allocation_sample_weight": 1282175696
+    },
+    {
+      "run": "measurement-1",
+      "wall_ms": 939.5901,
+      "cpu_ms": 906.25,
+      "cpu_fraction": 0.964516335367944,
+      "owner_exact_allocated_bytes": 1430850264,
+      "gc_reported_ms": 23,
+      "compilation_ms": 2,
+      "cpu_samples": 52,
+      "allocation_sample_weight": 1320721352
+    },
+    {
+      "run": "measurement-2",
+      "wall_ms": 933.5236,
+      "cpu_ms": 937.5,
+      "cpu_fraction": 1.0042595602296502,
+      "owner_exact_allocated_bytes": 1430868296,
+      "gc_reported_ms": 19,
+      "compilation_ms": 2,
+      "cpu_samples": 47,
+      "allocation_sample_weight": 1430210192
+    }
+  ],
+  "owner_cpu_samples": 152,
+  "owner_allocation_samples": 906,
+  "allocation_sample_weight": 4033107240,
+  "cpu_categories": [
+    [
+      "tracker.copy",
+      49
+    ],
+    [
+      "risk.calculate",
+      37
+    ],
+    [
+      "matching.state.copy",
+      26
+    ],
+    [
+      "other",
+      24
+    ],
+    [
+      "strategy.ledger.copy",
+      16
+    ]
+  ],
+  "cpu_leaf": [
+    [
+      "java/util/HashMap.putMapEntries",
+      28
+    ],
+    [
+      "java/util/HashMap.putVal",
+      24
+    ],
+    [
+      "java/util/HashMap$HashIterator.nextNode",
+      24
+    ],
+    [
+      "java/util/HashMap.resize",
+      18
+    ],
+    [
+      "java/util/LinkedHashMap.afterNodeInsertion",
+      12
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+      8
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+      8
+    ],
+    [
+      "java/lang/String.hashCode",
+      7
+    ],
+    [
+      "java/util/HashMap.getNode",
+      6
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.calculate",
+      3
+    ],
+    [
+      "java.lang.invoke.LambdaForm$MH+0x000002b80101d800/771775563.invoke",
+      3
+    ],
+    [
+      "java/util/TreeMap.getEntry",
+      1
+    ]
+  ],
+  "cpu_business_lines": [
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:148",
+      33
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:551",
+      25
+    ],
+    [
+      "org/hft/strategy/StrategyLedger.copy:16",
+      16
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:147",
+      16
+    ],
+    [
+      "org/hft/matching/MatchingEngine$State.copy:41",
+      11
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.reconciliationRequired:46",
+      8
+    ],
+    [
+      "org/hft/matching/MatchingEngine$State.copy:40",
+      8
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.reserveCandidateOrder:179",
+      6
+    ],
+    [
+      "org/hft/matching/MatchingEngine$RequestKey.hashCode:24",
+      6
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:543",
+      5
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.calculate:532",
+      3
+    ],
+    [
+      "org/hft/risk/RiskSnapshot$PositionKey.equals:12",
+      3
+    ]
+  ],
+  "allocation_categories": [
+    [
+      "tracker.copy",
+      1366154400
+    ],
+    [
+      "matching.state.copy",
+      1232960312
+    ],
+    [
+      "risk.calculate",
+      1020519536
+    ],
+    [
+      "other",
+      269251208
+    ],
+    [
+      "strategy.ledger.copy",
+      144221784
+    ]
+  ],
+  "allocation_business_lines": [
+    [
+      "org/hft/matching/MatchingEngine$State.copy:40",
+      889925544
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:147",
+      853464336
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:551",
+      644813912
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:148",
+      512690064
+    ],
+    [
+      "org/hft/matching/MatchingEngine$State.copy:41",
+      339894360
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.reserveCandidateOrder:179",
+      198629656
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.units:421",
+      148521728
+    ],
+    [
+      "org/hft/strategy/StrategyLedger.copy:16",
+      144221784
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:545",
+      96060664
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.orderExposure:563",
+      91386008
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.view:41",
+      38690248
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.prepareReport:114",
+      11503184
+    ],
+    [
+      "org/hft/matching/MatchingOrder.text:19",
+      8371088
+    ],
+    [
+      "org/hft/strategy/StrategyLedger.fill:33",
+      7878600
+    ],
+    [
+      "org/hft/orders/OrderValidation.identifier:12",
+      7318600
+    ]
+  ],
+  "allocation_classes": [
+    [
+      "java/util/HashMap$Node",
+      1869967336
+    ],
+    [
+      "java/util/LinkedHashMap$Entry",
+      1534524856
+    ],
+    [
+      "[Ljava/util/HashMap$Node;",
+      168723448
+    ],
+    [
+      "java/math/BigDecimal",
+      152706992
+    ],
+    [
+      "org/hft/risk/RiskSnapshot$PositionKey",
+      96060664
+    ],
+    [
+      "org/hft/risk/RiskSnapshot$OrderExposure",
+      91386008
+    ],
+    [
+      "[Ljava/lang/Object;",
+      55924968
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker$PreparedReport",
+      11503184
+    ],
+    [
+      "java/util/ImmutableCollections$ListN",
+      8378520
+    ],
+    [
+      "java/util/stream/IntPipeline$Head",
+      8365720
+    ],
+    [
+      "java/util/ImmutableCollections$List12",
+      7838848
+    ],
+    [
+      "java/util/stream/MatchOps$2MatchSink",
+      6802608
+    ]
+  ],
+  "recorded_owner_blocking_events": 0,
+  "recorded_owner_deoptimizations": 0,
+  "snapshot_cpu_callers": [],
+  "snapshot_allocation_callers": [],
+  "caveat": "Late measured owner intervals only; CPU counts and allocation weights are sampling estimates, not exact per-method time/bytes."
+}

@@ -54,6 +54,11 @@ allocation sites внутри поздних measured phases:пересборк�
 snapshot caller,сохраняя immutable Exposure/read monitor. Контрольный JFR подтвердил
 его отсутствие в measured W2;основной accounting recalculation остаётся.
 
+[Шаг9: incremental accounting reports](../2026-11-13-accounting-step9/README.md)
+заменяет report full scans наbefore/after delta сchecked arithmetic,private owner-held
+maps иfull immutable snapshots. Conservative fallback сохраняет ordered overflow checks.
+New reservations иreconcile продолжают использовать полный calculator.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

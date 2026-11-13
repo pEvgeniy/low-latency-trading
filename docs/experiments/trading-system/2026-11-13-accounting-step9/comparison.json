@@ -1,0 +1,76 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "before": {
+        "pair": 0,
+        "variant": "before",
+        "elapsed_ms": 1944.7817,
+        "us_per_event": 949.600439453125,
+        "bytes_per_event": 1231354.85546875
+      },
+      "after": {
+        "pair": 0,
+        "variant": "after",
+        "elapsed_ms": 1209.1427,
+        "us_per_event": 590.401708984375,
+        "bytes_per_event": 699512.85546875
+      },
+      "time_reduction_percent": 37.82630204716549,
+      "allocation_reduction_percent": 43.19161106467065
+    },
+    {
+      "pair": 1,
+      "before": {
+        "pair": 1,
+        "variant": "before",
+        "elapsed_ms": 1996.0323,
+        "us_per_event": 974.625146484375,
+        "bytes_per_event": 1228786.85546875
+      },
+      "after": {
+        "pair": 1,
+        "variant": "after",
+        "elapsed_ms": 1129.5894,
+        "us_per_event": 551.55732421875,
+        "bytes_per_event": 698800.85546875
+      },
+      "time_reduction_percent": 43.40826047754839,
+      "allocation_reduction_percent": 43.1308324662884
+    },
+    {
+      "pair": 2,
+      "before": {
+        "pair": 2,
+        "variant": "before",
+        "elapsed_ms": 2070.5522,
+        "us_per_event": 1011.01181640625,
+        "bytes_per_event": 1229122.85546875
+      },
+      "after": {
+        "pair": 2,
+        "variant": "after",
+        "elapsed_ms": 1139.0347,
+        "us_per_event": 556.169287109375,
+        "bytes_per_event": 700104.85546875
+      },
+      "time_reduction_percent": 44.9888440388028,
+      "allocation_reduction_percent": 43.04028662767389
+    }
+  ],
+  "medians_of_fork_medians": {
+    "before": {
+      "elapsed_ms": 1996.0323,
+      "us_per_event": 974.625146484375,
+      "bytes_per_event": 1229122.85546875
+    },
+    "after": {
+      "elapsed_ms": 1139.0347,
+      "us_per_event": 556.169287109375,
+      "bytes_per_event": 699512.85546875
+    }
+  },
+  "verified_manifest_entries": 702,
+  "verified_authority_files": 64,
+  "checksum": "19e3e9aeea65523f7125e154a01ca1c6c7a006c842764310cf77afc3a1500f2b"
+}

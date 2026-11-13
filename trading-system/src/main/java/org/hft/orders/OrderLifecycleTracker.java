@@ -66,6 +66,9 @@ public final class OrderLifecycleTracker {
             journal.append(event);
         }
 
+        public OwnOrder before() { owner.validate(this); return before; }
+        public OwnOrder after() { owner.validate(this); return after; }
+
         /** Detached full accounting input with exactly one substituted immutable order. O(n). */
         public List<OwnOrder> orders() {
             owner.validate(this);

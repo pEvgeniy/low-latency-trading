@@ -27,6 +27,9 @@ def category(methods):
     targets = {
         'org/hft/orders/OrderLifecycleTracker$PreparedReport.orders': 'accounting.preview',
         'org/hft/risk/PreTradeRiskManager.calculate': 'risk.calculate',
+        'org/hft/risk/PreTradeRiskManager.incrementalReportAccounting': 'risk.report.delta',
+        'org/hft/risk/PreTradeRiskManager.prepareReportAccounting': 'risk.report.delta',
+        'org/hft/risk/PreTradeRiskManager.commitReportAccounting': 'risk.report.publish',
         'org/hft/orders/OrderLifecycleTracker.copy': 'tracker.copy',
         'org/hft/risk/PreTradeRiskManager.snapshot': 'risk.snapshot',
         'org/hft/risk/PreTradeRiskManager.commit': 'risk.commit',

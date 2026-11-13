@@ -2893,6 +2893,39 @@
   [Report/raw/JFR](experiments/trading-system/2026-11-13-inventory-step8/README.md).
   Следующий incremental accounting шаг не начат;цель10000/s/<100µs/<1ms не достигнута.
 
+## 13 ноября 2026 — шаг 9: incremental report accounting
+
+- По запросу пользователя inventory шаг закоммиченcae25838,затем Codex реализовал
+  report before/after delta. New reservation/LocalNotSent/reconcile/connection/halt
+  сохраняютfull calculator;matching/strategy не менялись. Не самостоятельная работа учащегося.
+- Immutable changed-order contribution,cell/global/account/instrument scopes готовятся
+  доpublication. После successful tracker report commit под темжеrisk monitor обновляются
+  существующиеprivate maps entries иAccounting record. Нетcallbacks/unlock между ними;
+  VM failures по прежнему внеcontract. Public snapshots detaching immutable maps/values,
+  positionExposure immutable retained values. Частыеsnapshot callers могут платитьбольшеcopy
+  наread:performance другихworkloads не объявляется улучшенной.
+- Дляpreserve original insertion-order position overflow используетсяconservative
+  orderCount×maxCum bound(division безoverflow);unsafe илиArithmeticException →full
+  prepared preview calculation. Это сохраняет старый prefix rejection дажееслиfinal netfits.
+- Build/verifyIsolation/simulationDemo PASS:82tests,failures/errors/skipped0,
+  R1–R4 exact replay/oracles ипрежниеhashes PASS. Новые3tests:80orders×4transitions,
+  2accounts/2symbols/BUY/SELL сBigInteger reference;pendingReplace reject/fill race/
+  reduction;Long.MAX prefix overflow сfinal net3 иатомарным отказом. Retained snapshot
+  maps/records проверены. Existing invalid-report/overflow/recovery tests такжеPASS.
+- Probe на2048events:6144calculate ops,order states7867392→2630656(2048fullNew+
+  4096delta×2snapshots). Tracker.copy2048calls/10481664entries прежние,commit6144/0copies.
+  Delta fast path expectedO(1),ноfallback/полныйNew иостальнойpipeline остаютсяgrowing.
+- 3warmed A/Bпары безtimers/JFR,по5disposable+3late/fork,fresh state. Medians
+  974,63→556,17µs/event,allocations1229123→699513B/event. Во всех3парах
+  elapsed−37,83–44,99%,B/event−43,04–43,19%;критерий correctness/counts/allocations принят.
+  Этоcurrent-pair result,неsteady-state acceptance инеcumulative speedup разныхсерий.
+- Post JFR152owner samples:tracker.copy32%,fullNewcalculate24%,matchingcopy17%,
+  strategyledgercopy11%;delta не выделилась отдельнымиsamples,необъявляемzero cost.
+  64A/B+probe+8JFR=72valid traces,везде2048sent/completed/fills,прежнийchecksum,потерьнет.
+  Проверены64+8authority binaries и702A/B+352JFR manifest entries.
+  [Report/raw/JFR/frozen sources](experiments/trading-system/2026-11-13-accounting-step9/README.md).
+  СледующийreserveNew path не менялся;цель10000/s/<100µs/<1ms tails не достигнута.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
