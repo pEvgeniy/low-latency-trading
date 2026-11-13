@@ -343,6 +343,11 @@ public final class PreTradeRiskManager {
         return tracker.journal();
     }
 
+    /** Expected O(1) read of one immutable accounting cell; null when the cell is absent. No state changes. */
+    public synchronized Exposure positionExposure(String account, String symbol) {
+        return accounting.positions().get(new PositionKey(account, symbol));
+    }
+
     public synchronized RiskSnapshot snapshot() {
         var states = new LinkedHashMap<String, RiskReservation.State>();
         reservations.forEach((id, slot) -> states.put(id, slot.state));

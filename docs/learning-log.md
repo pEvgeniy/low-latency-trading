@@ -2867,6 +2867,32 @@
   Основной structural кандидат:incremental accounting поbefore/after,с прежней
   checked arithmetic/failure atomicity. В этом шаге ни один не реализован.
 
+## 13 ноября 2026 — шаг 8: positionExposure дляinventory
+
+- По запросу пользователя JFR-анализ закоммичен03abd17c,затем Codex убрал один
+  hot snapshot caller. PositionExposure(account,symbol) читает одну immutable Exposure
+  под прежним risk monitor,null дляabsent cell. QuoteManager.inventory используетего
+  вместо full snapshot. Expected O(1)lookup,не map copy/reconciliation scan;PositionKey
+  allocation возможен. Snapshot API/managedLeaves/zero branch сохранены.
+- Thread-safety:тотжеmonitor иimmutable values,безновыхlocks/threads/cache.
+  Compound strategy reads по прежнему single-owner,не новый atomic aggregate query.
+  Incremental accounting/прочие snapshot callers не менялись.
+- Build/verifyIsolation/simulationDemo PASS:79tests,failures/errors/skipped0;
+  R1–R4 exact replay/oracles ипрежниеhashes PASS. Новые3tests:absent/unknown/read-only,
+  full lifecycle reserved/accepted/partial/filled,retained oldExposure immutability,
+  halt не reconcile/reenable. Queries равны прежнемуsnapshot.positions lookup.
+- 3warmed A/Bпары,5disposable+3late/fork,fresh state,DIRECT/W2,2048events,10000/s,
+  безJFR/transaction timers. Medians1044,83→935,23µs/event,allocations1336832→1228979B/event.
+  Elapsed−9,01–11,71%,B/event−8,06–8,14% во всех3парах;критерий принят.
+  Исторические absolute times не baseline;variability иsteady-state uncertainty остаются.
+- Отдельный post-change JFR:310owner samples,inventory→risk.snapshot callers0
+  в CPU/allocation measured analysis. Calculate49%,tracker.copy22% остаютсяhot.
+  Sampling не доказательство отсутствия snapshots во всехworkloads/setup.
+- 48A/B+8JFR=56valid traces,везде2048sent/completed/fills,прежнийchecksum,потерьнет.
+  Проверены48+8authority binaries,699A/B+350JFR manifest entries.
+  [Report/raw/JFR](experiments/trading-system/2026-11-13-inventory-step8/README.md).
+  Следующий incremental accounting шаг не начат;цель10000/s/<100µs/<1ms не достигнута.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

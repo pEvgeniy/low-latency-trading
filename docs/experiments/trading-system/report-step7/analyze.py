@@ -50,6 +50,8 @@ for variant in ['before', 'after']:
         assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == expected, relative
         verified += 1
 for name, data in [('summary.csv', rows), ('forks.csv', forks), ('probe-summary.csv', probe_summaries)]:
+    if not data:
+        continue  # Timing-only experiments deliberately have no transaction probes.
     with (out / name).open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(data[0])); writer.writeheader(); writer.writerows(data)
 result = dict(pairs=pairs, medians_of_fork_medians=medians, verified_manifest_entries=verified,

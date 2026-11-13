@@ -5,7 +5,6 @@ import org.hft.orders.OrderUpdate;
 import org.hft.orders.OwnOrder;
 import org.hft.gateway.*;
 import org.hft.risk.PreTradeRiskManager;
-import org.hft.risk.RiskSnapshot;
 
 import java.math.BigDecimal;
 import java.util.EnumMap;
@@ -121,7 +120,7 @@ public final class QuoteManager {
     }
     private long commandDeadlineNanos() { return Math.addExact(clock.getAsLong(), parameters.commandTtlNanos()); }
     public InventorySnapshot inventory() {
-        var p = risk.snapshot().positions().get(new RiskSnapshot.PositionKey(account, symbol));
+        var p = risk.positionExposure(account, symbol);
         return p == null ? new InventorySnapshot(0, 0, 0, 0, 0) : new InventorySnapshot(p.position(), p.outstandingBuyQty(), p.outstandingSellQty(),
                 managedLeaves(OwnOrder.Side.BUY), managedLeaves(OwnOrder.Side.SELL));
     }

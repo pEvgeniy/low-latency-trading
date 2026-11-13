@@ -1,0 +1,1 @@
+PASS: before source/class hashes match report-step7 after; classpath.txt excluded for relocated paths.

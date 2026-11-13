@@ -50,6 +50,10 @@ copy на native/FIX report,сохраняя preview accounting иfailure atomic
 allocation sites внутри поздних measured phases:пересборка accounting —основной
 источник;QuoteManager.inventory также продолжает создавать полный risk snapshot.
 
+[Шаг8: narrow inventory read](../2026-11-13-inventory-step8/README.md) убирает этот
+snapshot caller,сохраняя immutable Exposure/read monitor. Контрольный JFR подтвердил
+его отсутствие в measured W2;основной accounting recalculation остаётся.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
