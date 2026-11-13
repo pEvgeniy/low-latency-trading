@@ -17,6 +17,12 @@ SPSC/IPC и W3 оцениваются отдельно: они имеют дру
 этому бюджету не даёт запаса для bursts/GC/OS noise. Проверки risk и transport
 ограничения не отключаются ради результата.
 
+Для оценки средней processing cost и headroom используется отдельный unpaced
+(rate0) capacity контроль с тем же workload/checks. В paced10k run elapsed/count
+содержит ожидание due time и ограничен примерно100µs/event, поэтому не измеряет
+запас производительности. Целевой scheduled p99 по-прежнему проверяется при10k/s;
+unpaced scheduled percentiles не заменяют эту проверку. Numeric targets неизменны.
+
 Текущий finite-trace harness подаёт и обрабатывает события одним thread.
 `scheduledFullCycle` считает от планового due time до результата; `fullCycle` —
 от фактического начала source обработки. Для p99 цели используется первый:

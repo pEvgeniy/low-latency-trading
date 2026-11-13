@@ -28,6 +28,8 @@ public final class OrderLifecycleTracker {
     private ExecutionJournal journal;
     private boolean connected = true;
     private boolean halted;
+    // Exactly the number of order recovery flags, including terminal orders; pending alone does not count.
+    private int unresolvedOrders;
 
     public OrderLifecycleTracker() { this(new ExecutionJournal()); }
 
@@ -40,11 +42,26 @@ public final class OrderLifecycleTracker {
     }
     public View view() { return new View(connected, halted, List.copyOf(orders.values()), journal.size()); }
 
-    /** Owner-only O(n) check with O(1) auxiliary space; no detached order list or cached gate state. */
+    /** Owner-only O(1) observation; connection/halt remain independent of the per-order recovery count. */
     public boolean reconciliationRequired() {
-        if (!connected || halted) return true;
-        for (var order : orders.values()) if (order.reconciliationRequired()) return true;
-        return false;
+        return !connected || halted || unresolvedOrders != 0;
+    }
+
+    /** All single-order publications update the recovery count after validation, without a history scan. */
+    private void putOrder(OwnOrder candidate) {
+        var before = orders.get(candidate.rootId());
+        int delta = (candidate.reconciliationRequired() ? 1 : 0)
+                - (before != null && before.reconciliationRequired() ? 1 : 0);
+        int next = Math.addExact(unresolvedOrders, delta);
+        orders.put(candidate.rootId(), candidate);
+        unresolvedOrders = next;
+    }
+
+    /** Rare bulk recovery transitions already traverse orders; rebuild after their existing replacement. */
+    private void recountUnresolvedOrders() {
+        int count = 0;
+        for (var order : orders.values()) if (order.reconciliationRequired()) count = Math.incrementExact(count);
+        unresolvedOrders = count;
     }
 
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
@@ -94,7 +111,7 @@ public final class OrderLifecycleTracker {
     /** Owner-only publication after derived accounting validation; VM failures excluded. */
     public void commitNew(PreparedNew prepared) {
         validate(prepared);
-        orders.put(prepared.order.rootId(), prepared.order);
+        putOrder(prepared.order);
         requestRoots.put(prepared.order.rootId(), prepared.order.rootId());
         journal = prepared.journal;
     }
@@ -177,7 +194,7 @@ public final class OrderLifecycleTracker {
     /** Publish only after the caller has validated derived accounting. Owner-only; VM failures excluded. */
     public void commitReport(PreparedReport report) {
         validate(report);
-        orders.put(report.after.rootId(), report.after);
+        putOrder(report.after);
         if (report.event instanceof OrderReport message) reports.put(report.key, message);
         else nativeReports.put(report.key, (OrderUpdate) report.event);
         journal = report.journal;
@@ -197,6 +214,7 @@ public final class OrderLifecycleTracker {
         candidate.orders.putAll(orders); candidate.requestRoots.putAll(requestRoots);
         candidate.reports.putAll(reports); candidate.nativeReports.putAll(nativeReports);
         candidate.connected = connected; candidate.halted = halted;
+        candidate.unresolvedOrders = unresolvedOrders;
         if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
                 org.hft.telemetry.TransactionProbe.Operation.TRACKER_COPY, started,
                 (long) orders.size() + requestRoots.size() + reports.size() + nativeReports.size());
@@ -223,6 +241,7 @@ public final class OrderLifecycleTracker {
                 if (!connection.connected()) {
                     orders.replaceAll((id, order) -> order.terminal() && order.pending().isEmpty() ? order
                             : withRecovery(order, true));
+                    recountUnresolvedOrders();
                 }
                 connected = connection.connected();
             }
@@ -235,10 +254,11 @@ public final class OrderLifecycleTracker {
                 var notSent = new java.util.HashSet<String>();
                 for (var recorded : journal.entries()) if (recorded instanceof ExecutionJournal.LocalNotSent n) notSent.add(n.requestId());
                 orders.replaceAll((id, order) -> withRecovery(order, !locallyUnsentNew(order, notSent)));
+                recountUnresolvedOrders();
                 halted = true;
             }
             case ExecutionJournal.Resume ignored -> {
-                require(halted && connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
+                require(halted && connected && unresolvedOrders == 0,
                         "authority has not resolved all orders");
                 halted = false;
             }
@@ -254,7 +274,7 @@ public final class OrderLifecycleTracker {
                         order.symbol(), order.side(), isNew ? Status.REJECTED : order.status(), order.orderQty(), order.cumQty(),
                         isNew ? 0 : order.leavesQty(), order.price(), order.lastQty(), order.lastPx(), Optional.empty(),
                         order.reconciliationRequired());
-                orders.put(root, candidate);
+                putOrder(candidate);
             }
         }
         journal.append(entry);
@@ -262,7 +282,7 @@ public final class OrderLifecycleTracker {
     }
 
     private void validateCommand(OrderCommand command) {
-        require(connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
+        require(connected && unresolvedOrders == 0,
                 "disconnected or unresolved reconciliation: commands blocked");
         require(!requestRoots.containsKey(command.requestId()), "ClOrdID already used");
     }
@@ -290,7 +310,7 @@ public final class OrderLifecycleTracker {
                         request.quantity(), request.price(), false));
             }
         }
-        orders.put(candidate.rootId(), candidate);
+        putOrder(candidate);
         requestRoots.put(command.requestId(), candidate.rootId());
     }
 
@@ -493,7 +513,7 @@ public final class OrderLifecycleTracker {
                 order.symbol(), order.side(), authority.status(), authority.orderQty(), authority.cumQty(), authority.leavesQty(),
                 authority.price(), authority.executionCorrection() ? 0 : order.lastQty(),
                 authority.executionCorrection() ? java.math.BigDecimal.ZERO : order.lastPx(), Optional.empty(), false);
-        orders.put(order.rootId(), candidate);
+        putOrder(candidate);
     }
 
     private static OwnOrder withPending(OwnOrder order, Pending pending) {

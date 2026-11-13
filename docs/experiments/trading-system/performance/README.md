@@ -93,6 +93,12 @@ ledger.copy из обычного fill, сохраняет dedup/pending markout
 cycle469→26KB. Timing шумный, last window after хуже before; CPU growth не устранён.
 Readiness scans остаются следующим P1.
 
+[Шаг15: incremental unresolved count](../2026-11-13-readiness-step15/README.md)
+убирает scans из11readiness queries иcommand guard, сохраняя bulk recovery иexact
+flag semantics. Unpaced W2:190→22µs/event; paced average≈100µs — floor offered10k.
+Scheduled p99≈1,31ms, long-run target ещё открыт. JFR выявил отдельный polling-loop
+lambda allocation hotspot harness; его исправление не смешивалось с readiness.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

@@ -1,0 +1,24 @@
+{
+  "at8192": {
+    "before": {
+      "variant": "before",
+      "history": 8192,
+      "cycle_allocated_bytes": 25824,
+      "query_calls": 11,
+      "query_exclusive_nanos": 380500,
+      "validate_calls": 1,
+      "validate_exclusive_nanos": 73200
+    },
+    "after": {
+      "variant": "after",
+      "history": 8192,
+      "cycle_allocated_bytes": 24824,
+      "query_calls": 11,
+      "query_exclusive_nanos": 300,
+      "validate_calls": 1,
+      "validate_exclusive_nanos": 600
+    }
+  },
+  "authority_binaries_verified": 42,
+  "agent_sha256": "7a0687ad0c58ce694c406557f4e17008c3b457b836921286589a5263b1db63d3"
+}

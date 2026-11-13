@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.ItchSessionReceiverTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:59:21.591Z" hostname="DESKTOP-JKO15G4" time="0.114">
+  <properties/>
+  <testcase name="failedNewSessionBootstrapDoesNotReplacePreviousActiveBook()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.073"/>
+  <testcase name="bootstrapCapacityFailureDoesNotCommitAdditionalBytesOrActiveBook()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.003"/>
+  <testcase name="endOfSessionRemainsRecoveringUntilMissingMessageArrives()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.005"/>
+  <testcase name="bootstrapReplaysOutOfOrderFeedsAndCountsDuplicatePayloadOnlyOnce()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.002"/>
+  <testcase name="conflictingFeedPayloadFailsClosedAndKeepsLastCommittedBook()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.003"/>
+  <testcase name="recoveryBufferOverflowKeepsPreviouslyBufferedMessagesAndSequence()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.003"/>
+  <testcase name="domainFailureWhileClosingGapRollsBackEntireContiguousBatch()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.003"/>
+  <testcase name="foreignSessionAndMalformedFramingDoNotFailCurrentEpoch()" classname="org.hft.simulation.ItchSessionReceiverTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

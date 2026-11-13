@@ -3135,6 +3135,43 @@
   Следующий отдельныйP1 — incremental unresolved/readiness со всеми lifecycle/
   reconnect/reconciliation checks. Market/recoverycopy остаютсязаscope.
 
+## 13 ноября 2026 — шаг 15: incremental unresolved/readiness count
+
+- По запросу пользователя Codex реализовал последний из4выделенныхhotspots.
+  Не самостоятельная работа учащегося; предыдущие patches не коммитились.
+  Main diff толькоOrderLifecycleTracker. unresolvedOrders точно считает recovery
+  flags включаяterminal; pending action сампо себе неflag. Single-order putOrder
+  обновляетdelta до/послеpublication, copy переноситcount, rareHalt/Disconnect
+  сохраняютbulk replacement иfullrecount. Healthy queries/validate O(1), rarepathsO(N).
+- Ready по-прежнему !connected||halted||count!=0; Resume/command guard сохраняют
+  прежниеpredicates, gatewaykill/mismatch/freshness/authorizedreset не обходятся.
+  Single-owner иriskmonitor/happens-before прежние, extraatomic/volatilecacheнет.
+  Counterboundedbyorders.size, checkedintdelta не создаёт newvalid-stateoverflow.
+- Build/isolation/simulationDemo PASS,113tests без failures/errors/skipped,
+  R1–R4 прежниеhashes.5новыхtests:180mixedchains сindependentflagfullscan послекаждого
+  transition+copy/replay;bulkterminal/pending/unsent count3/5 иpartialauthority;
+  fillwhiledisconnected неочищаетflag;stale/foreign/rejectedauthority;candidateResume
+  затемriskaccountingoverflow не публикуетfalselyready. Все113tests валидацийPASS.
+- Отдельные3warmedindependent JVM пары дляpaced10k иunpaced0,5disposable+3late/fork,
+  freshstate,безagent/JFR/timers. Unpaced median fork medians190,23→22,27µs/event,
+  парыtime−87,30–90,22%. First/lastwindows after23,58/21,90µs вместо45,64/328,83.
+  Этоfinitecapacity,неsustainedthroughput/доказательствоlongrunacceptance.
+- Paced elapsed/count198,66→99,98µs — теперьpacingfloor100µs, не истиннаяprocessing
+  cost. Scheduledp99median197,13→1,31ms, goal<1ms не достигнут. Numeric targets
+  сохранены;отдельныйrate0контроль теперь явноописан дляprocessingheadroom.
+- Allocations unpaced25,2→26,6KB (пары+1–8%,причинанебольшогосдвигаотдельнонеустановлена),
+  paced25,3→37,0KB/forkmedian с большимразбросом. ПослеA/B отдельныйafterJFR подтвердил
+  BenchmarkRunner.run:192 methodreference lambda вdue-timepollingloop:≈43,19%late
+  sampledallocationweight. Этоharnesshotspot,неточнаядоляbytesA/B;вэтомpatchloopнеправился.
+  CPU9samplesнедостаточнодлядолей. Следующийmeasurementpatch—cachedresponseconsumer,
+  затемpacedtails/allocationsиlongerrun. НеобъявлятьотсутствиеGC/OSrisks.
+- Historyagent0..8192:11queries+1validate calls прежние,при8192 sums380500/73200ns→
+  300/600ns (instrumentedwall/quantization,неточныйCPU);recount0healthy. 14sizes и42
+  authority binariesсовпали. Scheduled48+unpaced48+JFR8validtraces×2048sent/completed/
+  fillsбезпотерь;96+42+8=146authorityfiles,737A/B+369JFRmanifestentries проверены.
+  [Полный отчёт/raw/tests](experiments/trading-system/2026-11-13-readiness-step15/README.md).
+  Общаяцельнепринята:длительность/memorybudget иtailstabilityещёнужнопроверить.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
