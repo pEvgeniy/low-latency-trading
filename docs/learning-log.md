@@ -2697,6 +2697,36 @@
 - [Report/raw/JFR/frozen artifacts](experiments/trading-system/2026-11-13-tracker-view-step4/README.md).
   К следующему изменению transaction history не переходили; требуется отдельное согласование.
 
+## 13 ноября 2026 — ориентир и шаг 5: journal transaction fork
+
+- Пользователь закрепил практическую цель W2/DIRECT:устойчивые10000events/s,
+  average cost<100µs с запасом,p99 от due time<1ms,без растущего lag и correctness
+  regressions. [Контракт/ограничения](experiments/trading-system/performance/targets.md).
+  Цель не достигнута; короткие2048event A/B не приёмка long-run устойчивости.
+- Следующее согласованное улучшение выполнено Codex. Profile показал journal copy
+  внутри tracker.copy():sampled520MB из4,96GB всей recording. Гипотеза:O(1)fork
+  immutable prefix вместо материализации/переноса всей истории уменьшит allocations.
+- ExecutionJournal хранит immutable entry/previous nodes и owner handle tail/size.
+  Candidate forks handle; append меняет только свою ветку. Public chronological
+  snapshot всё ещё detached immutable List,O(n)materialization,без recursion.
+  Tracker maps по-прежнему копируются; risk rules/commit boundary не менялись.
+  Single-owner/risk-monitor contract прежний. Tradeoff:node/event и pointer locality;
+  retained heap не измерялся, bounded retention этим не решается.
+- System build/verifyIsolation PASS:65tests,failures/errors/skipped0;R1–R4 exact
+  replay/oracles и прежние hashes PASS. Четыре новых tests:branches/nested snapshots,
+  rejected portfolio candidate без journal leak,invalid event только с recovery Halt,
+  30000event iterative materialization/replay и independent fork.
+- Тот же12trial W2/DIRECT A/B,2048measured+256warmup,rate0/10000,по3пары.
+  Baseline совпал с шаг4after. Все authority hashes прежние,2048sent/completed/fills,
+  потерь нет;668frozen entries и12authority binaries проверены.
+  Allocations−11,20–11,23% во всех парах;elapsed−8,65–10,51% unpaced,
+  −5,38–13,35% при10000/s. Критерий correctness+allocations принят.
+- При10000/s medians:1787,04→1618,30ms/пачку,872,58→790,19µs/event,
+  allocations2,364→2,099MB/event. FullCycle p99 лучше в5парах,хуже в1;
+  steady state и целевые tails не доказаны. Scheduled p99≈1394ms далеко от цели1ms.
+  [Report/raw/JFR/frozen sources](experiments/trading-system/2026-11-13-journal-step5/README.md).
+  Следующее изменение map copies не начато; отдельный шаг после согласования.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

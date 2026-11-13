@@ -6,6 +6,10 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 Статус измерений и ограничения: [analysis](analysis.md).
 [Linux VM и SSH](../../../environment/linux-vm.md).
 
+[Согласованный практический ориентир](targets.md): устойчивые10000events/s,
+средняя стоимость<100µs с запасом, scheduled p99<1ms, без растущего lag и потерь.
+Это цель; короткие A/B не доказывают её достижение.
+
 С 13 ноября harness по умолчанию читает scalar gateway telemetry без полных snapshots.
 Для прежнего поведения в A/B: JVM property `-Dllt.snapshotTelemetry=true`;
 вариант сохраняется как `telemetry=full-status|scalar` в summary.properties.
@@ -20,6 +24,9 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 
 [Шаг4: direct reconciliation query tracker](../2026-11-13-tracker-view-step4/README.md)
 проверяет удаление detached view/list при сохранении сканирования и прежнего owner contract.
+
+[Шаг5: immutable journal prefix для candidates](../2026-11-13-journal-step5/README.md)
+убирает копирование всей истории из tracker.copy, сохраняя изоляцию веток и replay.
 
 ## Что исполняется
 

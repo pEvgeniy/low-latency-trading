@@ -24,9 +24,13 @@ public final class OrderLifecycleTracker {
     private final Map<String, String> requestRoots = new HashMap<>();
     private final Map<String, OrderReport> reports = new HashMap<>();
     private final Map<String, OrderUpdate> nativeReports = new HashMap<>();
-    private final ExecutionJournal journal = new ExecutionJournal();
+    private final ExecutionJournal journal;
     private boolean connected = true;
     private boolean halted;
+
+    public OrderLifecycleTracker() { this(new ExecutionJournal()); }
+
+    private OrderLifecycleTracker(ExecutionJournal journal) { this.journal = journal; }
 
     public OwnOrder order(String rootId) {
         var order = orders.get(rootId);
@@ -44,12 +48,11 @@ public final class OrderLifecycleTracker {
 
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
-    /** Isolated application transaction candidate. Values are immutable; indexes/journal are copied. */
+    /** Isolated candidate: indexes are copied; the journal forks its immutable prefix in O(1). */
     public OrderLifecycleTracker copy() {
-        var candidate = new OrderLifecycleTracker();
+        var candidate = new OrderLifecycleTracker(journal.copy());
         candidate.orders.putAll(orders); candidate.requestRoots.putAll(requestRoots);
         candidate.reports.putAll(reports); candidate.nativeReports.putAll(nativeReports);
-        journal.entries().forEach(candidate.journal::append);
         candidate.connected = connected; candidate.halted = halted;
         return candidate;
     }

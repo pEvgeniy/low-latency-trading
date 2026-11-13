@@ -1,7 +1,6 @@
 package org.hft.orders;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -36,10 +35,40 @@ public final class ExecutionJournal {
         }
     }
 
-    private final List<Entry> entries = new ArrayList<>();
-    void append(Entry entry) { entries.add(entry); }
-    int size() { return entries.size(); }
-    public List<Entry> entries() { return List.copyOf(entries); }
+    // Immutable prefix nodes may be shared by isolated transaction candidates. Only this handle changes.
+    private record Node(Entry entry, Node previous) { }
+    private Node tail;
+    private int size;
+
+    public ExecutionJournal() { }
+
+    private ExecutionJournal(Node tail, int size) {
+        this.tail = tail;
+        this.size = size;
+    }
+
+    /** Owner-only O(1) fork; appends on either branch cannot change the other's prefix. */
+    ExecutionJournal copy() { return new ExecutionJournal(tail, size); }
+
+    void append(Entry entry) {
+        int nextSize = Math.incrementExact(size);
+        var next = new Node(Objects.requireNonNull(entry), tail);
+        tail = next;
+        size = nextSize;
+    }
+
+    int size() { return size; }
+
+    /** Detached chronological snapshot. Materialization remains O(n), outside candidate copying. */
+    public List<Entry> entries() {
+        var snapshot = new Entry[size];
+        var node = tail;
+        for (int i = size - 1; i >= 0; i--) {
+            snapshot[i] = node.entry();
+            node = node.previous();
+        }
+        return List.of(snapshot);
+    }
 
     public static OrderLifecycleTracker replay(List<Entry> entries) {
         var tracker = new OrderLifecycleTracker();
