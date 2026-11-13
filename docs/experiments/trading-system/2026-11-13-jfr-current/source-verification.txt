@@ -1,0 +1,1 @@
+PASS: source/class hashes match report-step7 after and commit 686b5103; classpath.txt excluded for relocated paths.

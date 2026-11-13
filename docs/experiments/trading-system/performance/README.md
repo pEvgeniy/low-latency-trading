@@ -46,6 +46,10 @@ owner CPU от setup/oracle. Чистые JFR on/off controls воспроизв
 copy на native/FIX report,сохраняя preview accounting иfailure atomicity.
 Стоимость accounting по всей истории пока сохраняется.
 
+[JFR текущего commit686b5103](../2026-11-13-jfr-current/README.md) выделяет CPU/
+allocation sites внутри поздних measured phases:пересборка accounting —основной
+источник;QuoteManager.inventory также продолжает создавать полный risk snapshot.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

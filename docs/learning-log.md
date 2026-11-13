@@ -2842,6 +2842,31 @@
   [Report/raw/frozen sources](experiments/trading-system/2026-11-13-report-step7/README.md).
   Цель10000/s/<100µs/<1ms tails не достигнута;incremental accounting пока не реализовано.
 
+## 13 ноября 2026 — JFR текущего prepared-report commit
+
+- По запросу пользователя prepared-report этап закоммичен686b5103,затем Codex снял
+  две JFR recordings иодин off-control. Business Java sources не менялись;source/class
+  hashes совпали сstep7after,для которого уже прошли76tests/R1–R4;tests повторно не запускались.
+- ТежеDIRECT/W2,2048measured+256localwarmup,10000/s,5disposable+3late repeats/JVM.
+  Анализ только main owner внутри custom measured markers,безsetup/warmup/oracle/output.
+  CPU sampling10ms,allocation samples,stackdepth128,JFR+default JVM,безC1/GC tuning.
+- CPU samples:risk.calculate40–48% плюсpreview2–3%;tracker.copy14–17%;risk.snapshot12–15%.
+  Allocation weights:risk.calculate52–54%. Hot lines risk:460PositionKey,
+  473OrderExposure/map insert,495Map.copyOf(orderExposures),412BigDecimal conversion.
+  Это оценки samples,не exact method time/bytes или обещание процента ускорения.
+- Все snapshot CPU/allocation callers вmeasured intervals —QuoteManager.inventory:
+  ему нужна одна позиция,но строится полныйrisk snapshot(включаяreservations).
+  Gateway narrow flags уже не этот источник. Подтверждён отдельный оставшийся caller.
+- Owner CPU93–99%wall,GC reported32–36ms,compiler1–31ms,recorded owner block/deopt0.
+  Основная стоимость CPU copying/recalculation;прежняяcold/warm divergence полностью
+  не объяснена. Off-control1345ms,JFR1268/1294ms late median;observer uncertainty остаётся.
+- 24valid traces,везде2048sent/completed/fills,прежнийchecksum,потерь нет;
+  проверены24authority binaries и349manifest entries.
+  [Report/raw/JFR/focused analysis](experiments/trading-system/2026-11-13-jfr-current/README.md).
+- Следующий узкий кандидат:позиционный getter дляinventory вместоsnapshot.
+  Основной structural кандидат:incremental accounting поbefore/after,с прежней
+  checked arithmetic/failure atomicity. В этом шаге ни один не реализован.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

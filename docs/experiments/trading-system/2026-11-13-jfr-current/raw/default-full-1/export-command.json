@@ -1,0 +1,10 @@
+[
+  "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\jfr.exe",
+  "print",
+  "--json",
+  "--stack-depth",
+  "128",
+  "--events",
+  "org.hft.BenchmarkMeasurement,jdk.ExecutionSample,jdk.NativeMethodSample,jdk.ObjectAllocationSample,jdk.Compilation,jdk.Deoptimization,jdk.GarbageCollection,jdk.JavaMonitorEnter,jdk.ThreadPark,jdk.CPULoad",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-13-jfr-current\\raw\\default-full-1\\profile.jfr"
+]
