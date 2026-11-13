@@ -2671,6 +2671,32 @@
 - [Report/raw/frozen artifacts](experiments/trading-system/2026-11-13-gateway-gates-step3/README.md).
   Следующий шаг не начат и требует согласования.
 
+## 13 ноября 2026 — оптимизация, шаг 4: direct tracker reconciliation query
+
+- Пользователь согласовал profile tracker.view, direct check без списка с сохранением
+  scan и прежней синхронизации, затем tests и прежний A/B. Реализация Codex.
+- JFR до: reconciliation→view sampled weight79,3MB из5,22GB (≈1,5% всей recording).
+  Это умеренный кандидат, не основная стоимость. После выбранного view caller нет.
+  Whole-recording sampled веса не равны точным measured allocation deltas.
+- Tracker получил owner-only reconciliationRequired(): connected/halted и scan orders
+  напрямую, O(n) time/O(1) auxiliary space. Risk сохраняет mismatch OR тот же predicate.
+  Нет нового counter/cache или lifecycle mutations; прежний risk monitor защищает query.
+- System build/verifyIsolation PASS:61tests, failures/errors/skipped0. Три новых tests:
+  empty/connection/halt/resume, per-order flags после reconnect и2trusted reconciliations,
+  LocalNotSent proof. Сравнение с прежней формулой, read-only, copy/replay consistency.
+  R1–R4 exact replay/oracles и прежние hashes PASS.
+- Тот же12trial W2/DIRECT A/B:2048measured+256warmup,rate0/10000,по3пары.
+  Baseline hashes совпали с шаг3after. Все trials2048sent/completed/fills,один прежний
+  checksum,потерь нет;665frozen entries и12authority binaries проверены.
+  Allocations−5,04–5,07% во всех парах,≈126KB/event; критерий принят.
+  Elapsed ниже во всех:3,94–11,74% unpaced,7,83–15,18% при10000/s.
+- При10000/s medians:2056,28→1772,53ms на пачку;1,004→0,865ms/event;
+  owner allocations2,490→2,364MB/event. p99 fullCycle меняется в разные стороны
+  (3пары лучше,3хуже): устойчивого tail-latency выигрыша не доказано.
+  Finite growing histories не steady state; основная стоимость transaction copies остаётся.
+- [Report/raw/JFR/frozen artifacts](experiments/trading-system/2026-11-13-tracker-view-step4/README.md).
+  К следующему изменению transaction history не переходили; требуется отдельное согласование.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

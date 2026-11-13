@@ -1,0 +1,74 @@
+{
+  "total_sample_weight": 4960436280,
+  "tracker_view_inclusive_weight": 9728232,
+  "reconciliation_tracker_view_weight": 0,
+  "view_callers": [
+    [
+      "org/hft/risk/PreTradeRiskManager.calculate:428",
+      9728232
+    ]
+  ],
+  "first_business_sites": [
+    [
+      "org/hft/risk/PreTradeRiskManager.commit:359",
+      1072412216
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:451",
+      974971592
+    ],
+    [
+      "org/hft/orders/ExecutionJournal.append:40",
+      583693104
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.reserveCandidateOrder:175",
+      570466568
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:50",
+      502010384
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.nativeUpdate:235",
+      467546144
+    ],
+    [
+      "org/hft/risk/RiskSnapshot.toString:8",
+      309226112
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:51",
+      182645632
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.commit:356",
+      54327272
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.units:400",
+      39949632
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:438",
+      37381528
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.lambda$snapshot$3:339",
+      20756872
+    ],
+    [
+      "org/hft/strategy/StrategyLedger.copy:16",
+      18207624
+    ],
+    [
+      "org/hft/orders/ExecutionJournal.entries:42",
+      17049304
+    ],
+    [
+      "org/hft/matching/MatchingEngine$State.copy:41",
+      15961144
+    ]
+  ],
+  "caveat": "Sampled whole recording weights, including warmup/oracle; not exact measured bytes."
+}

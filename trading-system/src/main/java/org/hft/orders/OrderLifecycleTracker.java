@@ -34,6 +34,14 @@ public final class OrderLifecycleTracker {
         return order;
     }
     public View view() { return new View(connected, halted, List.copyOf(orders.values()), journal.size()); }
+
+    /** Owner-only O(n) check with O(1) auxiliary space; no detached order list or cached gate state. */
+    public boolean reconciliationRequired() {
+        if (!connected || halted) return true;
+        for (var order : orders.values()) if (order.reconciliationRequired()) return true;
+        return false;
+    }
+
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
     /** Isolated application transaction candidate. Values are immutable; indexes/journal are copied. */

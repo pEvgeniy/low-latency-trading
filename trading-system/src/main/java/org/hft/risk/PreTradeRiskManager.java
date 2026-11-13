@@ -268,7 +268,7 @@ public final class PreTradeRiskManager {
 
     /** Read-only bridges for admission control; all are governed by this same monitor. */
     public synchronized boolean tradingReady() { return tradingReady; }
-    /** Same reconciliation predicate as snapshot(); still scans the tracker view, without copying accounting maps. */
+    /** Same reconciliation predicate as snapshot(); scans the owner-held tracker without a detached view. */
     public synchronized boolean reconciliationRequired() { return requiresReconciliation(); }
     public synchronized boolean increasesRisk(OrderCommand command) { return increasing(command); }
     public synchronized boolean connected() { return tracker.view().connected(); }
@@ -349,8 +349,7 @@ public final class PreTradeRiskManager {
     }
 
     private boolean requiresReconciliation() {
-        var state = tracker.view();
-        return mismatch || !state.connected() || state.halted() || state.orders().stream().anyMatch(OwnOrder::reconciliationRequired);
+        return mismatch || tracker.reconciliationRequired();
     }
 
     private void commit(OrderLifecycleTracker candidate, Map<String, String> bindings, Accounting proposed) {

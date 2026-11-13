@@ -18,6 +18,9 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 [Шаг3: readiness/reconciliation checks gateway](../2026-11-13-gateway-gates-step3/README.md)
 содержит следующий парный опыт с теми же параметрами и сохранёнными compiled variants.
 
+[Шаг4: direct reconciliation query tracker](../2026-11-13-tracker-view-step4/README.md)
+проверяет удаление detached view/list при сохранении сканирования и прежнего owner contract.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
