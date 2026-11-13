@@ -12,10 +12,13 @@ final class BenchmarkWindows {
     private final CompilationMXBean compiler = ManagementFactory.getCompilationMXBean();
     private long previousTime, previousBytes, previousGc, previousGcMillis, previousCompilation;
     private int previousCount, used;
+    private final long[][] transactionRows;
+    private long[] previousTransactions;
 
     private BenchmarkWindows(int count, int width) {
         this.width = width;
         rows = new long[(count + width - 1) / width][7];
+        transactionRows = org.hft.telemetry.TransactionProbe.ENABLED ? new long[rows.length][9] : null;
     }
 
     static BenchmarkWindows create(BenchmarkConfiguration config) {
@@ -34,11 +37,17 @@ final class BenchmarkWindows {
     void start(long time, long allocated, long[] gc) {
         previousTime = time; previousBytes = allocated;
         previousGc = gc[0]; previousGcMillis = gc[1]; previousCompilation = compilation();
+        if (transactionRows != null) previousTransactions = org.hft.telemetry.TransactionProbe.snapshot();
     }
 
     boolean boundary(int processed) { return processed % width == 0; }
 
     void capture(int processed, long time, long allocated, long[] gc) {
+        if (transactionRows != null) {
+            var current = org.hft.telemetry.TransactionProbe.snapshot();
+            for (int i = 0; i < 9; i++) transactionRows[used][i] = current[i] - previousTransactions[i];
+            previousTransactions = current;
+        }
         long compilation = compilation();
         var row = rows[used++];
         row[0] = previousCount; row[1] = processed;
@@ -59,5 +68,14 @@ final class BenchmarkWindows {
             csv.append('\n');
         }
         Files.writeString(output.resolve("windows.csv"), csv);
+        if (transactionRows != null) {
+            var transactions = new StringBuilder("from_inclusive,to_exclusive,copy_calls,copy_entries,copy_nanos,calculate_calls,calculate_entries,calculate_nanos,commit_calls,commit_entries,commit_nanos\n");
+            for (int i = 0; i < used; i++) {
+                transactions.append(rows[i][0]).append(',').append(rows[i][1]);
+                for (long value : transactionRows[i]) transactions.append(',').append(value);
+                transactions.append('\n');
+            }
+            Files.writeString(output.resolve("transactions.csv"), transactions);
+        }
     }
 }

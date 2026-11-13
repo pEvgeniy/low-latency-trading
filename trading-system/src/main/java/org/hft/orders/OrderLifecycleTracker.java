@@ -50,10 +50,14 @@ public final class OrderLifecycleTracker {
 
     /** Isolated candidate: indexes are copied; the journal forks its immutable prefix in O(1). */
     public OrderLifecycleTracker copy() {
+        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
         var candidate = new OrderLifecycleTracker(journal.copy());
         candidate.orders.putAll(orders); candidate.requestRoots.putAll(requestRoots);
         candidate.reports.putAll(reports); candidate.nativeReports.putAll(nativeReports);
         candidate.connected = connected; candidate.halted = halted;
+        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
+                org.hft.telemetry.TransactionProbe.Operation.TRACKER_COPY, started,
+                (long) orders.size() + requestRoots.size() + reports.size() + nativeReports.size());
         return candidate;
     }
 

@@ -2783,6 +2783,37 @@
 - Следующий кандидат:повторное копирование account bindings в risk.commit;
   нужно сохранить owner publication/failure atomicity/alias isolation. Не реализован.
 
+## 13 ноября 2026 — шаг 6: transaction work counts иbindings publication
+
+- По запросу пользователя CPU/JIT diagnostics закоммичены144f9479,затем Codex
+  измерил конкретную работу ивыполнил один performance change. Opt-in JDK-only
+  TransactionProbe хранит per-thread calls/copied-or-visited entries/elapsed nanos.
+  По умолчанию выключен;основной warmed A/B проходит без transaction timers.
+- На2048measured+256localwarmup W2events каждый участок имеет6144calls:
+  tracker.copy31455232entry transfers,calculate7867392order visits,
+  commit15734784bindings entry transfers. Counts независимо проверены вrunner.
+  Последнее окно требует≈5,7раза больше entries,чем первое. Это прямая проверка
+  источника роста costs внутри trace;отдельнаяcold/warm divergence остаётся открыта.
+- Гипотеза:private risk.commit может публиковать owner-internal bindings reference,
+  уже подготовленный до validation/commit,вместо copy+clear+putAll. Удалены две
+  полные копии;публикация трёх fields под прежним monitor,нет новых callbacks/locks.
+  Published bindings не escape ине мутируются;следующий reserve создаёт fresh candidate.
+  CommitO(1),остальные transaction copies/calculation всё ещёO(history).
+- Build/verifyIsolation/simulationDemo PASS:71tests,failures/errors/skipped0,
+  R1–R4 exact replay/oracles ипрежниеhashes PASS. Новые tests:два аккаунта/LocalNotSent,
+  rejected candidate иID reuse другим аккаунтом,reconcile routing/replay.
+- Probe after:теже6144calls,тежеcopy/calculate entries,commit copied entries0.
+  Probe median commit371,24→≈0,42ms/trace;короткий метод близок кclock overhead,
+  поэтому основной итог —unprobed E2E,неsub-microsecond method cost claim.
+- 3независимые warmed A/Bпары,по5disposable+3late repeats/fork,fresh business state,
+  W2/DIRECT,2048events,10000/s. Fork medians1531,62→1336,18µs/event,
+  allocations2094600→1756442B/event. Elapsed−11,30–14,03%,B/event−16,11–16,15%
+  во всех3парах;критерий correctness+allocations принят. Не steady-state target acceptance.
+- 2probe+6timing JVM=64valid traces,везде2048sent/completed/fills,одинпрежнийchecksum,
+  потерь нет. Проверены64authority binaries и693frozen manifest entries.
+  [Report/raw/frozen sources](experiments/trading-system/2026-11-13-bindings-step6/README.md).
+  Следующие tracker map copies/accounting visits не менялись,требуют отдельного шага.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

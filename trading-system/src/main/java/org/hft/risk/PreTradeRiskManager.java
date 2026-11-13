@@ -68,7 +68,7 @@ public final class PreTradeRiskManager {
     private final RiskLimits limits;
     private final OrderGateway gateway;
     private final LongSupplier clock;
-    private final Map<String, String> accountsByRoot = new LinkedHashMap<>();
+    private Map<String, String> accountsByRoot = new LinkedHashMap<>();
     private final Map<String, Slot> reservations = new LinkedHashMap<>();
     private final Map<String, MarketData> marketData = new HashMap<>();
     private OrderLifecycleTracker tracker = new OrderLifecycleTracker();
@@ -353,11 +353,14 @@ public final class PreTradeRiskManager {
     }
 
     private void commit(OrderLifecycleTracker candidate, Map<String, String> bindings, Accounting proposed) {
-        var copy = new LinkedHashMap<>(bindings); // May be accountsByRoot itself.
+        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
+        // Owner-internal bindings are either the existing map or an isolated reserve candidate.
+        // All validation/allocation precedes these non-throwing publications under this monitor.
         tracker = candidate;
-        accountsByRoot.clear();
-        accountsByRoot.putAll(copy);
+        accountsByRoot = bindings;
         accounting = proposed;
+        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
+                org.hft.telemetry.TransactionProbe.Operation.RISK_COMMIT, started, 0);
     }
 
     private void notDispatching() {
@@ -422,13 +425,18 @@ public final class PreTradeRiskManager {
     }
 
     private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings) {
+        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
         // Cell: actual position, outstanding BUY, outstanding SELL, gross open notional.
         var cells = new LinkedHashMap<PositionKey, long[]>();
         var orderExposures = new LinkedHashMap<String, OrderExposure>();
-        for (var order : source.view().orders()) {
+        var orders = source.view().orders();
+        for (var order : orders) {
             accumulateOrderExposure(order, bindings, cells, orderExposures);
         }
-        return aggregateAccountAndInstrumentExposure(cells, orderExposures);
+        var result = aggregateAccountAndInstrumentExposure(cells, orderExposures);
+        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
+                org.hft.telemetry.TransactionProbe.Operation.RISK_CALCULATE, started, orders.size());
+        return result;
     }
 
     private void accumulateOrderExposure(OwnOrder order, Map<String, String> bindings, Map<PositionKey, long[]> cells,

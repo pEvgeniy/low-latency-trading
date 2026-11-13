@@ -38,6 +38,10 @@ owner CPU от setup/oracle. Чистые JFR on/off controls воспроизв
 основные owner samples —tracker copies,risk calculation иcommit. Причина cold/warm
 разницы не доказана;C1-only хуже ине принят как runtime configuration.
 
+[Шаг6: transaction counts иbindings publication](../2026-11-13-bindings-step6/README.md)
+подтвердил миллионы entries,обрабатываемых на trace. Убраны две копии bindings
+изrisk.commit;основной A/B выполнен на warmed fresh-state repetitions без transaction timers.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
