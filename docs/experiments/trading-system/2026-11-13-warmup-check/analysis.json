@@ -1,0 +1,218 @@
+{
+  "legacy": {
+    "first_measurement_medians": {
+      "us_per_event": 806.11513671875,
+      "elapsed_ms": 1650.9238,
+      "bytes_per_event": 2099227.734375,
+      "gc_count": 27.0,
+      "gc_millis": 29.0,
+      "compilation_millis": -1.0
+    }
+  },
+  "cold": {
+    "first_measurement_medians": {
+      "us_per_event": 818.8296875,
+      "elapsed_ms": 1676.9632,
+      "bytes_per_event": 2099263.01171875,
+      "gc_count": 27.0,
+      "gc_millis": 30.0,
+      "compilation_millis": 1417.0
+    },
+    "windows_first_measurement": [
+      {
+        "start": 0,
+        "us_per_event": 591.67421875,
+        "bytes_per_event": 655761.65625
+      },
+      {
+        "start": 256,
+        "us_per_event": 373.63984375,
+        "bytes_per_event": 1038841.03125
+      },
+      {
+        "start": 512,
+        "us_per_event": 609.930859375,
+        "bytes_per_event": 1512115.3125
+      },
+      {
+        "start": 768,
+        "us_per_event": 653.04921875,
+        "bytes_per_event": 1865648.15625
+      },
+      {
+        "start": 1024,
+        "us_per_event": 913.137890625,
+        "bytes_per_event": 2219602.71875
+      },
+      {
+        "start": 1280,
+        "us_per_event": 964.21953125,
+        "bytes_per_event": 2810516.03125
+      },
+      {
+        "start": 1536,
+        "us_per_event": 1234.34453125,
+        "bytes_per_event": 3164320.6875
+      },
+      {
+        "start": 1792,
+        "us_per_event": 1222.209375,
+        "bytes_per_event": 3527256.8125
+      }
+    ]
+  },
+  "warm": {
+    "first_measurement_medians": {
+      "us_per_event": 1317.012890625,
+      "elapsed_ms": 2697.2424,
+      "bytes_per_event": 2095420.0078125,
+      "gc_count": 28.0,
+      "gc_millis": 53.0,
+      "compilation_millis": 6.0
+    },
+    "windows_first_measurement": [
+      {
+        "start": 0,
+        "us_per_event": 410.81953125,
+        "bytes_per_event": 650743.21875
+      },
+      {
+        "start": 256,
+        "us_per_event": 565.92109375,
+        "bytes_per_event": 1035466.78125
+      },
+      {
+        "start": 512,
+        "us_per_event": 1068.180078125,
+        "bytes_per_event": 1507958.15625
+      },
+      {
+        "start": 768,
+        "us_per_event": 1021.358203125,
+        "bytes_per_event": 1861773.59375
+      },
+      {
+        "start": 1024,
+        "us_per_event": 1483.273828125,
+        "bytes_per_event": 2215893.03125
+      },
+      {
+        "start": 1280,
+        "us_per_event": 1630.55546875,
+        "bytes_per_event": 2806868.03125
+      },
+      {
+        "start": 1536,
+        "us_per_event": 2116.9,
+        "bytes_per_event": 3160842.46875
+      },
+      {
+        "start": 1792,
+        "us_per_event": 2087.5828125,
+        "bytes_per_event": 3523814.78125
+      }
+    ]
+  },
+  "warm_progression_medians_across_3_forks": [
+    {
+      "phase": "prewarm",
+      "index": 0,
+      "us_per_event": 801.17353515625,
+      "elapsed_ms": 1640.8034,
+      "bytes_per_event": 2099221.58984375,
+      "gc_count": 27.0,
+      "gc_millis": 29.0,
+      "compilation_millis": 1211.0
+    },
+    {
+      "phase": "prewarm",
+      "index": 1,
+      "us_per_event": 1145.775390625,
+      "elapsed_ms": 2346.548,
+      "bytes_per_event": 2097044.5234375,
+      "gc_count": 28.0,
+      "gc_millis": 54.0,
+      "compilation_millis": 2898.0
+    },
+    {
+      "phase": "prewarm",
+      "index": 2,
+      "us_per_event": 1301.8994140625,
+      "elapsed_ms": 2666.29,
+      "bytes_per_event": 2096025.69921875,
+      "gc_count": 28.0,
+      "gc_millis": 52.0,
+      "compilation_millis": 1036.0
+    },
+    {
+      "phase": "prewarm",
+      "index": 3,
+      "us_per_event": 1306.4669921875,
+      "elapsed_ms": 2675.6444,
+      "bytes_per_event": 2095470.671875,
+      "gc_count": 28.0,
+      "gc_millis": 54.0,
+      "compilation_millis": 697.0
+    },
+    {
+      "phase": "prewarm",
+      "index": 4,
+      "us_per_event": 1282.973681640625,
+      "elapsed_ms": 2627.5301,
+      "bytes_per_event": 2095415.94140625,
+      "gc_count": 28.0,
+      "gc_millis": 53.0,
+      "compilation_millis": 109.0
+    },
+    {
+      "phase": "measurement",
+      "index": 0,
+      "us_per_event": 1317.012890625,
+      "elapsed_ms": 2697.2424,
+      "bytes_per_event": 2095420.0078125,
+      "gc_count": 28.0,
+      "gc_millis": 53.0,
+      "compilation_millis": 6.0
+    },
+    {
+      "phase": "measurement",
+      "index": 1,
+      "us_per_event": 1293.667626953125,
+      "elapsed_ms": 2649.4313,
+      "bytes_per_event": 2095415.87890625,
+      "gc_count": 28.0,
+      "gc_millis": 54.0,
+      "compilation_millis": 1.0
+    },
+    {
+      "phase": "measurement",
+      "index": 2,
+      "us_per_event": 1284.883740234375,
+      "elapsed_ms": 2631.4419,
+      "bytes_per_event": 2095415.87890625,
+      "gc_count": 28.0,
+      "gc_millis": 53.0,
+      "compilation_millis": 1.0
+    }
+  ],
+  "warm_per_fork_measurement_range": [
+    {
+      "block": 0,
+      "min_us": 1284.883740234375,
+      "max_us": 1329.567724609375,
+      "median_us": 1293.667626953125
+    },
+    {
+      "block": 1,
+      "min_us": 1245.60244140625,
+      "max_us": 1253.7392578125,
+      "median_us": 1249.891015625
+    },
+    {
+      "block": 2,
+      "min_us": 1311.972265625,
+      "max_us": 1399.99677734375,
+      "median_us": 1317.012890625
+    }
+  ]
+}

@@ -28,6 +28,11 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 [Шаг5: immutable journal prefix для candidates](../2026-11-13-journal-step5/README.md)
 убирает копирование всей истории из tracker.copy, сохраняя изоляцию веток и replay.
 
+[Проверка JVM warmup](../2026-11-13-warmup-check/README.md):256events не доказывают
+steady state. Дополнительные disposable traces при одинаковом fresh business state
+изменили время в худшую сторону; причины требуют отдельного анализа. Новый opt-in
+WarmupComparisonMain и windowEvents counters доступны в performance source set.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

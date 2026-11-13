@@ -2727,6 +2727,34 @@
   [Report/raw/JFR/frozen sources](experiments/trading-system/2026-11-13-journal-step5/README.md).
   Следующее изменение map copies не начато; отдельный шаг после согласования.
 
+## 13 ноября 2026 — проверка warmup, fresh state и окон trace
+
+- По запросу пользователя Codex проверил методику до дальнейших оптимизаций.
+  Добавлена только performance infrastructure:opt-in DIRECT checkpoints и
+  WarmupComparisonMain с disposable runs/новыми business instances в той же JVM.
+  Main domain sources не менялись. Default single-trace protocol сохранён.
+- Три JVM-блока:legacy без окон,cold с окнами256,warm5disposable+3measured.
+  Везде W2/DIRECT,2048measured+256localwarmup,10000/s,один seed/начальная история.
+  Всего9fresh JVM/30traces. Повторы внутри JVM не считаются независимыми forks.
+- Сохраняются windows elapsed/owner B/GC/CompilationMXBean time. Предвыделенные окна
+  покрывают measurement с drain;MXBean overhead включён. Compilation time — сумма
+  compiler work,не wall pause;не вычитать из elapsed. New instances не сбрасывают
+  JVM heap/cache/JIT,поэтому conditioning эффект не изолирует только JIT.
+- Build/verifyIsolation PASS:67tests,failures/errors/skipped0. Tests подтверждают
+  original/repeated oracle equality,partial window/точные counter sums,invalid bounds.
+  Во всех30traces прежний checksum,2048sent/completed/fills,256warmup fills,потерь нет.
+  340frozen manifest entries и30authority binaries проверены.
+- First measurement medians по3forks:legacy806,12µs/event,cold818,83,warm1317,01.
+  Compiler time cold1417ms,warm6ms;allocations≈2,10MB/event почти прежние.
+  После warmup не быстрее,а медленнее во всех3блоках. Поздние3повтора≈1,25–1,40ms/event.
+  Причина замедления не установлена;не объявляем JIT причиной без CPU/JIT diagnostics.
+- Warm first/last256event windows:410,82→2087,58µs/event,allocations
+  650743→3523815B/event. Цена растёт внутри trace даже после JVM conditioning.
+  Старые≈790µs — short/fresh-JVM result,не steady state;старые time gains на warmed
+  protocol ещё не перепроверены. Цель10000/s,<100µs,<1ms tails не достигнута.
+- [Report/raw/frozen sources](experiments/trading-system/2026-11-13-warmup-check/README.md).
+  Следующий шаг:диагностика cold/warm divergence;business оптимизации пока не продолжались.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

@@ -27,6 +27,9 @@ final class BenchmarkMetrics {
         p.setProperty("mode", c.mode().name()); p.setProperty("workload", c.workload().name()); p.setProperty("profile", c.profile().name());
         p.setProperty("rate", "" + c.rate()); p.setProperty("probes", "" + c.probes());
         p.setProperty("telemetry", Boolean.getBoolean("llt.snapshotTelemetry") ? "full-status" : "scalar");
+        p.setProperty("windowEvents", "" + Integer.getInteger("llt.windowEvents", 0));
+        p.setProperty("jvmPrewarmRounds", "" + Integer.getInteger("llt.prewarmRounds", 0));
+        p.setProperty("measurementRepeats", "" + Integer.getInteger("llt.measurementRepeats", 1));
         p.setProperty("offered", "" + c.count()); p.setProperty("consumed", "" + consumed);
         p.setProperty("ordersSent", "" + orders); p.setProperty("ordersCompleted", "" + completed);
         p.setProperty("externalCommands", "" + external); p.setProperty("marketMessages", "" + marketMessages);

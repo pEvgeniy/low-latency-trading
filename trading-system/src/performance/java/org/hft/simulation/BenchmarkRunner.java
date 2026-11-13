@@ -177,21 +177,26 @@ final class BenchmarkRunner {
         boolean[] gated = {false};
         while (!gated[0]) { mode.poll(r -> { if (r.id() != -5) throw new IllegalStateException("gate order"); gated[0] = true; });
             if (System.nanoTime() > gateDeadline) throw new IllegalStateException("gate response timeout"); }
+        var windows = BenchmarkWindows.create(config);
         long fullBefore = mode.fullAttempts(); long warmFills = client.quotes.snapshot().fillCount();
         long notSentBefore = client.risk.journal().stream().filter(e -> e instanceof ExecutionJournal.LocalNotSent).count();
         long quoteRejectsBefore = client.quotes.snapshot().riskRejects();
         long allocatedBefore = ProcessCounters.allocated(); long[] gcBefore = ProcessCounters.gc();
         measured = true; metrics.enabled = config.probes();
         long start = System.nanoTime();
+        if (windows != null) windows.start(start, allocatedBefore, gcBefore);
         for (int i = 0; i < config.count(); i++) {
             long due = config.arrival(start, i);
             while (System.nanoTime() < due) { mode.poll(this::response); Thread.onSpinWait(); }
             mode.poll(this::response); source(config.warmup() + i, due);
+            if (windows != null && i + 1 < config.count() && windows.boundary(i + 1))
+                windows.capture(i + 1, System.nanoTime(), ProcessCounters.allocated(), ProcessCounters.gc());
         }
         long inputEnd = System.nanoTime(); drain(); long end = System.nanoTime();
         metrics.elapsedNanos = end - start; metrics.drainNanos = end - inputEnd;
         metrics.allocatedBytes = ProcessCounters.allocated() - allocatedBefore;
         long[] gcAfter = ProcessCounters.gc(); metrics.gcCount = gcAfter[0] - gcBefore[0]; metrics.gcMillis = gcAfter[1] - gcBefore[1];
+        if (windows != null) windows.capture(config.count(), end, allocatedBefore + metrics.allocatedBytes, gcAfter);
         metrics.fills = client.quotes.snapshot().fillCount() - warmFills;
         metrics.notSent = client.risk.journal().stream().filter(e -> e instanceof ExecutionJournal.LocalNotSent).count() - notSentBefore;
         metrics.rejected += client.quotes.snapshot().riskRejects() - quoteRejectsBefore;
@@ -211,6 +216,7 @@ final class BenchmarkRunner {
         Files.write(config.output().resolve("verified-authority.bin"), BenchmarkWire.authority(authority));
         Files.writeString(config.output().resolve("final-state.txt"), "strategy=" + client.quotes.snapshot() + "\nrisk=" + client.risk.snapshot() + "\nbook=" + client.book() + "\n");
         metrics.write(config.output(), config, pending.size(), hash, warmFills);
+        if (windows != null) windows.write(config.output());
         return metrics;
     }
 }
