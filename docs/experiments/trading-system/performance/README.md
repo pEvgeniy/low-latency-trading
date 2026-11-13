@@ -42,6 +42,10 @@ owner CPU от setup/oracle. Чистые JFR on/off controls воспроизв
 подтвердил миллионы entries,обрабатываемых на trace. Убраны две копии bindings
 изrisk.commit;основной A/B выполнен на warmed fresh-state repetitions без transaction timers.
 
+[Шаг7: prepared reports](../2026-11-13-report-step7/README.md) убирает полный tracker
+copy на native/FIX report,сохраняя preview accounting иfailure atomicity.
+Стоимость accounting по всей истории пока сохраняется.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

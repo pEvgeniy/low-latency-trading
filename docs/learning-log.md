@@ -2814,6 +2814,34 @@
   [Report/raw/frozen sources](experiments/trading-system/2026-11-13-bindings-step6/README.md).
   Следующие tracker map copies/accounting visits не менялись,требуют отдельного шага.
 
+## 13 ноября 2026 — шаг 7: prepared native/FIX report transactions
+
+- По запросу пользователя bindings шаг закоммиченe5e8b2d6,затем Codex реализовал
+  report delta вместо полного tracker copy. Это реализация Codex,не самостоятельная
+  работа учащегося. Command reservation/reconcile/matching/formulas accounting сохранены.
+- Owner-bound PreparedReport хранит immutable before/after,event,dedup key,journal
+  branch иожидаемый journal size. Prepare без mutations,Optional.empty дляexact dup.
+  Detached orders preview остаётсяO(n). Risk рассчитывает accounting до commitReport;
+  publication order/dedup/journal/accounting под прежним monitor,без callbacks/unlock.
+  Foreign/stale/reused plans отвергаются до mutations,VM failures по прежнему исключены.
+- Build/verifyIsolation/simulationDemo PASS:76tests,failures/errors/skipped0;
+  R1–R4 exact replay/oracles ипрежниеhashes PASS. Пять новых tests:discard/preview,
+  stale/foreign/duplicate,legacy FIX Trade/CancelReject/Unknown Order,replay,
+  accounting overflow после valid SELL prepare без report publication,risk conflict Halt.
+  Первоначальный неверный CancelReject reason fixture исправлен без изменения domain rules.
+- Probe counts на2048events:tracker.copy6144→2048calls,entries31455232→10481664;
+  calculate6144calls/7867392visits прежние,commit6144calls/0copied entries прежние.
+  Это проверяет изоляцию удалённых copies от остальных правил/accounting work.
+- Три warmed A/Bпары безtransaction timers,по5disposable+3late/fork,fresh state.
+  Current medians856,93→734,37µs/event,allocations1756402→1337744B/event.
+  Elapsed−6,27–18,90%,B/event−23,78–23,90% во всех3парах;критерий принят.
+  Абсолютные времена тогожеbaseline отличаются от предыдущей серии(hashes совпали),
+  time variability остаётся;не складываем проценты между run series ине утверждаем steady state.
+- 64valid traces,везде2048sent/completed/fills,одинпрежнийchecksum,потерь нет;
+  проверены64authority binaries и696frozen entries.
+  [Report/raw/frozen sources](experiments/trading-system/2026-11-13-report-step7/README.md).
+  Цель10000/s/<100µs/<1ms tails не достигнута;incremental accounting пока не реализовано.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

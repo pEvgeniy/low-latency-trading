@@ -1,6 +1,7 @@
 package org.hft.orders;
 
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +25,7 @@ public final class OrderLifecycleTracker {
     private final Map<String, String> requestRoots = new HashMap<>();
     private final Map<String, OrderReport> reports = new HashMap<>();
     private final Map<String, OrderUpdate> nativeReports = new HashMap<>();
-    private final ExecutionJournal journal;
+    private ExecutionJournal journal;
     private boolean connected = true;
     private boolean halted;
 
@@ -48,6 +49,94 @@ public final class OrderLifecycleTracker {
 
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
+    /** Owner-bound, version-checked report candidate. No live maps or mutable nodes escape. */
+    public static final class PreparedReport {
+        private final OrderLifecycleTracker owner;
+        private final int version;
+        private final OwnOrder before, after;
+        private final ExecutionJournal.Entry event;
+        private final String key;
+        private final ExecutionJournal journal;
+
+        private PreparedReport(OrderLifecycleTracker owner, OwnOrder before, OwnOrder after,
+                               ExecutionJournal.Entry event, String key) {
+            this.owner = owner; this.version = owner.journal.size();
+            this.before = before; this.after = after; this.event = event; this.key = key;
+            journal = owner.journal.copy();
+            journal.append(event);
+        }
+
+        /** Detached full accounting input with exactly one substituted immutable order. O(n). */
+        public List<OwnOrder> orders() {
+            owner.validate(this);
+            var preview = new ArrayList<OwnOrder>(owner.orders.size());
+            for (var order : owner.orders.values()) preview.add(order == before ? after : order);
+            return List.copyOf(preview);
+        }
+    }
+
+    /** Validates a native/FIX report without changing orders, deduplication or journal. Empty means exact duplicate. */
+    public Optional<PreparedReport> prepareReport(ExecutionJournal.Entry event) {
+        Objects.requireNonNull(event);
+        require(!halted, "processing halted: reconciliation/resume required");
+        return switch (event) {
+            case OrderReport message -> {
+                String key = switch (message) {
+                    case OrderReport.ExecutionReport report -> "exec:" + report.execId();
+                    case OrderReport.CancelReject reject -> "reject:" + reject.clOrdId();
+                };
+                var old = reports.get(key);
+                if (old != null) {
+                    require(old.equals(message), "conflicting duplicate report");
+                    yield Optional.empty();
+                }
+                String root = requestRoots.get(message.clOrdId());
+                if (root == null) throw new NoSuchElementException("unknown ClOrdID");
+                var before = order(root);
+                var after = switch (message) {
+                    case OrderReport.ExecutionReport report -> execution(before, report);
+                    case OrderReport.CancelReject reject -> cancelReject(before, reject);
+                };
+                yield Optional.of(new PreparedReport(this, before, after, event, key));
+            }
+            case OrderUpdate update -> {
+                var old = nativeReports.get(update.eventId());
+                if (old != null) {
+                    require(old.equals(update), "conflicting native update");
+                    yield Optional.empty();
+                }
+                String root = requestRoots.get(update.clOrdId());
+                if (root == null) throw new NoSuchElementException("unknown native client reference");
+                var before = order(root);
+                yield Optional.of(new PreparedReport(this, before, nativeUpdate(before, update), event, update.eventId()));
+            }
+            default -> throw new IllegalArgumentException("report required");
+        };
+    }
+
+    private void validate(PreparedReport report) {
+        Objects.requireNonNull(report);
+        if (report.owner != this) throw new IllegalArgumentException("foreign prepared report");
+        if (journal.size() != report.version || orders.get(report.before.rootId()) != report.before)
+            throw new IllegalStateException("stale prepared report");
+    }
+
+    /** Publish only after the caller has validated derived accounting. Owner-only; VM failures excluded. */
+    public void commitReport(PreparedReport report) {
+        validate(report);
+        orders.put(report.after.rootId(), report.after);
+        if (report.event instanceof OrderReport message) reports.put(report.key, message);
+        else nativeReports.put(report.key, (OrderUpdate) report.event);
+        journal = report.journal;
+    }
+
+    private boolean applyReport(ExecutionJournal.Entry event) {
+        var report = prepareReport(event);
+        if (report.isEmpty()) return false;
+        commitReport(report.orElseThrow());
+        return true;
+    }
+
     /** Isolated candidate: indexes are copied; the journal forks its immutable prefix in O(1). */
     public OrderLifecycleTracker copy() {
         long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
@@ -69,26 +158,7 @@ public final class OrderLifecycleTracker {
                 "processing halted: reconciliation/resume required");
         switch (entry) {
             case OrderCommand command -> command(command);
-            case OrderReport message -> {
-                String key = switch (message) {
-                    case OrderReport.ExecutionReport report -> "exec:" + report.execId();
-                    case OrderReport.CancelReject reject -> "reject:" + reject.clOrdId();
-                };
-                var old = reports.get(key);
-                if (old != null) {
-                    require(old.equals(message), "conflicting duplicate report");
-                    return false;
-                }
-                String root = requestRoots.get(message.clOrdId());
-                if (root == null) throw new NoSuchElementException("unknown ClOrdID");
-                var current = order(root);
-                var candidate = switch (message) {
-                    case OrderReport.ExecutionReport report -> execution(current, report);
-                    case OrderReport.CancelReject reject -> cancelReject(current, reject);
-                };
-                orders.put(root, candidate);
-                reports.put(key, message);
-            }
+            case OrderReport message -> { return applyReport(message); }
             case ExecutionJournal.Connection connection -> {
                 require(connection.connected() != connected, "duplicate connection transition");
                 if (!connection.connected()) {
@@ -98,18 +168,7 @@ public final class OrderLifecycleTracker {
                 connected = connection.connected();
             }
             case ExecutionJournal.Reconciliation authority -> reconcile(authority);
-            case OrderUpdate update -> {
-                var old = nativeReports.get(update.eventId());
-                if (old != null) {
-                    require(old.equals(update), "conflicting native update");
-                    return false;
-                }
-                String root = requestRoots.get(update.clOrdId());
-                if (root == null) throw new NoSuchElementException("unknown native client reference");
-                var candidate = nativeUpdate(order(root), update);
-                orders.put(root, candidate);
-                nativeReports.put(update.eventId(), update);
-            }
+            case OrderUpdate update -> { return applyReport(update); }
             case ExecutionJournal.Halt ignored -> {
                 // A locally proven NOT_SENT New has no exchange identity and no commitment.
                 // An exchange cannot reconcile an order it never received. Keep this proof through

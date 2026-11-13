@@ -296,6 +296,15 @@ public final class PreTradeRiskManager {
                     && reservations.get(client).state == RiskReservation.State.RESERVED) {
                 throw new IllegalArgumentException("report for a command never dispatched");
             }
+            if (event instanceof OrderReport || event instanceof OrderUpdate) {
+                var report = tracker.prepareReport(event);
+                if (report.isEmpty()) return false;
+                var prepared = report.orElseThrow();
+                var proposed = calculate(tracker, accountsByRoot, prepared);
+                tracker.commitReport(prepared);
+                commit(tracker, accountsByRoot, proposed);
+                return true;
+            }
             var candidate = tracker.copy();
             if (!candidate.on(event)) return false;
             var proposed = calculate(candidate, accountsByRoot);
@@ -425,11 +434,16 @@ public final class PreTradeRiskManager {
     }
 
     private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings) {
+        return calculate(source, bindings, null);
+    }
+
+    private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings,
+                                 OrderLifecycleTracker.PreparedReport report) {
         long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
         // Cell: actual position, outstanding BUY, outstanding SELL, gross open notional.
         var cells = new LinkedHashMap<PositionKey, long[]>();
         var orderExposures = new LinkedHashMap<String, OrderExposure>();
-        var orders = source.view().orders();
+        var orders = report == null ? source.view().orders() : report.orders();
         for (var order : orders) {
             accumulateOrderExposure(order, bindings, cells, orderExposures);
         }
