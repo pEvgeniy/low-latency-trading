@@ -37,3 +37,7 @@ SPSC/IPC и W3 оцениваются отдельно: они имеют дру
 от JVM conditioning:прежние≈790µs/event нельзя считать steady-state baseline.
 Пять disposable traces с fresh state на каждом повторе дали около1,3ms/event;
 allocations и стоимость внутри trace продолжают расти с размером истории.
+
+[Последующая CPU/JIT диагностика](../2026-11-13-warmup-diagnostics/README.md)
+подтвердила рост именно owner CPU в поздних traces;JFR сам влияет на наблюдение.
+Дальнейшие A/B должны явно указывать JVM conditioning и observer configuration.

@@ -1,0 +1,27 @@
+> Task :trading-system:compileJava UP-TO-DATE
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes UP-TO-DATE
+> Task :trading-system:jar UP-TO-DATE
+> Task :trading-system:assemble UP-TO-DATE
+> Task :trading-system:compileTestJava UP-TO-DATE
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses UP-TO-DATE
+> Task :trading-system:test UP-TO-DATE
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+> Task :trading-system:compilePerformanceTestJava
+> Task :trading-system:processPerformanceTestResources NO-SOURCE
+> Task :trading-system:performanceTestClasses
+> Task :trading-system:testPerformance
+> Task :trading-system:verifyIsolation
+> Task :trading-system:check
+> Task :trading-system:build
+> Task :trading-system:compilePerformanceJmhJava UP-TO-DATE
+> Task :trading-system:processPerformanceJmhResources NO-SOURCE
+> Task :trading-system:performanceJmhClasses UP-TO-DATE
+> Task :trading-system:preparePerformance
+
+BUILD SUCCESSFUL in 6s
+10 actionable tasks: 5 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

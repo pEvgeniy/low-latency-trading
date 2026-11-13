@@ -2755,6 +2755,34 @@
 - [Report/raw/frozen sources](experiments/trading-system/2026-11-13-warmup-check/README.md).
   Следующий шаг:диагностика cold/warm divergence;business оптимизации пока не продолжались.
 
+## 13 ноября 2026 — commit warmup и CPU/JIT diagnostics
+
+- По запросу пользователя warmup comparison закоммичен46e1e9db,затем Codex выполнил
+  следующий диагностический шаг. Только performance infrastructure,main business
+  sources/default JVM configuration не менялись.
+- Opt-in JFR measurement marker+owner ThreadMXBean CPU delta отделяют measured loop/
+  drain от localwarmup/setup/oracle/output. CPU values сохраняются и без recording.
+  System build/verifyIsolation PASS:68tests,failures/errors/skipped0. Новый test
+  проверяет markers/thread/duration/CPU file equality. Final log validation-control.
+- Exploratory JFR сначала не воспроизвёл slowdown. При первом off run tools
+  прервались;exit code неизвестен,outputs сохранены иисключены. После восстановления
+  2чистые пары full1/off1 иoff2/full2 на одном frozen binary,без параллельного анализа.
+  Slowdown воспроизвёлся и с recording,и без него;первоначальная JFR-only догадка
+  не подтверждена. Observer configuration влияет на числа,не называем их универсальными.
+- Поздние default medians:full2847/2790ms,off3199/3059ms/2048events.
+  Owner CPU≈96–97%wall,GC reported35–38ms,compiler1–2ms;в поздних recorded phases
+  deopts0. Это преимущественно вычислительная работа owner,не доказан deopt storm.
+- Exclusive owner sample groups:tracker.copy+risk.calculate+risk.commit=77,8%/74,4%
+  в двух default recordings. На leaves HashMap copies/inserts/resize,MapN.probe иscan.
+- Проверена явная tier hypothesis одним C1-only diagnostic fork:late7125ms,
+  CPU6875ms;хуже обычной tiered compilation. Не приняли flagкак оптимизацию.
+  Точная причина раннего/позднего расхождения остаётся открыта,корреляция не доказательство.
+- 48valid phase traces(6forks,включая exploratory иC1),везде прежнийchecksum,
+  2048sent/completed/fills,потерь нет. Проверены48authority binaries и686manifest entries.
+  [Report/raw/exclusions/frozen artifacts](experiments/trading-system/2026-11-13-warmup-diagnostics/README.md).
+- Следующий кандидат:повторное копирование account bindings в risk.commit;
+  нужно сохранить owner publication/failure atomicity/alias isolation. Не реализован.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

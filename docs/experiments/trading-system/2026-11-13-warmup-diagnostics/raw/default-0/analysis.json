@@ -1,0 +1,737 @@
+{
+  "phases": [
+    {
+      "run": "prewarm-0",
+      "elapsed_ms": 1761.5409,
+      "owner_cpu_ms": 1609.375,
+      "owner_cpu_fraction": 0.9136177309309139,
+      "gc_reported_ms": 41,
+      "compilation_ms": 1419,
+      "samples": 88,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putMapEntries",
+          19
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          16
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          10
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          7
+        ],
+        [
+          "java/util/HashMap.putVal",
+          7
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          5
+        ],
+        [
+          "java/util/HashMap.getNode",
+          5
+        ],
+        [
+          "java/util/HashMap.resize",
+          5
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          33
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          14
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          9
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          7
+        ],
+        [
+          "org/hft/risk/RiskSnapshot.<init>",
+          6
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          5
+        ],
+        [
+          "org/hft/strategy/StrategyLedger.copy",
+          4
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.calculate",
+          2
+        ]
+      ],
+      "categories": {
+        "tracker.copy": 33,
+        "risk.calculate": 25,
+        "other": 23,
+        "risk.commit": 7
+      },
+      "deoptimizations": [
+        [
+          "java/util/TreeMap.put:profile_predicate:maybe_recompile",
+          4
+        ],
+        [
+          "jdk/internal/misc/Unsafe.allocateUninitializedArray:class_check:maybe_recompile",
+          4
+        ],
+        [
+          "java/util/stream/ReferencePipeline.forEachWithCancel:profile_predicate:maybe_recompile",
+          4
+        ],
+        [
+          "java/util/HashMap.putMapEntries:profile_predicate:maybe_recompile",
+          2
+        ],
+        [
+          "java/util/stream/AbstractPipeline.evaluate:class_check:maybe_recompile",
+          2
+        ],
+        [
+          "java/util/TreeMap.fixAfterInsertion:unstable_if:reinterpret",
+          1
+        ]
+      ],
+      "compilations_started": {
+        "c2": 191,
+        "c1": 217
+      }
+    },
+    {
+      "run": "prewarm-1",
+      "elapsed_ms": 1845.6731,
+      "owner_cpu_ms": 1703.125,
+      "owner_cpu_fraction": 0.9227663338648648,
+      "gc_reported_ms": 50,
+      "compilation_ms": 3244,
+      "samples": 94,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putMapEntries",
+          17
+        ],
+        [
+          "java/util/HashMap.putVal",
+          16
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          11
+        ],
+        [
+          "java/util/HashMap.resize",
+          9
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          8
+        ],
+        [
+          "java/util/HashMap.getNode",
+          6
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          3
+        ],
+        [
+          "java.lang.invoke.LambdaForm$MH+0x00000164d201d800/771775563.invoke",
+          3
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          29
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          16
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          12
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          10
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          5
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.lambda$snapshot$3",
+          5
+        ],
+        [
+          "org/hft/risk/RiskSnapshot$PositionKey.equals",
+          3
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.command",
+          3
+        ]
+      ],
+      "categories": {
+        "other": 28,
+        "tracker.copy": 29,
+        "risk.calculate": 32,
+        "risk.commit": 5
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c1": 12,
+        "c2": 105
+      }
+    },
+    {
+      "run": "prewarm-2",
+      "elapsed_ms": 1665.7903,
+      "owner_cpu_ms": 1546.875,
+      "owner_cpu_fraction": 0.9286132834366967,
+      "gc_reported_ms": 42,
+      "compilation_ms": 1039,
+      "samples": 87,
+      "top_leaf": [
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          16
+        ],
+        [
+          "java/util/HashMap.putMapEntries",
+          12
+        ],
+        [
+          "java/util/HashMap.putVal",
+          12
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          10
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          7
+        ],
+        [
+          "java/util/HashMap.resize",
+          6
+        ],
+        [
+          "java/util/HashMap.getNode",
+          5
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          4
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          19
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          15
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          13
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          12
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          5
+        ],
+        [
+          "org/hft/strategy/StrategyLedger.copy",
+          5
+        ],
+        [
+          "org/hft/risk/RiskSnapshot.<init>",
+          3
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "categories": {
+        "risk.calculate": 31,
+        "tracker.copy": 19,
+        "other": 25,
+        "risk.commit": 12
+      },
+      "deoptimizations": [
+        [
+          "org/HdrHistogram/AbstractHistogram.updateMinAndMax:unstable_if:reinterpret",
+          2
+        ]
+      ],
+      "compilations_started": {
+        "c1": 7,
+        "c2": 66
+      }
+    },
+    {
+      "run": "prewarm-3",
+      "elapsed_ms": 1532.7446,
+      "owner_cpu_ms": 1500.0,
+      "owner_cpu_fraction": 0.978636623479215,
+      "gc_reported_ms": 38,
+      "compilation_ms": 9,
+      "samples": 78,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putVal",
+          16
+        ],
+        [
+          "java/util/HashMap.putMapEntries",
+          14
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          9
+        ],
+        [
+          "java/util/HashMap.getNode",
+          6
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          6
+        ],
+        [
+          "java/lang/String.hashCode",
+          6
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          4
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          20
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          14
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          10
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          8
+        ],
+        [
+          "org/hft/strategy/StrategyLedger.copy",
+          6
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          5
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ],
+        [
+          "org/hft/matching/MatchingOrder.<init>",
+          2
+        ]
+      ],
+      "categories": {
+        "risk.calculate": 26,
+        "other": 24,
+        "tracker.copy": 20,
+        "risk.commit": 8
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c1": 12,
+        "c2": 3
+      }
+    },
+    {
+      "run": "prewarm-4",
+      "elapsed_ms": 1505.0886,
+      "owner_cpu_ms": 1437.5,
+      "owner_cpu_fraction": 0.955093274907537,
+      "gc_reported_ms": 35,
+      "compilation_ms": 37,
+      "samples": 82,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putMapEntries",
+          16
+        ],
+        [
+          "java/util/HashMap.putVal",
+          11
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          11
+        ],
+        [
+          "java/util/HashMap.resize",
+          10
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          8
+        ],
+        [
+          "java/util/HashMap.getNode",
+          6
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          4
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          29
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          13
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          11
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          8
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          5
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ],
+        [
+          "org/hft/risk/RiskSnapshot.<init>",
+          3
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.lambda$snapshot$3",
+          2
+        ]
+      ],
+      "categories": {
+        "tracker.copy": 29,
+        "other": 18,
+        "risk.commit": 8,
+        "risk.calculate": 27
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c2": 1,
+        "c1": 2
+      }
+    },
+    {
+      "run": "measurement-0",
+      "elapsed_ms": 1509.01,
+      "owner_cpu_ms": 1468.75,
+      "owner_cpu_fraction": 0.9733202563269958,
+      "gc_reported_ms": 37,
+      "compilation_ms": 3,
+      "samples": 86,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putMapEntries",
+          18
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          16
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          13
+        ],
+        [
+          "java/util/HashMap.putVal",
+          8
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          6
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.calculate",
+          3
+        ],
+        [
+          "java/lang/String.hashCode",
+          3
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          32
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          17
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          8
+        ],
+        [
+          "org/hft/strategy/StrategyLedger.copy",
+          5
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          4
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.calculate",
+          3
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          3
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "categories": {
+        "tracker.copy": 32,
+        "other": 17,
+        "risk.calculate": 29,
+        "risk.commit": 8
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c1": 6
+      }
+    },
+    {
+      "run": "measurement-1",
+      "elapsed_ms": 1496.6924,
+      "owner_cpu_ms": 1421.875,
+      "owner_cpu_fraction": 0.9500115053701081,
+      "gc_reported_ms": 36,
+      "compilation_ms": 1,
+      "samples": 85,
+      "top_leaf": [
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          19
+        ],
+        [
+          "java/util/HashMap.putMapEntries",
+          15
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          9
+        ],
+        [
+          "java/util/HashMap.resize",
+          8
+        ],
+        [
+          "java/util/HashMap.putVal",
+          7
+        ],
+        [
+          "java/util/LinkedHashMap.afterNodeInsertion",
+          4
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          3
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          27
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          16
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          14
+        ],
+        [
+          "org/hft/risk/RiskSnapshot.<init>",
+          6
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.view",
+          4
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.lambda$snapshot$3",
+          3
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          3
+        ]
+      ],
+      "categories": {
+        "other": 18,
+        "risk.calculate": 37,
+        "tracker.copy": 27,
+        "risk.commit": 3
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c1": 5
+      }
+    },
+    {
+      "run": "measurement-2",
+      "elapsed_ms": 1525.3135,
+      "owner_cpu_ms": 1515.625,
+      "owner_cpu_fraction": 0.9936481910112249,
+      "gc_reported_ms": 37,
+      "compilation_ms": 2,
+      "samples": 82,
+      "top_leaf": [
+        [
+          "java/util/HashMap.putVal",
+          16
+        ],
+        [
+          "java/util/HashMap.putMapEntries",
+          13
+        ],
+        [
+          "java/util/HashMap$HashIterator.nextNode",
+          11
+        ],
+        [
+          "java/util/ImmutableCollections$MapN.probe",
+          9
+        ],
+        [
+          "java/util/HashMap.resize",
+          7
+        ],
+        [
+          "java/util/HashMap.getNode",
+          5
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.calculate",
+          4
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          4
+        ]
+      ],
+      "first_business": [
+        [
+          "org/hft/orders/OrderLifecycleTracker.copy",
+          22
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure",
+          14
+        ],
+        [
+          "org/hft/matching/MatchingEngine$State.copy",
+          9
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure",
+          9
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.commit",
+          6
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.calculate",
+          4
+        ],
+        [
+          "org/hft/risk/RiskSnapshot.<init>",
+          4
+        ],
+        [
+          "org/hft/orders/OrderLifecycleTracker.reconciliationRequired",
+          3
+        ]
+      ],
+      "categories": {
+        "other": 25,
+        "tracker.copy": 22,
+        "risk.calculate": 29,
+        "risk.commit": 6
+      },
+      "deoptimizations": [],
+      "compilations_started": {
+        "c2": 2,
+        "c1": 8
+      }
+    }
+  ],
+  "caveat": "Measured owner sampling estimates; no exact per-method CPU time or causal JIT claim."
+}

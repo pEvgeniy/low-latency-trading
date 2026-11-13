@@ -33,6 +33,11 @@ steady state. Дополнительные disposable traces при одинак
 изменили время в худшую сторону; причины требуют отдельного анализа. Новый opt-in
 WarmupComparisonMain и windowEvents counters доступны в performance source set.
 
+[CPU/JIT diagnostics](../2026-11-13-warmup-diagnostics/README.md) отделяют measured
+owner CPU от setup/oracle. Чистые JFR on/off controls воспроизвели slowdown;
+основные owner samples —tracker copies,risk calculation иcommit. Причина cold/warm
+разницы не доказана;C1-only хуже ине принят как runtime configuration.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
