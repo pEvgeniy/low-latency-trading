@@ -2926,6 +2926,35 @@
   [Report/raw/JFR/frozen sources](experiments/trading-system/2026-11-13-accounting-step9/README.md).
   СледующийreserveNew path не менялся;цель10000/s/<100µs/<1ms tails не достигнута.
 
+## 13 ноября 2026 — шаг 10: New reservation без tracker copy
+
+- По прямому согласию пользователя Codex реализовал PreparedNew: immutable order,
+  journal prefix fork и owner/version validation до публикации двух tracker entries.
+  Не считать самостоятельной реализацией учащегося. Risk monitor сохраняет atomic
+  check+reserve и happens-before; tracker остаётся single-owner. Полный New accounting,
+  account bindings copy, Cancel/Replace и recovery paths сохранены.
+- Отказ lifecycle/accounting/portfolio до commit не занимает ID и не публикует
+  журнал/reservation. VM failures исключены из прежнего контракта. Прямой on(New)
+  и replay используют тот же путь. Preview сохраняет insertion order, detached
+  immutable snapshots; scans/full calculator по-прежнему O(n), retention не решён.
+- Build/verifyIsolation/simulationDemo PASS, 86 tests без failures/errors/skipped.
+  Четыре новых tests: discard/retry/immutable preview/fork/replay, foreign/stale plans
+  после Connection/Halt, used Cancel ID, accounting overflow с атомарным отказом
+  и retry после release. R1–R4 hashes прежние; JUnit XML сохранены в run directory.
+- Probe: tracker.copy 2048→0 calls, 10481664→0 переносимых entries. Calculator
+  6144 calls/2630656 states прежний; risk.commit 6144 calls/0 entries прежний.
+- Три independent warmed JVM пары (5 disposable +3 late traces/fork), без JFR
+  и transaction timers: median fork medians 565,16→388,25 µs/event,
+  allocations 698921→503064 B/event. Каждая пара: time −27,59–52,58%,
+  allocations −28,02–28,21%. Разброс after 268–404 µs заметный, точную величину
+  ускорения не обобщаем. Новое состояние на каждый trace; steady state не доказан.
+- Рост остаётся: median first/last window after 155/592 µs/event и171/830 KB/event;
+  scheduledFullCycle p99 median≈580 ms. Цель10000/s/<100µs/<1ms не достигнута.
+  Все64 traces с прежним checksum;64 authority binaries и706 manifests проверены,
+  window elapsed/allocation sums совпадают с whole phase. Before main sources
+  побайтово совпали с after шага9. Следующий incremental New accounting не начат.
+  [Отчёт, таблицы, raw и frozen sources](experiments/trading-system/2026-11-13-new-tracker-step10/README.md).
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

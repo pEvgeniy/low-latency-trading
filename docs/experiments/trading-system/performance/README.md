@@ -59,6 +59,11 @@ snapshot caller,сохраняя immutable Exposure/read monitor. Контрол
 maps иfull immutable snapshots. Conservative fallback сохраняет ordered overflow checks.
 New reservations иreconcile продолжают использовать полный calculator.
 
+[Шаг10: New reservation без tracker.copy](../2026-11-13-new-tracker-step10/README.md)
+заменяет копирование tracker indexes подготовленной New транзакцией с owner/version
+validation. Полный New accounting и копирование account bindings сохранены.
+Warmed A/B: 565→388 µs/event, 699→503 KB allocations/event; цель пока не достигнута.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

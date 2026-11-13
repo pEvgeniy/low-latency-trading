@@ -174,6 +174,7 @@ public final class PreTradeRiskManager {
     }
 
     private RiskDecision reserveCandidateOrder(String account, OrderCommand command) {
+        if (command instanceof OrderCommand.New request) return reservePreparedNew(account, request);
         var candidate = tracker.copy();
         candidate.on(command); // Validate identity, actionability and pending action BEFORE publication.
         var bindings = new LinkedHashMap<>(accountsByRoot);
@@ -186,6 +187,22 @@ public final class PreTradeRiskManager {
         var token = new RiskReservation(this, account, command);
         commit(candidate, bindings, proposed);
         reservations.put(command.requestId(), new Slot(token));
+        return RiskDecision.approved(token);
+    }
+
+    private RiskDecision reservePreparedNew(String account, OrderCommand.New command) {
+        var prepared = tracker.prepareNew(command);
+        var bindings = new LinkedHashMap<>(accountsByRoot);
+        bindings.put(command.requestId(), account);
+        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
+        var proposed = calculateOrders(prepared.orders(), bindings, started);
+        var decision = portfolioLimits(proposed);
+        if (decision != null) return decision;
+        var token = new RiskReservation(this, account, command);
+        var slot = new Slot(token);
+        tracker.commitNew(prepared);
+        commit(tracker, bindings, proposed);
+        reservations.put(command.requestId(), slot);
         return RiskDecision.approved(token);
     }
 
@@ -523,11 +540,14 @@ public final class PreTradeRiskManager {
     private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings,
                                  OrderLifecycleTracker.PreparedReport report) {
         long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
+        return calculateOrders(report == null ? source.view().orders() : report.orders(), bindings, started);
+    }
+
+    private Accounting calculateOrders(List<OwnOrder> orders, Map<String, String> bindings, long started) {
         // Cell: actual position, outstanding BUY, outstanding SELL, gross open notional.
         var cells = new LinkedHashMap<PositionKey, long[]>();
         var orderExposures = new LinkedHashMap<String, OrderExposure>();
         long maxCum = 0;
-        var orders = report == null ? source.view().orders() : report.orders();
         for (var order : orders) {
             accumulateOrderExposure(order, bindings, cells, orderExposures);
             maxCum = Math.max(maxCum, order.cumQty());

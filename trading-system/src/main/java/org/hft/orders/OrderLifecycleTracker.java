@@ -49,6 +49,54 @@ public final class OrderLifecycleTracker {
 
     public List<ExecutionJournal.Entry> journal() { return journal.entries(); }
 
+    /** Owner-bound New candidate; preparation does not consume an ID or append to the live journal. */
+    public static final class PreparedNew {
+        private final OrderLifecycleTracker owner;
+        private final int version;
+        private final OwnOrder order;
+        private final ExecutionJournal journal;
+
+        private PreparedNew(OrderLifecycleTracker owner, OrderCommand.New command) {
+            this.owner = owner;
+            version = owner.journal.size();
+            order = newOrder(command);
+            journal = owner.journal.copy();
+            journal.append(command);
+        }
+
+        /** Full detached accounting input, preserving insertion order. O(n); no index copies. */
+        public List<OwnOrder> orders() {
+            owner.validate(this);
+            var preview = new ArrayList<OwnOrder>(owner.orders.size());
+            preview.addAll(owner.orders.values());
+            preview.add(order);
+            return List.copyOf(preview);
+        }
+    }
+
+    public PreparedNew prepareNew(OrderCommand.New command) {
+        Objects.requireNonNull(command);
+        require(!halted, "processing halted: reconciliation/resume required");
+        validateCommand(command);
+        return new PreparedNew(this, command);
+    }
+
+    private void validate(PreparedNew prepared) {
+        Objects.requireNonNull(prepared);
+        if (prepared.owner != this) throw new IllegalArgumentException("foreign prepared New");
+        if (journal.size() != prepared.version || requestRoots.containsKey(prepared.order.rootId())
+                || orders.containsKey(prepared.order.rootId()))
+            throw new IllegalStateException("stale prepared New");
+    }
+
+    /** Owner-only publication after derived accounting validation; VM failures excluded. */
+    public void commitNew(PreparedNew prepared) {
+        validate(prepared);
+        orders.put(prepared.order.rootId(), prepared.order);
+        requestRoots.put(prepared.order.rootId(), prepared.order.rootId());
+        journal = prepared.journal;
+    }
+
     /** Owner-bound, version-checked report candidate. No live maps or mutable nodes escape. */
     public static final class PreparedReport {
         private final OrderLifecycleTracker owner;
@@ -160,7 +208,13 @@ public final class OrderLifecycleTracker {
                 || entry instanceof ExecutionJournal.Connection || entry instanceof ExecutionJournal.LocalNotSent,
                 "processing halted: reconciliation/resume required");
         switch (entry) {
-            case OrderCommand command -> command(command);
+            case OrderCommand command -> {
+                if (command instanceof OrderCommand.New request) {
+                    commitNew(prepareNew(request));
+                    return true;
+                }
+                command(command);
+            }
             case OrderReport message -> { return applyReport(message); }
             case ExecutionJournal.Connection connection -> {
                 require(connection.connected() != connected, "duplicate connection transition");
@@ -205,16 +259,24 @@ public final class OrderLifecycleTracker {
         return true;
     }
 
-    private void command(OrderCommand command) {
+    private void validateCommand(OrderCommand command) {
         require(connected && orders.values().stream().noneMatch(OwnOrder::reconciliationRequired),
                 "disconnected or unresolved reconciliation: commands blocked");
         require(!requestRoots.containsKey(command.requestId()), "ClOrdID already used");
+    }
+
+    private static OwnOrder newOrder(OrderCommand.New request) {
+        return new OwnOrder(request.requestId(), request.requestId(), "",
+                request.symbol(), request.side(), Status.PENDING_NEW, request.quantity(), 0, request.quantity(),
+                request.price(), 0, java.math.BigDecimal.ZERO,
+                Optional.of(new Pending(Action.NEW, request.requestId(), "", request.quantity(), request.price(), false)), false);
+    }
+
+    private void command(OrderCommand command) {
+        validateCommand(command);
         OwnOrder candidate;
         switch (command) {
-            case OrderCommand.New request -> candidate = new OwnOrder(request.requestId(), request.requestId(), "",
-                    request.symbol(), request.side(), Status.PENDING_NEW, request.quantity(), 0, request.quantity(),
-                    request.price(), 0, java.math.BigDecimal.ZERO,
-                    Optional.of(new Pending(Action.NEW, request.requestId(), "", request.quantity(), request.price(), false)), false);
+            case OrderCommand.New ignored -> throw new IllegalStateException("New requires prepared publication");
             case OrderCommand.Cancel request -> {
                 var order = actionable(request.rootId());
                 candidate = withPending(order, new Pending(Action.CANCEL, request.requestId(), order.acceptedClOrdId(),
