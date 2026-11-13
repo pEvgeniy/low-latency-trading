@@ -64,6 +64,8 @@ public final class OrderLifecycleTracker {
             journal.append(command);
         }
 
+        public OwnOrder order() { owner.validate(this); return order; }
+
         /** Full detached accounting input, preserving insertion order. O(n); no index copies. */
         public List<OwnOrder> orders() {
             owner.validate(this);

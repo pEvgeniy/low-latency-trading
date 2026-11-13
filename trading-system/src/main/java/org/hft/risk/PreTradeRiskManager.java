@@ -57,7 +57,7 @@ public final class PreTradeRiskManager {
     }
 
     /** Null key denotes a full independent recomputation; otherwise all values are prepared before publication. */
-    private record ReportAccounting(Accounting accounting, PositionKey key, String root, Exposure exposure,
+    private record AccountingChange(Accounting accounting, PositionKey key, String root, Exposure exposure,
                                     OrderExposure orderExposure, Scope account, Scope instrument) { }
 
     private static final class Slot {
@@ -194,14 +194,13 @@ public final class PreTradeRiskManager {
         var prepared = tracker.prepareNew(command);
         var bindings = new LinkedHashMap<>(accountsByRoot);
         bindings.put(command.requestId(), account);
-        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
-        var proposed = calculateOrders(prepared.orders(), bindings, started);
-        var decision = portfolioLimits(proposed);
+        var proposed = prepareNewAccounting(account, prepared.order());
+        var decision = portfolioLimits(proposed.accounting(), proposed);
         if (decision != null) return decision;
         var token = new RiskReservation(this, account, command);
         var slot = new Slot(token);
         tracker.commitNew(prepared);
-        commit(tracker, bindings, proposed);
+        commitAccountingChange(proposed, bindings);
         reservations.put(command.requestId(), slot);
         return RiskDecision.approved(token);
     }
@@ -323,7 +322,7 @@ public final class PreTradeRiskManager {
                 var prepared = report.orElseThrow();
                 var proposed = prepareReportAccounting(prepared);
                 tracker.commitReport(prepared);
-                commitReportAccounting(proposed);
+                commitAccountingChange(proposed, accountsByRoot);
                 return true;
             }
             var candidate = tracker.copy();
@@ -445,10 +444,16 @@ public final class PreTradeRiskManager {
     }
 
     private RiskDecision portfolioLimits(Accounting proposed) {
+        return portfolioLimits(proposed, null);
+    }
+
+    private RiskDecision portfolioLimits(Accounting proposed, AccountingChange change) {
         var checks = new LinkedHashMap<String, Map.Entry<RiskLimits.Budget, Scope>>();
         checks.put("global", Map.entry(limits.global(), proposed.global()));
-        proposed.accounts().forEach((account, exposure) -> checks.put("account:" + account, Map.entry(limits.accounts().get(account), exposure)));
-        proposed.instruments().forEach((symbol, exposure) -> checks.put("instrument:" + symbol, Map.entry(limits.instruments().get(symbol), exposure)));
+        proposed.accounts().forEach((account, exposure) -> checks.put("account:" + account,
+                Map.entry(limits.accounts().get(account), change != null && change.key().account().equals(account) ? change.account() : exposure)));
+        proposed.instruments().forEach((symbol, exposure) -> checks.put("instrument:" + symbol,
+                Map.entry(limits.instruments().get(symbol), change != null && change.key().symbol().equals(symbol) ? change.instrument() : exposure)));
         for (var check : checks.entrySet()) {
             var budget = check.getValue().getKey();
             var exposure = check.getValue().getValue();
@@ -459,7 +464,26 @@ public final class PreTradeRiskManager {
         return null;
     }
 
-    private ReportAccounting prepareReportAccounting(OrderLifecycleTracker.PreparedReport report) {
+    private AccountingChange prepareNewAccounting(String account, OwnOrder order) {
+        long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
+        var key = new PositionKey(account, order.symbol());
+        var oldCell = accounting.positions().get(key);
+        if (oldCell == null) oldCell = new Exposure(0, 0, 0, 0, 0, 0);
+        var nextOrder = orderExposure(order);
+        long buys = order.side() == OwnOrder.Side.BUY
+                ? Math.addExact(oldCell.outstandingBuyQty(), nextOrder.reservedQty()) : oldCell.outstandingBuyQty();
+        long sells = order.side() == OwnOrder.Side.SELL
+                ? Math.addExact(oldCell.outstandingSellQty(), nextOrder.reservedQty()) : oldCell.outstandingSellQty();
+        long notional = Math.addExact(oldCell.outstandingNotional(), nextOrder.reservedNotional());
+        // New is appended with CumQty=0: every existing signed position prefix is unchanged.
+        var change = accountingChange(key, order.rootId(), oldCell, nextOrder, oldCell.position(), buys, sells,
+                notional, accounting.maxCumQty());
+        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
+                org.hft.telemetry.TransactionProbe.Operation.RISK_CALCULATE, started, 1);
+        return change;
+    }
+
+    private AccountingChange prepareReportAccounting(OrderLifecycleTracker.PreparedReport report) {
         long started = org.hft.telemetry.TransactionProbe.ENABLED ? System.nanoTime() : 0;
         var before = report.before(); var after = report.after();
         long maxCum = Math.max(accounting.maxCumQty(), after.cumQty());
@@ -477,11 +501,11 @@ public final class PreTradeRiskManager {
         }
     }
 
-    private ReportAccounting fullReportAccounting(OrderLifecycleTracker.PreparedReport report) {
-        return new ReportAccounting(calculate(tracker, accountsByRoot, report), null, null, null, null, null, null);
+    private AccountingChange fullReportAccounting(OrderLifecycleTracker.PreparedReport report) {
+        return new AccountingChange(calculate(tracker, accountsByRoot, report), null, null, null, null, null, null);
     }
 
-    private ReportAccounting incrementalReportAccounting(OwnOrder before, OwnOrder after, long maxCum, long started) {
+    private AccountingChange incrementalReportAccounting(OwnOrder before, OwnOrder after, long maxCum, long started) {
         String account = accountsByRoot.get(before.rootId());
         if (account == null) throw new IllegalArgumentException("unbound own order");
         var key = new PositionKey(account, before.symbol());
@@ -495,29 +519,35 @@ public final class PreTradeRiskManager {
         long sells = before.side() == OwnOrder.Side.SELL
                 ? replaceAmount(oldCell.outstandingSellQty(), oldOrder.reservedQty(), nextOrder.reservedQty()) : oldCell.outstandingSellQty();
         long notional = replaceAmount(oldCell.outstandingNotional(), oldOrder.reservedNotional(), nextOrder.reservedNotional());
+        var change = accountingChange(key, before.rootId(), oldCell, nextOrder, position, buys, sells, notional, maxCum);
+        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
+                org.hft.telemetry.TransactionProbe.Operation.RISK_CALCULATE, started, 2);
+        return change;
+    }
+
+    private AccountingChange accountingChange(PositionKey key, String root, Exposure oldCell, OrderExposure nextOrder,
+                                               long position, long buys, long sells, long notional, long maxCum) {
         long worstLong = Math.addExact(position, buys), worstShort = Math.subtractExact(position, sells);
         var cell = new Exposure(position, buys, sells, notional, worstLong, worstShort);
         long oldWorst = Math.max(Math.absExact(oldCell.worstLong()), Math.absExact(oldCell.worstShort()));
         long nextWorst = Math.max(Math.absExact(worstLong), Math.absExact(worstShort));
         var global = replaceScope(accounting.global(), oldWorst, nextWorst, oldCell.outstandingNotional(), notional);
-        var accountScope = replaceScope(accounting.accounts().get(account), oldWorst, nextWorst, oldCell.outstandingNotional(), notional);
-        var instrument = replaceScope(accounting.instruments().get(before.symbol()), oldWorst, nextWorst, oldCell.outstandingNotional(), notional);
+        var accountScope = replaceScope(accounting.accounts().get(key.account()), oldWorst, nextWorst, oldCell.outstandingNotional(), notional);
+        var instrument = replaceScope(accounting.instruments().get(key.symbol()), oldWorst, nextWorst, oldCell.outstandingNotional(), notional);
         var next = new Accounting(accounting.positions(), global, accounting.accounts(), accounting.instruments(), accounting.orders(), maxCum);
-        if (org.hft.telemetry.TransactionProbe.ENABLED) org.hft.telemetry.TransactionProbe.record(
-                org.hft.telemetry.TransactionProbe.Operation.RISK_CALCULATE, started, 2);
-        return new ReportAccounting(next, key, before.rootId(), cell, nextOrder, accountScope, instrument);
+        return new AccountingChange(next, key, root, cell, nextOrder, accountScope, instrument);
     }
 
-    private void commitReportAccounting(ReportAccounting prepared) {
+    private void commitAccountingChange(AccountingChange prepared, Map<String, String> bindings) {
         if (prepared.key() != null) {
-            // All keys already exist, all values are immutable and all arithmetic is complete.
+            // New may insert a position/order key; reports replace existing keys. Arithmetic is complete.
             // These owner-held maps never escape; snapshot() copies their contents for external readers.
             prepared.accounting().positions().put(prepared.key(), prepared.exposure());
             prepared.accounting().orders().put(prepared.root(), prepared.orderExposure());
             prepared.accounting().accounts().put(prepared.key().account(), prepared.account());
             prepared.accounting().instruments().put(prepared.key().symbol(), prepared.instrument());
         }
-        commit(tracker, accountsByRoot, prepared.accounting());
+        commit(tracker, bindings, prepared.accounting());
     }
 
     private static long signedCum(OwnOrder order) {

@@ -64,6 +64,11 @@ New reservations иreconcile продолжают использовать по�
 validation. Полный New accounting и копирование account bindings сохранены.
 Warmed A/B: 565→388 µs/event, 699→503 KB allocations/event; цель пока не достигнута.
 
+[Шаг11: incremental New accounting](../2026-11-13-new-accounting-step11/README.md)
+заменяет полный пересчёт истории при New обновлением одной cell и scope totals.
+Limits проверяют подготовленные значения до mutation. Warmed A/B: 406→325 µs/event,
+502→279 KB allocations/event. Bindings copy и рост других histories остаются.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

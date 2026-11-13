@@ -32,6 +32,7 @@ class PreparedNewTest {
         assertEquals(tracker.view(), ExecutionJournal.replay(tracker.journal()).view());
         assertThrows(IllegalStateException.class, () -> tracker.commitNew(discarded));
         assertThrows(IllegalStateException.class, discarded::orders);
+        assertThrows(IllegalStateException.class, discarded::order);
         assertThrows(IllegalArgumentException.class, () -> tracker.prepareNew(order("second")));
     }
 

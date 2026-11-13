@@ -2955,6 +2955,39 @@
   побайтово совпали с after шага9. Следующий incremental New accounting не начат.
   [Отчёт, таблицы, raw и frozen sources](experiments/trading-system/2026-11-13-new-tracker-step10/README.md).
 
+## 13 ноября 2026 — шаг 11: incremental New accounting
+
+- По согласию пользователя Codex заменил full New accounting на delta immutable
+  order/account-symbol cell/global-account-instrument scopes. Это реализация Codex,
+  не самостоятельная работа учащегося. New appended с CumQty=0 сохраняет все signed
+  position prefixes; проверенные неотрицательные sums и checked worst arithmetic
+  позволяют обойтись без full New fallback. Report boundary fallback сохранён.
+- PreparedNew.order() owner/version checked. Общий AccountingChange/helper для
+  New и reports готовит значения до publication. Portfolio checks подставляют
+  changed scopes без mutation, сохраняют reason/scope order. Commit под прежним
+  risk monitor; callbacks/unlock нет, VM allocation failures по-прежнему исключены.
+  Snapshots detach maps, values immutable. Bindings всё ещё копируются при New.
+  Accounting delta expected O(1), весь New path остаётся growing O(n).
+- Build/verifyIsolation/simulationDemo PASS, 90 tests, failures/errors/skipped0,
+  R1–R4 прежние hashes. Новые4tests:80roots/2accounts/2symbols сBigInteger full
+  oracle для pending Replace/fills/unsent release; exact limits diagnostics на
+  3scopes×2limits×existing/newcell с rollback/retry; BUY/SELL exact MAX и cell/
+  cross-cell overflow; 2concurrent New shared budget с1approval. PreparedNew stale
+  getter проверен. XML и logs сохранены; before main sources равны step10 after.
+- На2048events probe calculate entries2630656→10240 (New2622464→2048,
+  reports8192 прежние). Calls6144, tracker.copy0 иcommit6144/0 entries прежние.
+- Три warmed independent JVM пары (5disposable+3late/fork, fresh business state),
+  безJFR/transaction timers: median fork medians406,01→324,69µs/event,
+  allocations502215→278843B/event. Во всех парах time−10,03–28,54%,
+  allocations−44,15–44,56%; критерий correctness/counts/allocations принят.
+- Рост сохраняется: after first/last window126/487µs/event,103/451KB/event;
+  scheduledFullCycle p99 median≈436ms. Target10000/s/<100µs/<1ms не достигнут,
+  steady state не доказан. 64valid traces с прежним authority checksum;
+  64binaries/709manifest entries иwindow totals проверены.
+  [Отчёт, таблицы, raw и frozen sources](experiments/trading-system/2026-11-13-new-accounting-step11/README.md).
+  Следующие bindings/matching/strategy изменения не начаты; текущие CPU доли
+  оставшихся costs в этом шаге не профилировались.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
