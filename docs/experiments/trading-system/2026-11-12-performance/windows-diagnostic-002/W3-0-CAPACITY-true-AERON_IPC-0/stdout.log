@@ -1,0 +1,4 @@
+[0.340s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.340s][info][jfr,startup] 
+[0.340s][info][jfr,startup] Use jcmd 36556 JFR.dump name=1 to copy recording data to file.
+PASS AERON_IPC W3 consumed=2048 orders=126 fills=596 elapsedNs=480015800

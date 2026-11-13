@@ -42,6 +42,10 @@ final class SimulatedTradingClient {
     private MarketSnapshot lastObservation;
 
     SimulatedTradingClient(OrderGateway wire, LongSupplier clock, int recoveryCapacity) {
+        this(wire, clock, recoveryCapacity, 5, 10);
+    }
+
+    SimulatedTradingClient(OrderGateway wire, LongSupplier clock, int recoveryCapacity, long capacity, long rate) {
         this.clock = clock;
         market = new ItchSessionReceiver(new ItchSessionReceiver.Session(session, 7, 1), 1, recoveryCapacity, recoveryCapacity * 64L);
         market.installSnapshot(new ItchSessionReceiver.BootstrapSnapshot(session, 7, 1, 1, new BookSnapshot(List.of(), List.of())));
@@ -49,7 +53,7 @@ final class SimulatedTradingClient {
         var budget = new RiskLimits.Budget(100, Long.MAX_VALUE, 100, Long.MAX_VALUE);
         risk = new PreTradeRiskManager(new RiskLimits(budget, Map.of("A", budget), Map.of("TEST", budget), p.maxMarketAgeNanos(), 10_000_000), wire, clock);
         risk.tradingReady(true);
-        gateway = new GatewayControl(risk, clock, 32);
+        gateway = new GatewayControl(risk, clock, 32, capacity, rate);
         quotes = new QuoteManager("A", "TEST", risk, gateway, clock, p);
     }
 
@@ -80,6 +84,10 @@ final class SimulatedTradingClient {
     }
 
     void evaluate() {
+        evaluate(null);
+    }
+
+    void evaluate(Runnable afterStrategy) {
         var l2 = new L2Projection(exogenousBook()).snapshot();
         if (l2.bestBid().isEmpty() || l2.bestAsk().isEmpty()) {
             risk.tradingReady(false);
@@ -87,7 +95,7 @@ final class SimulatedTradingClient {
         }
         // Only the reconstructed client book influences pricing or mark-to-market.
         var observation = new MarketSnapshot("TEST", l2.bestBid().getAsLong(), l2.bestAsk().getAsLong(), marketReceived, clock.getAsLong(), market.view().tradingReady());
-        quotes.onMarket(observation);
+        quotes.onMarket(observation, afterStrategy);
         lastObservation = observation;
     }
 

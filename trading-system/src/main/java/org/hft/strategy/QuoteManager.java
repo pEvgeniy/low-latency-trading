@@ -41,6 +41,11 @@ public final class QuoteManager {
     }
 
     public void onMarket(MarketSnapshot observation) {
+        onMarket(observation, null);
+    }
+
+    /** Optional synchronous timing boundary after pure strategy evaluation, before gateway admission. */
+    public void onMarket(MarketSnapshot observation, Runnable afterEvaluation) {
         try {
             if (!symbol.equals(observation.symbol())) throw new IllegalArgumentException("strategy symbol");
             if (market != null && observation.receivedNanos() < market.receivedNanos()) throw new IllegalArgumentException("out-of-order market snapshot");
@@ -48,14 +53,15 @@ public final class QuoteManager {
             var candidate = ledger.copy(); candidate.market(current.midHalfTicks());
             risk.marketData(symbol, new PreTradeRiskManager.MarketData(Math.multiplyExact(current.bestBidTicks(), PreTradeRiskManager.MONEY_SCALE),
                     Math.multiplyExact(current.bestAskTicks(), PreTradeRiskManager.MONEY_SCALE), current.receivedNanos(), current.tradingReady()));
-            market = current; ledger = candidate; refreshQuotes();
+            market = current; ledger = candidate; refreshQuotes(afterEvaluation);
         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
     }
 
-    private void refreshQuotes() {
+    private void refreshQuotes(Runnable afterEvaluation) {
         var current = new MarketSnapshot(symbol, market.bestBidTicks(), market.bestAskTicks(), market.receivedNanos(), clock.getAsLong(), market.tradingReady());
         var inventory = inventory();
         desired = strategy.evaluate(current, inventory, parameters);
+        if (afterEvaluation != null) afterEvaluation.run();
         if (!gateway.status().tradingReady()) desired = new QuoteDecision(Optional.empty(), Optional.empty(), QuoteDecision.Reason.NOT_READY);
         maintainQuote(OwnOrder.Side.BUY, desired.bid()); maintainQuote(OwnOrder.Side.SELL, desired.ask());
         gateway.drain();

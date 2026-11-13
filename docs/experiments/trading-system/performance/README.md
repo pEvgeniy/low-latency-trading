@@ -1,0 +1,191 @@
+# LLT-024.2 — Full trading pipeline performance
+
+По прямому запросу пользователя Codex реализует отдельные `performance`,
+`performanceTest`, `performanceJmh` source sets внутри `trading-system`.
+Main остаётся JDK-only, три Gradle modules сохранены, labs не подключаются.
+Статус измерений и ограничения: [analysis](analysis.md).
+[Linux VM и SSH](../../../environment/linux-vm.md).
+
+## Что исполняется
+
+`TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
+PreTradeRiskManager / GatewayControl → BenchmarkMode → BenchmarkExchange →
+SimulatedExchange / MatchingEngine → ITCH + OrderUpdate → клиент`.
+SimulationScheduler не участвует. Main components LLT-024.1 не продублированы.
+Post-drain oracle использует прежний exact checker, включая independent BigInteger ledger.
+Harness остаётся в package org.hft.simulation, чтобы переиспользовать package-private
+client/exchange adapters без открытия mutable runtime state наружу.
+
+| Mode | Processing owners | Передача |
+|---|---|---|
+| DIRECT | один trading/matching thread | Java call; response применяется после возврата guarded send |
+| SPSC | trading + matching | две bounded object-payload SPSC queues, release/acquire |
+| AERON_IPC | trading JVM + exchange JVM | aeron:ipc, streams24021/24022, driver встроен в trading JVM |
+
+SPSC — самостоятельный port LLT-005 protocol: прежняя queue принимает только
+два long, что не соответствует immutable command/publication payload. Нет shared sources,
+project dependency, alias или автоматической синхронизации с labs. Capacity1024 по умолчанию.
+Ring operations O(1), bounded; producer release/consumer acquire публикует payload,
+consumer release/producer acquire разрешает reuse, cell обнуляется до release.
+Safely publish queues; ровно один producer/consumer на направление. Payload после offer immutable.
+
+Aeron1.50.4 / Agrona2.4.0 / HdrHistogram2.2.2 изолированы в performance graph.
+IPC term1MiB, SHARED driver threading; threads агента Aeron дополнительные к двум
+business owners. Thread affinity не назначается. Idle: application busy spin,
+driver defaults. FragmentAssembler собирает сообщения. Encoding и decoding входят в стоимость IPC;
+wire v1 — lab DataInput/DataOutput, строки/objects выделяются, это не SBE throughput claim.
+
+| Workload | Вход и работа |
+|---|---|
+| W1 | Предсозданные synthetic ITCH CancelPartial для двух seeded public orders → decode/L3 → L2 → InventoryAwareStrategy; отправок нет |
+| W2 | Alternating BUY/SELL New1share, пересекающие внешнюю ликвидность → настоящий risk/gateway/matching → fills/accounting |
+| W3 | Alternating external aggressors1share → matching publications → client book → прежняя market-making strategy/quote manager → risk/gateway → собственные resting quotes и реальные fills |
+
+Seed2402 выбирает начальную сторону; все choices материализованы до warmup.
+Seed book9990/10010, по1млн shares. W3 external commands проходят тот же transport
+как симулятор управляемых arrivals; это отдельные externalCommands, не ordersSent.
+При asynchronous feedback стратегия видит доставленное состояние; orders/fills могут
+различаться при одинаковой exogenous trace. Равенство authority проверяется при одинаковых
+accepted commands; режимы overload не обязаны давать одинаковые fills.
+W1 не использует транспорт в timed path: сравнение mode здесь контроль overhead,
+не измерение стоимости передачи. Начальный FIFO; PRO_RATA отдельный параметр.
+
+Capacity profile: bucket1_000_000/1_000_000s⁻¹. Operational:5/10s⁻¹.
+Все проверки/резервы остаются, risk position/order limit100shares. Никакого bypass.
+QuoteManager при отсутствии tokens может вообще не создать команду: это
+`throttledDecisions`, не transport rejection. W2 может заполнить gateway queue32;
+неотправленные команды по TTL250ms получают LocalNotSent. Это учитывается отдельно.
+
+## Метрики и границы
+
+Плановые arrivals `start + index*1e9/rate` неизменны, независимо от progress.
+Source producer логически open-loop: тот же trading thread догоняет неизменное расписание,
+не сдвигает due times при задержке. Внешнего producer thread нет; долги расписания отражаются
+в ingress/scheduledFullCycle, а не скрываются переносом next deadline. Rate0 — unpaced.
+Конечная trace хранится заранее; memory bound на вход — count. После input — bounded drain60s.
+Нет coordinated-omission correction поверх настоящих due times.
+
+| Metric | Границы, denominator |
+|---|---|
+| ingress | scheduled arrival → source reception; W3 reception — exchange response arrival в trading JVM |
+| book | decode/apply одного доставленного ITCH packet; W1 один packet/source event |
+| l2AndStrategy | L2/exogenous filtering, market observation/accounting prep и strategy evaluation; не pure evaluate() |
+| riskGateway | strategy boundary → фактический guarded dispatch; W2 от начала source handling |
+| decision | reception → последний dispatch решения; если команды нет, до конца evaluation |
+| tradeRoundTrip | перед mode.offer → применение всего response batch и own accounting в trading JVM |
+| fullCycle | reception исходного решения → подтверждение команды с accounting |
+| scheduledFullCycle | исходный planned arrival → то же подтверждение; сохраняет ingress debt |
+| requestQueue | enqueue → начало matching; доступно внутри одной JVM, для IPC n/a |
+| matching | duration exchange processing, измеряется целиком matching owner; содержит publication adapter/archive |
+| transportRoundTrip | round trip до response arrival минус server-local processing duration; включает codec/обе передачи/polling; не one-way latency |
+
+FullCycle/RTT samples относятся к **command response**, в том числе New Ack без fill
+и Cancel; поздний fill пассивной заявки не считается вторым completion этой команды.
+`fills` отдельный счётчик уникальных execution updates. W1 RTT/fullCycle n/a.
+Сырые nanoTime разных JVM никогда не вычитаются. Histogram range120s,3significant digits,
+owner-confined; overflow/отрицательные интервалы завершают run ошибкой.
+CSV unitsμs, hgrm полный percentiles. При probes=false нет hist samples/t3 callback;
+корреляция/основные timestamp boundaries сохраняются. Это минимальное instrumentation,
+а не абсолютное отсутствие timer overhead.
+
+summary.properties содержит offered/consumed/actual orders sent/completed/external commands,
+dropped external, gateway/risk rejects, LocalNotSent, FULL attempts, max observed queue,
+max outstanding, drain time, unique fills, GC count/collection millis, owner allocated bytes.
+Поля `ordersSent`/`ordersCompleted` считают OrderCommand (New/Cancel/Replace), а не число
+уникальных own orders и не число trades. W2 состоит только из New; W3 включает Cancels.
+Queue high-water наблюдается polling, может пропустить краткий пик. Для IPC event occupancy
+и one-way wait недоступны (`-1`), maxOutstanding — измеримый end-to-end backlog, не queue size.
+Не подменять эти значения друг другом. DIRECT fullAttempts0, межпоточной queue нет;
+response применяется из локального deferred outbox после guarded send.
+Для Aeron `fullAttempts` считает все non-success offers (включая administrative/not-connected
+returns), а не только BACK_PRESSURED. Отдельные return-code counters пока не собираются.
+
+Allocations: trading owner bytes/offered source event, SPSC exchange owner отдельный файл,
+IPC exchange owner `authority.bin.metrics`. MediaDriver/Aeron agents не входят в owner B/event.
+GC count/time — JVM-wide; `gcCollectionMillis` не точная сумма STW pauses.
+Для pause distribution и allocation stacks запускать отдельный JFR/GC diagnostic run.
+JFR включает два JVM для IPC. Idle/start/finish overhead server counters может входить в delta;
+не выдавать owner bytes за all-process memory traffic.
+JFR recording охватывает весь процесс, включая startup/warmup и untimed final oracle;
+allocation sample weights не являются точными measured-phase B/event. Для allocations
+measured phase использовать owner deltas. Для полного разбора stacks:
+
+```bash
+jfr print --json --stack-depth 64 --events jdk.GCPhasePause,jdk.ObjectAllocationSample profile.jfr > events.json
+python3 docs/experiments/trading-system/performance/analyze_jfr.py events.json
+```
+
+## Воспроизведение
+
+```bash
+bash gradlew clean build :trading-system:preparePerformance --console=plain
+# Сначала correctness/build, затем последовательные JVM, больше нагрузок одновременно нет.
+python3 docs/experiments/trading-system/performance/run.py --output /tmp/llt024-capacity \
+  --profiles CAPACITY --probes true --trials 5 --count 2048 --warmup 256
+# Operational отдельно
+python3 docs/experiments/trading-system/performance/run.py --output /tmp/llt024-operational \
+  --profiles OPERATIONAL --probes true --trials 5 --count 2048 --warmup 256
+# Overhead: тот же workload/rate/count, probes off; это отдельная series
+python3 docs/experiments/trading-system/performance/run.py --output /tmp/llt024-minimal \
+  --profiles CAPACITY --probes false --rates 0 --trials 5 --count 2048 --warmup 256
+# Controllable slow consumer, tiny bounded queues, separate diagnostic/stress series
+python3 docs/experiments/trading-system/performance/run.py --output /tmp/llt024-overload \
+  --profiles CAPACITY --probes true --workloads W3 --rates 0 --capacity 2 \
+  --exchange-delay-nanos 1000000 --count 2048 --warmup 64 --trials 5
+# Отдельный diagnostic run, не смешивать с baseline latency
+python3 docs/experiments/trading-system/performance/run.py --output /tmp/llt024-jfr \
+  --profiles CAPACITY --probes true --workloads W3 --rates 0 --diagnostic --trials 1
+```
+
+Runner пишет command/exit/stdout, environment/topology, source snapshots+SHA256,
+summary.csv и tables.md с median[min..max] по независимым trials. Source snapshots/raw
+после запуска не редактировать. Без Git checkout SHA manifest фиксирует точные sources,
+git-head capture может быть недоступен. Для raw JSON JMH и GC profiler:
+
+```bash
+JAVA=$(cat trading-system/build/performance-java.txt)
+CP=$(cat trading-system/build/performance-jmh-classpath.txt)
+"$JAVA" -Xms256m -Xmx768m -cp "$CP" org.openjdk.jmh.Main \
+  'org.hft.simulation.PipelineMicrobenchmarks.*' -f 3 -wi 3 -i 5 -w 1s -r 1s \
+  -prof gc -rf json -rff /tmp/llt024-jmh.json
+```
+
+JMH: orderBookApply —2Replace/op normalization, strategyEvaluation — pure evaluation,
+riskReservation — reserveNew, matching — настоящий engine.apply с FIFO/PRO_RATA.
+Risk/matching fixtures создаются в invocation setup вне timed operation. **GC profiler
+считает также fixture allocations**: его B/op для этих двух методов нельзя назвать
+reserve-only/match-only allocation. Для E2E использовать owner deltas/JFR. Microbenchmarks
+не доказывают p99.9 полного pipeline. JIT результаты возвращаются JMH и наблюдаемы.
+
+## Ограничения принятия
+
+Matching копирует used IDs/requests; risk/tracker/accounting копируют истории.
+Стоимость и allocations растут с history; warmup prefix сохраняется перед измерением.
+Нет автоматического reset, незаметного pruning или изменения business semantics.
+2048event trace даёт всего≈2 tail observations для p99.9 source metrics и ещё меньше
+для command metrics; короткие runs — finite-history characterization, не steady-state
+production baseline. Продолжительность и p99.9 evidence нужно оценивать по raw counts.
+Stage6 не закрывается автоматически успешной компиляцией или красивым percentile.
+
+Primary sources: [System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#nanoTime()),
+[HdrHistogram](https://github.com/HdrHistogram/HdrHistogram),
+[Aeron publication/fragmentation/backpressure](https://aeron.io/docs/aeron/publications-subscriptions/).
+
+## Isolated transport control
+
+После завершения основного pipeline comparison добавлен TransportHandoffBenchmark:
+8-byte sequence echo, один request in flight, без business work. SPSC token передаётся
+по explicit ownership lease и не меняется до возврата Ack; IPC echo работает во второй JVM.
+1000последовательных RTT каждого mode проверены unit test. Это отдельный component
+benchmark, не W3; его average RTT не является E2E percentile под нагрузкой.
+
+```bash
+"$JAVA" -Xms256m -Xmx768m -cp "$CP" org.openjdk.jmh.Main \
+  'org.hft.simulation.TransportHandoffBenchmark.*' -f 3 -wi 3 -i 5 -w 1s -r 1s \
+  -prof gc -rf json -rff /tmp/llt024-handoff.json
+```
+
+GC profiler этого control считает caller JVM, включая его agents; peer JVM allocations
+туда не входят. Full-pipeline allocation tables используют сумму business owners/offered
+source count. Stage histograms имеют собственные sample populations; delayed gateway
+dispatch отражается в fullCycle, а riskGateway stage probe относится к synchronous boundary.

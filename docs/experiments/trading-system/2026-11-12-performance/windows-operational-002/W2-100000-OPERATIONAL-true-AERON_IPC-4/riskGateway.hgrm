@@ -1,0 +1,7 @@
+       Value     Percentile TotalCount 1/(1-Percentile)
+
+      51.327 0.000000000000          1           1.00
+      51.327 1.000000000000          1
+#[Mean    =       51.312, StdDeviation   =        0.000]
+#[Max     =       51.327, Total count    =            1]
+#[Buckets =           27, SubBuckets     =         2048]

@@ -1,0 +1,21 @@
+[
+  "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\java.exe",
+  "-Xms256m",
+  "-Xmx768m",
+  "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
+  "-Dllt.exchangeDelayNanos=0",
+  "-cp",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-system\\build\\classes\\java\\performance;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-system\\build\\resources\\performance;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-system\\build\\classes\\java\\main;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-system\\build\\resources\\main;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\org.hdrhistogram\\HdrHistogram\\2.2.2\\7959933ebcc0f05b2eaa5af0a0c8689fa257b15c\\HdrHistogram-2.2.2.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-driver\\1.50.4\\d7d784ed72292121f3cfb1b4809683e6e1d5e884\\aeron-driver-1.50.4.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-client\\1.50.4\\461c614928e54457e2c5c7fa5d1403651fd99430\\aeron-client-1.50.4.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\org.agrona\\agrona\\2.4.0\\7adbd150f12f5b892f920369ab3db5ebd3f62905\\agrona-2.4.0.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-annotations\\1.50.4\\5d8c84726290e3333aaddf549619f5309ad8724d\\aeron-annotations-1.50.4.jar",
+  "org.hft.simulation.TradingBenchmarkMain",
+  "DIRECT",
+  "W3",
+  "OPERATIONAL",
+  "50000",
+  "2048",
+  "256",
+  "1024",
+  "2402",
+  "true",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-12-performance\\windows-operational-002\\W3-50000-OPERATIONAL-true-DIRECT-4",
+  "FIFO"
+]

@@ -1,0 +1,24 @@
+W1-10000-CAPACITY-true-DIRECT-0
+W1-10000-CAPACITY-true-SPSC-0
+W1-10000-CAPACITY-true-AERON_IPC-0
+W1-50000-CAPACITY-true-DIRECT-0
+W1-50000-CAPACITY-true-SPSC-0
+W1-50000-CAPACITY-true-AERON_IPC-0
+W1-100000-CAPACITY-true-DIRECT-0
+W1-100000-CAPACITY-true-SPSC-0
+W1-100000-CAPACITY-true-AERON_IPC-0
+W1-0-CAPACITY-true-DIRECT-0
+W1-0-CAPACITY-true-SPSC-0
+W1-0-CAPACITY-true-AERON_IPC-0
+W2-10000-CAPACITY-true-DIRECT-0
+W2-10000-CAPACITY-true-SPSC-0
+W2-10000-CAPACITY-true-AERON_IPC-0
+W2-50000-CAPACITY-true-DIRECT-0
+W2-50000-CAPACITY-true-SPSC-0
+W2-50000-CAPACITY-true-AERON_IPC-0
+Traceback (most recent call last):
+  File "/home/progg/llt-runs/2026-11-12-performance/docs/experiments/trading-system/performance/run.py", line 150, in <module>
+    main()
+  File "/home/progg/llt-runs/2026-11-12-performance/docs/experiments/trading-system/performance/run.py", line 144, in main
+    raise RuntimeError(f"Failed {name}: {run / 'stdout.log'}")
+RuntimeError: Failed W2-50000-CAPACITY-true-AERON_IPC-0: /home/progg/llt-runs/2026-11-12-performance/results/capacity-001/W2-50000-CAPACITY-true-AERON_IPC-0/stdout.log

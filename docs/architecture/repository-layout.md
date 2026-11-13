@@ -86,6 +86,13 @@ Generic JVM JMH — task jmh. Frozen source snapshots не редактирую�
 JMH не запускается в test/build. Aeron/SBE Agrona2.4.0 и quote exercises2.6.1
 сохраняют isolated classpaths; book pipeline использует только собственные lab classes.
 
+LLT-024.2 по отдельному прямому запросу добавляет `performance`, `performanceTest`
+и `performanceJmh` source sets в trading-system. Это system performance tooling,
+не перенос lab suites или shared sources. Main jar/classpath остаётся JDK-only;
+HdrHistogram/Aeron/Agrona/JMH находятся только в opt-in measurement graph.
+`testPerformance` входит в system check; сами измерения запускаются отдельно.
+[Контракт и команды](../experiments/trading-system/performance/README.md).
+
 ## История
 
 Ошибочное объединение labs/system и последующие исправления зафиксированы в ADR,

@@ -1,0 +1,10 @@
+{
+  "final_e2e_trials": 367,
+  "correctness": "PASS",
+  "captured_source_hashes_verified": 1638,
+  "missing_current_doc_links": [],
+  "final_tests": 691,
+  "domain_jmh_configurations": 5,
+  "handoff_configurations": 2,
+  "forks_per_configuration": 3
+}

@@ -45,7 +45,7 @@ src/main/java/org/hft/
 src/test/java/org/hft/simulation/ # системные integration/scheduler tests и пошаговый walkthrough
 ```
 
-Main зависит только от JDK; tests — от JUnit. В модуле нет lab examples, JMH/A-B,
+Main зависит только от JDK; tests — от JUnit. В main нет lab examples, JMH/A-B,
 исторических учебных component suites или lab source roots. Все runtime components
 принадлежат системе; imports org.hft.experiments и Gradle project dependencies запрещены.
 orders принимает cumulative OrderReport и incremental OrderUpdate, не зависит от codecs.
@@ -53,6 +53,11 @@ Runtime API ограничен используемыми границами: Or
 immutable L2 queries, MatchingEngine.apply и reconciliation с priced execution authority.
 Risk account начинает с нулевой позиции; её меняют authoritative executions/recovery.
 Неиспользуемые legacy helpers/overloads удалены из системы; lab APIs развиваются отдельно.
+
+По прямому запросу LLT-024.2 добавлены отдельные opt-in `performance` и
+`performanceJmh` source sets над системными runtime components. Они не входят в main jar
+и не подключают labs. `testPerformance` входит в check; benchmarks при build не запускаются.
+[Контракт, метрики и команды](../docs/experiments/trading-system/performance/README.md).
 
 ## Поток и границы
 

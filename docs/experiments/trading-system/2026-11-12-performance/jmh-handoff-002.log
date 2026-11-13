@@ -1,0 +1,277 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m --add-opens=java.base/jdk.internal.misc=ALL-UNNAMED
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.TransportHandoffBenchmark.roundTrip
+# Parameters: (mode = SPSC)
+
+# Run progress: 0.00% complete, ETA 00:00:48
+# Fork: 1 of 3
+# Warmup Iteration   1: 358.657 ns/op
+# Warmup Iteration   2: 362.556 ns/op
+# Warmup Iteration   3: 371.433 ns/op
+Iteration   1: 412.274 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 412.926 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 416.643 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 415.516 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 420.485 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 16.67% complete, ETA 00:00:41
+# Fork: 2 of 3
+# Warmup Iteration   1: 437.612 ns/op
+# Warmup Iteration   2: 433.504 ns/op
+# Warmup Iteration   3: 401.725 ns/op
+Iteration   1: 479.011 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 493.464 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 489.122 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 496.831 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 496.155 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 33.33% complete, ETA 00:00:33
+# Fork: 3 of 3
+# Warmup Iteration   1: 363.956 ns/op
+# Warmup Iteration   2: 367.039 ns/op
+# Warmup Iteration   3: 376.726 ns/op
+Iteration   1: 431.516 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 427.714 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 434.598 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 425.588 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 425.125 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.003 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.simulation.TransportHandoffBenchmark.roundTrip":
+  445.131 ±(99.9%) 36.690 ns/op [Average]
+  (min, avg, max) = (412.274, 445.131, 496.831), stdev = 34.320
+  CI (99.9%): [408.441, 481.821] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.alloc.rate":
+  0.007 ±(99.9%) 0.001 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.007, 0.007), stdev = 0.001
+  CI (99.9%): [0.007, 0.007] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.alloc.rate.norm":
+  0.003 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (0.003, 0.003, 0.003), stdev = 0.001
+  CI (99.9%): [0.003, 0.003] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.count":
+  ≈ 0 counts
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m --add-opens=java.base/jdk.internal.misc=ALL-UNNAMED
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.TransportHandoffBenchmark.roundTrip
+# Parameters: (mode = AERON_IPC)
+
+# Run progress: 50.00% complete, ETA 00:00:24
+# Fork: 1 of 3
+# Warmup Iteration   1: 244.404 ns/op
+# Warmup Iteration   2: 240.026 ns/op
+# Warmup Iteration   3: 246.887 ns/op
+Iteration   1: 271.767 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 274.192 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 274.291 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 275.294 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 266.839 ns/op
+                 gc.alloc.rate:      0.095 MB/sec
+                 gc.alloc.rate.norm: 0.028 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 66.67% complete, ETA 00:00:16
+# Fork: 2 of 3
+# Warmup Iteration   1: 243.691 ns/op
+# Warmup Iteration   2: 235.242 ns/op
+# Warmup Iteration   3: 243.968 ns/op
+Iteration   1: 269.372 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 266.572 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 271.969 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 267.022 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 266.451 ns/op
+                 gc.alloc.rate:      0.095 MB/sec
+                 gc.alloc.rate.norm: 0.028 B/op
+                 gc.count:           ≈ 0 counts
+
+
+# Run progress: 83.33% complete, ETA 00:00:08
+# Fork: 3 of 3
+# Warmup Iteration   1: 252.536 ns/op
+# Warmup Iteration   2: 236.681 ns/op
+# Warmup Iteration   3: 248.003 ns/op
+Iteration   1: 259.325 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   2: 266.265 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   3: 266.764 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   4: 264.320 ns/op
+                 gc.alloc.rate:      0.007 MB/sec
+                 gc.alloc.rate.norm: 0.002 B/op
+                 gc.count:           ≈ 0 counts
+
+Iteration   5: 265.962 ns/op
+                 gc.alloc.rate:      0.095 MB/sec
+                 gc.alloc.rate.norm: 0.028 B/op
+                 gc.count:           ≈ 0 counts
+
+
+
+Result "org.hft.simulation.TransportHandoffBenchmark.roundTrip":
+  268.427 ±(99.9%) 4.646 ns/op [Average]
+  (min, avg, max) = (259.325, 268.427, 275.294), stdev = 4.346
+  CI (99.9%): [263.781, 273.073] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.alloc.rate":
+  0.024 ±(99.9%) 0.039 MB/sec [Average]
+  (min, avg, max) = (0.007, 0.024, 0.095), stdev = 0.037
+  CI (99.9%): [≈ 0, 0.063] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.alloc.rate.norm":
+  0.007 ±(99.9%) 0.011 B/op [Average]
+  (min, avg, max) = (0.002, 0.007, 0.028), stdev = 0.011
+  CI (99.9%): [≈ 0, 0.018] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.TransportHandoffBenchmark.roundTrip:gc.count":
+  ≈ 0 counts
+
+
+# Run complete. Total time: 00:00:50
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                  (mode)  Mode  Cnt    Score    Error   Units
+TransportHandoffBenchmark.roundTrip                          SPSC  avgt   15  445.131 ± 36.690   ns/op
+TransportHandoffBenchmark.roundTrip:gc.alloc.rate            SPSC  avgt   15    0.007 ±  0.001  MB/sec
+TransportHandoffBenchmark.roundTrip:gc.alloc.rate.norm       SPSC  avgt   15    0.003 ±  0.001    B/op
+TransportHandoffBenchmark.roundTrip:gc.count                 SPSC  avgt   15      ≈ 0           counts
+TransportHandoffBenchmark.roundTrip                     AERON_IPC  avgt   15  268.427 ±  4.646   ns/op
+TransportHandoffBenchmark.roundTrip:gc.alloc.rate       AERON_IPC  avgt   15    0.024 ±  0.039  MB/sec
+TransportHandoffBenchmark.roundTrip:gc.alloc.rate.norm  AERON_IPC  avgt   15    0.007 ±  0.011    B/op
+TransportHandoffBenchmark.roundTrip:gc.count            AERON_IPC  avgt   15      ≈ 0           counts
+
+Benchmark result is saved to docs/experiments/trading-system/2026-11-12-performance/jmh-handoff-002.json

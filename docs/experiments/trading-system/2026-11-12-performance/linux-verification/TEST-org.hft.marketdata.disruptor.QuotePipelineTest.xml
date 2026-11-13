@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.disruptor.QuotePipelineTest" tests="6" skipped="0" failures="2" errors="0" timestamp="2026-11-12T18:21:27.470Z" hostname="llt-linux" time="119.564">
+  <properties/>
+  <testcase name="emptyPipelineClosesAndCloseIsIdempotent()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.032"/>
+  <testcase name="invalidQuoteIsJournaledButCannotChangeStrategyState()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="36.703">
+    <failure message="java.util.concurrent.TimeoutException: invalidQuoteIsJournaledButCannotChangeStrategyState() timed out after 30 seconds" type="java.util.concurrent.TimeoutException">java.util.concurrent.TimeoutException: invalidQuoteIsJournaledButCannotChangeStrategyState() timed out after 30 seconds
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.lang.InterruptedException
+		at org.hft.marketdata.disruptor.QuotePipeline.waitForProgress(QuotePipeline.java:175)
+		at org.hft.marketdata.disruptor.QuotePipeline.drain(QuotePipeline.java:129)
+		at org.hft.marketdata.disruptor.QuotePipeline.close(QuotePipeline.java:111)
+		at org.hft.marketdata.disruptor.QuotePipelineTest.invalidQuoteIsJournaledButCannotChangeStrategyState(QuotePipelineTest.java:74)
+</failure>
+  </testcase>
+  <testcase name="sequenceGapFailsValidationRatherThanSilentlyRebasing()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.01"/>
+  <testcase name="closeStopsAnActivePublisherAndDrainsItsAdmittedEvents()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="82.692">
+    <failure message="java.util.concurrent.TimeoutException: closeStopsAnActivePublisherAndDrainsItsAdmittedEvents() timed out after 30 seconds" type="java.util.concurrent.TimeoutException">java.util.concurrent.TimeoutException: closeStopsAnActivePublisherAndDrainsItsAdmittedEvents() timed out after 30 seconds
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	Suppressed: java.lang.InterruptedException
+		at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.tryAcquireSharedNanos(AbstractQueuedSynchronizer.java:1167)
+		at java.base/java.util.concurrent.CountDownLatch.await(CountDownLatch.java:276)
+		at org.hft.marketdata.disruptor.QuotePipelineTest.closeStopsAnActivePublisherAndDrainsItsAdmittedEvents(QuotePipelineTest.java:115)
+</failure>
+  </testcase>
+  <testcase name="concurrentQuotesAreJournaledAndDrainedBeforeReturningResult()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.123"/>
+  <testcase name="existingJournalIsNeverOverwritten()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

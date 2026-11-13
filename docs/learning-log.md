@@ -2565,6 +2565,41 @@
   Existing tests не менялись. Labs/IDE не затронуты, computer-use не использовался.
 - Карта методов обновлена в trading-system/docs/trading-flow-walkthrough.md.
 
+## 12 ноября 2026 — LLT-024.2: pipeline latency/throughput
+
+- По прямому запросу пользователя Codex реализовал system performance/performanceTest/
+  performanceJmh source sets: DIRECT,2thread SPSC,2JVM Aeron IPC; W1/W2/W3, scheduled
+  finite traces, seed2402, capacity и operational5/10, drain, explicit rejection counters,
+  HdrHistogram, owner allocation deltas и exact post-drain oracle. Main JDK-only,
+  3modules и независимость labs сохранены. Самостоятельная работа учащегося не оценивалась.
+- SPSC — local object-payload port release/acquire protocol прежней numeric queue, без
+  shared sources. IPC timestamps не вычитаются между JVM; RTT целиком в caller JVM.
+- Финальный clean build:691test executions, failures/errors/skipped0. R1–R4 replay/oracles
+  и прежние SHA-256 PASS.8новых tests включают100000ring transfers, все workload/mode paths,
+  wire validation, DefinitelyNotSent, W2authority equality, operational expiry и1000strict
+  echo sequences через thread/process boundary.
+- Исправлена ошибка проведения эксперимента: собственный первоначальный sandbox java-version
+  probe продолжал занимать≈1logical CPU. Он остановлен; все367E2E trials и component JMH
+  повторены заново в002. Exploratory001 и Linux failures сохранены без переписывания.
+- Финальная002:180capacity,120operational,45minimal probes,15slow consumer,5IPC window stress,
+  2JFR diagnostics; все correctness PASS/outstanding0. У60W2capacity runs одинаковые
+  accepted2048commands и authority checksum. W3command sets различаются из-за feedback/
+  backpressure: нельзя объявлять source-throughput ratio ускорением одинаковой работы.
+- JMH1.37:5domain configurations×3forks, плюс2isolated8Bhandoff modes×3forks;3×1s warmup,
+  5×1s measurement,-prof gc. Risk/matching B/op включают invocation fixture setup.
+  Handoff closed-loop control не подменяет W3 и не даёт overload percentiles.
+- JFR samples свидетельствуют об allocations growing risk/status/lifecycle snapshots.
+  Whole-process recordings включают warmup/oracle; exact measured-phase owner B/offered
+  source event собираются отдельно. Minimal mode не измеряет p99 observer effect.
+- Linux VM найдена и подключена; [SSH/paths](environment/linux-vm.md). Guest system build
+  PASS; общий build имел3старых lab timeouts; после17valid trials IPC дал conductor timeout
+  и14outstanding. Эти runs выполнялись до остановки фонового probe, причинная изоляция
+  Linux/Aeron failure не установлена.
+- [Контракт](experiments/trading-system/performance/README.md),
+  [финальный report/raw/limitations](experiments/trading-system/2026-11-12-performance/report.md).
+  Stage6 открыт: growing histories, ограниченный warmup и≈2tail observations p99.9
+  на2048source samples не доказывают steady state. Оптимизация и следующий этап — по согласию.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

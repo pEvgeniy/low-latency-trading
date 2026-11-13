@@ -693,7 +693,12 @@ exact structural equality, canonical v1 и SHA-256. Heartbeats подтверж�
 
 Контракт, source navigation, команды и ограничения — [README](../trading-system/README.md),
 фактическая проверка и checksums — [verification](../trading-system/verification.md).
-Performance, JVM tuning и следующий LLT-024.2 не начинались.
+LLT-024.2 начат по прямому запросу 12 ноября 2026: отдельные system performance
+source sets, DIRECT/SPSC/Aeron IPC, W1/W2/W3, deterministic scheduled traces,
+capacity/operational profiles, HdrHistogram и post-drain correctness.
+[Контракт и воспроизведение](experiments/trading-system/performance/README.md),
+[измерения и ограничения](experiments/trading-system/performance/analysis.md).
+Статус завершения Stage6 определяется отчётом, не наличием harness.
 
 ## 8. Performance: что и как измерять
 

@@ -13,6 +13,8 @@
 | [Исходный roadmap](Java_Low_Latency_HFT_Roadmap_v1.0.md) | Исторический документ; его статусы сохранены |
 
 [Trading system: текущие runs, correctness и структура](experiments/trading-system/README.md).
+[Linux VM: SSH, каталоги и запуск](environment/linux-vm.md).
+[LLT-024.2: performance harness и воспроизведение](experiments/trading-system/performance/README.md).
 
 ## Эксперименты по темам
 

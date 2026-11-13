@@ -1,0 +1,24 @@
+1794508092286 Exception:
+java.lang.IllegalStateException: response offer=-4
+	at org.hft.simulation.ExchangeBenchmarkMain.lambda$main$0(ExchangeBenchmarkMain.java:37)
+	at io.aeron.FragmentAssembler.onFragment(FragmentAssembler.java:118)
+	at io.aeron.Image.poll(Image.java:373)
+	at io.aeron.Subscription.poll(Subscription.java:202)
+	at org.hft.simulation.ExchangeBenchmarkMain.main(ExchangeBenchmarkMain.java:44)
+1794508092303 Exception:
+io.aeron.exceptions.ConductorServiceTimeoutException: FATAL - service interval exceeded: timeout=10s, interval=11287477678ns
+	at io.aeron.ClientConductor.checkServiceInterval(ClientConductor.java:1870)
+	at io.aeron.ClientConductor.checkTimeouts(ClientConductor.java:1852)
+	at io.aeron.ClientConductor.service(ClientConductor.java:1760)
+	at io.aeron.ClientConductor.doWork(ClientConductor.java:236)
+	at org.agrona.concurrent.AgentRunner.doWork(AgentRunner.java:304)
+	at org.agrona.concurrent.AgentRunner.workLoop(AgentRunner.java:296)
+	at org.agrona.concurrent.AgentRunner.run(AgentRunner.java:162)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+1794508092322 Exception:
+org.agrona.concurrent.AgentTerminationException
+	at io.aeron.ClientConductor.doWork(ClientConductor.java:233)
+	at org.agrona.concurrent.AgentRunner.doWork(AgentRunner.java:304)
+	at org.agrona.concurrent.AgentRunner.workLoop(AgentRunner.java:296)
+	at org.agrona.concurrent.AgentRunner.run(AgentRunner.java:162)
+	at java.base/java.lang.Thread.run(Thread.java:1583)

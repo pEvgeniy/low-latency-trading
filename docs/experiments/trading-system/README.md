@@ -6,6 +6,7 @@
 
 | Run | Что проверено |
 |---|---|
+| [2026-11-12-performance](2026-11-12-performance/report.md) | LLT-024.2: 3execution modes, W1/W2/W3,367Windows trials + Linux failures, JFR/JMH, finite-history limitations |
 | [2026-11-12-gradle-sync-fix](2026-11-12-gradle-sync-fix/verification.md) | Исправление lab configuration, обычный clean build: 675 tests PASS; walkthrough без обходных опций |
 | [2026-11-12-runtime-cleanup](2026-11-12-runtime-cleanup/verification.md) | Сокращение unused runtime API, 33 system tests, неизменный replay; отдельная проверка из-за lab configuration error |
 | [2026-11-12-labs-system-separation](2026-11-12-labs-system-separation/verification.md) | Исправление ownership: независимые labs/system, восстановленные учебные suites и build guard |

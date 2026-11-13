@@ -1,0 +1,21 @@
+[
+  "/usr/lib/jvm/java-21-openjdk-amd64/bin/java",
+  "-Xms256m",
+  "-Xmx768m",
+  "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
+  "-Dllt.exchangeDelayNanos=0",
+  "-cp",
+  "/home/progg/llt-runs/2026-11-12-performance/trading-system/build/classes/java/performance:/home/progg/llt-runs/2026-11-12-performance/trading-system/build/resources/performance:/home/progg/llt-runs/2026-11-12-performance/trading-system/build/classes/java/main:/home/progg/llt-runs/2026-11-12-performance/trading-system/build/resources/main:/home/progg/.gradle/caches/modules-2/files-2.1/org.hdrhistogram/HdrHistogram/2.2.2/7959933ebcc0f05b2eaa5af0a0c8689fa257b15c/HdrHistogram-2.2.2.jar:/home/progg/.gradle/caches/modules-2/files-2.1/io.aeron/aeron-driver/1.50.4/d7d784ed72292121f3cfb1b4809683e6e1d5e884/aeron-driver-1.50.4.jar:/home/progg/.gradle/caches/modules-2/files-2.1/io.aeron/aeron-client/1.50.4/461c614928e54457e2c5c7fa5d1403651fd99430/aeron-client-1.50.4.jar:/home/progg/.gradle/caches/modules-2/files-2.1/org.agrona/agrona/2.4.0/7adbd150f12f5b892f920369ab3db5ebd3f62905/agrona-2.4.0.jar:/home/progg/.gradle/caches/modules-2/files-2.1/io.aeron/aeron-annotations/1.50.4/5d8c84726290e3333aaddf549619f5309ad8724d/aeron-annotations-1.50.4.jar",
+  "org.hft.simulation.TradingBenchmarkMain",
+  "AERON_IPC",
+  "W2",
+  "CAPACITY",
+  "10000",
+  "2048",
+  "256",
+  "1024",
+  "2402",
+  "true",
+  "/home/progg/llt-runs/2026-11-12-performance/results/capacity-001/W2-10000-CAPACITY-true-AERON_IPC-0",
+  "FIFO"
+]

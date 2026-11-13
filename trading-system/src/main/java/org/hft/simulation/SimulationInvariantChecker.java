@@ -12,6 +12,11 @@ final class SimulationInvariantChecker {
     static ReferenceAccountingLedger.Snapshot check(SimulatedExchange exchange, SimulatedTradingClient client) {
         exchange.engine.assertInvariants();
         var authoritative = MatchingMarketData.project(exchange.engine.snapshot());
+        return check(authoritative, exchange.ownOrders(), exchange.executions(), client);
+    }
+
+    static ReferenceAccountingLedger.Snapshot check(BookSnapshot authoritative, List<MatchingOrder> ownOrders,
+                                                     List<SimulatedExchange.Execution> executions, SimulatedTradingClient client) {
         same("L3 IDs/side/price/quantity/FIFO/aggregates", authoritative, client.book());
         var l2 = new L2Projection(authoritative).snapshot();
         same("L2", l2, new L2Projection(client.book()).snapshot());
@@ -21,14 +26,14 @@ final class SimulationInvariantChecker {
         var strategy = client.quotes.snapshot();
         // The mark is the immutable MARKET INPUT, never an accounting field used to predict itself.
         long mark = client.lastObservation().map(org.hft.strategy.MarketSnapshot::midHalfTicks).orElse(0L);
-        var ledger = ReferenceAccountingLedger.calculate(exchange.executions(), mark);
+        var ledger = ReferenceAccountingLedger.calculate(executions, mark);
         same("market mark", mark, strategy.midPrice());
         same("position", ledger.position(), strategy.position()); same("cash", ledger.cash(), strategy.cash());
         same("buy quantity", ledger.buyQuantity(), strategy.totalBuyQty()); same("sell quantity", ledger.sellQuantity(), strategy.totalSellQty());
         same("fill count", ledger.fillCount(), strategy.fillCount()); same("MTM", ledger.mtm(), strategy.markToMarketPnL());
         same("journal replay", client.risk.orders(), ExecutionJournal.replay(client.risk.journal()).view().orders());
         var risk = client.risk.snapshot(); long buy = 0, sell = 0, notional = 0;
-        for (var authority : exchange.ownOrders()) {
+        for (var authority : ownOrders) {
             var actual = client.risk.order(authority.rootRequestId());
             same("CumQty " + authority.rootRequestId(), authority.cumQuantity(), actual.cumQty());
             same("LeavesQty " + authority.rootRequestId(), authority.remainingQuantity(), actual.leavesQty());
