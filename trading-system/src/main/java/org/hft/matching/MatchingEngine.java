@@ -18,7 +18,7 @@ import static org.hft.matching.MatchingOrder.Side;
 /**
  * One-instrument, single-owner DAY limit matching. Resting-price executions; no hidden liquidity/STP.
  * Domain validation/overflow errors leave active state, IDs, counters and pending batches unchanged.
- * Copy-on-commit is deliberate correctness infrastructure, not a latency claim. No VM failure rollback.
+ * Active-book copy-on-commit plus deferred history insertion. No VM failure rollback.
  */
 public final class MatchingEngine {
     private record RequestKey(String participant, String request) {
@@ -27,18 +27,27 @@ public final class MatchingEngine {
     private static final class State {
         final NavigableMap<Long, PriceLevel> bids = new TreeMap<>(), asks = new TreeMap<>();
         final Map<Long, PriceLevel.Node> index = new HashMap<>();
-        final Set<Long> usedIds = new HashSet<>();
-        final Set<RequestKey> requests = new HashSet<>();
+        final Set<Long> usedIds;
+        final Set<RequestKey> requests;
+        // One-command overlay: positive IDs only; live committed states always have pendingNewId=0.
+        long pendingNewId;
         long nextEvent = 1, nextTrade = 1, nextPriority = 1, nextBatch = 1;
+
+        State() { this(new HashSet<>(), new HashSet<>()); }
+
+        private State(Set<Long> usedIds, Set<RequestKey> requests) {
+            this.usedIds = usedIds; this.requests = requests;
+        }
+
+        boolean hasUsedId(long id) { return (pendingNewId != 0 && id == pendingNewId) || usedIds.contains(id); }
 
         NavigableMap<Long, PriceLevel> levels(Side side) {
             return side == Side.BUY ? bids : asks;
         }
 
         State copy() {
-            var copy = new State();
-            copy.usedIds.addAll(usedIds);
-            copy.requests.addAll(requests);
+            // History stays owner-internal and unchanged until commit; only active nodes/counters fork.
+            var copy = new State(usedIds, requests);
             copy.nextEvent = nextEvent;
             copy.nextTrade = nextTrade;
             copy.nextPriority = nextPriority;
@@ -110,7 +119,8 @@ public final class MatchingEngine {
             throw new IllegalStateException("publication retry required/no reentrant mutation");
         if (outbox.size() >= maxPendingBatches) throw new IllegalStateException("matching outbox full");
         var candidate = state.copy();
-        if (!candidate.requests.add(new RequestKey(command.participant(), command.requestId())))
+        var request = new RequestKey(command.participant(), command.requestId());
+        if (candidate.requests.contains(request))
             throw new IllegalArgumentException("duplicate client request");
         var events = new ArrayList<MatchingEvent>();
         var affected = switch (command) {
@@ -119,12 +129,13 @@ public final class MatchingEngine {
             case MatchingCommand.ReplaceOrder replace -> replaceAndMatch(candidate, replace, events);
         };
         verify(candidate);
-        return commitMatchingResult(candidate, command, affected, events);
+        return commitMatchingResult(candidate, command, request, affected, events);
     }
 
     private PriceLevel.Node acceptAndMatch(State candidate, MatchingCommand.NewOrder order, List<MatchingEvent> events) {
-        if (!candidate.usedIds.add(order.orderId()))
+        if (candidate.hasUsedId(order.orderId()))
             throw new IllegalArgumentException("order ID already used in this engine epoch");
+        candidate.pendingNewId = order.orderId();
         var accepted = new PriceLevel.Node(new MatchingOrder(order.orderId(), order.participant(), order.requestId(), order.requestId(),
                 order.side(), order.priceTicks(), order.totalQuantity(), 0, order.totalQuantity(), candidate.priority()));
         events.add(new MatchingEvent.Accepted(candidate.event(), order, accepted.snapshot()));
@@ -161,11 +172,16 @@ public final class MatchingEngine {
         return order;
     }
 
-    private MatchResult commitMatchingResult(State candidate, MatchingCommand command, PriceLevel.Node affected,
+    private MatchResult commitMatchingResult(State candidate, MatchingCommand command, RequestKey request, PriceLevel.Node affected,
                                             List<MatchingEvent> events) {
         long batchId = candidate.nextBatch;
         candidate.nextBatch = Math.incrementExact(candidate.nextBatch);
         var result = new MatchResult(batchId, symbol, command, affected.snapshot(), events);
+        // All validation, checked arithmetic, policy callbacks and result construction precede publication.
+        // Shared sets never escape; String/Long keys have no user callbacks. VM failures are excluded.
+        if (candidate.pendingNewId != 0) candidate.usedIds.add(candidate.pendingNewId);
+        candidate.requests.add(request);
+        candidate.pendingNewId = 0;
         state = candidate;
         outbox.put(batchId, result);
         return result;
@@ -299,7 +315,7 @@ public final class MatchingEngine {
                 for (var node = level.head; node != null; node = node.next) {
                     if (!seen.add(node.id) || node.previous != previous || node.level != level || state.index.get(node.id) != node
                             || node.side != side || node.price != level.price || node.remaining <= 0 || node.remaining != node.total - node.cum
-                            || node.priority <= lastPriority || !state.usedIds.contains(node.id))
+                            || node.priority <= lastPriority || !state.hasUsedId(node.id))
                         throw new IllegalStateException("index/FIFO/order invariant");
                     total = Math.addExact(total, node.remaining);
                     previous = node;

@@ -1,0 +1,8 @@
+[
+  "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\javac.exe",
+  "--add-exports=java.base/jdk.internal.org.objectweb.asm=ALL-UNNAMED",
+  "--add-exports=java.base/jdk.internal.org.objectweb.asm.tree=ALL-UNNAMED",
+  "-d",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-13-history-growth\\agent-v2\\classes",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-13-history-growth\\agent-v2\\HistoryAgent.java"
+]

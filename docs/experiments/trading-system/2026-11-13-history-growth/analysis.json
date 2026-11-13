@@ -1,0 +1,54 @@
+{
+  "linear_fits": {
+    "ns_per_cycle": {
+      "slope_per_historical_order": 219.28209194862154,
+      "intercept": -3783.0827067669015,
+      "r_squared": 0.9682248652056052
+    },
+    "bytes_per_cycle": {
+      "slope_per_historical_order": 197.98782111528823,
+      "intercept": 26918.34586466168,
+      "r_squared": 0.9999998166745513
+    }
+  },
+  "verified_manifest_entries": 374,
+  "verified_authority_files": 126,
+  "timing_cycles": 63,
+  "fixed_cycles_all_modes": 126,
+  "accepted_fixed_cycles": 105,
+  "gc_growth": {
+    "pause": {
+      "samples": 6,
+      "median_ns": 5070799.5,
+      "max_ns": 5264600
+    },
+    "no_pause": {
+      "samples": 506,
+      "median_ns": 1948450.0,
+      "max_ns": 3185900
+    }
+  },
+  "gc_growth_allocated_bytes": 863831040,
+  "gc_growth_elapsed_nanos": 1042689494,
+  "gc_growth_pause_overlap_nanos": 15303374,
+  "excluded_stage_pilots": {
+    "stages-0": "Pilot agent instrumented MatchingEngine$RequestKey.hashCode per copied history entry; observer overhead biased stage timings. Raw, original agent and authority checksums retained; exclude its stage timings. Use stages-1 with agent-v2.jar."
+  },
+  "stage_groups": [
+    "Risk",
+    "Gateway",
+    "GatewayStatus",
+    "MatchingOther",
+    "MatchingCopy",
+    "OwnOrderTracker",
+    "TrackerCopy",
+    "Accounting",
+    "StrategyLedgerCopy",
+    "StrategyOther",
+    "Snapshot",
+    "JournalFork",
+    "JournalAppend",
+    "Invariants",
+    "Delivery"
+  ]
+}

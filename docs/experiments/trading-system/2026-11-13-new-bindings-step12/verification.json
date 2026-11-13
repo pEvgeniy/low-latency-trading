@@ -1,0 +1,12 @@
+{
+  "tests": {
+    "tests": 94,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "before_main_equal_to_history_growth_baseline": true,
+  "changed_main_files": [
+    "org\\hft\\risk\\PreTradeRiskManager.java"
+  ]
+}

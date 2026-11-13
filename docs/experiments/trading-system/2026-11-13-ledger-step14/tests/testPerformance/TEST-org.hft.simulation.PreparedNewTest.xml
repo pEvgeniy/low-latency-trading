@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.PreparedNewTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:39:08.666Z" hostname="DESKTOP-JKO15G4" time="0.004">
+  <properties/>
+  <testcase name="foreignPlansAndInterveningConnectionOrHaltCannotPublish()" classname="org.hft.simulation.PreparedNewTest" time="0.002"/>
+  <testcase name="discardedPlanLeavesIdsJournalAndExistingForkUnchanged()" classname="org.hft.simulation.PreparedNewTest" time="0.001"/>
+  <testcase name="usedCancelReferenceCannotBeReusedAsANewRoot()" classname="org.hft.simulation.PreparedNewTest" time="0.0"/>
+  <testcase name="fullAccountingOverflowDiscardsNewAndAllowsRetryAfterRelease()" classname="org.hft.simulation.PreparedNewTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

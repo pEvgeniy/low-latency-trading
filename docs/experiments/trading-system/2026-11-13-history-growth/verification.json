@@ -1,0 +1,11 @@
+{
+  "tests": {
+    "tests": 92,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "business_source_files_checked": 75,
+  "business_sources_unchanged": true,
+  "baseline_commit": "daff4a20"
+}

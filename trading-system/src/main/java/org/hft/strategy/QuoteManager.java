@@ -130,16 +130,15 @@ public final class QuoteManager {
     public boolean onExecution(OrderUpdate event) {
         try {
             if (!symbol.equals(event.symbol())) throw new IllegalArgumentException("execution symbol");
-            StrategyLedger candidate = ledger;
-            boolean unique = false;
+            StrategyLedger.PreparedFill prepared = null;
             if (event.kind() == OrderUpdate.Kind.FILL) {
-                candidate = ledger.copy(); unique = candidate.fill(event);
-                if (!unique) return false; // Also covers fills already included in authoritative recovery.
+                prepared = ledger.prepareFill(event);
+                if (prepared == null) return false; // Also covers fills already included in authoritative recovery.
             }
             boolean applied = gateway.onEvent(event);
             if (event.kind() == OrderUpdate.Kind.FILL) {
-                if (unique != applied || inventory().position() != candidate.position) throw new IllegalStateException("execution accounting mismatch");
-                ledger = candidate;
+                if (!applied || inventory().position() != prepared.position()) throw new IllegalStateException("execution accounting mismatch");
+                ledger.commitFill(prepared);
             }
             return applied;
         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
@@ -148,7 +147,7 @@ public final class QuoteManager {
     /** Reconcile accounting and order state together; missing fills require priced execution authority. */
     public boolean onReconciliationCompleted(ReconciliationResult result, java.util.List<OrderUpdate> recoveredExecutions) {
         try {
-            if (inventory().position() != ledger.position) return false;
+            if (inventory().position() != ledger.position()) return false;
             var candidate = ledger.copy(); var deltas = new java.util.HashMap<String, Long>();
             var authorities = new java.util.HashMap<String, org.hft.orders.ExecutionJournal.Reconciliation>();
             for (var a : result.orders()) if (authorities.put(a.rootId(), a) != null) return false;
@@ -165,7 +164,7 @@ public final class QuoteManager {
                 if (qty != Math.addExact(order.cumQty(), deltas.getOrDefault(order.rootId(), 0L))) return false;
                 position = order.side() == OwnOrder.Side.BUY ? Math.addExact(position, qty) : Math.subtractExact(position, qty);
             }
-            if (position != candidate.position || !gateway.onReconciliationCompleted(result)) return false;
+            if (position != candidate.position() || !gateway.onReconciliationCompleted(result)) return false;
             ledger = candidate; return true;
         } catch (RuntimeException mismatch) { return false; }
     }

@@ -69,6 +69,30 @@ Warmed A/B: 565→388 µs/event, 699→503 KB allocations/event; цель пок
 Limits проверяют подготовленные значения до mutation. Warmed A/B: 406→325 µs/event,
 502→279 KB allocations/event. Bindings copy и рост других histories остаются.
 
+[History Growth Profiling](../2026-11-13-history-growth/README.md): отдельные
+prepared histories0..8192, по одному New→fill cycle без измерения setup.
+Подтверждены matching/ledger/bindings copies и повторные tracker scans; linear
+allocation slope≈198B на historical order/cycle. Agent stages и GC/JFR отделены
+от timing JVM. Business sources и существующие checks не менялись.
+
+[Шаг12: New bindings без history clone](../2026-11-13-new-bindings-step12/README.md)
+добавляет один account binding после успешных проверок под прежним monitor.
+Warmed A/B:285→246µs/event,279→217KB allocations/event; приhistory8192 метод
+reservePreparedNew выделяет168B вместо393520B. Unknown-send/concurrent duplicate
+и прежние correctness contracts сохранены; остальные hotspots не менялись.
+
+[Шаг13: matching history delta](../2026-11-13-matching-history-step13/README.md)
+сохраняет active-book copy, но откладывает вставку одного request/ID до успешного
+commit вместо копирования usedIds/requests. W2 A/B:246→207µs/event,218→94KB/event;
+State.copy приhistory8192:788800→1864B. Late-failure atomicity/dedup/outbox/replay
+проверены; ledger и readiness остаются следующими независимыми задачами.
+
+[Шаг14: prepared ledger fill](../2026-11-13-ledger-step14/README.md) убирает
+ledger.copy из обычного fill, сохраняет dedup/pending markouts и isolated copies
+для market/recovery. W2 A/B:242→206µs/event,94→27KB allocations/event; history8192
+cycle469→26KB. Timing шумный, last window after хуже before; CPU growth не устранён.
+Readiness scans остаются следующим P1.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

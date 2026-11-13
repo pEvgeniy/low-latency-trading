@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.RiskBindingsPublicationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:24:18.888Z" hostname="DESKTOP-JKO15G4" time="0.011">
+  <properties/>
+  <testcase name="bindingsSurviveRecoveryPublicationWithBothAccounts()" classname="org.hft.simulation.RiskBindingsPublicationTest" time="0.003"/>
+  <testcase name="concurrentDuplicateFromAnotherAccountCannotReplaceWinningBinding()" classname="org.hft.simulation.RiskBindingsPublicationTest" time="0.003"/>
+  <testcase name="laterPublicationRetainsEarlierAccountBindingsAndDetachedAccountingSnapshots()" classname="org.hft.simulation.RiskBindingsPublicationTest" time="0.001"/>
+  <testcase name="unknownSendRetainsBothBindingsAndReservesUntilTrustedReconciliation()" classname="org.hft.simulation.RiskBindingsPublicationTest" time="0.002"/>
+  <testcase name="rejectedCandidateDoesNotPublishBindingsOrAccountingAndItsIdRemainsAvailable()" classname="org.hft.simulation.RiskBindingsPublicationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

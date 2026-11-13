@@ -192,15 +192,16 @@ public final class PreTradeRiskManager {
 
     private RiskDecision reservePreparedNew(String account, OrderCommand.New command) {
         var prepared = tracker.prepareNew(command);
-        var bindings = new LinkedHashMap<>(accountsByRoot);
-        bindings.put(command.requestId(), account);
         var proposed = prepareNewAccounting(account, prepared.order());
         var decision = portfolioLimits(proposed.accounting(), proposed);
         if (decision != null) return decision;
         var token = new RiskReservation(this, account, command);
         var slot = new Slot(token);
         tracker.commitNew(prepared);
-        commitAccountingChange(proposed, bindings);
+        // The monitor stays held through publication; no fallible validation or callbacks remain.
+        // Owner-held bindings never escape. VM allocation failures are excluded from the contract.
+        accountsByRoot.put(command.requestId(), account);
+        commitAccountingChange(proposed, accountsByRoot);
         reservations.put(command.requestId(), slot);
         return RiskDecision.approved(token);
     }

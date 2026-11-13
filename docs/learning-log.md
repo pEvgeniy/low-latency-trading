@@ -2988,6 +2988,153 @@
   Следующие bindings/matching/strategy изменения не начаты; текущие CPU доли
   оставшихся costs в этом шаге не профилировались.
 
+## 13 ноября 2026 — LLT-024.2 History Growth Profiling
+
+- По запросу пользователя последние оптимизации закоммичены daff4a20 отдельно,
+  затем Codex создал performance-only harness/diagnostic agent/tests. Это работа
+  Codex, не самостоятельная реализация учащегося. Business main sources не менялись.
+- Prepared history — N terminal fully filled own orders; активная книга2external
+  orders, position0 перед каждой основной точкой. N=0/256/512/1024/2048/4096/8192.
+  Setup и полный checker/replay вне timer. Ровно1 New→ACK→fill cycle на fresh state,
+  ростN→N+1 явно записан; read-only controls выполняются приN+1 без роста.
+  Все14 tracked sizes before/after сохранены. State preparation через реальные
+  API, без reflection writes, pruning или изменения команд/checks.
+- 3timing JVM×3repeats/size после5disposable histories2048; shuffled size order,
+  fixed clock0 для одинаковых gates, Xms256m/Xmx768m, без forced GC/JIT flags.
+  Median fork medians:47/84/155/280/362/668/1916µs на cycle;
+  allocations27/77/128/230/432/838/1649KB decimal. Это single-command prepared-state
+  experiment, не среднее прежнего2048event trace и не offered10k latency experiment.
+- Allocation slope197,99B/history-order/cycle (R²≈0,9999998); time slope≈0,219µs
+  (R²≈0,968), шум/нелинейные участки значимы. Во всех63 основных samples GC delta0.
+  Single-event CPU timer coarse (median0), не интерпретировался как отсутствие CPU.
+- Отдельный JDK-only load-time agent считает inclusive/exclusive wall/bytes без
+  изменения production source/class files. Pilot hook на record.hashCode создавал
+  O(N)observer overhead; pilot сохранён/исключён, исправленный agent-v2 повторил
+  только diagnostic runs. Timing JVM без agent не затронуты. Абсолютные stage times
+  не являются точными CPU percentages и не смешиваются с timing medians.
+- Подтверждены matching.copy historical ID/request sets (~789KB при8192), bindings
+  clone вreservePreparedNew (~394KB), ledger.copy (~393KB)+awaiting list growth,
+  tracker reconciliation scans11/cycle плюс validateCommand1. Tracker.copy0,
+  journal fork3/O(1), full accounting0, risk.snapshot0 вcycle. Book snapshots27
+  constant-sized; full risk snapshot controls дорогие, но не текущий hot caller.
+- Matching.verify1/cycle обходил2active nodes, cost≈constant; полный system
+  checker/BigInteger oracle/journal replay только после measurement. Проверки
+  не отключались. Snapshot/status controls отделены; unused scalar-loop return
+  values ограничивают интерпретацию его timing, эти числа не доказательство latency.
+- GC/JFR отдельно:512cycles с явной history8192..8703, final8704;≈864MB allocated,
+  measured wall≈1,043s, pause overlap≈15,30ms. 6pause samples median5,071ms против
+  506безpause median1,948ms. Это усиление отдельных stalls; рост есть и безGC,
+  всю разницу между группами причинно приписывать GC нельзя.
+- Build/isolation/simulationDemo PASS,92tests без failures/errors/skipped,
+  R1–R4 прежниеhashes. Новые tests: prepared sizes/growth0/4/16 иexact authority
+  equality прежнему W2; exclusive nested allocation counters не double count.
+  126authority binaries включаяpilot проверены; sameN даётsameSHA во всехforks.
+  105accepted fixed samples +512GC-growth cycles; snapshots/raw/manifests сохранены.
+  [Полный отчёт, таблицы, методные timings и JFR](experiments/trading-system/2026-11-13-history-growth/README.md).
+  Следующие business optimizations не выполнялись; подтверждённые candidates:
+  bindings copy, matching history sets, ledger copy, tracker gates.
+
+## 13 ноября 2026 — шаг 12: New account binding без history clone
+
+- По запросу пользователя Codex реализовал первый независимый P0 patch:
+  reservePreparedNew больше не копирует accountsByRoot. Это работа Codex, не
+  самостоятельная реализация учащегося. Остальные main sources не менялись.
+  Matching, ledger и readiness — отдельные последующие изменения.
+- Lifecycle/accounting/portfolio validation и capability/Slot создаются до
+  mutation. Затем tracker commit, один private binding put, accounting/reservation
+  publication под тем же monitor, без callbacks/unlock/fallible validation.
+  VM failures вне прежнего rollback contract. Shared check+reserve/happens-before
+  сохранены; put amortizedO(1), resize возможен. Весь New всё ещё growing O(N).
+- Build/isolation/simulationDemo PASS,94tests без failures/errors/skipped.
+  Два новых tests: unknown-send сохранение A/B exposures/bindings до reconcile
+  и последующий Cancel account lookup; concurrent duplicate ID из разных accounts
+  с1approval/1duplicate и сохранением winning account. Прежние rollback/retry,
+  overflow, shared-budget, not-sent и recovery tests такжеPASS; R1–R4 прежниеhashes.
+- 3independent warmed JVM пары безagent/JFR/transactiontimers: median fork medians
+  285,01→246,12µs/event, allocations279365→217357B/event. Все пары time−6,28–15,95%,
+  allocations−22,07–22,48%. Абсолютные numbers другихсерий не считаютсяbaseline.
+  48valid traces×2048sent/completed/fills, потерьнет, прежнийauthority checksum;
+  48binaries/726frozen manifest entries иwindow totals проверены.
+- Отдельный agent fixed-history A/B: reservePreparedNew при8192 выделяет
+  393520→168B (removed393352B), wholecycle1649112→1255944B. 42authority binaries
+  совпали дляsameN, размеры14структурN→N+1/activebook2 проверены. Без pruning,
+  уменьшенияworkload/отключенияchecks. Instrumented time не подмешан вmain A/B.
+- After first/last window109/346µs/event и84/348KB/event: ростостаётся.
+  ScheduledFullCycle p99 median≈295ms. Target10000/s/<100µs/<1ms пока не достигнут.
+  [Отчёт, tests, таблицы, raw и frozen sources](experiments/trading-system/2026-11-13-new-bindings-step12/README.md).
+  Остальные3hotspots в этом шаге не исправлялись; следующийP0 — transactional
+  matching state/history sets с сохранением atomic failures/events/replay.
+
+## 13 ноября 2026 — шаг 13: transactional matching history delta
+
+- По запросу пользователя Codex реализовал следующий P0 patch, не коммитя предыдущий
+  bindings шаг. Это работа Codex, не самостоятельная реализация учащегося. В before/
+  after bindings одинаков; единственный changed main file — MatchingEngine.java.
+- State.copy клонирует active book/counters, owner-internal histories использует
+  совместно без mutation до commit. RequestKey отложен до commit; candidate New ID
+  виден membership invariant через single-ID overlay. Live pending ID всегда0.
+  После всехmatching/pricelevels/policy/verify/checkedcounter/result construction
+  добавляются0/1ID и1request, затем публикуютсяState/outbox. VM failures исключены
+  из прежнего контракта. Active mutations остаютсяdetached, undo log не вводился.
+- Historical dedup/namespace/replay/counter/event semantics сохранены, pruningнет.
+  Copy O(activebook), history checks/inserts expected/amortizedO(1), resize возможен.
+  Single-owner engine/reentrancy и pure/stateless policy контракты прежние; новой
+  concurrent guarantee не заявляется. Остальные ledger/readiness hotspots не менялись.
+- Build/isolation/simulationDemo PASS,100tests без failures/errors/skipped,
+  R1–R4 прежниеhashes. Initial generic assertion compile error исправлена; final
+  validation logs сохранены. Шесть новых tests: historical terminalIDs/всеrequestkinds,
+  participant namespaces; ProRata overflow послепервогоprice fill дляNew/Replace;
+  aggregate overflow; latepolicythrow/invalidplan; finalbatchcounteroverflow;
+  boundedoutbox/partialpublicationretry. Обаsets+4counters+book+outbox проверяются
+  до/послеfailure; retry идентичнымиID/request даётexact controlevents/trades/priority.
+- 3independent warmed W2 pairs безagent/JFR/transactiontimers: median fork medians
+  245,67→206,65µs/event, allocations217752→94471B/event. Во всехпарах time−5,97–19,24%,
+  allocations−55,61–56,69%; timing разбросafter198–260µs заметный, точныйgainнеобобщаем.
+  48traces с2048sent/completed/fills, потерьнет, прежнийchecksum;48authority binaries/
+  727manifest entries/window sums проверены. Target<100µs/<1ms/10000/s не достигнут.
+- Отдельнаяagent history проверка0..8192: State.copy after ровно1864B приactivebook2
+  во всехточках;before2304→788800B. При8192 wholecycle1255712→468832B,
+  removedmethod786936B. 42authority binaries/14state-size countersN→N+1 совпали;
+  usedIds/requests сохраняютвсюhistoryN+2. Вafter ledgercopy393456B, Newreserve168B,
+  reconciliation11scans+validate1 остаются. Диагностическиеtimings не смешиваются сA/B.
+  [Отчёт/tests/raw/frozen sources](experiments/trading-system/2026-11-13-matching-history-step13/README.md).
+  СледующийP1 — StrategyLedger delta cpreservedmarkouts, затем readiness.
+
+## 13 ноября 2026 — шаг 14: prepared StrategyLedger fill
+
+- По запросу пользователя Codex реализовал следующий P1, не коммитя предыдущие
+  patches. Работа Codex, не самостоятельная реализация учащегося. Main diff только
+  StrategyLedger/QuoteManager, before равен aftermatching-step13.
+- Immutable Totals и owner/before-identity PreparedFill рассчитываются до gateway
+  event. После success/position agreement commit добавляет1fill и1pendingmarkout,
+  публикуетTotals. Duplicate no-op, conflict/stale/foreign отклоняются. Checked
+  arithmetic/order иfail-closed mismatch behaviour прежние; нового cross-component
+  rollback successful risk нет, VM failures исключены. Market/recovery сохраняютcopy.
+- Pending markouts не pruning: все живут до следующегоsuccessful onMarket, учитываются
+  поfill events, очищаются одинраз. Copy сохраняет independent maps/list, immutable
+  Totals shared. W3/market path speedup не заявляется. Fill expected/amortizedO(1),
+  HashMap/ArrayList resize иretainedheapgrowth остаются.
+- Build/isolation/simulationDemo PASS,108tests без failures/errors/skipped,
+  R1–R4 прежниеhashes.8новыхtests:discard/stale/foreign/dedup/fork;1200mixedfills
+  сindependent BigIntegercash/position/MTM+pendingmodel;64markouts/lifetime;
+  latefill/marketoverflow;integrationriskreject/conflict/pre-riskarithmeticfailure/
+  failed-valid-repeatedrecovery. XML иvalidationlog сохранены.
+- 3independent warmed JVM pairs безagent/JFR/transactiontimers: median fork medians
+  241,51→206,48µs/event, allocations94143→26689B/event. Пары time−2,21–31,39%,
+  allocations−70,33–73,29%. Timingnoise значимый: прошлые207µs не являютсяbaseline
+  текущих206µs. Lastwindow after345µs противbefore242µs хуже; причина отдельно
+  не установлена, CPU/historydegradation не объявляем устранённой.
+- 48validW2traces×2048sent/completed/fills с прежнимSHA,потерьнет;
+  48binaries/732manifest entries/window sums проверены. Scheduledp99 median≈219ms,
+  target10000/s/<100µs/<1ms не достигнут. Первое≈100µswindow может включатьpacing,
+  не доказываетheadroom/steady state.
+- Отдельныйagent fixedhistory0..8192:ledger.copy1→0; при8192 copy393456→0B,
+  fillupdate49304→192B,wholecycle468776→26056B.42authority binaries/14sizesN→N+1
+  совпали, pendingmarkoutsпотерьнет. Resize не исключён. Readiness11scans+validate1
+  остаются. [Report/tests/raw/frozen sources](experiments/trading-system/2026-11-13-ledger-step14/README.md).
+  Следующий отдельныйP1 — incremental unresolved/readiness со всеми lifecycle/
+  reconnect/reconciliation checks. Market/recoverycopy остаютсязаscope.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

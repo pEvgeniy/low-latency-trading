@@ -1,0 +1,8 @@
+[
+  "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\jfr.exe",
+  "print",
+  "--json",
+  "--events",
+  "org.hft.HistoryCycle,jdk.GCPhasePause,jdk.GarbageCollection,jdk.ExecutionSample",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-13-history-growth\\raw\\gc-0\\profile.jfr"
+]

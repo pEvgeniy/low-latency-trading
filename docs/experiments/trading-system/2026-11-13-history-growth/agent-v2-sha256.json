@@ -1,0 +1,8 @@
+{
+  "agent-v2/compile-command.json": "d2800c3b8b1abaad8f7af52e9bfbd3c84d0737b0f18622ff09562ba37978dec2",
+  "agent-v2/HistoryAgent.java": "4019976542720582093508d38b6c0f40c54a0647f6d6d87a8d501424189a997e",
+  "agent-v2/MANIFEST.MF": "a21e487edba87a86c8461a748aa86623c0a4fdba653252ce305d547ec2d77e94",
+  "agent-v2/classes/org/hft/profiler/HistoryAgent$1.class": "40d7555dff8b4608c45832358097647e0170d42b4b53bed613810cbfe6c335fb",
+  "agent-v2/classes/org/hft/profiler/HistoryAgent.class": "c713b66ebda67d4fe5649cf56270ceebeed27fcf80c40568a4ff5a4bd4b2dd8c",
+  "agent-v2.jar": "7a0687ad0c58ce694c406557f4e17008c3b457b836921286589a5263b1db63d3"
+}
