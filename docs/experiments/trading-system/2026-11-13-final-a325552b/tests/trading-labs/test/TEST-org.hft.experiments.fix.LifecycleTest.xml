@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.fix.LifecycleTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.349Z" hostname="DESKTOP-JKO15G4" time="0.061">
+  <properties/>
+  <testcase name="replacementBelowRacedCumQtyStopsExecutingWithoutNegativeLeaves()" classname="org.hft.experiments.fix.LifecycleTest" time="0.014"/>
+  <testcase name="commandsRequireKnownActionableOrderUniqueIdsAndSinglePendingAction()" classname="org.hft.experiments.fix.LifecycleTest" time="0.003"/>
+  <testcase name="requiredCancelFillRaceEndsCanceledWith60ExecutedAnd40Canceled()" classname="org.hft.experiments.fix.LifecycleTest" time="0.003"/>
+  <testcase name="fillsArrivingDuringReconciliationDoNotSilentlyClearUncertainty()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="disconnectWithUnacknowledgedCancelNeverImpliesCanceled()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="replaceFillRaceRetainsOldTermsUntilAckAndKeepsChainCumQty()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="resolvingOneOrderDoesNotUnblockRiskWhileAnotherOrderRemainsUnknown()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="inconsistentReportsAreAtomicAndDoNotReserveTheirExecIds()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="fillBeforePendingCancelAckUsesCurrentStatusAndMayCompleteWithoutPendingReport()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="authorityMustMatchKnownVersionAndNeverLoseKnownExecutions()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="reportMustReferenceTheAcceptedVersionAndCorrectPendingAction()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="unknownOrderCancelRejectRequiresReconciliationAndDoesNotRejectTheOrder()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="completeFillWinsCancelRaceAndLateCancelRejectDoesNotLoseExecutions()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="authoritativeWorkingStateCanResolveUncertainCancelWithoutInventingCancellation()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="fullFillWinsReplaceRaceAndReplaceRejectKeepsOldVersion()" classname="org.hft.experiments.fix.LifecycleTest" time="0.001"/>
+  <testcase name="deterministicJournalReplaySuppressesRepeatedReportsWithoutSuppressingConflicts()" classname="org.hft.experiments.fix.LifecycleTest" time="0.003"/>
+  <testcase name="rejectedModificationDoesNotRejectWorkingOrderOrAdvanceAcceptedId()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="duplicateExecIdConflictsEvenAcrossDifferentOwnOrders()" classname="org.hft.experiments.fix.LifecycleTest" time="0.004"/>
+  <testcase name="rejectedNewHasZeroLeavesAndRequestIdsAreNeverReused()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="incorrectRequestChainAndTerminalTransitionsCannotMutateOrder()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <testcase name="knownFullFillCannotBeResurrectedByInconsistentAuthority()" classname="org.hft.experiments.fix.LifecycleTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

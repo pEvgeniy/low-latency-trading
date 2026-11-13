@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.fix.Fix44AdapterTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.254Z" hostname="DESKTOP-JKO15G4" time="0.095">
+  <properties/>
+  <testcase name="literalCoreScenarioIndependentlyChecksMockAndTrackerAgreement()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.062"/>
+  <testcase name="independentLiteralTagsFix44TradeCodeAndDecimalPrices()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.014"/>
+  <testcase name="literalCommandBodiesPreserveTotalReplacementQuantityAndAcceptedVersion()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.002"/>
+  <testcase name="malformedCommandsAreRejectedAndDoublePricesNeverEnterModel()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.002"/>
+  <testcase name="cancelRejectUsesClOrdIdOrigClOrdIdAndResponseToWithoutExecId()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.007"/>
+  <testcase name="independentLiteralsCoverEverySupportedExecutionType()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.002"/>
+  <testcase name="malformedAndUnsupportedFixtureBodiesFailClosed()" classname="org.hft.experiments.fix.Fix44AdapterTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

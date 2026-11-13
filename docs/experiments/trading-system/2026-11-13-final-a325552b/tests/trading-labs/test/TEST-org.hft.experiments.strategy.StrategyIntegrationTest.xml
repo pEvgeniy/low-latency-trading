@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.strategy.StrategyIntegrationTest" tests="18" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.181Z" hostname="DESKTOP-JKO15G4" time="0.069">
+  <properties/>
+  <testcase name="unknownSendReconnectAndReconciliationNeedAuthorizedResetWithoutDuplicatingBuy()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.017"/>
+  <testcase name="position95PlusOutstandingBuy5CannotCreateAnotherBuy10()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.002"/>
+  <testcase name="duplicateExecutionDoesNotChangeCashPositionRiskOrJournal()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.002"/>
+  <testcase name="observedTouchAloneDoesNotExecuteAndNonCrossingAggressorDoesNotFill()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.0"/>
+  <testcase name="killAndStaleMarketBlockNewWhileCancellationRetainsReservationsUntilAck()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="pendingNewNeverCreatesDuplicateAndSubThresholdMoveDoesNotRequote()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="oneCancelAckCannotStartNewAskCrossingStillLivePendingBid()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="allThreeScenariosUseRealMatchingFillsAndReplayExactlyUnderBothPolicies()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.033"/>
+  <testcase name="conflictingExecutionAndAccountingOverflowFailClosedWithoutChangingCash()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.004"/>
+  <testcase name="actualRiskManagerRejectsOverlargeQuotesAndStrategyCountsRejections()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.0"/>
+  <testcase name="pricedMissingMatchingFillRecoversCashAtomicallyAndLateDuplicateIsHarmless()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.002"/>
+  <testcase name="unknownCancelKeepsOldLiabilityAndDoesNotStartReplacement()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="throttleUsesSameFiveTokenBudgetAndWaitsForRefill()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="sellAdverseSelectionHasSymmetricNegativeMarkoutAndMtm()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.0"/>
+  <testcase name="fullFillDuringCancelResolvesCancelRejectWithoutResurrectingOrder()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="reconciliationCannotInventUnpricedCashForMissingExecutions()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.0"/>
+  <testcase name="cancelAckBeforeNewAndPartialFillDuringCancelPreservesRisk()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.001"/>
+  <testcase name="partialManagedBuyAt95KeepsOnlyItsReservedRemainder5WithoutAnotherNew()" classname="org.hft.experiments.strategy.StrategyIntegrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

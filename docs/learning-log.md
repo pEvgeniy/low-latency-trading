@@ -3172,6 +3172,22 @@
   [Полный отчёт/raw/tests](experiments/trading-system/2026-11-13-readiness-step15/README.md).
   Общаяцельнепринята:длительность/memorybudget иtailstabilityещёнужнопроверить.
 
+## 13 ноября 2026 — LLT-024.2: финальный committed-source run
+
+- По прямому запросу пользователя Codex разделил изменения на commits 3522a58f и a325552b,
+  затем выполнил clean build и финальные измерения. Это работа Codex, не самостоятельная реализация учащегося.
+- 754 test executions, 0 failures/errors/skipped; R1–R4 hashes прежние. Все 48 traces
+  прошли correctness без потерь, 48 authority binaries идентичны, 369 manifest entries проверены.
+- DIRECT/W2/CAPACITY: 3 JVM × (5 prewarm + 3 late traces), 50000 events + 256 local warmup,
+  отдельно scheduled 10000/s и unpaced. Runtime/harness sources после коммитов не менялись.
+- Unpaced mean 17,40 мкс/event; scheduled p99 6,84 мс (5,23–9,26), цель <1 мс провалена
+  во всех девяти late traces. Paced elapsed/count около 100 мкс включает ожидание rate.
+- Reset между traces; это не непрерывные 45 секунд. История сохраняется, bounded memory
+  не доказана. GC reported time не равен pause histogram; финальный run без JFR.
+- Следующий предложенный отдельный шаг: cached response consumer в polling loop harness,
+  затем точный повтор серий. Причина всех tails пока не установлена.
+- [Отчёт и raw results](experiments/trading-system/2026-11-13-final-a325552b/report.md).
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

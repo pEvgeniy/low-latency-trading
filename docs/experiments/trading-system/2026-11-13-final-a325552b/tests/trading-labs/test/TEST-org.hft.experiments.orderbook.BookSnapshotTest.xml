@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.orderbook.BookSnapshotTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:56.821Z" hostname="DESKTOP-JKO15G4" time="0.015">
+  <properties/>
+  <testcase name="&quot;ID&quot;" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.002"/>
+  <testcase name="&quot;side&quot;" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="&quot;price&quot;" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="&quot;quantity&quot;" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="invalidDepthDoesNotChangeStateOrChecksum()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="snapshotOrdersLevelsBestFirstAndPreservesFifoAndTotals()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="checksumIncludesDeepLevelsAndFifo()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="checksumDependsOnStateRatherThanHistoryOrSnapshotDepth()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="checksumMatchesCanonicalV1GoldenValues()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="snapshotRecordsDefensivelyCopyCallerLists()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.0"/>
+  <testcase name="nestedSnapshotListsAreImmutableAndDetachedFromBook()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.001"/>
+  <testcase name="emptyAndZeroDepthSnapshotsAreEmpty()" classname="org.hft.experiments.orderbook.BookSnapshotTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

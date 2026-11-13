@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.pipeline.BookPipelineTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:07.878Z" hostname="DESKTOP-JKO15G4" time="2.5">
+  <properties/>
+  <testcase name="readySlotIsNotReusedUntilBookReturnsOwnership()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.047"/>
+  <testcase name="deadlineFailureStopsAllWorkersAndResources()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.282"/>
+  <testcase name="rejectsEveryTruncationHeaderMismatchBoundsAndInvalidFieldBeforeMutation()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.019"/>
+  <testcase name="sequenceGapDuplicateOutOfOrderAndExhaustionFreezeBook()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.004"/>
+  <testcase name="replacementPreservesSideAndMovesToTailThenFullExecuteAndDeleteRemoveLevels()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.004"/>
+  <testcase name="interruptionDuringReplayStopsReceiverAndBookBeforeReturning()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.171"/>
+  <testcase name="allEventsRoundTripAtOffsetWithLongQuantitiesAndDetachedPayload()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.004"/>
+  <testcase name="contextualInvalidEventsAndOverflowPreserveWholeStateIncludingFifo()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.003"/>
+  <testcase name="eventSpecificFieldsAreCanonicalAndInvalidEncodeLeavesBufferUnchanged()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.003"/>
+  <testcase name="fourTransportAndThreadVariantsMatchDirectReplayExactly()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="0.7"/>
+  <testcase name="bothWorkersDrainAfterGapDuplicateMalformedAndContextualInvalidInput()" classname="org.hft.experiments.pipeline.BookPipelineTest" time="1.23"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[aeron-client-conductor failed to close due to thread interrupt
+receiver failed to close due to thread interrupt
+sender failed to close due to thread interrupt
+driver-conductor failed to close due to thread interrupt
+]]></system-err>
+</testsuite>

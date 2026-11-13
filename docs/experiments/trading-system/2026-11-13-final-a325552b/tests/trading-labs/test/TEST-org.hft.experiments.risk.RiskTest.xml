@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.risk.RiskTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.144Z" hostname="DESKTOP-JKO15G4" time="0.026">
+  <properties/>
+  <testcase name="rejectedNewAndRejectedReplaceReleaseOnlyTheirConfirmedLiability()" classname="org.hft.experiments.risk.RiskTest" time="0.006"/>
+  <testcase name="grossOutstandingNotionalSumsBuyAndSellWithoutOffset()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="rejectedReplaceDoesNotConsumeBudgetOrCreatePendingAction()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="concurrentReserveNewCannotOversubscribeSharedBudget()" classname="org.hft.experiments.risk.RiskTest" time="0.003"/>
+  <testcase name="replaceNotionalUsesMaxOfTwoOutcomesIncludingPriceChange()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="completeFillStillHoldsProposedReplaceRemainderUntilRequestIsResolved()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="exactBudgetBoundaryIsAcceptedAndOneMoreShareIsRejected()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="existingLongAndShortPositionsConstrainTheAppropriateBoundary()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="worstLongAndWorstShortDoNotAssumeOppositeOrdersWillFillTogether()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="conflictingOrInvalidReportsDoNotPublishPartialPositionOrFreeReserve()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="ambiguousSendAndGenericExceptionKeepFullReservationUntilAuthority()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="certainLocalReplaceFailureRestoresOldReserveWithoutUndoingRacedFill()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="ambiguousReplaceRetainsBothOutcomesAndAuthorityCanKeepOldVersion()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="repeatNotificationsIncludingHistoricalStatesNeverChangeAccounting()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="tradingReadinessStalenessCollarInstrumentAndKillSwitchRejectBeforeReservation()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="sendRechecksSafetyAfterReservationAndReleasesOnlyUnsentCommand()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="killSwitchAndStaleDataDoNotPreventCancelOrRiskReducingReplace()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="gatewayObservesCommittedReservationAtTheActualSendBoundary()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="main100Then40Cancel20AckDuplicateEndsPosition60AndNoReservation()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="pendingNewReservesBeforeGatewayAndNoGatewayCanBypassReservation()" classname="org.hft.experiments.risk.RiskTest" time="0.002"/>
+  <testcase name="authoritativeReconciliationIsAtomicAcrossOrdersAndNeverReleasesOnPartialFailure()" classname="org.hft.experiments.risk.RiskTest" time="0.002"/>
+  <testcase name="replaceReservesMaxOldAndProposedAndRecalculatesDuringFillRace()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="fillBeforeLocalReplaceDispatchPreventsSendingOnTerminalOrder()" classname="org.hft.experiments.risk.RiskTest" time="0.001"/>
+  <testcase name="reportForUnsentReservationCannotMakeThatCommandSendableAgain()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="certainLocalFailuresReleaseReservationAndKeepRequestIdsConsumed()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="reconnectAndDuplicateReserveCannotReleaseUncertainOrder()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <testcase name="mismatchHoldsLastValidRiskAndBlocksCommandsUntilReconciliation()" classname="org.hft.experiments.risk.RiskTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

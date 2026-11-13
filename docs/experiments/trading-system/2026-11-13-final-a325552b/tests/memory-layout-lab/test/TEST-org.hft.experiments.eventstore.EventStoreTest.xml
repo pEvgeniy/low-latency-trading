@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.eventstore.EventStoreTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:46.919Z" hostname="DESKTOP-JKO15G4" time="0.156">
+  <properties/>
+  <testcase name="packedLayoutAndByteOrder()" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.031"/>
+  <testcase name="[1] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5338@59fc684e" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.02"/>
+  <testcase name="[2] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5790@56102e1c" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.002"/>
+  <testcase name="[3] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a59a8@7927bd9f" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.003"/>
+  <testcase name="[4] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5bc0@410954b" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.002"/>
+  <testcase name="[1] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5338@59fc684e" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.004"/>
+  <testcase name="[2] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5790@56102e1c" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.002"/>
+  <testcase name="[3] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a59a8@7927bd9f" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.006"/>
+  <testcase name="[4] org.hft.experiments.eventstore.EventStoreTest$$Lambda/0x000002c9ba1a5bc0@410954b" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.003"/>
+  <testcase name="packedSizeOverflowCheckedBeforeAllocation()" classname="org.hft.experiments.eventstore.EventStoreTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

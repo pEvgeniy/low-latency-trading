@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.concurrent.MpscRingBufferTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:40.713Z" hostname="DESKTOP-JKO15G4" time="0.036">
+  <properties/>
+  <testcase name="usesAll1024CellsAndPreservesPayloadOnFailedOperations()" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[1] 0" classname="org.hft.concurrent.MpscRingBufferTest" time="0.004"/>
+  <testcase name="[2] 9223372036854775807" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[3] -1" classname="org.hft.concurrent.MpscRingBufferTest" time="0.0"/>
+  <testcase name="[1] 1" classname="org.hft.concurrent.MpscRingBufferTest" time="0.008"/>
+  <testcase name="[2] 2" classname="org.hft.concurrent.MpscRingBufferTest" time="0.003"/>
+  <testcase name="[3] 1024" classname="org.hft.concurrent.MpscRingBufferTest" time="0.003"/>
+  <testcase name="[1] 9223372036854775805" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[2] -3" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="nullTargetDoesNotConsumeAndAllLongPayloadsAreAccepted()" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[1] 0" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[2] -1" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <testcase name="[3] 3" classname="org.hft.concurrent.MpscRingBufferTest" time="0.0"/>
+  <testcase name="[4] 1023" classname="org.hft.concurrent.MpscRingBufferTest" time="0.0"/>
+  <testcase name="[5] 1073741824" classname="org.hft.concurrent.MpscRingBufferTest" time="0.0"/>
+  <testcase name="[6] 2147483647" classname="org.hft.concurrent.MpscRingBufferTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.gateway.GatewayControlTest" tests="26" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.410Z" hostname="DESKTOP-JKO15G4" time="0.121">
+  <properties/>
+  <testcase name="installedDispatchGuardPreventsRawRiskSubmitBypassAndSecondControlOwner()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.029"/>
+  <testcase name="partiallyFailedMassCancelDoesNotInventCancellationOrRetryOnDuplicateKill()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.039"/>
+  <testcase name="successfulEmptyReconciliationStillNeedsExplicitResetAndFeedReadiness()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="unknownCancelOutcomeRetainsReserveAndRequiresReconnectReconciliation()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="boundedQueueRejectsWithoutCreatingAdditionalReservation()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.005"/>
+  <testcase name="reconciliationMismatchAndStaleEpochKeepGatewayBlocked()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="lateAcceptedAfterKillGetsOneCancelAndLateRejectedGetsNone()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="protocolMismatchAfterCompletedAuthorityInvalidatesItsEpoch()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="queuedDeadlineExpiresWithoutTransportOrAutomaticReturnToTrading()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="conflictingAuthorityAfterSuccessInvalidatesResumeUntilFreshReconciliation()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="deadlineIsRecheckedAtTransportBoundaryAfterRiskPreflight()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="repeatedKillDoesNotCreateRepeatedCancelRequestsOrDoubleAccounting()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.004"/>
+  <testcase name="advisoryEvaluateDoesNotReserveOrAuthorizeACommandPastKill()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.0"/>
+  <testcase name="twentyNewBurstSendsFiveAndQueuesFifteenWithRiskAlreadyReserved()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.003"/>
+  <testcase name="filledPendingCancelAndUnknownNewRequireFullAuthorityAndAuthorizedReset()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.005"/>
+  <testcase name="killAndNewSerializeAtActualDispatchAndNoLaterNewCanSend()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.004"/>
+  <testcase name="killPurgesUnsentNewButPreservesSentExposureAndRechecksQueuedCommands()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="emergencyCancelsRespectSharedExternalBudgetAndHavePriorityOverOrdinaryQueue()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="knownLocalCancelFailureCanBeRetriedOnlyByAnExplicitNewRequest()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="pendingCancelAtKillIsObservedWithoutAnotherCancelRequest()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="fillDuringMassCancellationMovesPositionAndOnlyConfirmedRemaindersAreReleased()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="pendingReplaceIsResolvedBeforeEmergencyCancelAndItsReserveRemainsConservative()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="disconnectPurgesOnlyLocalQueueAndReconnectDoesNotAutomaticallyResume()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.002"/>
+  <testcase name="massCancelWaitsForRefillInsteadOfBypassingTheExternalMessageBudget()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="brokenClockDuringDrainFailsClosedAndNeverReleasesSentExposure()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.001"/>
+  <testcase name="rateBudgetIsNotResetByKillReconciliationOrAuthorizedReset()" classname="org.hft.experiments.gateway.GatewayControlTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

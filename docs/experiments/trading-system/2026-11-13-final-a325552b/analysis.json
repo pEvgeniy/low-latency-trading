@@ -1,0 +1,300 @@
+{
+  "environment": {
+    "commit": "a325552bc7fccaf237e47a0f5670a1414a69ae62",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.4",
+    "count": 50000,
+    "local_warmup": 256,
+    "prewarm_rounds": 5,
+    "late_repeats": 3,
+    "window_events": 1000,
+    "java": "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\java.exe",
+    "note": "Runtime/build sources unchanged after the two commits."
+  },
+  "summary": {
+    "scheduled": {
+      "elapsed_ms": {
+        "median_of_fork_medians": 4999.9679,
+        "min": 4999.9233,
+        "max": 5003.9868
+      },
+      "us_per_event": {
+        "median_of_fork_medians": 99.999358,
+        "min": 99.998466,
+        "max": 100.079736
+      },
+      "bytes_per_event": {
+        "median_of_fork_medians": 47157.1448,
+        "min": 24854.87696,
+        "max": 48444.04432
+      },
+      "drain_ms": {
+        "median_of_fork_medians": 0.0222,
+        "min": 0.0181,
+        "max": 0.0634
+      },
+      "gc_count": {
+        "median_of_fork_medians": 31,
+        "min": 16,
+        "max": 32
+      },
+      "gc_reported_ms": {
+        "median_of_fork_medians": 150,
+        "min": 110,
+        "max": 156
+      },
+      "cpu_ms": {
+        "median_of_fork_medians": 4734.375,
+        "min": 4609.375,
+        "max": 4781.25
+      },
+      "first_window_us_per_event": {
+        "median_of_fork_medians": 99.9053,
+        "min": 99.904,
+        "max": 99.9096
+      },
+      "last_window_us_per_event": {
+        "median_of_fork_medians": 93.6562,
+        "min": 81.125,
+        "max": 100.4687
+      },
+      "first_window_bytes_per_event": {
+        "median_of_fork_medians": 49884.296,
+        "min": 24721.944,
+        "max": 50826.736
+      },
+      "last_window_bytes_per_event": {
+        "median_of_fork_medians": 45758.28,
+        "min": 24499.256,
+        "max": 49667.376
+      },
+      "compilation_reported_ms": {
+        "median_of_fork_medians": 24,
+        "min": 1,
+        "max": 49
+      },
+      "fullCycle_p50_us": {
+        "median_of_fork_medians": 14.503,
+        "min": 11.407,
+        "max": 15.807
+      },
+      "fullCycle_p99_us": {
+        "median_of_fork_medians": 74.047,
+        "min": 64.607,
+        "max": 81.663
+      },
+      "fullCycle_p999_us": {
+        "median_of_fork_medians": 316.671,
+        "min": 257.919,
+        "max": 572.927
+      },
+      "fullCycle_max_us": {
+        "median_of_fork_medians": 16465.919,
+        "min": 10502.143,
+        "max": 20070.399
+      },
+      "scheduledFullCycle_p50_us": {
+        "median_of_fork_medians": 15.103,
+        "min": 11.903,
+        "max": 16.511
+      },
+      "scheduledFullCycle_p99_us": {
+        "median_of_fork_medians": 6836.223,
+        "min": 5226.495,
+        "max": 9256.959
+      },
+      "scheduledFullCycle_p999_us": {
+        "median_of_fork_medians": 14901.247,
+        "min": 8413.183,
+        "max": 23724.031
+      },
+      "scheduledFullCycle_max_us": {
+        "median_of_fork_medians": 19021.823,
+        "min": 11001.855,
+        "max": 27918.335
+      },
+      "ingress_p50_us": {
+        "median_of_fork_medians": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "ingress_p99_us": {
+        "median_of_fork_medians": 6758.399,
+        "min": 5173.247,
+        "max": 9150.463
+      },
+      "ingress_p999_us": {
+        "median_of_fork_medians": 14794.751,
+        "min": 8364.031,
+        "max": 23625.727
+      },
+      "ingress_max_us": {
+        "median_of_fork_medians": 18923.519,
+        "min": 10903.551,
+        "max": 27820.031
+      }
+    },
+    "unpaced": {
+      "elapsed_ms": {
+        "median_of_fork_medians": 870.0239,
+        "min": 807.3176,
+        "max": 942.1204
+      },
+      "us_per_event": {
+        "median_of_fork_medians": 17.400478,
+        "min": 16.146352,
+        "max": 18.842408
+      },
+      "bytes_per_event": {
+        "median_of_fork_medians": 25046.87696,
+        "min": 24878.87696,
+        "max": 26718.87696
+      },
+      "drain_ms": {
+        "median_of_fork_medians": 0.0241,
+        "min": 0.0178,
+        "max": 0.0826
+      },
+      "gc_count": {
+        "median_of_fork_medians": 11,
+        "min": 9,
+        "max": 14
+      },
+      "gc_reported_ms": {
+        "median_of_fork_medians": 93,
+        "min": 84,
+        "max": 110
+      },
+      "cpu_ms": {
+        "median_of_fork_medians": 734.375,
+        "min": 656.25,
+        "max": 812.5
+      },
+      "first_window_us_per_event": {
+        "median_of_fork_medians": 13.303,
+        "min": 11.3398,
+        "max": 21.9138
+      },
+      "last_window_us_per_event": {
+        "median_of_fork_medians": 17.2592,
+        "min": 11.74,
+        "max": 30.3258
+      },
+      "first_window_bytes_per_event": {
+        "median_of_fork_medians": 24913.848,
+        "min": 24745.92,
+        "max": 26585.56
+      },
+      "last_window_bytes_per_event": {
+        "median_of_fork_medians": 24691.352,
+        "min": 24523.28,
+        "max": 26363.64
+      },
+      "compilation_reported_ms": {
+        "median_of_fork_medians": 25,
+        "min": 1,
+        "max": 111
+      },
+      "fullCycle_p50_us": {
+        "median_of_fork_medians": 13.103,
+        "min": 11.007,
+        "max": 14.103
+      },
+      "fullCycle_p99_us": {
+        "median_of_fork_medians": 34.015,
+        "min": 31.615,
+        "max": 50.111
+      },
+      "fullCycle_p999_us": {
+        "median_of_fork_medians": 170.495,
+        "min": 124.927,
+        "max": 310.271
+      },
+      "fullCycle_max_us": {
+        "median_of_fork_medians": 18513.919,
+        "min": 12697.599,
+        "max": 24133.631
+      },
+      "scheduledFullCycle_p50_us": {
+        "median_of_fork_medians": 426508.287,
+        "min": 373817.343,
+        "max": 476839.935
+      },
+      "scheduledFullCycle_p99_us": {
+        "median_of_fork_medians": 864026.623,
+        "min": 799539.199,
+        "max": 934805.503
+      },
+      "scheduledFullCycle_p999_us": {
+        "median_of_fork_medians": 869793.791,
+        "min": 806879.231,
+        "max": 941621.247
+      },
+      "scheduledFullCycle_max_us": {
+        "median_of_fork_medians": 870318.079,
+        "min": 807403.519,
+        "max": 942145.535
+      },
+      "ingress_p50_us": {
+        "median_of_fork_medians": 426246.143,
+        "min": 373817.343,
+        "max": 476577.791
+      },
+      "ingress_p99_us": {
+        "median_of_fork_medians": 864026.623,
+        "min": 799539.199,
+        "max": 934805.503
+      },
+      "ingress_p999_us": {
+        "median_of_fork_medians": 869793.791,
+        "min": 806879.231,
+        "max": 941621.247
+      },
+      "ingress_max_us": {
+        "median_of_fork_medians": 870318.079,
+        "min": 807403.519,
+        "max": 942145.535
+      }
+    }
+  },
+  "acceptance": {
+    "unpaced_mean_below_100_us_all_9": true,
+    "scheduled_p99_below_1ms_all_9": false,
+    "scheduled_p99_passing_traces": 0,
+    "correctness_all_48": true,
+    "no_losses_all_48": true,
+    "note": "Finite5s traces, fresh business state between traces; not a continuous45s test or proof of bounded long-run memory."
+  },
+  "verified_authority_binaries": 48,
+  "verified_manifest_entries": 369,
+  "checksum": "a20319af21e3d747f3abc4ea5d94b7b187c802f6a547519590386deb26e53503",
+  "test_totals": {
+    "modules": {
+      "trading-system": {
+        "tests": 113,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "trading-labs": {
+        "tests": 631,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "memory-layout-lab": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "total": {
+      "tests": 754,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "skipped": []
+  }
+}

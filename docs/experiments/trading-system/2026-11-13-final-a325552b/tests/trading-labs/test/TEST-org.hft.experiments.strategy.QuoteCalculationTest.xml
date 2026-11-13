@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.strategy.QuoteCalculationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.173Z" hostname="DESKTOP-JKO15G4" time="0.007">
+  <properties/>
+  <testcase name="managedSlotIsATotalDesiredOrderAndOtherOutstandingStillConsumesCapacity()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.004"/>
+  <testcase name="requiredZeroPlus40Minus40Quotes()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.0"/>
+  <testcase name="staleNotReadyAndLowPriceSuppressInvalidQuotes()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.0"/>
+  <testcase name="outstandingGrossCapacityIsNotNettedAndLimitsBothSides()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.0"/>
+  <testcase name="oddMidpointPreservesHalfTickAndRoundsOutwards()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.001"/>
+  <testcase name="arithmeticOverflowAndInvalidInputsAreExplicit()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.001"/>
+  <testcase name="floorDivNegativeSkewAndExtremeSkewStayPassive()" classname="org.hft.experiments.strategy.QuoteCalculationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

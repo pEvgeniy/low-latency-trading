@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.aba.AbaExperimentTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:58.994Z" hostname="DESKTOP-JKO15G4" time="0.105">
+  <properties/>
+  <testcase name="repetition 1 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.035"/>
+  <testcase name="repetition 2 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.002"/>
+  <testcase name="repetition 3 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 4 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 5 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 6 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.002"/>
+  <testcase name="repetition 7 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.002"/>
+  <testcase name="repetition 8 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 9 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 10 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 1 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.011"/>
+  <testcase name="repetition 2 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 3 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.002"/>
+  <testcase name="repetition 4 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 5 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 6 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 7 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 8 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 9 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.001"/>
+  <testcase name="repetition 10 of 10" classname="org.hft.experiments.aba.AbaExperimentTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

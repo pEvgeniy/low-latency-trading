@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.InventoryExposureReadTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:59.966Z" hostname="DESKTOP-JKO15G4" time="0.014">
+  <properties/>
+  <testcase name="lifecycleReadsMatchSnapshotAndPreviousExposureRemainsImmutable()" classname="org.hft.simulation.InventoryExposureReadTest" time="0.012"/>
+  <testcase name="absentCellPreservesZeroInventoryWithoutMutatingRisk()" classname="org.hft.simulation.InventoryExposureReadTest" time="0.001"/>
+  <testcase name="queryDoesNotReconcileOrReenableTradingAfterHalt()" classname="org.hft.simulation.InventoryExposureReadTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

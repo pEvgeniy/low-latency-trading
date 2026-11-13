@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.itch.ReplayTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.585Z" hostname="DESKTOP-JKO15G4" time="0.039">
+  <properties/>
+  <testcase name="invalidBufferedEventCannotPublishPartialRecovery()" classname="org.hft.experiments.itch.ReplayTest" time="0.016"/>
+  <testcase name="unsignedSequencesCrossSignedBoundaryButNeverWrapPastUint64Max()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="endOfSessionDetectsTailGapAndAllowsRecoveryBeforeEnding()" classname="org.hft.experiments.itch.ReplayTest" time="0.002"/>
+  <testcase name="heartbeatDetectsMissingFinalMessageWithoutAnotherMarketDataPacket()" classname="org.hft.experiments.itch.ReplayTest" time="0.002"/>
+  <testcase name="allSevenBookTypesReplayExactlyWithFilteredMessagesAndOutOfOrderRecovery()" classname="org.hft.experiments.itch.ReplayTest" time="0.002"/>
+  <testcase name="invalidDomainEventRollsBackEntireContiguousPacketAndTransportState()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="missingPacketIsReRequestedAndBufferedP3AppliesOnlyAfterP2()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="largeHeartbeatGapProducesBoundedRequestWithoutAllocatingGapSizedStorage()" classname="org.hft.experiments.itch.ReplayTest" time="0.0"/>
+  <testcase name="administrativeAndFilteredMessagesConsumeSequenceIncludingDuringRecovery()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="directReplayMatchesLiteralFinalL3AndL2()" classname="org.hft.experiments.itch.ReplayTest" time="0.0"/>
+  <testcase name="conflictingBufferedPayloadIsRejectedButDetachedSourceCannotCorruptIt()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="partialReRequestResponsesAndSeveralOutOfOrderPacketsDrainInSequence()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="duplicatesStaleHeartbeatsAndOverlappingRepacketizationNeverDoubleApply()" classname="org.hft.experiments.itch.ReplayTest" time="0.001"/>
+  <testcase name="allPacketFramingAndItchMessagesAreValidatedBeforeAnyMutation()" classname="org.hft.experiments.itch.ReplayTest" time="0.002"/>
+  <testcase name="boundedBufferRejectsCountAndByteOverflowWithoutChangingAnyState()" classname="org.hft.experiments.itch.ReplayTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.decoding.EventDecoderTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:46.050Z" hostname="DESKTOP-JKO15G4" time="0.064">
+  <properties/>
+  <testcase name="frameChecksRespectLimitAndFailedDecodePreservesPreviousState()" classname="org.hft.experiments.decoding.EventDecoderTest" time="0.031"/>
+  <testcase name="allFieldsAtUnalignedOffsetsAndSignedBoundaries()" classname="org.hft.experiments.decoding.EventDecoderTest" time="0.016"/>
+  <testcase name="flyweightBorrowsBytesWhereasPrimitiveDecoderCopiesThem()" classname="org.hft.experiments.decoding.EventDecoderTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.agrona.AgronaQuoteChannelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:03.776Z" hostname="DESKTOP-JKO15G4" time="0.213">
+  <properties/>
+  <testcase name="A-007: 10000 quotes, end padding and repeated reuse preserve payload" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.062"/>
+  <testcase name="A-004: claim fails at capacity, resumes after draining" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.004"/>
+  <testcase name="A-001: one message, type/length/offset and poll limit" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.004"/>
+  <testcase name="claim hole: abort A = false" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.016"/>
+  <testcase name="claim hole: abort A = true" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.001"/>
+  <testcase name="A-002/A-003: 4P x 100000, no loss/duplicates, strict per-producer order" classname="org.hft.marketdata.agrona.AgronaQuoteChannelTest" time="0.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

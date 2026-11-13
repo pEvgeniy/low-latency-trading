@@ -1,0 +1,12 @@
+{
+  "commit": "a325552bc7fccaf237e47a0f5670a1414a69ae62",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.4",
+  "count": 50000,
+  "local_warmup": 256,
+  "prewarm_rounds": 5,
+  "late_repeats": 3,
+  "window_events": 1000,
+  "java": "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\java.exe",
+  "note": "Runtime/build sources unchanged after the two commits."
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.matching.ProRataMatchingTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:56.123Z" hostname="DESKTOP-JKO15G4" time="0.698">
+  <properties/>
+  <testcase name="overflowAtSecondLevelRollsBackEarlierFillsNewIdsCountersAndOutbox()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.003"/>
+  <testcase name="crossingMultiplePricesPlansEachLevelSeparatelyBeforeMovingToNextPrice()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.002"/>
+  <testcase name="same1204CommandStreamReplaysExactlyForEachPolicyWithIndependentL3L2AndJournals()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.685"/>
+  <testcase name="invalidPlansAreRejectedBeforeBookMutationAndCannotHangOrOverfill()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.002"/>
+  <testcase name="zeroAllocationsProduceNoZeroTradeOrExecutionEvent()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.001"/>
+  <testcase name="cancelAndReductionBeforeAllocationUseUpdatedLevelSizes()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.0"/>
+  <testcase name="incoming17ProducesDifferentL3AndIdenticalFullL2IncludingOrderCount()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.0"/>
+  <testcase name="sellAggressorUsesBestBidThenSameProportionalRule()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.001"/>
+  <testcase name="increaseLosesFifoResidualPriorityAndRepricingUpdatesPriceChoice()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.0"/>
+  <testcase name="multiplePartialFillsKeepTrackerAccountingAndDuplicateResultsAreHarmless()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.001"/>
+  <testcase name="incoming150FillsWhole100AndOnlyResidual50RestsAtOwnLimit()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.0"/>
+  <testcase name="overflowDuringCrossingReplaceRestoresOriginalOrderAndRequestCanBeCorrected()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.001"/>
+  <testcase name="incoming37HasEqualPriceVolumeButDifferentL3AndL2OrderCountsUnderTwoPolicies()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.0"/>
+  <testcase name="policyCallbackCannotReenterMutationOrPublication()" classname="org.hft.experiments.matching.ProRataMatchingTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

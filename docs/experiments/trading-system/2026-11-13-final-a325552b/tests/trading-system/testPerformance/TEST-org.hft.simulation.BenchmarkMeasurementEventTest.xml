@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.BenchmarkMeasurementEventTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:58.299Z" hostname="DESKTOP-JKO15G4" time="1.373">
+  <properties/>
+  <testcase name="recordingContainsExactlyOneOwnerIntervalPerFreshTrace()" classname="org.hft.simulation.BenchmarkMeasurementEventTest" time="1.359"/>
+  <system-out><![CDATA[prewarm 0 PASS elapsedNanos=39583100
+measurement 0 PASS elapsedNanos=27468500
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

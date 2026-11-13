@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.orderbook.L2ProjectionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:56.836Z" hostname="DESKTOP-JKO15G4" time="0.005">
+  <properties/>
+  <testcase name="lastOrderRemovalDropsLevelAndUpdatesBestPrices()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.0"/>
+  <testcase name="emptyOneSidedLockedCrossedAndExtremePricesHaveExplicitSpread()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.0"/>
+  <testcase name="partialChangesPreserveFifoAndReplaceMovesToTail()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.001"/>
+  <testcase name="deterministicScenarioHasExactL2L3AndQueueQuantities()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.0"/>
+  <testcase name="projectionIsDetachedImmutableAndHonoursSourceDepth()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.0"/>
+  <testcase name="everyStepMatchesIndependentIncrementalLevelDeltasAndL3Totals()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.001"/>
+  <testcase name="betterPricesComeFirstRegardlessOfArrivalAndAheadIsLocalToLevel()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.0"/>
+  <testcase name="invalidEventsLeaveProjectionAndQueueUnchanged()" classname="org.hft.experiments.orderbook.L2ProjectionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.examples.nio.NioExamplesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:42.947Z" hostname="DESKTOP-JKO15G4" time="0.081">
+  <properties/>
+  <testcase name="tcpRejectsInvalidLengthBeforeCallback()" classname="org.hft.examples.nio.NioExamplesTest" time="0.023"/>
+  <testcase name="tcpLoopbackDistinguishesCleanAndTruncatedEof()" classname="org.hft.examples.nio.NioExamplesTest" time="0.015"/>
+  <testcase name="tcpPreservesPartialHeaderAndBodyWhenBytesArriveOneAtATime()" classname="org.hft.examples.nio.NioExamplesTest" time="0.002"/>
+  <testcase name="tcpHandlesEverySplitAndCoalescedFrames()" classname="org.hft.examples.nio.NioExamplesTest" time="0.008"/>
+  <testcase name="invalidBodiesAreRejected()" classname="org.hft.examples.nio.NioExamplesTest" time="0.001"/>
+  <testcase name="udpLoopbackUsesDatagramBoundariesAndRejectsTruncation()" classname="org.hft.examples.nio.NioExamplesTest" time="0.007"/>
+  <testcase name="decoderReadsAllFieldsAtCurrentPosition()" classname="org.hft.examples.nio.NioExamplesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

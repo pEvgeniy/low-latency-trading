@@ -1,0 +1,13 @@
+{
+  "head": "a325552bc7fccaf237e47a0f5670a1414a69ae62",
+  "frozen_java_files_equal_git_and_workspace": 120,
+  "authority_binaries": 48,
+  "manifest_entries": 369,
+  "tests": {
+    "tests": 754,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "runtime_build_diff_empty": true
+}

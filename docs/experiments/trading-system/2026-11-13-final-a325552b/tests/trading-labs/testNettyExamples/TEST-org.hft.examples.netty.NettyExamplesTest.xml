@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.examples.netty.NettyExamplesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:41.720Z" hostname="DESKTOP-JKO15G4" time="0.205">
+  <properties/>
+  <testcase name="consumerFailureAlsoReleasesPacketAndClosesChannel()" classname="org.hft.examples.netty.NettyExamplesTest" time="0.181"/>
+  <testcase name="handlerDeliversAllPrimitiveFieldsAndReleasesPackets()" classname="org.hft.examples.netty.NettyExamplesTest" time="0.005"/>
+  <testcase name="invalidInputNeverReachesConsumerAndClosesChannelWithoutLeaking()" classname="org.hft.examples.netty.NettyExamplesTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[UDP receiver stopped: java.lang.IllegalStateException: consumer failed
+UDP receiver stopped: java.io.IOException: Expected exactly 40 bytes
+UDP receiver stopped: java.io.IOException: Expected exactly 40 bytes
+UDP receiver stopped: java.io.IOException: Expected exactly 40 bytes
+UDP receiver stopped: java.io.IOException: Expected exactly 40 bytes
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+UDP receiver stopped: java.io.IOException: Invalid ADD message
+]]></system-err>
+</testsuite>

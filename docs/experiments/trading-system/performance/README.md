@@ -282,3 +282,11 @@ GC profiler этого control считает caller JVM, включая его 
 туда не входят. Full-pipeline allocation tables используют сумму business owners/offered
 source count. Stage histograms имеют собственные sample populations; delayed gateway
 dispatch отражается в fullCycle, а riskGateway stage probe относится к synchronous boundary.
+
+## Финальная проверка после v14/v15
+
+[Прогон a325552b: 50000 events, warmup и три JVM](../2026-11-13-final-a325552b/report.md).
+754 test executions прошли. Unpaced mean — 17,40 мкс/event; scheduled p99 при 10000/s —
+6,84 мс (5,23–9,26 мс), цель < 1 мс не выполнена в 9/9 late traces.
+Correctness и отсутствие потерь подтверждены для всех 48 traces. Это серии с reset
+состояния между traces, а не доказательство длительной стабильности или bounded heap.
