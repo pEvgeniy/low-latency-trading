@@ -193,6 +193,16 @@ public final class GatewayControl {
             }
         }
     }
+    /** O(1) scalar observation under the existing risk monitor; does not pump or expire queues. */
+    public int queuedCommandCount() {
+        synchronized (risk) { return queued(); }
+    }
+
+    /** O(1) token observation, with the same lazy refill as status(); never dispatches a command. */
+    public long availableTokens() {
+        synchronized (risk) { return bucket.availableTokens(); }
+    }
+
     public GatewayStatus status() {
         synchronized (risk) {
             var attempts = new LinkedHashMap<String, GatewayStatus.CancelAttempt>();
@@ -218,7 +228,7 @@ public final class GatewayControl {
         if (!connected || state == State.RECONCILING || risk.snapshot().reconciliationRequired()) return RECONCILING;
         try {
             if (risk.increasesRisk(command)) {
-                if (state != State.ACTIVE || risk.snapshot().killSwitch()) return HALTED;
+                if (state != State.ACTIVE || risk.killSwitch()) return HALTED;
                 if (!risk.snapshot().tradingReady()) return NOT_READY;
             }
         } catch (RuntimeException invalidOrder) { return RISK_REJECTED; }

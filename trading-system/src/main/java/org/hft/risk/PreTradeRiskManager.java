@@ -97,6 +97,11 @@ public final class PreTradeRiskManager {
         killSwitch = enabled;
     }
 
+    /** O(1) observation under the accounting monitor; does not copy portfolio or request history. */
+    public synchronized boolean killSwitch() {
+        return killSwitch;
+    }
+
     public synchronized void marketData(String symbol, MarketData quote) {
         notDispatching();
         if (!limits.instruments().containsKey(symbol)) throw new IllegalArgumentException("unsupported instrument");

@@ -2600,6 +2600,52 @@
   Stage6 открыт: growing histories, ограниченный warmup и≈2tail observations p99.9
   на2048source samples не доказывают steady state. Оптимизация и следующий этап — по согласию.
 
+## 13 ноября 2026 — оптимизация, шаг 1: telemetry snapshots
+
+- По запросу двигаться небольшими шагами Codex заменил только harness-вызовы полного
+  gateway.status() на два O(1) scalar observation methods под прежним risk monitor.
+  Business snapshots/risk/matching не менялись. Token read сохраняет lazy refill,
+  observation не отправляет и не expire команды. Это инфраструктурная работа Codex.
+- Гипотеза: убрать snapshot allocations наблюдателя. Критерий: одинаковый authority
+  checksum и снижение owner B/event во всех трёх A/B-парах. Старый вариант доступен
+  через -Dllt.snapshotTelemetry=true, выбор записывается в metadata.
+- System build/verifyIsolation PASS:51 test executions, failures/errors/skipped0.
+  Новый test покрывает ordinary/urgent queues, отсутствие dispatch/expiry при reads,
+  совпадение status/scalars, explicit drain и lazy refill.
+- Шесть fresh JVM trials: W2/DIRECT/CAPACITY,512 measured+64 warmup,unpaced,seed2402.
+  Во всех512 sent/completed/fills и один checksum. Owner B/event medians:
+  1 137 031→1 076 639; парное снижение5,29–5,39%. Критерий allocations принят.
+  Направление изменения времени непостоянно; доказанного ускорения нет.
+- Около1MB/event остаётся. Малый finite trace не доказывает steady state или p99.9;
+  прежние многосекундные schedule delays этим опытом не признаны устранёнными.
+  [Отчёт/raw/source snapshot](experiments/trading-system/2026-11-13-telemetry-step1/README.md).
+  Следующий шаг — только после согласования с пользователем.
+
+## 13 ноября 2026 — оптимизация, шаг 2: killSwitch read в admission
+
+- Пользователь согласовал profile, одно business snapshot изменение и парную проверку
+  на2048 events, включая rate10000. Реализация Codex, не самостоятельная работа учащегося.
+- JFR W2/DIRECT указал на risk.snapshot().killSwitch() в gateway admission:
+  sampled weight≈1,70GB, самый дорогой caller полного risk snapshot в этой recording.
+  Экспорт с полным stack depth128 нужен для attribution; веса sampled и включают warmup/oracle.
+- Только этот вызов заменён synchronized boolean getter под прежним risk monitor.
+  Getter O(1), без allocations/mutation; check/reserve/dispatch lock boundary сохранена.
+  Остальные snapshots/readiness/reconciliation/strategy/matching не менялись.
+- System build PASS:52tests, failures/errors/skipped0, verifyIsolation PASS.
+  Новый test: risk kill flag блокирует New при ACTIVE gateway, разрешает Cancel,
+  после reset New отправляется; reads совпадают со snapshot и не меняют state/journal.
+  R1–R4 exact replay/oracles и прежние hashes PASS.
+- 12fresh JVM A/B trials: W2/DIRECT/CAPACITY/FIFO,2048measured+256warmup,
+  rate0/10000, по3пары, scalar telemetry с обеих сторон, одинаковый checksum во всех.
+  Критерий одинакового state и меньших B/event принят: allocations−8,50–8,51% в каждой паре.
+  В каждой паре elapsed также ниже:11,46–14,22% unpaced,6,09–13,11% при10000/s.
+- При10000/s medians: elapsed3672,68→3444,59ms; scheduledFullCycle p99
+  3414,16→3189,77ms; fullCycle p99 5,74→4,87ms. Отставание всё ещё секунды,
+  около3,8MB/event сохраняется. Короткие growing-history traces не доказывают steady state.
+  Исторические4–6s не служат A/B baseline; сравнение только внутри текущих пар.
+- [Report/raw/frozen binaries и sources](experiments/trading-system/2026-11-13-snapshot-step2/README.md).
+  Следующий шаг требует согласования; дальнейшие snapshot callers пока только кандидаты.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

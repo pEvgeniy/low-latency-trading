@@ -1,0 +1,4 @@
+[0.261s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.261s][info][jfr,startup] 
+[0.261s][info][jfr,startup] Use jcmd 19152 JFR.dump name=1 to copy recording data to file.
+PASS DIRECT W2 consumed=2048 orders=2048 fills=2048 elapsedNs=3416436800

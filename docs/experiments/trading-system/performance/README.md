@@ -6,6 +6,15 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 Статус измерений и ограничения: [analysis](analysis.md).
 [Linux VM и SSH](../../../environment/linux-vm.md).
 
+С 13 ноября harness по умолчанию читает scalar gateway telemetry без полных snapshots.
+Для прежнего поведения в A/B: JVM property `-Dllt.snapshotTelemetry=true`;
+вариант сохраняется как `telemetry=full-status|scalar` в summary.properties.
+[Первый короткий опыт и ограничения](../2026-11-13-telemetry-step1/README.md).
+Архивные серии до этого изменения сохраняют прежнюю telemetry.
+
+Следующий точечный шаг: [один business snapshot в gateway admission](../2026-11-13-snapshot-step2/README.md).
+Там сохранены отдельные compiled before/after, JFR и парный W2/DIRECT опыт на2048 events.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /

@@ -1,0 +1,28 @@
+Starting a Gradle Daemon, 2 incompatible and 1 stopped Daemons could not be reused, use --status for details
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+> Task :trading-system:compilePerformanceTestJava
+> Task :trading-system:processPerformanceTestResources NO-SOURCE
+> Task :trading-system:performanceTestClasses
+> Task :trading-system:testPerformance
+> Task :trading-system:verifyIsolation
+> Task :trading-system:check
+> Task :trading-system:build
+> Task :trading-system:compilePerformanceJmhJava UP-TO-DATE
+> Task :trading-system:processPerformanceJmhResources NO-SOURCE
+> Task :trading-system:performanceJmhClasses UP-TO-DATE
+> Task :trading-system:preparePerformance
+
+BUILD SUCCESSFUL in 23s
+10 actionable tasks: 9 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

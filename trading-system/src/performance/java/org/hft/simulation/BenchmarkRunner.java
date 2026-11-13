@@ -28,6 +28,8 @@ final class BenchmarkRunner {
     private long strategyFinished, lastDispatch;
     private final Runnable strategyProbe = () -> strategyFinished = System.nanoTime();
     private boolean measured;
+    // A/B control for the original telemetry only. Business code always uses its existing API.
+    private final boolean snapshotTelemetry = Boolean.getBoolean("llt.snapshotTelemetry");
     private long[] trace;
     private SyntheticItch.Packet[] marketTrace;
     private long sequence = 3;
@@ -60,7 +62,7 @@ final class BenchmarkRunner {
         if (measured) {
             metrics.maxOccupancy = Math.max(metrics.maxOccupancy, mode.occupancy());
             metrics.maxOutstanding = Math.max(metrics.maxOutstanding, pending.size());
-            metrics.gatewayMaxQueue = Math.max(metrics.gatewayMaxQueue, client.gateway.status().queued());
+            metrics.gatewayMaxQueue = Math.max(metrics.gatewayMaxQueue, queuedCommands());
         }
     }
     private void response(BenchmarkExchange.Response r) {
@@ -97,7 +99,7 @@ final class BenchmarkRunner {
     }
     private void evaluate() {
         long start = System.nanoTime(); lastDispatch = 0; strategyFinished = 0;
-        if (measured && client.gateway.status().availableTokens() == 0) metrics.throttledDecisions++;
+        if (measured && availableTokens() == 0) metrics.throttledDecisions++;
         client.evaluate(metrics.enabled ? strategyProbe : null);
         if (measured) {
             if (strategyFinished > 0) metrics.record("l2AndStrategy", strategyFinished - start);
@@ -105,11 +107,17 @@ final class BenchmarkRunner {
         }
         strategyFinished = 0;
     }
+    private int queuedCommands() {
+        return snapshotTelemetry ? client.gateway.status().queued() : client.gateway.queuedCommandCount();
+    }
+    private long availableTokens() {
+        return snapshotTelemetry ? client.gateway.status().availableTokens() : client.gateway.availableTokens();
+    }
     private void drain() {
         long deadline = System.nanoTime() + 60_000_000_000L;
-        while (!pending.isEmpty() || client.gateway.status().queued() > 0) {
+        while (!pending.isEmpty() || queuedCommands() > 0) {
             mode.poll(this::response); client.gateway.drain(); observeQueue();
-            if (System.nanoTime() > deadline) throw new IllegalStateException("drain timeout outstanding=" + pending.size() + " gateway=" + client.gateway.status().queued());
+            if (System.nanoTime() > deadline) throw new IllegalStateException("drain timeout outstanding=" + pending.size() + " gateway=" + queuedCommands());
             Thread.onSpinWait();
         }
     }
@@ -187,7 +195,7 @@ final class BenchmarkRunner {
         metrics.fills = client.quotes.snapshot().fillCount() - warmFills;
         metrics.notSent = client.risk.journal().stream().filter(e -> e instanceof ExecutionJournal.LocalNotSent).count() - notSentBefore;
         metrics.rejected += client.quotes.snapshot().riskRejects() - quoteRejectsBefore;
-        metrics.gatewayQueued = client.gateway.status().queued();
+        metrics.gatewayQueued = queuedCommands();
         metrics.full = mode.fullAttempts() - fullBefore;
         if (metrics.orders != metrics.completed || !pending.isEmpty()) throw new IllegalStateException("unexplained command loss");
         var authority = mode.authority();
