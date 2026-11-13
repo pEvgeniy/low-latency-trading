@@ -65,8 +65,8 @@ public final class GatewayControl {
             risk.installDispatchGuard(token -> token == dispatchPermit && dispatchCommand != null
                     && clock.getAsLong() < dispatchCommand.deadlineNanos() && admission(dispatchCommand.command()) == NONE);
             connected = risk.connected();
-            reconciled = !risk.snapshot().reconciliationRequired();
-            state = connected && reconciled && !risk.snapshot().killSwitch() ? State.ACTIVE : State.RECONCILING;
+            reconciled = !risk.reconciliationRequired();
+            state = connected && reconciled && !risk.killSwitch() ? State.ACTIVE : State.RECONCILING;
             if (state != State.ACTIVE) risk.killSwitch(true);
         }
     }
@@ -173,7 +173,7 @@ public final class GatewayControl {
         synchronized (risk) {
             Objects.requireNonNull(authorization);
             if (!authorization.authorized() || state != State.RECONCILING || !connected || !reconciled
-                    || risk.snapshot().reconciliationRequired() || !risk.snapshot().tradingReady()
+                    || risk.reconciliationRequired() || !risk.tradingReady()
                     || queued() != 0) return false;
             risk.killSwitch(false); state = State.ACTIVE; killReason = null; cancels.clear();
             return true;
@@ -184,7 +184,7 @@ public final class GatewayControl {
         synchronized (risk) {
             try {
                 boolean applied = risk.onEvent(event);
-                if (risk.snapshot().reconciliationRequired()) suspend();
+                if (risk.reconciliationRequired()) suspend();
                 else pump(); // Fills and acknowledgements continue accounting while CANCELLING.
                 return applied;
             } catch (RuntimeException invalid) {
@@ -207,9 +207,8 @@ public final class GatewayControl {
         synchronized (risk) {
             var attempts = new LinkedHashMap<String, GatewayStatus.CancelAttempt>();
             cancels.forEach((root, a) -> attempts.put(root, new GatewayStatus.CancelAttempt(Optional.ofNullable(a.requestId), a.state)));
-            var snapshot = risk.snapshot();
-            boolean ready = state == State.ACTIVE && connected && reconciled && snapshot.tradingReady()
-                    && !snapshot.killSwitch() && !snapshot.reconciliationRequired();
+            boolean ready = state == State.ACTIVE && connected && reconciled && risk.tradingReady()
+                    && !risk.killSwitch() && !risk.reconciliationRequired();
             return new GatewayStatus(state, ready, connected, reconciled, epoch, queued(), bucket.availableTokens(),
                     Optional.ofNullable(killReason), attempts);
         }
@@ -225,11 +224,11 @@ public final class GatewayControl {
         return GatewayDecision.of(bucket.availableTokens() > 0 ? ALLOWED : QUEUED, NONE);
     }
     private GatewayDecision.Reason admission(OrderCommand command) {
-        if (!connected || state == State.RECONCILING || risk.snapshot().reconciliationRequired()) return RECONCILING;
+        if (!connected || state == State.RECONCILING || risk.reconciliationRequired()) return RECONCILING;
         try {
             if (risk.increasesRisk(command)) {
                 if (state != State.ACTIVE || risk.killSwitch()) return HALTED;
-                if (!risk.snapshot().tradingReady()) return NOT_READY;
+                if (!risk.tradingReady()) return NOT_READY;
             }
         } catch (RuntimeException invalidOrder) { return RISK_REJECTED; }
         return NONE;
@@ -242,7 +241,7 @@ public final class GatewayControl {
     private void pumpChecked() {
         expire(ordinary); expire(urgent);
         if (state == State.RECONCILING || !connected) return;
-        if (risk.snapshot().reconciliationRequired()) { suspend(); return; }
+        if (risk.reconciliationRequired()) { suspend(); return; }
         refreshAttempts();
         while (bucket.availableTokens() > 0 && state != State.RECONCILING) {
             if (!urgent.isEmpty()) dispatch(urgent.removeFirst());

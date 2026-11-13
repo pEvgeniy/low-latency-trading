@@ -267,6 +267,9 @@ public final class PreTradeRiskManager {
     }
 
     /** Read-only bridges for admission control; all are governed by this same monitor. */
+    public synchronized boolean tradingReady() { return tradingReady; }
+    /** Same reconciliation predicate as snapshot(); still scans the tracker view, without copying accounting maps. */
+    public synchronized boolean reconciliationRequired() { return requiresReconciliation(); }
     public synchronized boolean increasesRisk(OrderCommand command) { return increasing(command); }
     public synchronized boolean connected() { return tracker.view().connected(); }
     public synchronized List<OwnOrder> orders() { return tracker.view().orders(); }

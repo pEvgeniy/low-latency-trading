@@ -1,0 +1,41 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+
+> Task :trading-system:compilePerformanceTestJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+C:\Users\progg\IdeaProjects\low-latency-trading\trading-system\src\performanceTest\java\org\hft\simulation\GatewayReadinessObservationTest.java:48: error: cannot find symbol
+            boolean ready = status.state() == GatewayStatus.State.ACTIVE && status.connected() && status.reconciled()
+                                                                                  ^
+  symbol:   method connected()
+  location: variable status of type GatewayStatus
+1 error
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:compilePerformanceTestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  C:\Users\progg\IdeaProjects\low-latency-trading\trading-system\src\performanceTest\java\org\hft\simulation\GatewayReadinessObservationTest.java:48: error: cannot find symbol
+              boolean ready = status.state() == GatewayStatus.State.ACTIVE && status.connected() && status.reconciled()
+                                                                                    ^
+    symbol:   method connected()
+    location: variable status of type GatewayStatus
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 6s
+6 actionable tasks: 6 executed

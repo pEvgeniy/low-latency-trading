@@ -2646,6 +2646,31 @@
 - [Report/raw/frozen binaries и sources](experiments/trading-system/2026-11-13-snapshot-step2/README.md).
   Следующий шаг требует согласования; дальнейшие snapshot callers пока только кандидаты.
 
+## 13 ноября 2026 — оптимизация, шаг 3: gateway readiness/reconciliation
+
+- Пользователь согласовал убрать full risk snapshots из gateway readiness/reconciliation
+  checks и повторить прежний A/B. Реализация Codex, не самостоятельная работа учащегося.
+- Гипотеза: убрать accounting/reservation map copies, сохранив predicates и monitor.
+  Добавлены synchronized tradingReady/reconciliationRequired getters; gateway constructor,
+  status, admission, pump, onEvent и reset используют narrow reads под прежним risk lock.
+  Check/reserve/dispatch атомарность сохранена. Readiness O(1); reconciliation всё ещё
+  O(n), копирует tracker view и сканирует immutable orders. Никакого caching gate state нет.
+- System build/verifyIsolation PASS:58tests, failures/errors/skipped0. Шесть новых cases:
+  NOT_READY и восстановление, disconnect/halt/UNKNOWN/inconsistent update, read-only
+  соответствие snapshot и explicit reset readiness/authorization. R1–R4 replay/oracles
+  PASS, прежние hashes. Первоначальная test compilation ошибка accessor исправлена.
+- Тот же bounded W2/DIRECT A/B:2048measured+256warmup,rate0/10000,по3пары,
+  fresh JVM и frozen compiled variants; baseline hashes совпали с шаг2 after.
+  Все12trials:2048sent/completed/fills,один прежний authority checksum,потерь нет.
+  Allocations−34,67–34,69% в каждой паре; elapsed−38,03–43,82% unpaced,
+  −39,76–42,10% при10000/s. Критерий correctness+allocations принят.
+- При10000/s medians: пачка3432,62→2019,86ms; пачка/2048=1,676→0,986ms/event;
+  fullCycle p99 4,95→2,51ms. Owner allocations≈2,49MB/event всё ещё велики.
+  Входной темп задаётся due times в том же thread, ingress — опоздание подачи,
+  не реальная external queue. Finite growing-history trace не доказывает steady state.
+- [Report/raw/frozen artifacts](experiments/trading-system/2026-11-13-gateway-gates-step3/README.md).
+  Следующий шаг не начат и требует согласования.
+
 ## Шаблон следующей записи
 
 - Topic / task ID:

@@ -15,6 +15,9 @@ Main остаётся JDK-only, три Gradle modules сохранены, labs �
 Следующий точечный шаг: [один business snapshot в gateway admission](../2026-11-13-snapshot-step2/README.md).
 Там сохранены отдельные compiled before/after, JFR и парный W2/DIRECT опыт на2048 events.
 
+[Шаг3: readiness/reconciliation checks gateway](../2026-11-13-gateway-gates-step3/README.md)
+содержит следующий парный опыт с теми же параметрами и сохранёнными compiled variants.
+
 ## Что исполняется
 
 `TradingBenchmarkMain → BenchmarkRunner → SimulatedTradingClient → QuoteManager /
