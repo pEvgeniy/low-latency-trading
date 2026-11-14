@@ -6,9 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 /** Synthetic normalized matching-to-ITCH publication. No licensed feed, full protocol encoder or transport. */
-final class SyntheticItch {
-    record Packet(String session, long sequence, int count, List<Byte> bytes) {
-        Packet { bytes = List.copyOf(bytes); }
+public final class SyntheticItch {
+    public record Packet(String session, long sequence, int count, List<Byte> bytes) {
+        public Packet { bytes = List.copyOf(bytes); }
         ByteBuffer buffer() { var b = ByteBuffer.allocate(bytes.size()); bytes.forEach(b::put); return b.flip(); }
     }
     static Packet packet(String session, long sequence, byte[] message) {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.engine.NettyTradingRuntimeTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-14T12:12:53.963Z" hostname="DESKTOP-JKO15G4" time="0.188">
+  <properties/>
+  <testcase name="dangerousAndDuplicateConfigurationRejectedBeforeNetworking()" classname="org.hft.engine.NettyTradingRuntimeTest" time="0.023"/>
+  <testcase name="existingStrategyCalculationsAreUnchangedInShadowAdapter()" classname="org.hft.engine.NettyTradingRuntimeTest" time="0.006"/>
+  <testcase name="configuredSubsetDoesNotCreateOtherContexts()" classname="org.hft.engine.NettyTradingRuntimeTest" time="0.136"/>
+  <testcase name="defaultFixturesAreDeterministicMultiInstrumentAndIdempotentlyStop()" classname="org.hft.engine.NettyTradingRuntimeTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

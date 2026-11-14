@@ -1,0 +1,100 @@
+[
+  {
+    "path": "clean-build.log",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "7a6ec14d9b553ec79fd9052d2a43cd7fd84ea9f43ac0f1dc64016f2e0f0c3e68",
+    "actual": "7a6ec14d9b553ec79fd9052d2a43cd7fd84ea9f43ac0f1dc64016f2e0f0c3e68"
+  },
+  {
+    "path": "demo.llt",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "d8faace0d5f5b447efa7f9883f80288ff54998ebe47de30a88f7290abc13c608",
+    "actual": "d8faace0d5f5b447efa7f9883f80288ff54998ebe47de30a88f7290abc13c608"
+  },
+  {
+    "path": "demo.log",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "6bf8cf4b20ae101ea1e8092f3f2084a41e516916d0d9053795ce82f5f87a1caa",
+    "actual": "6bf8cf4b20ae101ea1e8092f3f2084a41e516916d0d9053795ce82f5f87a1caa"
+  },
+  {
+    "path": "java-version.txt",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "fcc367d168ce59906342a9cfbdae3bd6202b01439ccaac0eeaa3b2c697f92d6d",
+    "actual": "fcc367d168ce59906342a9cfbdae3bd6202b01439ccaac0eeaa3b2c697f92d6d"
+  },
+  {
+    "path": "README.md",
+    "byteIdentical": false,
+    "sameAfterLfNormalization": true,
+    "expected": "9d53ab240e80bb77d8fc693cf8b0f42effa23c3d7ed528217f0cac70b198a90b",
+    "actual": "15adecdeb9d65bc817395344f8d4bdd8ac90a279d679cf035db77561c64b0143"
+  },
+  {
+    "path": "replay.log",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "9b2d999fc34b22e5800a001a92994baea82d7b7dc6a2459feb9f0084ce2ddebb",
+    "actual": "9b2d999fc34b22e5800a001a92994baea82d7b7dc6a2459feb9f0084ce2ddebb"
+  },
+  {
+    "path": "restart-replay.log",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "4059ccbf906043e392bd65ed499dd84efd3047a91572d9c3d4c838f3aad1a667",
+    "actual": "4059ccbf906043e392bd65ed499dd84efd3047a91572d9c3d4c838f3aad1a667"
+  },
+  {
+    "path": "restart.log",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "4daba8c1b2982297b8d0aff6c71409a8bef7f3f35857d831a472435eca2e5aaa",
+    "actual": "4daba8c1b2982297b8d0aff6c71409a8bef7f3f35857d831a472435eca2e5aaa"
+  },
+  {
+    "path": "restarted.llt",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "a1bc1537b620e7799ba0aa8d91a60de4cb705d9336e3e7d2aef55adbd97ff380",
+    "actual": "a1bc1537b620e7799ba0aa8d91a60de4cb705d9336e3e7d2aef55adbd97ff380"
+  },
+  {
+    "path": "sources.sha256",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "79351bd514c50c23b621540c1324617a24ad31e7209eb0d68abee571c88262b8",
+    "actual": "79351bd514c50c23b621540c1324617a24ad31e7209eb0d68abee571c88262b8"
+  },
+  {
+    "path": "test-totals.json",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "2fa142e7576ce7c0b4681bf1492d3e46e37a09e0e30e1c0a65f0e16976651132",
+    "actual": "2fa142e7576ce7c0b4681bf1492d3e46e37a09e0e30e1c0a65f0e16976651132"
+  },
+  {
+    "path": "tests/TEST-org.hft.simulation.RuntimeQueuesTest.xml",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "5e710fa78a7a7b0257bd9adaf61a14ce986526d41635f94b3042e4a8a9ba4f63",
+    "actual": "5e710fa78a7a7b0257bd9adaf61a14ce986526d41635f94b3042e4a8a9ba4f63"
+  },
+  {
+    "path": "tests/TEST-org.hft.simulation.TradingEngineTest.xml",
+    "byteIdentical": true,
+    "sameAfterLfNormalization": false,
+    "expected": "621c96510f18e60bafbe127dc4f1185de288f2eb10badb2f7cce1a66ea52f51c",
+    "actual": "621c96510f18e60bafbe127dc4f1185de288f2eb10badb2f7cce1a66ea52f51c"
+  },
+  {
+    "path": "verification.md",
+    "byteIdentical": false,
+    "sameAfterLfNormalization": true,
+    "expected": "6a6180789935f150898b65f8fd824d7de7da7bd671f4a85df95690a3c3a62053",
+    "actual": "7dac50a980f271d89d20e3465802ad13d7908b113ac28996501ed37ce09b4054"
+  }
+]

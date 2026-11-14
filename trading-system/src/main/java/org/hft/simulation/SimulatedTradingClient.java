@@ -133,6 +133,12 @@ final class SimulatedTradingClient {
         if (!streamBlocked) applyContiguousOwnReports();
     }
 
+    /** Runtime transport incident: retain ordered deliveries until authoritative reconciliation.
+     * A disconnected/UNKNOWN lifecycle must not attempt normal report application while halted. */
+    void pauseOwnReports() {
+        streamBlocked = true;
+    }
+
     private void verifyDuplicateOwnReport(long sequence, OrderUpdate previous, OrderUpdate update) {
         if (!previous.equals(update)) {
             gateway.onTransportDisconnected();
@@ -140,7 +146,7 @@ final class SimulatedTradingClient {
         }
         duplicateReports = Math.incrementExact(duplicateReports);
         // Exercise the REAL production dedup path as well as stream identity.
-        if (sequence < nextOwn && update.kind() == OrderUpdate.Kind.FILL) quotes.onExecution(update);
+        if (!streamBlocked && sequence < nextOwn && update.kind() == OrderUpdate.Kind.FILL) quotes.onExecution(update);
     }
 
     private void bufferOwnReport(long sequence, OrderUpdate update) {

@@ -1,0 +1,164 @@
+{
+  "BTC-USD": {
+    "snapshot": {
+      "sequence": 100,
+      "bids": [
+        [
+          "100.00",
+          "1.00",
+          "00000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "asks": [
+        [
+          "100.10",
+          "1.00",
+          "00000000-0000-0000-0000-000000000002"
+        ]
+      ]
+    },
+    "initial": {
+      "type": "received",
+      "product_id": "BTC-USD",
+      "sequence": 101,
+      "order_id": "00000000-0000-0000-0000-000000000003"
+    },
+    "gap": {
+      "type": "received",
+      "product_id": "BTC-USD",
+      "sequence": 105,
+      "order_id": "00000000-0000-0000-0000-000000000004"
+    },
+    "recovery": {
+      "sequence": 105,
+      "bids": [
+        [
+          "99.00",
+          "1.00",
+          "00000000-0000-0000-0000-000000000001"
+        ]
+      ],
+      "asks": [
+        [
+          "99.10",
+          "1.00",
+          "00000000-0000-0000-0000-000000000002"
+        ]
+      ]
+    },
+    "bridge": {
+      "type": "received",
+      "product_id": "BTC-USD",
+      "sequence": 106,
+      "order_id": "00000000-0000-0000-0000-000000000005"
+    },
+    "adverse": [
+      {
+        "type": "change",
+        "product_id": "BTC-USD",
+        "sequence": 102,
+        "order_id": "00000000-0000-0000-0000-000000000001",
+        "new_price": "99.00",
+        "new_size": "1.00",
+        "old_size": "1.00"
+      },
+      {
+        "type": "change",
+        "product_id": "BTC-USD",
+        "sequence": 103,
+        "order_id": "00000000-0000-0000-0000-000000000002",
+        "new_price": "99.10",
+        "new_size": "1.00",
+        "old_size": "1.00"
+      }
+    ]
+  },
+  "ETH-USD": {
+    "snapshot": {
+      "sequence": 100,
+      "bids": [
+        [
+          "100.00",
+          "1.00",
+          "00000000-0000-0000-0000-000000000011"
+        ]
+      ],
+      "asks": [
+        [
+          "100.10",
+          "1.00",
+          "00000000-0000-0000-0000-000000000012"
+        ]
+      ]
+    },
+    "initial": {
+      "type": "received",
+      "product_id": "ETH-USD",
+      "sequence": 101,
+      "order_id": "00000000-0000-0000-0000-000000000013"
+    },
+    "gap": {
+      "type": "received",
+      "product_id": "ETH-USD",
+      "sequence": 105,
+      "order_id": "00000000-0000-0000-0000-000000000014"
+    },
+    "recovery": {
+      "sequence": 105,
+      "bids": [
+        [
+          "99.00",
+          "1.00",
+          "00000000-0000-0000-0000-000000000011"
+        ]
+      ],
+      "asks": [
+        [
+          "99.10",
+          "1.00",
+          "00000000-0000-0000-0000-000000000012"
+        ]
+      ]
+    },
+    "bridge": {
+      "type": "received",
+      "product_id": "ETH-USD",
+      "sequence": 106,
+      "order_id": "00000000-0000-0000-0000-000000000015"
+    },
+    "adverse": [
+      {
+        "type": "change",
+        "product_id": "ETH-USD",
+        "sequence": 102,
+        "order_id": "00000000-0000-0000-0000-000000000011",
+        "new_price": "99.00",
+        "new_size": "1.00",
+        "old_size": "1.00"
+      },
+      {
+        "type": "change",
+        "product_id": "ETH-USD",
+        "sequence": 103,
+        "order_id": "00000000-0000-0000-0000-000000000012",
+        "new_price": "99.10",
+        "new_size": "1.00",
+        "old_size": "1.00"
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "BTC-USD",
+      "status": "online",
+      "quote_increment": "0.01",
+      "base_increment": "0.00000001"
+    },
+    {
+      "id": "ETH-USD",
+      "status": "online",
+      "quote_increment": "0.01",
+      "base_increment": "0.00000001"
+    }
+  ]
+}

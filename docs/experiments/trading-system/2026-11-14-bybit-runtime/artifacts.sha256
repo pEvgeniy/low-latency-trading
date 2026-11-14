@@ -1,0 +1,17 @@
+f66936b91b7a93b3aad86cc79e288d0a4a883ec912fa27422dea30f116aff488  docs/experiments/trading-system/2026-11-14-bybit-runtime/clean-build.log
+5d62a7e8975440854544908345fe5fd3a465ecdf284139b580b0af59397a7067  docs/experiments/trading-system/2026-11-14-bybit-runtime/fixture-fifo.log
+c5927b9df3ccc7d1223dc4c452312e3a1ad9ff4b646d2578fa39b39a87ffada9  docs/experiments/trading-system/2026-11-14-bybit-runtime/fixture-pro-rata.log
+40f461120a54a0e1e60995f406ed087eec0b5180c61e30d8aeb4899263cb2e81  docs/experiments/trading-system/2026-11-14-bybit-runtime/live-paper-bootstrap-diagnostic.log
+bbc4a8a459f99e4920ccd66eae181b1c385d06e9e59d08a03608e2c166ee6be9  docs/experiments/trading-system/2026-11-14-bybit-runtime/live-paper.log
+640744b4386e4a4e06557c7a2001fd06fb87b0e29b984d8c0776230ad03732f8  docs/experiments/trading-system/2026-11-14-bybit-runtime/live-results.json
+3fb1c5839ff2bd0469c57578339ebd07cd14cc5b0d2eb8b839b376259fc7b0ba  docs/experiments/trading-system/2026-11-14-bybit-runtime/live-shadow.log
+ce88d116f4951e5e0537448c58e743e218dc098309db62d2957a7d2b15812115  docs/experiments/trading-system/2026-11-14-bybit-runtime/pro-rata.properties
+2d0262dd15013ceecbedda8ee51815a6181f1150639886131273cb1a6eb521c5  docs/experiments/trading-system/2026-11-14-bybit-runtime/README.md
+5d0bff593a31cf39776c5151e6cc2b06ad47a324ac9b2f6cb11f0dbd1badb622  docs/experiments/trading-system/2026-11-14-bybit-runtime/sources.sha256
+0ce97fef388598476f76298bd18d0ec663b1af8bba3782a71c9407f1e1b57993  docs/experiments/trading-system/2026-11-14-bybit-runtime/standalone-exit-codes.json
+bca51b803118d990ca964f99806df9dcc9a3615217682c15a42da7606d5644de  docs/experiments/trading-system/2026-11-14-bybit-runtime/standalone-live-paper.log
+d5d9b86ed63023c45d8fcde9520af56748f413fdff616bae4c0b5db4e0c7add5  docs/experiments/trading-system/2026-11-14-bybit-runtime/test-totals.json
+82b6a252519a7ff53b9e104be72ab93eae2d8962d0baa68aa630362e72037e87  docs/experiments/trading-system/2026-11-14-bybit-runtime/tests/TEST-org.hft.engine.TradingApplicationTest.xml
+a03fda9047ca7d91c484e9efe30b325d859e3aa0537358f51b5ae2cb365ad150  docs/experiments/trading-system/2026-11-14-bybit-runtime/tests/TEST-org.hft.marketdata.bybit.BybitMarketDataAdapterTest.xml
+ede4913901f30b80f966fcb60fd6dca5408bfd967924021d78f3c1de72fae530  docs/experiments/trading-system/2026-11-14-bybit-runtime/tests/TEST-org.hft.paper.PaperSessionTest.xml
+ef363e41866fb7fb06b0aaa4689ad9c48dfcd58ce584b15c75f71e7aaf9fd018  docs/experiments/trading-system/2026-11-14-bybit-runtime/verification.md

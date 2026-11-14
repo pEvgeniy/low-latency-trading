@@ -1,0 +1,78 @@
+
+> Task :trading-system:dependencies
+
+------------------------------------------------------------
+Project ':trading-system'
+------------------------------------------------------------
+
+runtimeClasspath - Runtime classpath of source set 'main'.
++--- io.netty:netty-bom:4.2.20.Final
+|    +--- io.netty:netty-codec-http:4.2.20.Final (c)
+|    +--- io.netty:netty-handler:4.2.20.Final (c)
+|    +--- io.netty:netty-resolver-dns:4.2.20.Final (c)
+|    +--- io.netty:netty-common:4.2.20.Final (c)
+|    +--- io.netty:netty-buffer:4.2.20.Final (c)
+|    +--- io.netty:netty-transport:4.2.20.Final (c)
+|    +--- io.netty:netty-codec-base:4.2.20.Final (c)
+|    +--- io.netty:netty-codec-compression:4.2.20.Final (c)
+|    +--- io.netty:netty-resolver:4.2.20.Final (c)
+|    +--- io.netty:netty-transport-native-unix-common:4.2.20.Final (c)
+|    \--- io.netty:netty-codec-dns:4.2.20.Final (c)
++--- io.netty:netty-codec-http -> 4.2.20.Final
+|    +--- io.netty:netty-common:4.2.20.Final
+|    +--- io.netty:netty-buffer:4.2.20.Final
+|    |    \--- io.netty:netty-common:4.2.20.Final
+|    +--- io.netty:netty-transport:4.2.20.Final
+|    |    +--- io.netty:netty-common:4.2.20.Final
+|    |    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|    |    \--- io.netty:netty-resolver:4.2.20.Final
+|    |         \--- io.netty:netty-common:4.2.20.Final
+|    +--- io.netty:netty-codec-base:4.2.20.Final
+|    |    +--- io.netty:netty-common:4.2.20.Final
+|    |    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|    |    \--- io.netty:netty-transport:4.2.20.Final (*)
+|    +--- io.netty:netty-codec-compression:4.2.20.Final
+|    |    +--- io.netty:netty-common:4.2.20.Final
+|    |    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|    |    +--- io.netty:netty-transport:4.2.20.Final (*)
+|    |    \--- io.netty:netty-codec-base:4.2.20.Final (*)
+|    \--- io.netty:netty-handler:4.2.20.Final
+|         +--- io.netty:netty-common:4.2.20.Final
+|         +--- io.netty:netty-resolver:4.2.20.Final (*)
+|         +--- io.netty:netty-buffer:4.2.20.Final (*)
+|         +--- io.netty:netty-transport:4.2.20.Final (*)
+|         +--- io.netty:netty-transport-native-unix-common:4.2.20.Final
+|         |    +--- io.netty:netty-common:4.2.20.Final
+|         |    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|         |    \--- io.netty:netty-transport:4.2.20.Final (*)
+|         \--- io.netty:netty-codec-base:4.2.20.Final (*)
++--- io.netty:netty-handler -> 4.2.20.Final (*)
++--- io.netty:netty-resolver-dns -> 4.2.20.Final
+|    +--- io.netty:netty-common:4.2.20.Final
+|    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|    +--- io.netty:netty-resolver:4.2.20.Final (*)
+|    +--- io.netty:netty-transport:4.2.20.Final (*)
+|    +--- io.netty:netty-codec-base:4.2.20.Final (*)
+|    +--- io.netty:netty-codec-dns:4.2.20.Final
+|    |    +--- io.netty:netty-common:4.2.20.Final
+|    |    +--- io.netty:netty-buffer:4.2.20.Final (*)
+|    |    +--- io.netty:netty-transport:4.2.20.Final (*)
+|    |    \--- io.netty:netty-codec-base:4.2.20.Final (*)
+|    \--- io.netty:netty-handler:4.2.20.Final (*)
+\--- com.fasterxml.jackson.core:jackson-databind:2.20.2
+     +--- com.fasterxml.jackson.core:jackson-annotations:2.20
+     +--- com.fasterxml.jackson.core:jackson-core:2.20.2
+     |    \--- com.fasterxml.jackson:jackson-bom:2.20.2
+     |         +--- com.fasterxml.jackson.core:jackson-annotations:2.20 (c)
+     |         +--- com.fasterxml.jackson.core:jackson-core:2.20.2 (c)
+     |         \--- com.fasterxml.jackson.core:jackson-databind:2.20.2 (c)
+     \--- com.fasterxml.jackson:jackson-bom:2.20.2 (*)
+
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+A web-based, searchable dependency report is available by adding the --scan option.
+
+BUILD SUCCESSFUL in 1s
+1 actionable task: 1 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

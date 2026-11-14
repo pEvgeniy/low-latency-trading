@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.binance.BinanceWebSocketTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-14T12:13:05.751Z" hostname="DESKTOP-JKO15G4" time="0.025">
+  <properties/>
+  <testcase name="invalidJsonFailureReleasesFrameAndClosesChannel()" classname="org.hft.marketdata.binance.BinanceWebSocketTest" time="0.008"/>
+  <testcase name="boundedFramesAndBinaryInputFailClosedWithoutLeaks()" classname="org.hft.marketdata.binance.BinanceWebSocketTest" time="0.001"/>
+  <testcase name="aggregatedFragmentsCannotExceedBound()" classname="org.hft.marketdata.binance.BinanceWebSocketTest" time="0.005"/>
+  <testcase name="realClientHandshakeAndWirePingPongCopyPayload()" classname="org.hft.marketdata.binance.BinanceWebSocketTest" time="0.008"/>
+  <testcase name="fragmentsAggregateOnceAndReleaseReferenceCountedInputs()" classname="org.hft.marketdata.binance.BinanceWebSocketTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

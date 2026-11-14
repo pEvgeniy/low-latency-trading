@@ -1,0 +1,489 @@
+{
+  "exchangeInfo": {
+    "symbols": [
+      {
+        "filters": [
+          {
+            "filterType": "PRICE_FILTER",
+            "tickSize": "0.01000000"
+          },
+          {
+            "filterType": "LOT_SIZE",
+            "stepSize": "0.00001000"
+          }
+        ],
+        "symbol": "BTCUSDT",
+        "status": "TRADING"
+      },
+      {
+        "filters": [
+          {
+            "filterType": "PRICE_FILTER",
+            "tickSize": "0.10000000"
+          },
+          {
+            "filterType": "LOT_SIZE",
+            "stepSize": "0.00100000"
+          }
+        ],
+        "symbol": "ETHUSDT",
+        "status": "TRADING"
+      },
+      {
+        "filters": [
+          {
+            "filterType": "PRICE_FILTER",
+            "tickSize": "0.00100000"
+          },
+          {
+            "filterType": "LOT_SIZE",
+            "stepSize": "0.01000000"
+          }
+        ],
+        "symbol": "SOLUSDT",
+        "status": "TRADING"
+      }
+    ]
+  },
+  "BTCUSDT": {
+    "snapshot": {
+      "asks": [
+        [
+          "100.02",
+          "0.00100"
+        ]
+      ],
+      "bids": [
+        [
+          "100.00",
+          "0.00100"
+        ]
+      ],
+      "lastUpdateId": 100
+    },
+    "recovery": {
+      "asks": [
+        [
+          "100.02",
+          "0.00100"
+        ]
+      ],
+      "bids": [
+        [
+          "100.00",
+          "0.00300"
+        ]
+      ],
+      "lastUpdateId": 105
+    },
+    "expectedRecovered": {
+      "asks": [
+        [
+          "100.02",
+          "0.00100"
+        ]
+      ],
+      "bids": [
+        [
+          "100.00",
+          "0.00300"
+        ]
+      ],
+      "lastUpdateId": 106
+    },
+    "expectedPeer": {
+      "asks": [
+        [
+          "100.02",
+          "0.00100"
+        ]
+      ],
+      "bids": [
+        [
+          "100.00",
+          "0.00300"
+        ]
+      ],
+      "lastUpdateId": 103
+    },
+    "initial": {
+      "stream": "btcusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000101,
+        "s": "BTCUSDT",
+        "U": 100,
+        "u": 101,
+        "b": [
+          [
+            "100.00",
+            "0.00200"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "update": {
+      "stream": "btcusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000102,
+        "s": "BTCUSDT",
+        "U": 102,
+        "u": 102,
+        "b": [
+          [
+            "100.00",
+            "0.00300"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "gap": {
+      "stream": "btcusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000105,
+        "s": "BTCUSDT",
+        "U": 105,
+        "u": 105,
+        "b": [
+          [
+            "100.00",
+            "0.00300"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "bridge": {
+      "stream": "btcusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000106,
+        "s": "BTCUSDT",
+        "U": 106,
+        "u": 106,
+        "b": [
+          [
+            "100.00",
+            "0.00300"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "peer": {
+      "stream": "btcusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000103,
+        "s": "BTCUSDT",
+        "U": 103,
+        "u": 103,
+        "b": [
+          [
+            "100.00",
+            "0.00300"
+          ]
+        ],
+        "a": []
+      }
+    }
+  },
+  "ETHUSDT": {
+    "snapshot": {
+      "asks": [
+        [
+          "10.2",
+          "0.010"
+        ]
+      ],
+      "bids": [
+        [
+          "10.0",
+          "0.010"
+        ]
+      ],
+      "lastUpdateId": 100
+    },
+    "recovery": {
+      "asks": [
+        [
+          "10.2",
+          "0.010"
+        ]
+      ],
+      "bids": [
+        [
+          "10.0",
+          "0.030"
+        ]
+      ],
+      "lastUpdateId": 105
+    },
+    "expectedRecovered": {
+      "asks": [
+        [
+          "10.2",
+          "0.010"
+        ]
+      ],
+      "bids": [
+        [
+          "10.0",
+          "0.030"
+        ]
+      ],
+      "lastUpdateId": 106
+    },
+    "expectedPeer": {
+      "asks": [
+        [
+          "10.2",
+          "0.010"
+        ]
+      ],
+      "bids": [
+        [
+          "10.0",
+          "0.030"
+        ]
+      ],
+      "lastUpdateId": 103
+    },
+    "initial": {
+      "stream": "ethusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000101,
+        "s": "ETHUSDT",
+        "U": 100,
+        "u": 101,
+        "b": [
+          [
+            "10.0",
+            "0.020"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "update": {
+      "stream": "ethusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000102,
+        "s": "ETHUSDT",
+        "U": 102,
+        "u": 102,
+        "b": [
+          [
+            "10.0",
+            "0.030"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "gap": {
+      "stream": "ethusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000105,
+        "s": "ETHUSDT",
+        "U": 105,
+        "u": 105,
+        "b": [
+          [
+            "10.0",
+            "0.030"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "bridge": {
+      "stream": "ethusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000106,
+        "s": "ETHUSDT",
+        "U": 106,
+        "u": 106,
+        "b": [
+          [
+            "10.0",
+            "0.030"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "peer": {
+      "stream": "ethusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000103,
+        "s": "ETHUSDT",
+        "U": 103,
+        "u": 103,
+        "b": [
+          [
+            "10.0",
+            "0.030"
+          ]
+        ],
+        "a": []
+      }
+    }
+  },
+  "SOLUSDT": {
+    "snapshot": {
+      "asks": [
+        [
+          "1.002",
+          "0.10"
+        ]
+      ],
+      "bids": [
+        [
+          "1.000",
+          "0.10"
+        ]
+      ],
+      "lastUpdateId": 100
+    },
+    "recovery": {
+      "asks": [
+        [
+          "1.002",
+          "0.10"
+        ]
+      ],
+      "bids": [
+        [
+          "1.000",
+          "0.30"
+        ]
+      ],
+      "lastUpdateId": 105
+    },
+    "expectedRecovered": {
+      "asks": [
+        [
+          "1.002",
+          "0.10"
+        ]
+      ],
+      "bids": [
+        [
+          "1.000",
+          "0.30"
+        ]
+      ],
+      "lastUpdateId": 106
+    },
+    "expectedPeer": {
+      "asks": [
+        [
+          "1.002",
+          "0.10"
+        ]
+      ],
+      "bids": [
+        [
+          "1.000",
+          "0.30"
+        ]
+      ],
+      "lastUpdateId": 103
+    },
+    "initial": {
+      "stream": "solusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000101,
+        "s": "SOLUSDT",
+        "U": 100,
+        "u": 101,
+        "b": [
+          [
+            "1.000",
+            "0.20"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "update": {
+      "stream": "solusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000102,
+        "s": "SOLUSDT",
+        "U": 102,
+        "u": 102,
+        "b": [
+          [
+            "1.000",
+            "0.30"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "gap": {
+      "stream": "solusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000105,
+        "s": "SOLUSDT",
+        "U": 105,
+        "u": 105,
+        "b": [
+          [
+            "1.000",
+            "0.30"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "bridge": {
+      "stream": "solusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000106,
+        "s": "SOLUSDT",
+        "U": 106,
+        "u": 106,
+        "b": [
+          [
+            "1.000",
+            "0.30"
+          ]
+        ],
+        "a": []
+      }
+    },
+    "peer": {
+      "stream": "solusdt@depth@100ms",
+      "data": {
+        "e": "depthUpdate",
+        "E": 1700000000103,
+        "s": "SOLUSDT",
+        "U": 103,
+        "u": 103,
+        "b": [
+          [
+            "1.000",
+            "0.30"
+          ]
+        ],
+        "a": []
+      }
+    }
+  }
+}

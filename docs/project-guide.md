@@ -700,6 +700,42 @@ capacity/operational profiles, HdrHistogram и post-drain correctness.
 [измерения и ограничения](experiments/trading-system/performance/analysis.md).
 Статус завершения Stage6 определяется отчётом, не наличием harness.
 
+### 7.22. LLT-025.1 — Netty Multi-Instrument Trading Engine Runtime
+
+Новое ТЗ пользователя от 14 ноября 2026 заменяет основной runtime: одна JVM, один Netty
+NIO EventLoop для сети, per-symbol L2 synchronization и существующей SHADOW strategy.
+FIXTURE_REPLAY по умолчанию; LIVE_READ_ONLY — явное подключение к публичным Binance WSS/REST.
+Нет live order-entry, risk reservations или own fills из агрегированных market data.
+Fixed-point metadata, snapshot/U-u recovery, generation guards, bounded retries/buffers и freshness
+проверяются offline tests. Новых modules нет; Netty/Jackson разрешены новым ТЗ для application main.
+[Текущая архитектура, CLI, inspection и verification](experiments/trading-system/2026-11-14-netty-runtime/README.md).
+Прежний queue runtime сохранён отдельным offline simulation scenario вместе с regression tests;
+[исторический отчёт](experiments/trading-system/2026-11-13-engine-runtime/README.md) не переписывается.
+Roadmap v1.0 не менялся. JMH/масштабной оптимизации и перехода к следующему этапу нет.
+
+### 7.23. LLT-025.2 — live market data и paper execution
+
+По прямому запросу пользователя добавлены Coinbase Exchange L3 и venue-neutral application
+boundary при сохранении Binance L2. В процессе — ровно одна выбранная venue, несколько symbols,
+один owner Netty EventLoop. Default FIXTURE_PAPER; explicit LIVE_PAPER и LIVE_SHADOW.
+Paper state отделён от public book. Переиспользуются OrderBook/L2Projection, QuoteManager,
+PreTradeRiskManager, GatewayControl, OrderLifecycleTracker/ExecutionJournal/StrategyLedger,
+MatchingEngine FIFO/Pro-Rata. Domain semantics прежней simulation не меняется.
+
+Уточнение пользователя заменяет исходный запрет API keys: разрешён key только для market data,
+поскольку настоящий Coinbase FULL/L3 feed требует authentication. Real order-entry по-прежнему
+отсутствует. Без Coinbase Exchange key/secret/passphrase authenticated live не считается проверенным.
+[Контракт, конфиги, архитектура и результаты](experiments/trading-system/2026-11-14-paper-runtime/README.md).
+Roadmap и benchmarks этим шагом не изменяются.
+
+### 7.24. Bybit Spot adapter
+
+По прямому запросу пользователя добавлен третий configurable adapter: BYBIT_SPOT.
+Public full L2 с REST/WS exact (seq,u) anchor, bounded bootstrap/replay, recovery и heartbeat.
+Одна venue/один owner EventLoop, real orders запрещены. Binance/Coinbase сохранены.
+[Протокол, конфиг, tests и реальная live-проверка](experiments/trading-system/2026-11-14-bybit-runtime/README.md).
+
+
 ## 8. Performance: что и как измерять
 
 Для чтения сетевого кода отдельно от метрик есть

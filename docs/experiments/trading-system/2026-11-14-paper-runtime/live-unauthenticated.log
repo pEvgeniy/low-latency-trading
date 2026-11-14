@@ -1,0 +1,53 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources UP-TO-DATE
+> Task :trading-system:classes
+
+> Task :trading-system:run
+Trading Engine LLT-025.2
+Mode: LIVE_SHADOW
+Venue: COINBASE_EXCHANGE
+Symbols: [BTC-USD, ETH-USD]
+Owner EventLoops: 1
+Order entry: SIMULATED ONLY; no authenticated APIs
+Fees: 0; slippage: 0; execution: NONE / SHADOW
+Application: STARTING | COINBASE_EXCHANGE | startup
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=2190) HTTP(started=4, completed=3, failed=0, pending=1) [BTC-USD:tcp=true,tls=true,sent=true,bytes=27380]
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=3535) HTTP(started=4, completed=3, failed=0, pending=1) [BTC-USD:tcp=true,tls=true,sent=true,bytes=27380]
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=5149) HTTP(started=4, completed=3, failed=0, pending=1) [BTC-USD:tcp=true,tls=true,sent=true,bytes=27380]
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=6494) HTTP(started=4, completed=3, failed=1, pending=0) []
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=7839) HTTP(started=4, completed=3, failed=1, pending=0) []
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: RECOVERING | COINBASE_EXCHANGE | invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} | WS(active=true, autoRead=true, bytes=9184) HTTP(started=4, completed=3, failed=1, pending=0) []
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Application: STOPPED | COINBASE_EXCHANGE | bounded shutdown; inspect unresolved orders
+ETH-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+BTC-USD | Market=DESYNCHRONIZED: invalid frame: java.lang.IllegalArgumentException: {"type":"error","message":"Failed to subscribe","reason":"level2, level3, and full channels now require authentication. https://docs.cloud.coinbase.com/exchange/docs/websocket-auth"} ready=false seq=0 bid= ask=
+Exception in thread "main" java.lang.IllegalStateException: LIVE never synchronized all instruments
+	at org.hft.engine.cli.TradingEngineMain.main(TradingEngineMain.java:31)
+
+> Task :trading-system:run FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:run' (registered by plugin 'org.gradle.application').
+> Process 'command 'C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 36s
+3 actionable tasks: 2 executed, 1 up-to-date

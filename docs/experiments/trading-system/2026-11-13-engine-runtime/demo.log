@@ -1,0 +1,8 @@
+STARTING journal=C:\Users\progg\IdeaProjects\low-latency-trading\docs\experiments\trading-system\2026-11-13-engine-runtime\demo.llt
+RECOVERING: risk-increasing commands blocked
+ACTIVE: synchronized market + reconciled orders + authorization=demo-operator
+Strategy -> Risk -> outbound SPSC -> MatchingEngine -> executions SPSC: PASS
+DEGRADED: real feed sequence gap; dispatch blocked
+ACTIVE: synchronized market + reconciled orders + authorization=demo-operator
+STOPPING -> STOPPED position=4 cash=-79984 fills=1 outstandingNotional=0 journalEntries=19 unresolved=[] marketOverflows=0 executionOverflows=0
+full replay + execution journal PASS events=30 checksum=2e9286c54cc40572679cea60c0f01d962382aaa3510ffc8d38572200bd8b7ba7

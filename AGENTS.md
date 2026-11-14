@@ -109,7 +109,8 @@ Source of truth — README.md (навигация) и docs/project-guide.md, о�
 ## Организация репозитория (12 ноября 2026)
 
 - `trading-system`: самостоятельная runnable система со своими runtime components и
-  system integration/scheduler tests. Main JDK-only, imports org.hft.experiments запрещены.
+  system integration/scheduler tests. Domain остаётся JDK-only; Netty/Jackson в application runtime
+  разрешены новым ТЗ LLT-025.1 от 14 ноября 2026. Imports org.hft.experiments запрещены.
   Здесь нет учебных demos/fixtures/component suites/JMH/A-B. Код системы не зависит от labs.
 - `trading-labs`: все завершённые учебные implementations, unit/component suites,
   fixtures, demos, book A/B/JMH и concurrency/JVM/transport experiments.
@@ -135,3 +136,34 @@ Source of truth — README.md (навигация) и docs/project-guide.md, о�
 - Архивные run directories, raw results, source snapshots и checksum manifests не переписывать.
 - SBE/Aeron source sets сохраняют Agrona 2.4.0, main quote channel — 2.6.1;
   verifySbeDependencies проверяет effective classpaths. Не объединять их без отдельной задачи.
+
+## LLT-025.1 — новое ТЗ 14 ноября 2026
+
+- Основной application runtime: один Netty NIO EventLoop для WSS/HTTPS, routing, L2 state и SHADOW strategy.
+- Несколько инструментов — отдельные InstrumentContext, общий owner; не создавать queues/threads/JVM per symbol.
+- FIXTURE_REPLAY по умолчанию; LIVE_READ_ONLY включается явно, только публичные Binance market-data endpoints.
+- Никаких реальных orders/API keys/reservations/own fills в live. Переиспользовать InventoryAwareStrategy.
+- Binance diff depth — L2 aggregate SET quantity, zero deletes; не создавать фиктивные L3 IDs.
+- Metadata, snapshot bootstrap, U/u continuity, generation guards, bounded buffers/retries и freshness обязательны.
+- Старый queued runtime и RuntimeSpsc/RuntimeMpsc сохранены только для explicit offline simulation/legacy replay tests.
+- Main class: org.hft.engine.cli.TradingEngineMain; --mode=simulation выбирает прежний offline scenario.
+- Netty4.2.20.Final/Jackson2.20.2 разрешены новым ТЗ; прежнее ограничение JDK-only main заменено для application runtime.
+- Текущий контракт и результат LIVE validation: docs/experiments/trading-system/2026-11-14-netty-runtime/README.md.
+- Roadmap v1.0 не менять; JMH/масштабная оптимизация в этой лабораторной не выполняются.
+
+## LLT-025.2 — venue adapters и paper execution, 14 ноября 2026
+
+- Текущее application: TradingApplication, default FIXTURE_PAPER; LIVE_PAPER/LIVE_SHADOW явно.
+- Ровно одна venue в процессе: Coinbase Exchange L3, Binance Spot L2 или Bybit Spot L2; symbols из config.
+- Один Netty owner для всех mutable market/trading/paper operations, без новых SPSC/MPSC.
+- Paper orders/fills отделены от authoritative public books и помечены SIMULATED.
+- Переиспользовать текущие QuoteManager/Risk/Gateway/tracker/accounting/MatchingEngine; их checks сохранять.
+- Пользователь разрешил credentials исключительно для market data после реального Coinbase auth reject.
+  Exchange key/secret/passphrase читать только из environment, не логировать и не хранить в repo.
+  Real order-entry запрещён; ключа пока нет, successful authenticated LIVE не заявлять.
+- Подробности/ограничения: docs/experiments/trading-system/2026-11-14-paper-runtime/README.md.
+
+- По запросу «добавь ещё Bybit» добавлен public BYBIT_SPOT: full L2, exact REST/WS (seq,u)
+  anchor, consecutive u, reset u=1 с fresh metadata; seq не обязан быть последовательным.
+  API key Bybit не нужен. Не выдавать агрегированную книгу за L3 и не подключать order-entry.
+  Контракт: docs/experiments/trading-system/2026-11-14-bybit-runtime/README.md.

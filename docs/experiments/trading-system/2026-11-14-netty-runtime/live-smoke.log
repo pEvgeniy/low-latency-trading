@@ -1,0 +1,53 @@
+> Task :trading-system:compileJava UP-TO-DATE
+> Task :trading-system:processResources UP-TO-DATE
+> Task :trading-system:classes UP-TO-DATE
+
+> Task :trading-system:run
+Trading Engine � LLT-025.1
+Mode: LIVE_READ_ONLY
+Venue: BINANCE_SPOT
+Symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+Netty owner event loops: 1
+Real order entry: DISABLED
+Strategy: SHADOW, hypothetical inventory=0
+Application: STARTING | connected=false | reason=startup
+Metrics: Metrics[receivedMessages=0, handlerCount=0, handlerTotalNanos=0, longestHandlerNanos=0, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=0, durationBuckets=[]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=-1
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=-1
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=-1
+Metrics: Metrics[receivedMessages=18, handlerCount=18, handlerTotalNanos=3800, longestHandlerNanos=400, longestSchedulingLagNanos=147257100, reconnectAttempts=0, heapUsedBytes=23099592, durationBuckets=[18, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+Metrics: Metrics[receivedMessages=18, handlerCount=18, handlerTotalNanos=3800, longestHandlerNanos=400, longestSchedulingLagNanos=147257100, reconnectAttempts=0, heapUsedBytes=24215536, durationBuckets=[18, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+ETHUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+SOLUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=2 ageNanos=-1
+Metrics: Metrics[receivedMessages=18, handlerCount=18, handlerTotalNanos=3800, longestHandlerNanos=400, longestSchedulingLagNanos=147257100, reconnectAttempts=0, heapUsedBytes=24215536, durationBuckets=[18, 0, 0, 0, 0, 0, 0, 0]]
+Application: STOPPED | connected=false | reason=WebSocket connected
+BTCUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=3 ageNanos=-1
+ETHUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=3 ageNanos=-1
+SOLUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=3 ageNanos=-1
+Metrics: Metrics[receivedMessages=18, handlerCount=18, handlerTotalNanos=3800, longestHandlerNanos=400, longestSchedulingLagNanos=147257100, reconnectAttempts=0, heapUsedBytes=24861800, durationBuckets=[18, 0, 0, 0, 0, 0, 0, 0]]
+Exception in thread "main" java.lang.IllegalStateException: LIVE smoke did not synchronize: WebSocket connected
+	at org.hft.engine.cli.TradingEngineMain.main(TradingEngineMain.java:37)
+
+
+> Task :trading-system:run FAILED
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:run' (registered by plugin 'org.gradle.application').
+> Process 'command 'C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 21s
+3 actionable tasks: 1 executed, 2 up-to-date

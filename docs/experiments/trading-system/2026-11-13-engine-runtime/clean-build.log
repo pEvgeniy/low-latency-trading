@@ -1,0 +1,223 @@
+> Task :memory-layout-lab:clean
+> Task :trading-labs:clean
+> Task :trading-system:clean
+> Task :clean
+> Task :memory-layout-lab:compileJava
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes
+> Task :memory-layout-lab:jar
+> Task :memory-layout-lab:startScripts
+> Task :memory-layout-lab:distTar
+> Task :memory-layout-lab:distZip
+> Task :memory-layout-lab:assemble
+> Task :trading-labs:compileJava
+> Task :trading-labs:processResources NO-SOURCE
+> Task :trading-labs:classes
+> Task :trading-labs:jar
+> Task :trading-labs:assemble
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:startScripts
+> Task :trading-system:distTar
+> Task :trading-system:distZip
+> Task :trading-system:assemble
+> Task :assemble
+> Task :memory-layout-lab:compileTestJava
+> Task :memory-layout-lab:processTestResources NO-SOURCE
+> Task :memory-layout-lab:testClasses
+> Task :memory-layout-lab:test
+> Task :memory-layout-lab:check
+> Task :trading-labs:compileTestJava
+> Task :trading-labs:processTestResources NO-SOURCE
+> Task :trading-labs:testClasses
+> Task :trading-labs:test
+> Task :trading-labs:compileExperimentsJava
+> Task :trading-labs:processExperimentsResources NO-SOURCE
+> Task :trading-labs:experimentsClasses
+> Task :trading-labs:compileAbaTestJava
+> Task :trading-labs:processAbaTestResources NO-SOURCE
+> Task :trading-labs:abaTestClasses
+> Task :trading-labs:testAba
+> Task :trading-labs:compileAeronExamplesJava
+> Task :trading-labs:processAeronExamplesResources NO-SOURCE
+> Task :trading-labs:aeronExamplesClasses
+> Task :trading-labs:compileAeronLabJava
+> Task :trading-labs:processAeronLabResources NO-SOURCE
+> Task :trading-labs:aeronLabClasses
+> Task :trading-labs:compileAeronTestJava
+> Task :trading-labs:processAeronTestResources NO-SOURCE
+> Task :trading-labs:aeronTestClasses
+> Task :trading-labs:testAeron
+> Task :trading-labs:compileAgronaLabJava
+> Task :trading-labs:processAgronaLabResources NO-SOURCE
+> Task :trading-labs:agronaLabClasses
+> Task :trading-labs:compileAgronaTestJava
+> Task :trading-labs:processAgronaTestResources NO-SOURCE
+> Task :trading-labs:agronaTestClasses
+> Task :trading-labs:testAgrona
+> Task :trading-labs:compileBackpressureTestJava
+> Task :trading-labs:processBackpressureTestResources NO-SOURCE
+> Task :trading-labs:backpressureTestClasses
+> Task :trading-labs:testBackpressure
+> Task :trading-labs:generateSbe
+> Task :trading-labs:compileSbeLabJava
+> Task :trading-labs:processSbeLabResources NO-SOURCE
+> Task :trading-labs:sbeLabClasses
+> Task :trading-labs:compileBookPipelineJava
+> Task :trading-labs:processBookPipelineResources NO-SOURCE
+> Task :trading-labs:bookPipelineClasses
+> Task :trading-labs:compileBookPipelineTestJava
+> Task :trading-labs:processBookPipelineTestResources NO-SOURCE
+> Task :trading-labs:bookPipelineTestClasses
+> Task :trading-labs:testBookPipeline
+> Task :trading-labs:compileBookPipelineMetricsJava
+> Task :trading-labs:processBookPipelineMetricsResources NO-SOURCE
+> Task :trading-labs:bookPipelineMetricsClasses
+> Task :trading-labs:compileBookPipelineMetricsTestJava
+> Task :trading-labs:processBookPipelineMetricsTestResources NO-SOURCE
+> Task :trading-labs:bookPipelineMetricsTestClasses
+> Task :trading-labs:testBookPipelineMetrics
+> Task :trading-labs:compileCasContentionTestJava
+> Task :trading-labs:processCasContentionTestResources NO-SOURCE
+> Task :trading-labs:casContentionTestClasses
+> Task :trading-labs:testCasContention
+> Task :trading-labs:compileDisruptorLabJava
+> Task :trading-labs:processDisruptorLabResources NO-SOURCE
+> Task :trading-labs:disruptorLabClasses
+> Task :trading-labs:compileDisruptorTestJava
+> Task :trading-labs:processDisruptorTestResources NO-SOURCE
+> Task :trading-labs:disruptorTestClasses
+> Task :trading-labs:testDisruptor
+> Task :trading-labs:compileJctoolsLabJava
+> Task :trading-labs:processJctoolsLabResources NO-SOURCE
+> Task :trading-labs:jctoolsLabClasses
+> Task :trading-labs:compileJctoolsTestJava
+> Task :trading-labs:processJctoolsTestResources NO-SOURCE
+> Task :trading-labs:jctoolsTestClasses
+LLT-010.2 B - JCTools 4.0.7; capacity=1024; 4P/1C; immutable Quote; SPIN retry
+JVM: OpenJDK 64-Bit Server VM 21.0.4+7-LTS
+OS: Windows 11 amd64
+JVM args: []
+Correctness poll: published=400000 consumed=400000 perProducer=[100000, 100000, 100000, 100000] lost=0 duplicates=0 orderViolations=0 payloadViolations=0
+Correctness relaxedPoll: published=400000 consumed=400000 perProducer=[100000, 100000, 100000, 100000] lost=0 duplicates=0 orderViolations=0 payloadViolations=0
+> Task :trading-labs:testJctools
+> Task :trading-labs:compileJitLabJava
+> Task :trading-labs:processJitLabResources NO-SOURCE
+> Task :trading-labs:jitLabClasses
+> Task :trading-labs:compileJitLabTestJava
+> Task :trading-labs:processJitLabTestResources NO-SOURCE
+> Task :trading-labs:jitLabTestClasses
+> Task :trading-labs:testJitLab
+> Task :trading-labs:compileLinearizabilityTestJava
+> Task :trading-labs:processLinearizabilityTestResources NO-SOURCE
+> Task :trading-labs:linearizabilityTestClasses
+
+> Task :trading-labs:testLinearizability
+
+LinearizabilityCheckerTest > realTreiberHistories() STANDARD_OUT
+    LLT-008.1 — Linearizability Checker
+    Deterministic histories:
+      Valid histories accepted: 10
+      Invalid histories rejected: 7
+    Treiber Stack: StampedTreiberStack (fresh nodes)
+      Threads: 3
+      Operations per history: 6
+      Histories checked: 1000
+      Linearizable: 1000
+      Non-linearizable: 0
+    Checker:
+      Backtracking implemented: yes
+      Real-time order preserved: yes
+      Sequential reference model: yes
+
+> Task :trading-labs:prepareCountedMpsc
+> Task :trading-labs:compileMpscContentionJava
+> Task :trading-labs:processMpscContentionResources NO-SOURCE
+> Task :trading-labs:mpscContentionClasses
+> Task :trading-labs:compileMpscContentionTestJava
+> Task :trading-labs:compileQueueBaselineTestJava
+> Task :trading-labs:processMpscContentionTestResources NO-SOURCE
+> Task :trading-labs:mpscContentionTestClasses
+> Task :trading-labs:processQueueBaselineTestResources NO-SOURCE
+> Task :trading-labs:queueBaselineTestClasses
+> Task :trading-labs:testMpscContention
+
+> Task :trading-labs:compileNettyExamplesJava
+
+Note: Some input files use or override a deprecated API.
+> Task :trading-labs:processNettyExamplesResources NO-SOURCE
+> Task :trading-labs:nettyExamplesClasses
+Note: Recompile with -Xlint:deprecation for details.
+> Task :trading-labs:compileNettyExamplesTestJava
+> Task :trading-labs:processNettyExamplesTestResources NO-SOURCE
+> Task :trading-labs:nettyExamplesTestClasses
+> Task :trading-labs:testNettyExamples
+> Task :trading-labs:compileNioExamplesJava
+> Task :trading-labs:processNioExamplesResources NO-SOURCE
+> Task :trading-labs:nioExamplesClasses
+> Task :trading-labs:compileNioExamplesTestJava
+> Task :trading-labs:processNioExamplesTestResources NO-SOURCE
+> Task :trading-labs:nioExamplesTestClasses
+> Task :trading-labs:testNioExamples
+> Task :trading-labs:compileSbeTestJava
+> Task :trading-labs:processSbeTestResources NO-SOURCE
+> Task :trading-labs:sbeTestClasses
+> Task :trading-labs:testSbe
+
+> Task :trading-labs:compileSchedulerLabJava
+Note: C:\Users\progg\IdeaProjects\low-latency-trading\trading-labs\transport\network\src\main\java\org\hft\experiments\netty\NettyUdpReceiver.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :trading-labs:processSchedulerLabResources NO-SOURCE
+> Task :trading-labs:schedulerLabClasses
+> Task :trading-labs:compileSchedulerLabTestJava
+> Task :trading-labs:processSchedulerLabTestResources NO-SOURCE
+> Task :trading-labs:schedulerLabTestClasses
+> Task :trading-labs:testSchedulerLab
+> Task :trading-labs:compileTransportBenchmarkJava
+> Task :trading-labs:processTransportBenchmarkResources NO-SOURCE
+> Task :trading-labs:transportBenchmarkClasses
+> Task :trading-labs:compileTransportBenchmarkTestJava
+> Task :trading-labs:processTransportBenchmarkTestResources NO-SOURCE
+> Task :trading-labs:transportBenchmarkTestClasses
+> Task :trading-labs:testTransportBenchmark
+> Task :trading-labs:verifyIsolation
+
+> Task :trading-labs:verifySbeDependencies
+SBE tool Agrona 2.6.1; codec/tests/JMH and existing Aeron Agrona 2.4.0 verified
+
+> Task :trading-labs:check
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+> Task :trading-system:compilePerformanceTestJava
+> Task :trading-system:processPerformanceTestResources NO-SOURCE
+> Task :trading-system:performanceTestClasses
+> Task :trading-system:testPerformance
+> Task :trading-system:verifyIsolation
+> Task :trading-system:check
+> Task :check
+> Task :build
+> Task :memory-layout-lab:build
+> Task :trading-labs:build
+> Task :trading-system:build
+
+> Task :trading-system:simulationDemo
+R1 FIFO faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3646ef47a98967f2ca5c87a195fb172a5a7f18bbab20372e9d89c02efd614038 exact replay/oracles PASS
+R2 PRO_RATA faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=4bab2c8ffd2152831378831168f436a99a26f903115b5b6036a13c4c2c53236e exact replay/oracles PASS
+R3 FIFO faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3f67c6dbca41083aed5f687910fb5379571cdd4e3f3ca004263a51957c996dca exact replay/oracles PASS
+R4 PRO_RATA faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3528fca968cf35d65097972e865892211fd48e857e93d440364435248f6053ad exact replay/oracles PASS
+
+> Task :trading-system:installDist
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 31s
+82 actionable tasks: 82 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

@@ -8,11 +8,11 @@ import java.util.*;
 import java.util.function.Consumer;
 
 /** Exchange-owned state only. Routing metadata is not a second client lifecycle tracker. */
-final class SimulatedExchange {
-    record OwnDelivery(long sequence, OrderUpdate update) { }
-    record Execution(long tradeId, long orderId, MatchingOrder.Side side, long quantity, long priceTicks) { }
-    record Publication(long batchId, List<SyntheticItch.Packet> market, List<OwnDelivery> own) {
-        Publication { market = List.copyOf(market); own = List.copyOf(own); }
+public final class SimulatedExchange {
+    public record OwnDelivery(long sequence, OrderUpdate update) { }
+    public record Execution(long tradeId, long orderId, MatchingOrder.Side side, long quantity, long priceTicks) { }
+    public record Publication(long batchId, List<SyntheticItch.Packet> market, List<OwnDelivery> own) {
+        public Publication { market = List.copyOf(market); own = List.copyOf(own); }
     }
     final MatchingEngine engine;
     private final Map<String, MatchingOrder> ownOrders = new TreeMap<>();

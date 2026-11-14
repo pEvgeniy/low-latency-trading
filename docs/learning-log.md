@@ -3188,6 +3188,65 @@
   затем точный повтор серий. Причина всех tails пока не установлена.
 - [Отчёт и raw results](experiments/trading-system/2026-11-13-final-a325552b/report.md).
 
+## 13 ноября 2026 — LLT-025.1: Trading Engine Runtime & State Ownership
+
+- По прямому запросу пользователя Codex реализовал standalone TradingEngineMain внутри
+  прежнего trading-system. Это работа Codex, не самостоятельная реализация учащегося.
+- Три owner threads: trading state, existing exchange/matching, disk journal. Клиентские
+  компоненты private у reducer; Thread identity проверяется до state access/mutation.
+- Independent object-payload SPSC/MPSC ports сохраняют JMM publication/reuse protocol labs,
+  не создают dependency на labs/performance. Существующие locks/checks не удалялись.
+- Startup/restart RECOVERING, market sync + own reconciliation + отдельная authorization.
+  Gap/execution loss/UNKNOWN закрывают dispatch. Kill/stop обходят переполненный control queue.
+- UNKNOWN test выявил, что halted tracker нельзя кормить обычными reports: runtime теперь
+  явно buffer-ит их через pauseOwnReports до reconciliation, не освобождая pending risk.
+- Journal writer получает immutable sequenced inputs/outcomes; replay использует тот же
+  reducer. CRC/torn-tail detection и CREATE_NEW защищают от молчаливого overwrite; unclean
+  live resume отклоняется. Clean simulator restart сохраняет unresolved commitments.
+- Реальный threaded demo: position4, cash−79984 half-tick*share, fills1, outstandingNotional0,
+  unresolved=[], feed gap/recovery и authorized ACTIVE пройдены, full replay совпал.
+- 17 специализированных runtime/queue tests; полный clean build и прежние suites —
+  [verification](experiments/trading-system/2026-11-13-engine-runtime/verification.md).
+- Ограничения: async journal без fsync-before-send/exactly-once; histories/recovery payload
+  не ограничены общим memory budget; только synthetic exchange, authorization демонстрационная.
+  Оптимизации/JMH не запускались. Следующий этап требует отдельного согласования.
+
+## 14 ноября 2026 — LLT-025.1: packages по ответственности
+
+- По запросу пользователя Codex перенёс runtime из simulation в org.hft.engine,
+  CLI — в org.hft.engine.cli, очереди — в org.hft.concurrent; tests следуют packages.
+- Reducer, события и journal/replay остаются package-private внутри engine.
+  EngineReplay предоставляет immutable diagnostics для CLI. Mutable state simulator
+  доступен runtime только через SimulationRuntimeAdapter; book/risk/quotes/tracker не выдаются.
+- Journal v1 теперь использует прежние schema type names независимо от Java package.
+  Golden fixture до переноса проверяет replay/checksum и byte-identical re-encoding.
+  R1–R4 hashes сохранены; бизнес-логика и ownership contracts не менялись.
+- Новых Gradle modules/dependencies нет. Старые run reports и manifests не переписывались.
+- [Карта packages и проверки](architecture/trading-engine-packages.md).
+
+## 14 ноября 2026 — LLT-025.1: новое Netty multi-instrument ТЗ
+
+- По прямому запросу пользователя Codex реализовал новый основной runtime: одна JVM,
+  один NioEventLoopGroup(1), независимые L2 contexts, Binance public WSS/HTTPS и SHADOW
+  через существующую InventoryAwareStrategy. Это реализация Codex, не самостоятельная работа учащегося.
+- FIXTURE_REPLAY по умолчанию, LIVE_READ_ONLY включается явно. Новых queues нет; старый
+  queued runtime сохранён explicit --mode=simulation и продолжает использовать existing MatchingEngine.
+- Fixed-point metadata, atomic L2 SET/delete, U/u snapshot bootstrap, generation guards,
+  bounded buffer/retries/timeouts и freshness проверены. Duplicate traffic не освежает active market;
+  stale SHADOW подавляется даже до periodic task. Replay chunks по64 не монополизируют owner.
+- Main теперь использует разрешённые новым ТЗ Netty4.2.20.Final/Jackson2.20.2. Domain остаётся
+  JDK-only, modules/source ownership не менялись. Roadmap v1.0 не редактировался.
+- Полный clean build:812 test executions,0 failures/errors/skipped. Это754 прежних +18
+  предыдущего runtime/refactor +40 новых tests. R1–R4 hashes сохранены. JMH не запускался.
+- Установленный offline demo прошёл точные L2/sequence assertions для трёх symbols и recovery BTC;
+  финальные IDs106/103/103, book checksum eea459784dbf45c7952773b75a4a12ee523f4b26340c8bc20447c911350f75c3.
+- LIVE smoke не прошёл: TLS/WSS и exchangeInfo успешны, depth responses частичные и timeout;
+  ready/SHADOW не открываются. Local TLS+64KB+parallel HTTP/WSS tests проходят. Пользователь сообщил
+  о переключении VPN; fresh-process повтор также не синхронизировал книги. Причина не установлена,
+  сетевой фактор не объявляется доказанным. Лабораторная пока не закрыта по LIVE acceptance.
+- [ТЗ/архитектура/inspection](experiments/trading-system/2026-11-14-netty-runtime/README.md),
+  [verification и raw logs](experiments/trading-system/2026-11-14-netty-runtime/verification.md).
+
 ## Шаблон следующей записи
 
 - Topic / task ID:
@@ -3200,3 +3259,46 @@
 - Failure modes and limitations:
 - Review notes:
 - Next learning step:
+
+## 14 ноября 2026 — LLT-025.2: Coinbase L3, venue adapters и paper execution
+
+- Topic / task ID: продолжение LLT-025.1 по новому прямому запросу на реализацию;
+  сохранить Binance L2, выбрать одну venue через config, добавить Coinbase L3 и local paper pipeline.
+- Theory / sources: Coinbase FULL channel + REST level3, текущая WebSocket authentication,
+  Exchange HMAC key/secret/passphrase; ссылки и точные run evidence в
+  docs/experiments/trading-system/2026-11-14-paper-runtime/README.md.
+- Реализацию писал Codex, не считать самостоятельной работой учащегося.
+- Переиспользованы OrderBook/L2Projection, InventoryAwareStrategy/QuoteManager,
+  shared PreTradeRiskManager/GatewayControl, OrderLifecycleTracker/ExecutionJournal/StrategyLedger,
+  MatchingEngine FIFO/Pro-Rata. Paper state отделён от authoritative public books.
+- Добавлены exact tick/lot→quote currency conversion, symbol-scoped quote isolation,
+  bounded paper event dispatch, conservative consumed-liquidity ledger, fail-closed recovery/reset.
+  Domain locks/checks сохранены, default old QuoteManager constructor не меняет semantics.
+- Tests:37 новых, полный clean build849 tests PASS; R1–R4 hashes неизменны, exact replay/oracles PASS.
+  Standalone fixtures Coinbase/Binance × FIFO/PRO_RATA проходят S1–S5 с independent accounting oracle.
+- Реальный Coinbase WSS ответил, что FULL/L3 требует authentication. Пользователь разрешил key
+  только для market data; signer готов и проверен offline. Ключа пока нет, authenticated LIVE
+  не проверен, успешную live-приёмку не заявлять. Real order-entry отсутствует.
+- Ограничения: zero fees/slippage, initial positions0, in-memory paper state,
+  conservative immediate execution и bounded JSON parse; simulated PnL не реальная доходность.
+- JMH/tuning не выполнялись; следующий этап без согласия пользователя не начинать.
+
+## 14 ноября 2026 — Bybit Spot adapter к LLT-025.2
+
+- Прямой запрос пользователя: добавить ещё Bybit, сохранить configurable one-venue runtime.
+- Реализацию писал Codex; не считать самостоятельной работой учащегося.
+- Bybit public full orderbook — L2, не L3. Exact REST/WS (seq,u) anchor, consecutive u,
+  nonconsecutive seq, generation guards, bounded buffer/retries/64-event replay, fresh metadata
+  при rebootstrap, opt-in JSON heartbeat20s. Public Spot USDT, API keys не требуются.
+- Один прежний owner EventLoop и paper pipeline, без новых dependencies/modules/queues/threads.
+- Live paper выявил initial empty-book gate bug: исправлен, отдельный regression test;
+  после настоящего gap authorized reset по-прежнему обязателен. Scale change существующего
+  paper state приводит к halt/explicit restart, без переинтерпретации старого accounting.
+- Tests:14 новых Bybit +2 paper regressions; весь clean build865 tests PASS, failures/errors/skipped0.
+  S1–S5 для всех3 venues ×2 matching policies проходят exact replay/independent accounting.
+  R1–R4 hashes сохранены, exact replay/oracles PASS; JMH/tuning не проводились.
+- Реальные Bybit LIVE_SHADOW и LIVE_PAPER: BTCUSDT/ETHUSDT SYNCED, ACTIVE, quotes;
+  passive simulated fills0, shutdown reserved0/unresolved[], oracleAgrees=true.
+- Raw evidence/config/policies: docs/experiments/trading-system/2026-11-14-bybit-runtime/README.md.
+- Ограничения: агрегированный depth-limited snapshot, без RPI/queue-position/real orders;
+  live paper PnL не является реальной доходностью. Coinbase live всё ещё требует отдельного ключа.

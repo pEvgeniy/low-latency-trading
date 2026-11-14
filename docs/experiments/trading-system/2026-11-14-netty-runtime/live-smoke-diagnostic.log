@@ -1,0 +1,69 @@
+
+> Task :trading-system:compileJava
+
+> Task :trading-system:processResources UP-TO-DATE
+Note: C:\Users\progg\IdeaProjects\low-latency-trading\trading-system\src\main\java\org\hft\marketdata\binance\FixtureReplay.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :trading-system:classes
+
+> Task :trading-system:run
+Trading Engine � LLT-025.1
+Mode: LIVE_READ_ONLY
+Venue: BINANCE_SPOT
+Symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+Netty owner event loops: 1
+Real order entry: DISABLED
+Strategy: SHADOW, hypothetical inventory=0
+Application: STARTING | connected=false | reason=startup
+Metrics: Metrics[receivedMessages=0, handlerCount=0, handlerTotalNanos=0, longestHandlerNanos=0, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=0, durationBuckets=[]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=23305144, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=24211192, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+ETHUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+SOLUSDT | RECOVERING | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=24588232, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=3 invalid=0 ageNanos=-1 reason=snapshot timeout
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=3 invalid=0 ageNanos=-1 reason=snapshot timeout
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=3 invalid=0 ageNanos=-1 reason=snapshot timeout
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=25567144, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=snapshot timeout
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=snapshot timeout
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=snapshot timeout
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=26309624, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Application: STOPPED | connected=false | reason=WebSocket connected
+BTCUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=shutdown
+ETHUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=shutdown
+SOLUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=4 invalid=0 ageNanos=-1 reason=shutdown
+Metrics: Metrics[receivedMessages=15, handlerCount=15, handlerTotalNanos=2800, longestHandlerNanos=400, longestSchedulingLagNanos=17611100, reconnectAttempts=0, heapUsedBytes=13350848, durationBuckets=[15, 0, 0, 0, 0, 0, 0, 0]]
+Exception in thread "main" java.lang.IllegalStateException: LIVE smoke did not synchronize: WebSocket connected
+	at org.hft.engine.cli.TradingEngineMain.main(TradingEngineMain.java:37)
+
+
+> Task :trading-system:run FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:run' (registered by plugin 'org.gradle.application').
+> Process 'command 'C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 31s
+3 actionable tasks: 2 executed, 1 up-to-date

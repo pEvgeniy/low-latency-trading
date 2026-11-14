@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-14T13:54:00.804Z" hostname="DESKTOP-JKO15G4" time="0.051">
+  <properties/>
+  <testcase name="fullMatchUsesMakerOrderButDoesNotCreateAnOwnExecution()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.01"/>
+  <testcase name="unknownFullMessageAndMalformedJsonCloseReadiness()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.007"/>
+  <testcase name="gapRecoveryIsLocalAndLateSnapshotCannotResurrectOldGeneration()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.007"/>
+  <testcase name="subscriptionErrorFailsClosedAndDoesNotEchoCredentials()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.005"/>
+  <testcase name="bufferedSnapshotReplayAndDuplicateSequenceAreExact()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.005"/>
+  <testcase name="snapshotBuildYieldsAndNeverPublishesPartialBook()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.01"/>
+  <testcase name="duplicateTrafficDoesNotExtendFreshnessAndOwnerIsEnforced()" classname="org.hft.marketdata.coinbase.CoinbaseSynchronizationTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

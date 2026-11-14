@@ -7,9 +7,12 @@
 low-latency-trading/
 ├── trading-system/
 │   ├── src/main/java/org/hft/
+│   │   ├── engine/            # Netty runtime/config; прежний offline runtime; cli/ entry point
+│   │   ├── concurrent/        # только прежние offline queues
 │   │   ├── orderbook/         # системная книга
 │   │   ├── orders/
 │   │   ├── marketdata/itch/
+│   │   ├── marketdata/binance/ # новый WSS/HTTPS/JSON adapter
 │   │   ├── orderentry/fix/
 │   │   ├── orderentry/ouch/
 │   │   ├── risk/
@@ -36,8 +39,22 @@ low-latency-trading/
 
 ## Границы
 
+LLT-025.2: main `TradingEngineMain` запускает `TradingApplication`: один venue adapter
+(Coinbase Exchange L3 / Binance Spot L2 / Bybit Spot L2), один owner EventLoop, отдельный PaperSession.
+Общий transport — `marketdata.transport`, protocols — `marketdata.coinbase/binance/bybit`,
+simulated state — `paper`. Default FIXTURE_PAPER. Новые dependencies/modules не добавлены.
+[Текущая архитектура и CLI](../experiments/trading-system/2026-11-14-paper-runtime/README.md).
+
+LLT-025.1: `trading-system` также является Gradle application (`run`, `installDist`),
+main class `org.hft.engine.cli.TradingEngineMain`. Новое ТЗ использует один Netty EventLoop
+и multi-instrument L2; Netty4.2.20.Final/Jackson2.20.2 добавлены только в system.
+Новых Gradle modules нет. Старый queue runtime остаётся explicit offline scenario.
+[Текущий runtime](../experiments/trading-system/2026-11-14-netty-runtime/README.md).
+[Текущие packages и границы](trading-engine-packages.md).
+
 - В системе собственные runtime components и E2E tests, нет lab demos, fixtures,
-  исторических component suites или JMH/A-B. Main — только JDK.
+  исторических component suites или JMH/A-B. Domain — JDK-only, application runtime — Netty/Jackson.
+  Protocol fixtures для нового Binance adapter принадлежат самой системе.
 - Labs имеют собственные versions компонентов. Учебные implementations восстановлены
   из исходного Git tree; изменены только package учебной книги и imports.
 - System book — org.hft.orderbook, lab book — org.hft.experiments.orderbook.
@@ -88,7 +105,7 @@ JMH не запускается в test/build. Aeron/SBE Agrona2.4.0 и quote ex
 
 LLT-024.2 по отдельному прямому запросу добавляет `performance`, `performanceTest`
 и `performanceJmh` source sets в trading-system. Это system performance tooling,
-не перенос lab suites или shared sources. Main jar/classpath остаётся JDK-only;
+не перенос lab suites или shared sources. LLT-025.1 добавил Netty/Jackson в application main;
 HdrHistogram/Aeron/Agrona/JMH находятся только в opt-in measurement graph.
 `testPerformance` входит в system check; сами измерения запускаются отдельно.
 [Контракт и команды](../experiments/trading-system/performance/README.md).

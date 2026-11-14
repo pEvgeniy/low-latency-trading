@@ -18,6 +18,7 @@ import java.util.function.LongSupplier;
  */
 public final class QuoteManager {
     private final String account, symbol;
+    private final BigDecimal pricePerTickUnit;
     private final PreTradeRiskManager risk;
     private final GatewayControl gateway;
     private final LongSupplier clock;
@@ -31,11 +32,20 @@ public final class QuoteManager {
 
     public QuoteManager(String account, String symbol, PreTradeRiskManager risk, GatewayControl gateway,
                         LongSupplier clock, StrategyParameters parameters) {
+        this(account,symbol,risk,gateway,clock,parameters,BigDecimal.ONE);
+    }
+
+    /** Boundary conversion: one strategy tick times one integer quantity lot, in quote currency. */
+    public QuoteManager(String account,String symbol,PreTradeRiskManager risk,GatewayControl gateway,
+                        LongSupplier clock,StrategyParameters parameters,BigDecimal pricePerTickUnit) {
+        this.pricePerTickUnit=Objects.requireNonNull(pricePerTickUnit);
+        if(pricePerTickUnit.signum()<=0)throw new IllegalArgumentException("tick/lot value");
+        pricePerTickUnit.multiply(BigDecimal.valueOf(PreTradeRiskManager.MONEY_SCALE)).longValueExact();
         this.account = Objects.requireNonNull(account); this.symbol = Objects.requireNonNull(symbol);
         this.risk = Objects.requireNonNull(risk); this.gateway = Objects.requireNonNull(gateway);
         this.clock = Objects.requireNonNull(clock); this.parameters = Objects.requireNonNull(parameters);
-        if (account.isBlank() || symbol.isBlank() || !risk.orders().isEmpty()
-                || risk.snapshot().positions().values().stream().anyMatch(p -> p.position() != 0))
+        if (account.isBlank() || symbol.isBlank() || risk.orders().stream().anyMatch(o -> o.symbol().equals(symbol))
+                || risk.snapshot().positions().entrySet().stream().anyMatch(e -> e.getKey().account().equals(account) && e.getKey().symbol().equals(symbol) && e.getValue().position() != 0))
             throw new IllegalArgumentException("dedicated zero-initial-state strategy account required");
     }
 
@@ -44,15 +54,20 @@ public final class QuoteManager {
     }
 
     /** Optional synchronous timing boundary after pure strategy evaluation, before gateway admission. */
-    public void onMarket(MarketSnapshot observation, Runnable afterEvaluation) {
+    public void onMarket(MarketSnapshot observation, Runnable afterEvaluation) { onMarket(observation,afterEvaluation,true); }
+
+    /** Update market/accounting observations without automatically creating orders (fixture controls). */
+    public void onMarket(MarketSnapshot observation,Runnable afterEvaluation,boolean dispatchQuotes) {
         try {
             if (!symbol.equals(observation.symbol())) throw new IllegalArgumentException("strategy symbol");
             if (market != null && observation.receivedNanos() < market.receivedNanos()) throw new IllegalArgumentException("out-of-order market snapshot");
             var current = new MarketSnapshot(symbol, observation.bestBidTicks(), observation.bestAskTicks(), observation.receivedNanos(), clock.getAsLong(), observation.tradingReady());
             var candidate = ledger.copy(); candidate.market(current.midHalfTicks());
-            risk.marketData(symbol, new PreTradeRiskManager.MarketData(Math.multiplyExact(current.bestBidTicks(), PreTradeRiskManager.MONEY_SCALE),
-                    Math.multiplyExact(current.bestAskTicks(), PreTradeRiskManager.MONEY_SCALE), current.receivedNanos(), current.tradingReady()));
-            market = current; ledger = candidate; refreshQuotes(afterEvaluation);
+            risk.marketData(symbol, new PreTradeRiskManager.MarketData(moneyUnits(current.bestBidTicks()),
+                    moneyUnits(current.bestAskTicks()), current.receivedNanos(), current.tradingReady()));
+            market = current; ledger = candidate;
+            if(dispatchQuotes)refreshQuotes(afterEvaluation);
+            else desired=strategy.evaluate(current,inventory(),parameters);
         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
     }
 
@@ -78,17 +93,17 @@ public final class QuoteManager {
         if (target.isEmpty() || !gateway.status().tradingReady() || gateway.status().availableTokens() == 0) return;
         var quote = target.orElseThrow();
         // Pending opposite cancels remain executable: never cross our old quote with a new side.
-        for (var other : risk.orders()) if (other.side() != side && !other.terminal() && other.leavesQty() > 0
-                && (side == OwnOrder.Side.BUY ? quote.priceTicks() >= other.price().longValueExact() : quote.priceTicks() <= other.price().longValueExact())) return;
+        for (var other : risk.orders()) if (other.symbol().equals(symbol) && other.side() != side && !other.terminal() && other.leavesQty() > 0
+                && (side == OwnOrder.Side.BUY ? quote.priceTicks() >= priceTicks(other.price()) : quote.priceTicks() <= priceTicks(other.price()))) return;
         submitNewQuote(side, quote);
     }
 
     private void cancelQuoteIfChanged(OwnOrder.Side side, String root, OwnOrder actual, Optional<QuoteDecision.Quote> target) {
         if (actual.pending().isPresent() || actual.status() == OwnOrder.Status.PENDING_NEW || actual.reconciliationRequired()) return;
-        boolean passive = side == OwnOrder.Side.BUY ? actual.price().longValueExact() < market.bestAskTicks()
-                : actual.price().longValueExact() > market.bestBidTicks();
+        boolean passive = side == OwnOrder.Side.BUY ? priceTicks(actual.price()) < market.bestAskTicks()
+                : priceTicks(actual.price()) > market.bestBidTicks();
         boolean change = target.isEmpty() || !passive || actual.leavesQty() != target.orElseThrow().quantity()
-                || Math.absExact(Math.subtractExact(actual.price().longValueExact(), target.orElseThrow().priceTicks())) >= parameters.requoteThresholdTicks();
+                || Math.absExact(Math.subtractExact(priceTicks(actual.price()), target.orElseThrow().priceTicks())) >= parameters.requoteThresholdTicks();
         if (change && gateway.status().availableTokens() > 0) {
             var decision = gateway.submit(new GatewayCommand(account, new OrderCommand.Cancel(nextRequestId(), root), commandDeadlineNanos()));
             if (wasAdmitted(decision)) cancels = Math.incrementExact(cancels);
@@ -99,7 +114,7 @@ public final class QuoteManager {
     private void submitNewQuote(OwnOrder.Side side, QuoteDecision.Quote quote) {
         String request = nextRequestId(); roots.put(side, request);
         try {
-            var decision = gateway.submit(new GatewayCommand(account, new OrderCommand.New(request, symbol, side, quote.quantity(), BigDecimal.valueOf(quote.priceTicks())), commandDeadlineNanos()));
+            var decision = gateway.submit(new GatewayCommand(account, new OrderCommand.New(request, symbol, side, quote.quantity(), pricePerTickUnit.multiply(BigDecimal.valueOf(quote.priceTicks()))), commandDeadlineNanos()));
             if (wasAdmitted(decision)) updates = Math.incrementExact(updates); else roots.remove(side);
             recordRiskRejection(decision);
         } catch (RuntimeException uncertain) {
@@ -119,6 +134,9 @@ public final class QuoteManager {
         return id;
     }
     private long commandDeadlineNanos() { return Math.addExact(clock.getAsLong(), parameters.commandTtlNanos()); }
+    private long moneyUnits(long ticks){return pricePerTickUnit.multiply(BigDecimal.valueOf(ticks)).multiply(BigDecimal.valueOf(PreTradeRiskManager.MONEY_SCALE)).longValueExact();}
+    private long priceTicks(BigDecimal money){return money.divide(pricePerTickUnit).longValueExact();}
+    private OrderUpdate ledgerEvent(OrderUpdate e){return new OrderUpdate(e.eventId(),e.kind(),e.clOrdId(),e.origClOrdId(),e.exchangeOrderId(),e.symbol(),e.side(),e.quantity(),BigDecimal.valueOf(priceTicks(e.price())),e.dead());}
     public InventorySnapshot inventory() {
         var p = risk.positionExposure(account, symbol);
         return p == null ? new InventorySnapshot(0, 0, 0, 0, 0) : new InventorySnapshot(p.position(), p.outstandingBuyQty(), p.outstandingSellQty(),
@@ -132,7 +150,7 @@ public final class QuoteManager {
             if (!symbol.equals(event.symbol())) throw new IllegalArgumentException("execution symbol");
             StrategyLedger.PreparedFill prepared = null;
             if (event.kind() == OrderUpdate.Kind.FILL) {
-                prepared = ledger.prepareFill(event);
+                prepared = ledger.prepareFill(ledgerEvent(event));
                 if (prepared == null) return false; // Also covers fills already included in authoritative recovery.
             }
             boolean applied = gateway.onEvent(event);
@@ -156,10 +174,11 @@ public final class QuoteManager {
                 if (a == null || fill.kind() != OrderUpdate.Kind.FILL || !fill.symbol().equals(symbol) || fill.side() != order.side()
                         || !fill.exchangeOrderId().equals(a.exchangeOrderId()) || fill.price().signum() <= 0
                         || (fill.side() == OwnOrder.Side.BUY ? fill.price().compareTo(order.price()) > 0 : fill.price().compareTo(order.price()) < 0)) return false;
-                if (candidate.fill(fill)) deltas.merge(order.rootId(), fill.quantity(), Math::addExact);
+                if (candidate.fill(ledgerEvent(fill))) deltas.merge(order.rootId(), fill.quantity(), Math::addExact);
             }
             long position = 0;
             for (var order : risk.orders()) {
+                if(!order.symbol().equals(symbol))continue;
                 var a = authorities.get(order.rootId()); long qty = a == null ? order.cumQty() : a.cumQty();
                 if (qty != Math.addExact(order.cumQty(), deltas.getOrDefault(order.rootId(), 0L))) return false;
                 position = order.side() == OwnOrder.Side.BUY ? Math.addExact(position, qty) : Math.subtractExact(position, qty);

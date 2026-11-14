@@ -1,0 +1,43 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources UP-TO-DATE
+> Task :trading-system:classes
+
+> Task :trading-system:run
+Trading Engine � LLT-025.1
+Mode: LIVE_READ_ONLY
+Venue: BINANCE_SPOT
+Symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+Netty owner event loops: 1
+Real order entry: DISABLED
+Strategy: SHADOW, hypothetical inventory=0
+Application: STARTING | connected=false | reason=startup
+Metrics: Metrics[receivedMessages=0, handlerCount=0, handlerTotalNanos=0, longestHandlerNanos=0, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=0, durationBuckets=[]]
+Application: SYNCHRONIZING | connected=true | reason=WebSocket connected | WS(active=true, autoRead=true, bytes=5109) HTTP(started=4, completed=1, failed=0, pending=3) [BTCUSDT:tcp=true,tls=true,sent=true,bytes=17636, ETHUSDT:tcp=true,tls=true,sent=true,bytes=0, SOLUSDT:tcp=true,tls=false,sent=false,bytes=0]
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=1 invalid=0 ageNanos=-1 reason=connection bootstrap
+Metrics: Metrics[receivedMessages=17, handlerCount=17, handlerTotalNanos=7300, longestHandlerNanos=1500, longestSchedulingLagNanos=17524900, reconnectAttempts=0, heapUsedBytes=20536744, durationBuckets=[16, 1, 0, 0, 0, 0, 0, 0]]
+Application: STOPPED | connected=false | reason=WebSocket connected | WS(active=false, autoRead=true, bytes=5109) HTTP(started=6, completed=1, failed=3, pending=0) []
+BTCUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout; shutdown
+ETHUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout; shutdown
+SOLUSDT | STOPPED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=0 updates=0 gaps=0 snapshots=2 invalid=0 ageNanos=-1 reason=snapshot timeout; shutdown
+Metrics: Metrics[receivedMessages=17, handlerCount=17, handlerTotalNanos=7300, longestHandlerNanos=1500, longestSchedulingLagNanos=17524900, reconnectAttempts=0, heapUsedBytes=12612904, durationBuckets=[16, 1, 0, 0, 0, 0, 0, 0]]
+Exception in thread "main" java.lang.IllegalStateException: LIVE smoke did not synchronize: WebSocket connected | WS(active=false, autoRead=true, bytes=5109) HTTP(started=6, completed=1, failed=3, pending=0) []
+	at org.hft.engine.cli.TradingEngineMain.main(TradingEngineMain.java:37)
+
+> Task :trading-system:run FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:run' (registered by plugin 'org.gradle.application').
+> Process 'command 'C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+3 actionable tasks: 2 executed, 1 up-to-date
+BUILD FAILED in 11s

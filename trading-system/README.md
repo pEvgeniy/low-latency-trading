@@ -7,6 +7,20 @@ gateway, matching и strategy components. Она не зависит от tradin
 
 ## Запустить и прочитать
 
+LLT-025.2: `TradingEngineMain` → `TradingApplication`, один Netty owner EventLoop.
+Выбор одной venue и symbols через config: Coinbase Exchange L3, Binance Spot L2 или Bybit Spot L2.
+[Bybit config и verification](../docs/experiments/trading-system/2026-11-14-bybit-runtime/README.md).
+Default `FIXTURE_PAPER`; `LIVE_PAPER` — только локальные SIMULATED orders,
+`LIVE_SHADOW` — только desired quotes. Authenticated real order-entry отсутствует.
+Запуск: `.\gradlew.bat :trading-system:run` из корня workspace.
+[Архитектура, конфиги, Coinbase credentials, recovery и проверка](../docs/experiments/trading-system/2026-11-14-paper-runtime/README.md).
+Прежние NettyTradingRuntime tests, queued offline simulation и performance harness сохранены.
+
+Packages: `engine` — lifecycle/config; `marketdata.transport` — общий public Netty transport;
+`marketdata.binance` / `marketdata.coinbase` — protocol adapters;
+`paper` — отдельные simulated orders/executions; `strategy/risk/gateway/orders` — прежние компоненты.
+[Подробная карта](../docs/architecture/trading-engine-packages.md).
+
 Для первого знакомства: [пошаговый сквозной тест и карта вызовов](docs/trading-flow-walkthrough.md).
 Запуск с видимыми checkpoints:
 
@@ -30,9 +44,14 @@ gateway, matching и strategy components. Она не зависит от tradin
 
 ```text
 src/main/java/org/hft/
+├── engine/           # Netty runtime/config + прежние offline lifecycle/replay
+│   └── cli/          # TradingEngineMain и конечный runtime demo
+├── paper/            # отдельные SIMULATED orders, execution policies, fixture scenarios
+├── concurrent/       # legacy offline RuntimeSpsc/RuntimeMpsc
 ├── orderbook/        # системная public L3 reconstruction и L2
 ├── orders/           # OwnOrder, normalized reports, lifecycle, journal
-├── marketdata/       # публикация public events
+├── marketdata/       # InstrumentContext/router/metadata и публикация public events
+│   ├── binance/      # WSS/HTTPS, JSON depth decoder, protocol fixtures
 │   └── itch/         # decoding, sequencing, recovery, session lifecycle
 ├── orderentry/
 │   ├── fix/          # FIX tags → OrderReport
@@ -42,10 +61,13 @@ src/main/java/org/hft/
 ├── matching/         # системный authoritative matching engine
 ├── strategy/         # market making, quote management, accounting
 └── simulation/       # scheduler, exchange/client, faults, oracle, demo
-src/test/java/org/hft/simulation/ # системные integration/scheduler tests и пошаговый walkthrough
+src/test/java/org/hft/engine/     # runtime/ownership/replay tests
+src/test/java/org/hft/concurrent/ # queue correctness tests
+src/test/java/org/hft/simulation/ # simulation/scheduler tests и walkthrough
 ```
 
-Main зависит только от JDK; tests — от JUnit. В main нет lab examples, JMH/A-B,
+Application main зависит от Netty4.2.20.Final/Jackson2.20.2; domain остаётся JDK-only.
+Tests — прежний JUnit Jupiter. В main нет lab examples, JMH/A-B,
 исторических учебных component suites или lab source roots. Все runtime components
 принадлежат системе; imports org.hft.experiments и Gradle project dependencies запрещены.
 orders принимает cumulative OrderReport и incremental OrderUpdate, не зависит от codecs.

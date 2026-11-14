@@ -1,0 +1,52 @@
+> Task :trading-system:compileJava UP-TO-DATE
+> Task :trading-system:processResources UP-TO-DATE
+> Task :trading-system:classes UP-TO-DATE
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources UP-TO-DATE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+
+> Task :trading-system:run
+Trading Engine � LLT-025.1
+Mode: FIXTURE_REPLAY
+Venue: BINANCE_SPOT
+Symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+Netty owner event loops: 1
+Real order entry: DISABLED
+Strategy: SHADOW, hypothetical inventory=0
+Application: STARTING | connected=false | reason=startup
+Metrics: Metrics[receivedMessages=0, handlerCount=0, handlerTotalNanos=0, longestHandlerNanos=0, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=0, durationBuckets=[]]
+Fixture checkpoint: BUFFERING / snapshot requested
+Application: SYNCHRONIZING | connected=true | reason=startup
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=1786700
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=881900
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | updates=0 gaps=0 snapshots=1 ageNanos=731400
+Metrics: Metrics[receivedMessages=3, handlerCount=3, handlerTotalNanos=1199700, longestHandlerNanos=934200, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=8726416, durationBuckets=[0, 0, 0, 3, 0, 0, 0, 0]]
+Fixture checkpoint: all instruments SYNCED / SHADOW
+Application: RUNNING | connected=true | reason=startup
+BTCUSDT | SYNCED | id=101 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid=99.99 ask=100.03 | updates=1 gaps=0 snapshots=1 ageNanos=6640800
+ETHUSDT | SYNCED | id=101 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | updates=1 gaps=0 snapshots=1 ageNanos=5727300
+SOLUSDT | SYNCED | id=101 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | updates=1 gaps=0 snapshots=1 ageNanos=5595300
+Metrics: Metrics[receivedMessages=3, handlerCount=3, handlerTotalNanos=1199700, longestHandlerNanos=934200, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=9351552, durationBuckets=[0, 0, 0, 3, 0, 0, 0, 0]]
+Fixture checkpoint: local gap / peers remain SYNCED
+Application: RECOVERING | connected=true | reason=startup
+BTCUSDT | SNAPSHOT_REQUESTED | id=102 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid= ask= | updates=2 gaps=1 snapshots=2 ageNanos=388100
+ETHUSDT | SYNCED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | updates=3 gaps=0 snapshots=1 ageNanos=284500
+SOLUSDT | SYNCED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | updates=3 gaps=0 snapshots=1 ageNanos=201300
+Metrics: Metrics[receivedMessages=9, handlerCount=9, handlerTotalNanos=1928000, longestHandlerNanos=934200, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=11203864, durationBuckets=[0, 0, 1, 8, 0, 0, 0, 0]]
+Fixture checkpoint: recovery complete / all SYNCED
+Application: RUNNING | connected=true | reason=startup
+BTCUSDT | SYNCED | id=106 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid=99.99 ask=100.03 | updates=3 gaps=1 snapshots=2 ageNanos=2591900
+ETHUSDT | SYNCED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | updates=3 gaps=0 snapshots=1 ageNanos=3127700
+SOLUSDT | SYNCED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | updates=3 gaps=0 snapshots=1 ageNanos=3039600
+Metrics: Metrics[receivedMessages=10, handlerCount=10, handlerTotalNanos=2023600, longestHandlerNanos=934200, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=11438864, durationBuckets=[0, 0, 2, 8, 0, 0, 0, 0]]
+Application: STOPPED | connected=false | reason=startup
+BTCUSDT | STOPPED | id=106 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid= ask= | updates=3 gaps=1 snapshots=2 ageNanos=3364500
+ETHUSDT | STOPPED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid= ask= | updates=3 gaps=0 snapshots=1 ageNanos=3902400
+SOLUSDT | STOPPED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid= ask= | updates=3 gaps=0 snapshots=1 ageNanos=3809700
+Metrics: Metrics[receivedMessages=10, handlerCount=10, handlerTotalNanos=2023600, longestHandlerNanos=934200, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=11438864, durationBuckets=[0, 0, 2, 8, 0, 0, 0, 0]]
+STOPPED | fixtureAssertions=true | synchronized=true | book SHA-256=eea459784dbf45c7952773b75a4a12ee523f4b26340c8bc20447c911350f75c3
+
+BUILD SUCCESSFUL in 7s
+6 actionable tasks: 3 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

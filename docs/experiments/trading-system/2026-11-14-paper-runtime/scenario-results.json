@@ -1,0 +1,346 @@
+{
+  "coinbase-fifo": [
+    {
+      "cash": "100000",
+      "reserved": "40.0200",
+      "equity": "100000.0000",
+      "pnl": "0.0000",
+      "fills": "0",
+      "oracleAgrees": "true",
+      "scenario": "S1 stable market",
+      "positionsLots": [
+        "0",
+        "0"
+      ],
+      "unresolved": "MM1, MM2, MM3, MM4"
+    },
+    {
+      "cash": "99997.998",
+      "reserved": "0.0000",
+      "equity": "99999.9990",
+      "pnl": "-0.0010",
+      "fills": "1",
+      "oracleAgrees": "true",
+      "scenario": "S2 marketable order / duplicate ignored",
+      "positionsLots": [
+        "2",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9980",
+      "pnl": "-0.0020",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S3 partial fill + cancel",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S4 adverse market / markout",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 gap / kill / confirmed local cancels",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 recovery / authorized reset / unknown reconciled",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    }
+  ],
+  "coinbase-pro-rata": [
+    {
+      "cash": "100000",
+      "reserved": "40.0200",
+      "equity": "100000.0000",
+      "pnl": "0.0000",
+      "fills": "0",
+      "oracleAgrees": "true",
+      "scenario": "S1 stable market",
+      "positionsLots": [
+        "0",
+        "0"
+      ],
+      "unresolved": "MM1, MM2, MM3, MM4"
+    },
+    {
+      "cash": "99997.998",
+      "reserved": "0.0000",
+      "equity": "99999.9990",
+      "pnl": "-0.0010",
+      "fills": "1",
+      "oracleAgrees": "true",
+      "scenario": "S2 marketable order / duplicate ignored",
+      "positionsLots": [
+        "2",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9980",
+      "pnl": "-0.0020",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S3 partial fill + cancel",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S4 adverse market / markout",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 gap / kill / confirmed local cancels",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.996",
+      "reserved": "0.0000",
+      "equity": "99999.9580",
+      "pnl": "-0.0420",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 recovery / authorized reset / unknown reconciled",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    }
+  ],
+  "binance-fifo": [
+    {
+      "cash": "100000",
+      "reserved": "22.0220",
+      "equity": "100000.0000000000",
+      "pnl": "0E-10",
+      "fills": "0",
+      "oracleAgrees": "true",
+      "scenario": "S1 stable market",
+      "positionsLots": [
+        "0",
+        "0"
+      ],
+      "unresolved": "MM1, MM2, MM3, MM4"
+    },
+    {
+      "cash": "99997.9996",
+      "reserved": "0.0000",
+      "equity": "99999.9998000000",
+      "pnl": "-0.0002000000",
+      "fills": "1",
+      "oracleAgrees": "true",
+      "scenario": "S2 marketable order / duplicate ignored",
+      "positionsLots": [
+        "2",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9996000000",
+      "pnl": "-0.0004000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S3 partial fill + cancel",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9596000000",
+      "pnl": "-0.0404000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S4 adverse market / markout",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9596000000",
+      "pnl": "-0.0404000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 gap / kill / confirmed local cancels",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9996000000",
+      "pnl": "-0.0004000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 recovery / authorized reset / unknown reconciled",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    }
+  ],
+  "binance-pro-rata": [
+    {
+      "cash": "100000",
+      "reserved": "22.0220",
+      "equity": "100000.0000000000",
+      "pnl": "0E-10",
+      "fills": "0",
+      "oracleAgrees": "true",
+      "scenario": "S1 stable market",
+      "positionsLots": [
+        "0",
+        "0"
+      ],
+      "unresolved": "MM1, MM2, MM3, MM4"
+    },
+    {
+      "cash": "99997.9996",
+      "reserved": "0.0000",
+      "equity": "99999.9998000000",
+      "pnl": "-0.0002000000",
+      "fills": "1",
+      "oracleAgrees": "true",
+      "scenario": "S2 marketable order / duplicate ignored",
+      "positionsLots": [
+        "2",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9996000000",
+      "pnl": "-0.0004000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S3 partial fill + cancel",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9596000000",
+      "pnl": "-0.0404000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S4 adverse market / markout",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9596000000",
+      "pnl": "-0.0404000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 gap / kill / confirmed local cancels",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    },
+    {
+      "cash": "99995.9992",
+      "reserved": "0.0000",
+      "equity": "99999.9996000000",
+      "pnl": "-0.0004000000",
+      "fills": "2",
+      "oracleAgrees": "true",
+      "scenario": "S5 recovery / authorized reset / unknown reconciled",
+      "positionsLots": [
+        "4",
+        "0"
+      ],
+      "unresolved": ""
+    }
+  ]
+}

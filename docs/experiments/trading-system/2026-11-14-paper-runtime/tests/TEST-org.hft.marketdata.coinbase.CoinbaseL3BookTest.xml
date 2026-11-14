@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.coinbase.CoinbaseL3BookTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-14T13:54:00.763Z" hostname="DESKTOP-JKO15G4" time="0.007">
+  <properties/>
+  <testcase name="doneAfterFullMatchIsAnExpectedNoOp()" classname="org.hft.marketdata.coinbase.CoinbaseL3BookTest" time="0.002"/>
+  <testcase name="makerMatchDecrementsOnlySpecifiedRestingOrder()" classname="org.hft.marketdata.coinbase.CoinbaseL3BookTest" time="0.001"/>
+  <testcase name="invalidMatchAndDuplicateOpenAreAtomic()" classname="org.hft.marketdata.coinbase.CoinbaseL3BookTest" time="0.001"/>
+  <testcase name="receivedDoesNotAddAndUnknownDoneChangeDoNotMutateRestingBook()" classname="org.hft.marketdata.coinbase.CoinbaseL3BookTest" time="0.0"/>
+  <testcase name="changeSizeAndPriceUseExistingBookInvariants()" classname="org.hft.marketdata.coinbase.CoinbaseL3BookTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

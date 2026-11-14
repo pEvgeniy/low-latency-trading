@@ -1,16 +1,26 @@
-plugins { java }
+plugins { java; application }
+
+application { mainClass.set("org.hft.engine.cli.TradingEngineMain") }
 
 repositories { mavenCentral() }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 tasks.withType<JavaCompile>().configureEach { options.encoding = "UTF-8"; options.release = 21 }
 dependencies {
+    implementation(platform("io.netty:netty-bom:4.2.20.Final"))
+    implementation("io.netty:netty-codec-http")
+    implementation("io.netty:netty-handler")
+    implementation("io.netty:netty-resolver-dns")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.20.2")
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
-tasks.test { useJUnitPlatform(); maxHeapSize = "768m" }
+tasks.test {
+    useJUnitPlatform(); maxHeapSize = "768m"
+    systemProperty("io.netty.leakDetection.level", "paranoid")
+}
 
-// LLT-024.2: opt-in harness; runtime main stays JDK-only and independent of labs.
+// LLT-024.2: opt-in harness, independent of labs. LLT-025.1 adds Netty/Jackson to application main.
 val performance = sourceSets.create("performance")
 val performanceTest = sourceSets.create("performanceTest")
 val performanceJmh = sourceSets.create("performanceJmh")

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.binance.BinanceNetworkClientTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-14T12:12:55.408Z" hostname="DESKTOP-JKO15G4" time="10.343">
+  <properties/>
+  <testcase name="trustedTlsTransfersLargeResponsesAndContinuesWebSocket(Path)" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="3.918"/>
+  <testcase name="httpTimeoutIsBoundedAndCancelsPendingChannel()" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="0.227"/>
+  <testcase name="realDisconnectReconnectIsDeduplicatedAndBackedOff()" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="1.133"/>
+  <testcase name="httpPayloadBoundFailsAndReleasesConnection()" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="0.01"/>
+  <testcase name="websocketContinuesWhileThreeSnapshotsUseSameEventLoop()" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="3.029"/>
+  <testcase name="http429HonorsRetryAfterAcrossSubsequentRequests()" classname="org.hft.marketdata.binance.BinanceNetworkClientTest" time="2.024"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

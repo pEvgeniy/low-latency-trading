@@ -1,0 +1,23 @@
+[
+  {
+    "module": "trading-system",
+    "tests": 131.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0
+  },
+  {
+    "module": "trading-labs",
+    "tests": 631.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0
+  },
+  {
+    "module": "memory-layout-lab",
+    "tests": 10.0,
+    "failures": 0.0,
+    "errors": 0.0,
+    "skipped": 0.0
+  }
+]

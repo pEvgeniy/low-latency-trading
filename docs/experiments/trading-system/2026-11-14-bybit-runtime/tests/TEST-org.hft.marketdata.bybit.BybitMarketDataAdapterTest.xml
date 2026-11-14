@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-14T14:31:24.355Z" hostname="DESKTOP-JKO15G4" time="0.352">
+  <properties/>
+  <testcase name="serviceResetCanRefreshPriceScaleBeforeRebootstrap()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.008"/>
+  <testcase name="boundedBufferOverflowCannotBecomeSyncedFromLateSnapshot()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.004"/>
+  <testcase name="malformedNumericPrecisionAndTopicMismatchCannotMutateBook()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.005"/>
+  <testcase name="strictMetadataAndJsonBoundariesRejectWrongProductAndDuplicateFields()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.006"/>
+  <testcase name="equalSequenceWithWrongUpdateIdRejectsSnapshot()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.005"/>
+  <testcase name="ownerEnforcementAndSubscriptionRejectAreFailClosed()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.006"/>
+  <testcase name="exactSnapshotAnchorAndNonConsecutiveCrossSequenceAreSupported()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.005"/>
+  <testcase name="protocolContainsOnlyPublicSpotRoutesAndHeartbeat()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.005"/>
+  <testcase name="duplicateAndOlderTrafficNeverRenewFreshness()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.006"/>
+  <testcase name="futureSnapshotWaitsForExactPairInsteadOfSkippingToActive()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.005"/>
+  <testcase name="bootstrapTimeoutAndMissingFirstDeltaHaveBoundedFailure()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.267"/>
+  <testcase name="deltaSetAndZeroDeletePreserveUnchangedOtherSide()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.014"/>
+  <testcase name="invalidCrossedDeltaIsAtomicAndClosesReadiness()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.006"/>
+  <testcase name="gapRecoveryAndLateGenerationDoNotDamageOtherInstrument()" classname="org.hft.marketdata.bybit.BybitMarketDataAdapterTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.engine.TradingApplicationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-14T14:31:11.822Z" hostname="DESKTOP-JKO15G4" time="0.334">
+  <properties/>
+  <testcase name="oneConfiguredInstrumentCreatesOnlyOneContext()" classname="org.hft.engine.TradingApplicationTest" time="0.065"/>
+  <testcase name="allVenueAdaptersAndBothMatchingPoliciesPassS1ThroughS5Deterministically()" classname="org.hft.engine.TradingApplicationTest" time="0.256"/>
+  <testcase name="defaultIsOfflinePaperAndLiveShadowMustBeExplicit()" classname="org.hft.engine.TradingApplicationTest" time="0.002"/>
+  <testcase name="mixedVenuesRealOrdersNonzeroInventoryAndMultipleOwnersFailBeforeNetworking()" classname="org.hft.engine.TradingApplicationTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

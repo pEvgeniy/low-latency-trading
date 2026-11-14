@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.RuntimeQueuesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-13T20:34:09.914Z" hostname="DESKTOP-JKO15G4" time="0.057">
+  <properties/>
+  <testcase name="spscWrapsAndPublishesPayloadInChannelOrder()" classname="org.hft.simulation.RuntimeQueuesTest" time="0.033"/>
+  <testcase name="boundedAdmissionNeverOverwritesAcceptedPayloads()" classname="org.hft.simulation.RuntimeQueuesTest" time="0.002"/>
+  <testcase name="mpscPreservesEachProducerOrderWithNoDuplicatesAcrossWraps()" classname="org.hft.simulation.RuntimeQueuesTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

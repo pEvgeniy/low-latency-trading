@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.TradingEngineTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-13T20:34:10.001Z" hostname="DESKTOP-JKO15G4" time="0.629">
+  <properties/>
+  <testcase name="multisourceHistoryRoundTripsAndDetectsCorruptionAndTruncation()" classname="org.hft.simulation.TradingEngineTest" time="0.133"/>
+  <testcase name="killBlocksNewCommandsAndDoesNotReleasePendingReservations()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <testcase name="staleRecoveryAndRecoveryAfterKillCannotOpenGate()" classname="org.hft.simulation.TradingEngineTest" time="0.002"/>
+  <testcase name="runningThreadsRecoverTradeShutdownAndReplay()" classname="org.hft.simulation.TradingEngineTest" time="0.282"/>
+  <testcase name="actualMarketGapBlocksDispatchUntilRecoveryAndAuthorization()" classname="org.hft.simulation.TradingEngineTest" time="0.005"/>
+  <testcase name="unknownSendRetainsExposureAndReconcilesWithRealExchange()" classname="org.hft.simulation.TradingEngineTest" time="0.005"/>
+  <testcase name="startupRequiresBothRecoveryAndExplicitAuthorization()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <testcase name="outboundFullIsProvablyNotSentAndReleasesOnlyUnsentExposure()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <testcase name="duplicateRealMatchingExecutionDoesNotChangeAccounting()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <testcase name="ingressOverflowIncidentsCannotLeaveActiveOrAuthorizeWithoutRecovery()" classname="org.hft.simulation.TradingEngineTest" time="0.004"/>
+  <testcase name="replayRejectsReorderedMultiSourceInputsAndChangedDispatchOutcomes()" classname="org.hft.simulation.TradingEngineTest" time="0.011"/>
+  <testcase name="unresolvedShutdownSurvivesRealRuntimeRestartBehindRecoveryGate()" classname="org.hft.simulation.TradingEngineTest" time="0.162"/>
+  <testcase name="tradingComponentsRejectForeignOwnerBeforeMutation()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <testcase name="recoveryAcceptsInFlightReportsAndGapAheadOfItsAuthorityBoundary()" classname="org.hft.simulation.TradingEngineTest" time="0.003"/>
+  <system-out><![CDATA[ACTIVE: synchronized market + reconciled orders + authorization=test
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

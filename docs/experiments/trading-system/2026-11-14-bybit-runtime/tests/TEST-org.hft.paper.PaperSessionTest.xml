@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.paper.PaperSessionTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-11-14T14:31:24.805Z" hostname="DESKTOP-JKO15G4" time="0.108">
+  <properties/>
+  <testcase name="marketableBuyIsPartialAndDoesNotMutatePublicBook()" classname="org.hft.paper.PaperSessionTest" time="0.007"/>
+  <testcase name="executionWalksLevelsButNeverExceedsLimit()" classname="org.hft.paper.PaperSessionTest" time="0.004"/>
+  <testcase name="gapCancelsConfirmedOrdersAndRequiresAuthorizedReset()" classname="org.hft.paper.PaperSessionTest" time="0.006"/>
+  <testcase name="scaleChangeCannotReinterpretExistingOrderOrAccounting()" classname="org.hft.paper.PaperSessionTest" time="0.004"/>
+  <testcase name="sharedRiskRejectsAcrossDifferentlyPricedInstruments()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="unknownShutdownExplicitlyRetainsUnresolvedObligations()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="realMatchingPoliciesProduceSamePartialCancelLifecycle()" classname="org.hft.paper.PaperSessionTest" time="0.006"/>
+  <testcase name="cancelFillRacePreservesCompletedFill()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="criticalExecutionOverflowFailsLoudlyAndRetainsRisk()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="unknownSendRetainsReservationUntilSimulatorAuthority()" classname="org.hft.paper.PaperSessionTest" time="0.004"/>
+  <testcase name="executionJournalReplaysToIdenticalOrderAuthority()" classname="org.hft.paper.PaperSessionTest" time="0.004"/>
+  <testcase name="emptyPublicSideBlocksPreviouslyReadyInstrument()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="marketableSellAndLimitPriceProtection()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="unchangedLiquidityCannotBeConsumedRepeatedlyOrByRecovery()" classname="org.hft.paper.PaperSessionTest" time="0.004"/>
+  <testcase name="initialEmptyBootstrapDoesNotRequireRecoveryAuthorization()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <testcase name="dispatchBatchIsBoundedAndYieldsBeforeAllCommandsComplete()" classname="org.hft.paper.PaperSessionTest" time="0.023"/>
+  <testcase name="staleMarketAndForeignThreadAreRejected()" classname="org.hft.paper.PaperSessionTest" time="0.005"/>
+  <testcase name="sharedCashGuardIncludesPreviouslySpentCash()" classname="org.hft.paper.PaperSessionTest" time="0.005"/>
+  <testcase name="killBlocksNewAndShutdownCancelsWorkingOrders()" classname="org.hft.paper.PaperSessionTest" time="0.005"/>
+  <testcase name="duplicateFillIsIdempotentAndConfirmsReferenceLedger()" classname="org.hft.paper.PaperSessionTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

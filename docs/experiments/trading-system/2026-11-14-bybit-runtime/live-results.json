@@ -1,0 +1,32 @@
+{
+  "live-shadow": {
+    "activeObservations": 6,
+    "synchronizedAtShutdown": true,
+    "liveReady": true,
+    "quoteUpdatesMaximum": 0
+  },
+  "live-paper": {
+    "activeObservations": 6,
+    "synchronizedAtShutdown": true,
+    "liveReady": true,
+    "quoteUpdatesMaximum": 182,
+    "cash": "100000",
+    "reserved": "0.0000",
+    "pnl": "0.0000",
+    "fills": "0",
+    "oracleAgrees": "true",
+    "unresolved": ""
+  },
+  "standalone-live-paper": {
+    "activeObservations": 4,
+    "synchronizedAtShutdown": true,
+    "liveReady": true,
+    "quoteUpdatesMaximum": 92,
+    "cash": "100000",
+    "reserved": "0.0000",
+    "pnl": "0.0000",
+    "fills": "0",
+    "oracleAgrees": "true",
+    "unresolved": ""
+  }
+}

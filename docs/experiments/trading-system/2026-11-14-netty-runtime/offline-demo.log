@@ -1,0 +1,39 @@
+Trading Engine - LLT-025.1
+Mode: FIXTURE_REPLAY
+Venue: BINANCE_SPOT
+Symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+Netty owner event loops: 1
+Real order entry: DISABLED
+Strategy: SHADOW, hypothetical inventory=0
+Application: STARTING | connected=false | reason=startup
+Metrics: Metrics[receivedMessages=0, messagesPerSecond=0, unknownSymbols=0, handlerCount=0, handlerTotalNanos=0, longestHandlerNanos=0, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=0, durationBuckets=[]]
+Fixture checkpoint: BUFFERING / snapshot requested
+Application: SYNCHRONIZING | connected=true | reason=startup
+BTCUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=1 updates=0 gaps=0 snapshots=1 invalid=0 shadowCount=0 shadowReason=NOT_READY bookReady=false ageNanos=2145000 reason=connection bootstrap
+ETHUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=1 updates=0 gaps=0 snapshots=1 invalid=0 shadowCount=0 shadowReason=NOT_READY bookReady=false ageNanos=1412100 reason=connection bootstrap
+SOLUSDT | SNAPSHOT_REQUESTED | id=0 | bid= | ask= | spread= | mid= | SHADOW bid= ask= | frames=1 updates=0 gaps=0 snapshots=1 invalid=0 shadowCount=0 shadowReason=NOT_READY bookReady=false ageNanos=1263000 reason=connection bootstrap
+Metrics: Metrics[receivedMessages=3, messagesPerSecond=0, unknownSymbols=0, handlerCount=3, handlerTotalNanos=1052600, longestHandlerNanos=755300, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=7673984, durationBuckets=[0, 0, 0, 3, 0, 0, 0, 0]]
+Fixture checkpoint: all instruments SYNCED / SHADOW
+Application: RUNNING | connected=true | reason=startup
+BTCUSDT | SYNCED | id=101 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid=99.99 ask=100.03 | frames=1 updates=1 gaps=0 snapshots=1 invalid=0 shadowCount=1 shadowReason=QUOTE bookReady=true ageNanos=7129500 reason=synchronized
+ETHUSDT | SYNCED | id=101 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | frames=1 updates=1 gaps=0 snapshots=1 invalid=0 shadowCount=1 shadowReason=QUOTE bookReady=true ageNanos=6399100 reason=synchronized
+SOLUSDT | SYNCED | id=101 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | frames=1 updates=1 gaps=0 snapshots=1 invalid=0 shadowCount=1 shadowReason=QUOTE bookReady=true ageNanos=6268700 reason=synchronized
+Metrics: Metrics[receivedMessages=3, messagesPerSecond=0, unknownSymbols=0, handlerCount=3, handlerTotalNanos=1052600, longestHandlerNanos=755300, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=8778192, durationBuckets=[0, 0, 0, 3, 0, 0, 0, 0]]
+Fixture checkpoint: local gap / peers remain SYNCED
+Application: RECOVERING | connected=true | reason=startup
+BTCUSDT | SNAPSHOT_REQUESTED | id=102 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid= ask= | frames=3 updates=2 gaps=1 snapshots=2 invalid=0 shadowCount=2 shadowReason=NOT_READY bookReady=false ageNanos=429000 reason=sequence gap
+ETHUSDT | SYNCED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=QUOTE bookReady=true ageNanos=308500 reason=synchronized
+SOLUSDT | SYNCED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=QUOTE bookReady=true ageNanos=159400 reason=synchronized
+Metrics: Metrics[receivedMessages=9, messagesPerSecond=0, unknownSymbols=0, handlerCount=9, handlerTotalNanos=1831500, longestHandlerNanos=755300, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=9638152, durationBuckets=[0, 0, 2, 7, 0, 0, 0, 0]]
+Fixture checkpoint: recovery complete / all SYNCED
+Application: RUNNING | connected=true | reason=startup
+BTCUSDT | SYNCED | id=106 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid=99.99 ask=100.03 | frames=4 updates=3 gaps=1 snapshots=2 invalid=0 shadowCount=3 shadowReason=QUOTE bookReady=true ageNanos=3035800 reason=synchronized
+ETHUSDT | SYNCED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid=9.9 ask=10.3 | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=QUOTE bookReady=true ageNanos=3636800 reason=synchronized
+SOLUSDT | SYNCED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid=0.999 ask=1.003 | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=QUOTE bookReady=true ageNanos=3486800 reason=synchronized
+Metrics: Metrics[receivedMessages=10, messagesPerSecond=0, unknownSymbols=0, handlerCount=10, handlerTotalNanos=1913500, longestHandlerNanos=755300, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=10263376, durationBuckets=[0, 0, 3, 7, 0, 0, 0, 0]]
+Application: STOPPED | connected=false | reason=startup
+BTCUSDT | STOPPED | id=106 | bid=100 | ask=100.02 | spread=0.02 | mid=100.01 | SHADOW bid= ask= | frames=4 updates=3 gaps=1 snapshots=2 invalid=0 shadowCount=3 shadowReason=NOT_READY bookReady=false ageNanos=4401300 reason=synchronized; shutdown
+ETHUSDT | STOPPED | id=103 | bid=10 | ask=10.2 | spread=0.2 | mid=10.1 | SHADOW bid= ask= | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=NOT_READY bookReady=false ageNanos=4955000 reason=synchronized; shutdown
+SOLUSDT | STOPPED | id=103 | bid=1 | ask=1.002 | spread=0.002 | mid=1.001 | SHADOW bid= ask= | frames=3 updates=3 gaps=0 snapshots=1 invalid=0 shadowCount=3 shadowReason=NOT_READY bookReady=false ageNanos=4812200 reason=synchronized; shutdown
+Metrics: Metrics[receivedMessages=10, messagesPerSecond=0, unknownSymbols=0, handlerCount=10, handlerTotalNanos=1913500, longestHandlerNanos=755300, longestSchedulingLagNanos=0, reconnectAttempts=0, heapUsedBytes=10380864, durationBuckets=[0, 0, 3, 7, 0, 0, 0, 0]]
+STOPPED | fixtureAssertions=true | synchronized=true | book SHA-256=eea459784dbf45c7952773b75a4a12ee523f4b26340c8bc20447c911350f75c3

@@ -13,6 +13,15 @@ trading-labs нет project dependencies, shared source roots или автом�
 
 ## Система
 
+Bybit добавлен как третий адаптер: [Spot L2, config и live-проверка](docs/experiments/trading-system/2026-11-14-bybit-runtime/README.md).
+По-прежнему одна выбранная биржа на процесс; Binance/Coinbase сохранены.
+
+LLT-025.2: [выбор одной venue, Coinbase L3 / Binance L2 и paper execution](docs/experiments/trading-system/2026-11-14-paper-runtime/README.md).
+По умолчанию `.\gradlew.bat :trading-system:run` запускает offline Coinbase FIXTURE_PAPER.
+LIVE_PAPER / LIVE_SHADOW выбираются явно; реальная отправка заявок отсутствует.
+Coinbase FULL/L3 требует Exchange market-data key; authorized live пока не проверен без ключа.
+Distribution: `:trading-system:installDist`. Прежние LLT-025.1 tests и simulation сохранены.
+
 ```powershell
 .\gradlew.bat :trading-system:build
 .\gradlew.bat :trading-system:simulationDemo

@@ -1,0 +1,819 @@
+{
+  "modules": [
+    {
+      "module": "memory-layout-lab",
+      "tests": 10.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0
+    },
+    {
+      "module": "trading-labs",
+      "tests": 631.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0
+    },
+    {
+      "module": "trading-system",
+      "tests": 130.0,
+      "failures": 0.0,
+      "errors": 0.0,
+      "skipped": 0.0
+    }
+  ],
+  "suites": [
+    {
+      "module": "memory-layout-lab",
+      "task": "test",
+      "suite": "org.hft.experiments.eventstore.EventStoreTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.concurrent.MpscRingBufferStressTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.concurrent.MpscRingBufferTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.concurrent.SpscRingBufferTest",
+      "tests": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.fix.Fix44AdapterTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.fix.LifecycleTest",
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.gateway.GatewayControlTest",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.gateway.TokenBucketTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.itch.AdapterTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.itch.DecoderTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.itch.ReplayTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.itch.SessionReceiverTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.itch.SessionSequenceTrackerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.matching.AllocationPolicyTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.matching.MatchingReplayTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.matching.MatchingTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.matching.ProRataMatchingTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.BookSnapshotTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.L2ProjectionTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.OrderBookModelTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.OrderBookTest",
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.OrderTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.orderbook.PriceLevelTest",
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.ouch.CodecTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.ouch.LifecycleTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.risk.PortfolioTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.risk.RiskTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.strategy.QuoteCalculationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.experiments.strategy.StrategyIntegrationTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.marketdata.agrona.AgronaQuoteServiceTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "test",
+      "suite": "org.hft.marketdata.disruptor.QuotePipelineTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testAba",
+      "suite": "org.hft.experiments.aba.AbaExperimentTest",
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testAba",
+      "suite": "org.hft.experiments.treiber.TreiberStackTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testAeron",
+      "suite": "org.hft.experiments.aeron.AeronIpcTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testAeron",
+      "suite": "org.hft.experiments.aeron.AeronUdpTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testAgrona",
+      "suite": "org.hft.marketdata.agrona.AgronaQuoteChannelTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testBackpressure",
+      "suite": "org.hft.experiments.backpressure.BackpressureTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testBookPipeline",
+      "suite": "org.hft.experiments.pipeline.BookPipelineTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testBookPipeline",
+      "suite": "org.hft.experiments.pipeline.L2ProjectionFreezeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testBookPipeline",
+      "suite": "org.hft.experiments.pipeline.RecoveryTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testBookPipelineMetrics",
+      "suite": "org.hft.experiments.aeron.BookPipelineMetricsTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testCasContention",
+      "suite": "org.hft.experiments.cascontention.CounterTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testDisruptor",
+      "suite": "org.hft.experiments.disruptor.QuotePipelineTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testJctools",
+      "suite": "org.hft.experiments.jctools.JctoolsQuoteChannelTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testJitLab",
+      "suite": "org.hft.experiments.jit.JitCompilationLabTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testLinearizability",
+      "suite": "org.hft.experiments.linearizability.LinearizabilityCheckerTest",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testMpscContention",
+      "suite": "org.hft.concurrent.MpscRingBufferTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testMpscContention",
+      "suite": "org.hft.experiments.mpsccontention.MpscContentionExperimentTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testNettyExamples",
+      "suite": "org.hft.examples.netty.NettyExamplesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testNioExamples",
+      "suite": "org.hft.examples.nio.NioExamplesTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSbe",
+      "suite": "org.hft.experiments.sbe.SbeCodecTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.decoding.EventDecoderTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.kernel.KernelNoiseLabTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.memory.VirtualMemoryLabTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.netty.NettyUdpReceiverTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.scheduler.SchedulerJitterLabTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.tcp.TcpMarketDataLabTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.topology.TopologyComputeLabTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.udp.UdpAddEventTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testSchedulerLab",
+      "suite": "org.hft.experiments.udp.UdpMarketDataLabTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testTransportBenchmark",
+      "suite": "org.hft.benchmarks.transport.DisruptorBatchControlTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-labs",
+      "task": "testTransportBenchmark",
+      "suite": "org.hft.benchmarks.transport.TransportBenchmarkTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.ItchSessionReceiverTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.RuntimeQueuesTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.SimulationSchedulerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.TradingEngineTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.TradingFlowWalkthroughTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "test",
+      "suite": "org.hft.simulation.TradingSimulationTest",
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.BenchmarkMeasurementEventTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.GatewayReadinessObservationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.GatewayTelemetryTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.HistoryGrowthTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.IncrementalAccountingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.IncrementalNewAccountingTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.InventoryExposureReadTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.MatchingHistoryTransactionTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.PerformanceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.PreparedNewTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.PreparedReportTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.QuoteLedgerPublicationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.RiskBindingsPublicationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.RiskGateObservationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.TrackerJournalCopyTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.TrackerReadinessCounterTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.TrackerReconciliationObservationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.TransportHandoffTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.simulation.WarmupComparisonTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "module": "trading-system",
+      "task": "testPerformance",
+      "suite": "org.hft.strategy.StrategyLedgerTransactionTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ]
+}

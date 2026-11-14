@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.DepthSynchronizationTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-14T12:12:54.787Z" hostname="DESKTOP-JKO15G4" time="0.613">
+  <properties/>
+  <testcase name="ownerRejectsForeignMutationAndAllSymbolsShareOwner()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.005"/>
+  <testcase name="disconnectInvalidatesAllAndReconnectRequiresNewBootstrap()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.008"/>
+  <testcase name="duplicateTrafficCannotRefreshStaleStrategyMarket()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.006"/>
+  <testcase name="normalOldDuplicateAndOverlapUpdatesPreserveIndependentBooks()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.006"/>
+  <testcase name="oldSnapshotRetriesAndLateGenerationIsIgnored()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.041"/>
+  <testcase name="unknownSymbolCannotDamageContextsAndInvalidKnownSymbolCannotQuote()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.005"/>
+  <testcase name="replayYieldsToOtherOwnerTasksBetweenBoundedBatches()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.008"/>
+  <testcase name="snapshotTimeoutHasBoundedRetryExhaustion()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.251"/>
+  <testcase name="staleShadowIsSuppressedEvenBeforePeriodicFreshnessTaskRuns()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.003"/>
+  <testcase name="boundedBufferOverflowFailsExplicitly()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.002"/>
+  <testcase name="missingBridgeHasBoundedRetryEvenAfterSuccessfulSnapshot()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.257"/>
+  <testcase name="invalidMessageBeforeReplayCommitInvalidatesCandidate()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.003"/>
+  <testcase name="staleFeedClearsShadowWithoutChangingHypotheticalInventory()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.003"/>
+  <testcase name="btcGapClosesShadowGateAndRecoversWithoutStoppingPeers()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.004"/>
+  <testcase name="invalidSnapshotDoesNotPublishPartiallyReconstructedBook()" classname="org.hft.marketdata.DepthSynchronizationTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
