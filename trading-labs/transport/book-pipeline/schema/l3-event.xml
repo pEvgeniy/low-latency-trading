@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbe:messageSchema xmlns:sbe="http://fixprotocol.io/2016/sbe"
+    package="org.hft.sbe.generated.l3" id="18" version="0" byteOrder="bigEndian">
+    <types>
+        <composite name="messageHeader">
+            <type name="blockLength" primitiveType="uint16"/>
+            <type name="templateId" primitiveType="uint16"/>
+            <type name="schemaId" primitiveType="uint16"/>
+            <type name="version" primitiveType="uint16"/>
+        </composite>
+        <type name="PositiveLong" primitiveType="int64" minValue="1"/>
+        <type name="NonnegativeLong" primitiveType="int64" minValue="0"/>
+        <type name="EventType" primitiveType="int8" minValue="1" maxValue="5"/>
+        <type name="Side" primitiveType="int8" minValue="0" maxValue="2"/>
+    </types>
+    <sbe:message name="L3Event" id="1" blockLength="42">
+        <field name="sequence" id="1" type="PositiveLong"/>
+        <field name="orderId" id="2" type="PositiveLong"/>
+        <field name="newOrderId" id="3" type="NonnegativeLong"/>
+        <field name="priceTicks" id="4" type="NonnegativeLong"/>
+        <field name="quantity" id="5" type="NonnegativeLong"/>
+        <field name="eventType" id="6" type="EventType"/>
+        <field name="side" id="7" type="Side"/>
+    </sbe:message>
+</sbe:messageSchema>

@@ -1,0 +1,30 @@
+[
+  {
+    "run": "A1-boxed",
+    "benchmarks": 3,
+    "scenarioSetupLines": 6,
+    "actualIndexVerified": true,
+    "jvmAndJmhSettingsMatch": true
+  },
+  {
+    "run": "B1-primitive",
+    "benchmarks": 3,
+    "scenarioSetupLines": 6,
+    "actualIndexVerified": true,
+    "jvmAndJmhSettingsMatch": true
+  },
+  {
+    "run": "A2-boxed",
+    "benchmarks": 3,
+    "scenarioSetupLines": 6,
+    "actualIndexVerified": true,
+    "jvmAndJmhSettingsMatch": true
+  },
+  {
+    "run": "B2-primitive",
+    "benchmarks": 3,
+    "scenarioSetupLines": 6,
+    "actualIndexVerified": true,
+    "jvmAndJmhSettingsMatch": true
+  }
+]

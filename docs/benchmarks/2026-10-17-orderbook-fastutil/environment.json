@@ -1,0 +1,129 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Europe/Moscow",
+  "baseCommit": "51fb15bf75869303dde100cb9e51918c0a4b06d2",
+  "sourceTree": "dirty experimental patch: only global ID-index changed in production; build gains fastutil dependency and JMH inheritance; prior JFR infrastructure retained",
+  "benchmark": "org.hft.benchmarks.OrderBookBenchmark.applyBatch",
+  "initialActiveOrders": 10000,
+  "levelsPerSide": 50,
+  "initialQuantity": 100,
+  "batchEvents": 1000,
+  "seed": 20261017,
+  "eventRatios": {
+    "Delete": 0.2,
+    "Execute": 0.2,
+    "CancelPartial": 0.2,
+    "Add": 0.2,
+    "Replace": 0.2
+  },
+  "operationsPerInvocation": 1000,
+  "scoreUnit": "events/s",
+  "allocationUnit": "B/event",
+  "baselineChecksum": "ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13",
+  "resetPolicy": "Each five-event temporary-order lifecycle restores all baseline orders and FIFO; no invocation reset",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "physicalCores": 14,
+  "logicalProcessors": 20,
+  "os": "Microsoft Windows 11 Pro",
+  "osVersion": "10.0.26200",
+  "visibleMemoryKiB": 33392096,
+  "hypervisorPresent": true,
+  "cpuAffinity": "not pinned",
+  "powerAndFrequencyPolicy": "not controlled or measured",
+  "jdk": "Amazon Corretto 21.0.4.7.1 (21.0.4+7-LTS), x86_64",
+  "gradle": "9.6.0",
+  "jmh": "1.37",
+  "gc": "G1 (ergonomic default)",
+  "explicitTuningFlags": [],
+  "effectiveErgonomicHeap": "See baseline metadata for separate PrintFlagsFinal observation; effective fork values from JFR stored separately",
+  "jmhForkVmOptions": [
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=US",
+    "-Duser.language=en",
+    "-Duser.variant"
+  ],
+  "profiler": {
+    "gc": "GC-only score comparison",
+    "jfr": "separate diagnostic run; original allocations.jfc, stackDepth64, same optional profiler flags as previous JFR run"
+  },
+  "sourceHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\build.gradle.kts",
+      "Hash": "EDA04AB990F3068401A142A3CE2733ACCC59947F4509AA9E6CBBBABEB275E4B6"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\jmh\\java\\org\\hft\\benchmarks\\OrderBookBenchmark.java",
+      "Hash": "6CCB69970DB1C7409854B66A5972344A3A528CE81025E30701D74C2FB2A5CAF8"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\jmh\\java\\org\\hft\\benchmarks\\PreserveJfrFork.java",
+      "Hash": "D24A6B2A1960369866832399B95FA834AEE9885A85E99BA45504638FC12E8A26"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-jfr\\AllocationAnalysis.java",
+      "Hash": "842DA053D032FAB59032AF9C445A8C2D043946161D3DBE84F4B608EE72C086E0"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-jfr\\allocations.jfc",
+      "Hash": "1F69E8FEFA6C880EAC4887F4F2151D0149276B74D48FA10FC5676E35B896952A"
+    }
+  ],
+  "productionHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\BookEvent.java",
+      "Hash": "A0868E361C37B4CB82B7FE8AE78BBD5D8BA6BF1B71A44973D030FEB67EF53F4E"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\BookSnapshot.java",
+      "Hash": "33D28AC88ABE6363DDBAA37DE8475D7A726F6729E09951A8FE451D595BF232D0"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\Order.java",
+      "Hash": "0AE64878A403A2BABEA359A815E889B4CD01800945849F6F1060C9561FFD398E"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\OrderBook.java",
+      "Hash": "6EAAA04E64B9AB33A86D75DB44F8ED598FE7D387CB619F1022DE7ADC3F43DD60"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\PriceLevel.java",
+      "Hash": "33D8AF3F7ECD2521DA5E12F30629F3CBD2D38389CAC29854621ECB524D9219D7"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\main\\java\\org\\hft\\orderbook\\Side.java",
+      "Hash": "C9A3B42BB505B41E284F588D401ECCD0BE82F02FC0EFC906085D7F8D45AC9EBA"
+    }
+  ],
+  "historicalBaselineCommit": "1fffe78f193e37bc83a0a4110412623f0ec38c51",
+  "variant": "Long2ObjectMap<PriceLevel> = Long2ObjectOpenHashMap<>(), default capacity/load factor/default return null",
+  "dependency": {
+    "sha256": "9094AE67D01D0AD246F886F11AD557FC2E79C72CBF3FEED83E1512A8AE90A74A",
+    "coordinate": "it.unimi.dsi:fastutil:8.5.18"
+  },
+  "effectiveHeapObservedInJfrFork": {
+    "InitialHeapSize": 536870912,
+    "UseCompressedOops": true,
+    "MaxHeapSize": 8552185856,
+    "UseG1GC": true,
+    "UseCompressedClassPointers": true
+  },
+  "commands": [
+    ".\\gradlew.bat clean build :trading-orderbook:jmhClasses --console=plain",
+    ".\\gradlew.bat :trading-orderbook:jmh \"-PjmhInclude=org.hft.benchmarks.OrderBookBenchmark.*\" \"-PjmhOutputDir=docs/benchmarks/2026-10-17-orderbook-fastutil/gc\" --console=plain",
+    ".\\gradlew.bat :trading-orderbook:jmh \"-PjmhInclude=org.hft.benchmarks.OrderBookBenchmark.*\" \"-PjmhOutputDir=docs/benchmarks/2026-10-17-orderbook-fastutil/jfr\" \"-PjmhJfrConfig=docs/benchmarks/2026-10-17-orderbook-jfr/allocations.jfc\" --console=plain"
+  ],
+  "recordingHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-fastutil\\jfr\\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\\fork-22572.jfr",
+      "Hash": "ABA2F3B347516E8DF5BE65BE26FA5131F07E2674551301D15527A7504092457C"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-fastutil\\jfr\\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\\fork-33060.jfr",
+      "Hash": "D67279E6C628C81697CADDDEF71CD5C2C4B74E6D941D40AD040EB0F59CC0EB69"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\benchmarks\\2026-10-17-orderbook-fastutil\\jfr\\org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\\fork-35704.jfr",
+      "Hash": "3FA984BFC0126BC7200D73D9447437DEBE0915CE2DCB9699DFD9E9168772A832"
+    }
+  ]
+}

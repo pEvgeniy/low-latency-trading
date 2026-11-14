@@ -1,0 +1,3 @@
+{
+  "stages-0": "Pilot agent instrumented MatchingEngine$RequestKey.hashCode per copied history entry; observer overhead biased stage timings. Raw, original agent and authority checksums retained; exclude its stage timings. Use stages-1 with agent-v2.jar."
+}

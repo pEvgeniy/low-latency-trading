@@ -1,0 +1,22 @@
+Correctness
+Iterations: 1000000
+
+Plain:
+  Processed: 1000000
+  Invalid: 859941
+  Status: COMPLETED
+
+Opaque:
+  Processed: 1000000
+  Invalid: 0
+  Status: COMPLETED
+
+Release/Acquire:
+  Processed: 1000000
+  Invalid: 0
+  Status: COMPLETED
+
+Volatile:
+  Processed: 1000000
+  Invalid: 0
+  Status: COMPLETED

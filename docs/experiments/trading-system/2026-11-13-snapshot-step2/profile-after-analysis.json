@@ -1,0 +1,27 @@
+{
+  "total_sample_weight": 7966746408,
+  "risk_snapshot_inclusive_weight": 1622647720,
+  "snapshot_callers": [
+    [
+      "org/hft/gateway/GatewayControl.pumpChecked:245",
+      732932896
+    ],
+    [
+      "org/hft/gateway/GatewayControl.admission:228",
+      431118752
+    ],
+    [
+      "org/hft/strategy/QuoteManager.inventory:124",
+      320304144
+    ],
+    [
+      "org/hft/gateway/GatewayControl.admission:232",
+      92503112
+    ],
+    [
+      "org/hft/gateway/GatewayControl.onEvent:187",
+      45788816
+    ]
+  ],
+  "caveat": "Whole recording includes warmup/oracle; sampled weights are not exact bytes."
+}

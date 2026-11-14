@@ -1,0 +1,13 @@
+{
+  "processAffinity": 15,
+  "forks": 3,
+  "warmup": "2 x 1 second per JVM, same mode/rate",
+  "date": "2026-11-07T20:56:26.0832005+03:00",
+  "java": "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\java.exe",
+  "command": "java -cp <schedulerLab runtimeClasspath> org.hft.experiments.netty.UdpTransportComparison MODE RATE COUNT",
+  "seconds": 5,
+  "placement": "All JVM threads share identical process CPU mask; no per-role pinning",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logicalProcessors": 20,
+  "os": "Microsoft Windows NT 10.0.26200.0"
+}

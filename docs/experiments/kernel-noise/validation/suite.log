@@ -1,0 +1,50 @@
+1-compute-same
+1-syscall-same
+1-syscall-other
+1-baseline
+2-compute-same
+2-baseline
+2-syscall-other
+2-syscall-same
+3-syscall-other
+3-baseline
+3-compute-same
+3-syscall-same
+4-syscall-other
+4-syscall-same
+4-compute-same
+4-baseline
+5-compute-same
+5-syscall-same
+5-syscall-other
+5-baseline
+perf-baseline
+perf-compute-same
+perf-syscall-same
+perf-syscall-other
+{
+  "baseline": {
+    "p50_us": 0.052,
+    "p99_us": 189.766,
+    "p99.9_us": 480.402,
+    "max_us": 4129.456
+  },
+  "compute-same": {
+    "p50_us": 0.05,
+    "p99_us": 4599.467,
+    "p99.9_us": 10616.892,
+    "max_us": 24076.177
+  },
+  "syscall-same": {
+    "p50_us": 0.05,
+    "p99_us": 4663.268,
+    "p99.9_us": 10669.424,
+    "max_us": 30572.969
+  },
+  "syscall-other": {
+    "p50_us": 0.052,
+    "p99_us": 161.955,
+    "p99.9_us": 455.956,
+    "max_us": 3934.362
+  }
+}

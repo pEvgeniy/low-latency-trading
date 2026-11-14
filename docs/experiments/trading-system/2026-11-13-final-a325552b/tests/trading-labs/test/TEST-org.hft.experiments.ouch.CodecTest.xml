@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.ouch.CodecTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.045Z" hostname="DESKTOP-JKO15G4" time="0.037">
+  <properties/>
+  <testcase name="enumsAlphaAndTimestampAreStrict()" classname="org.hft.experiments.ouch.CodecTest" time="0.019"/>
+  <testcase name="everyTruncationAndExtraByteIsRejectedExceptDocumentedOmittedAppendageLength()" classname="org.hft.experiments.ouch.CodecTest" time="0.005"/>
+  <testcase name="uint32WidensAndUint64PreservesBitsAcrossSignedBoundary()" classname="org.hft.experiments.ouch.CodecTest" time="0.002"/>
+  <testcase name="littleEndianReadOnlyDirectAndOffsetInputsPreserveCallerState()" classname="org.hft.experiments.ouch.CodecTest" time="0.004"/>
+  <testcase name="malformedOrUnsupportedAppendagesNeverSlipThrough()" classname="org.hft.experiments.ouch.CodecTest" time="0.001"/>
+  <testcase name="allOutboundGoldenFieldsDecodeExactly()" classname="org.hft.experiments.ouch.CodecTest" time="0.001"/>
+  <testcase name="enterCancelReplaceMatchIndependentGoldenBytes()" classname="org.hft.experiments.ouch.CodecTest" time="0.001"/>
+  <testcase name="invalidRequestsFailBeforeEncodingAndReferenceWrapIsImpossible()" classname="org.hft.experiments.ouch.CodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

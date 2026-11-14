@@ -1,0 +1,1 @@
+["sudo", "-S", "-p", "", "--", "perf", "stat", "-e", "context-switches,cpu-migrations,task-clock", "--", "runuser", "-u", "progg", "--", "taskset", "-c", "2", "java", "-Xms256m", "-Xmx256m", "-cp", "trading-orderbook/build/classes/java/schedulerLab", "org.hft.experiments.scheduler.SchedulerJitterLab", "spin"]

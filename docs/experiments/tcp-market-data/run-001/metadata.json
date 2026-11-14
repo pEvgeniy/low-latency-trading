@@ -1,0 +1,24 @@
+{
+  "time": "2026-11-06T10:37:52+0300",
+  "affinity": "whole JVM taskset 0,2; no per-thread pinning",
+  "count": 100000,
+  "warmup_runs": 2,
+  "warmup_count": 20000,
+  "hashes": {
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/tcp/StreamingFrameDecoder.java": "747d1ccbe43cf373a72e28ae969e0f8d60729a0bca1fd8d0b4bc10e4703ea5dc",
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/tcp/TcpMarketDataLab.java": "7a99c2a42f662e5a4e1f1105600eee17db0fa80c14a4b98ac43cc0633aceded3",
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/UdpMarketDataLab.java": "4b14448e69463aeeb1e28bd6fcd8849fabc41609026ccfd0c3a2f7626358537b",
+    "trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/tcp/TcpMarketDataLabTest.java": "d0c6fc935dbde6f3744c7b0e869f1d424ece9f91fa7f401d8412ad10e1041488",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/StreamingFrameDecoder$Handler.class": "584eb2f7db588c78ce534a49825429f4ade538b87707470ae90b23a884b6a7f6",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/StreamingFrameDecoder.class": "d18a903b40790d583a7e57e5355384d4c172c5698f078582043cfa36922d42a2",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/TcpMarketDataLab$Control.class": "412d6e0bdab0883ff5dcfdb2a12548e4844ed899946cbdbf11fa612b8c8117c7",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/TcpMarketDataLab$Metrics.class": "c8b519d935f9d68a95a9e185af6f611a6f9cb27080ccad07cc131a48837abd49",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/TcpMarketDataLab$Result.class": "cfa92d45deb9e4121704c3c75fa30c3c27d9a1a4212c8faa92c36eb3e43117ca",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/tcp/TcpMarketDataLab.class": "840416277373546a935b5bd1d80e7b51cf451bfced199b4a0695303d895250d3",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Control.class": "a0210b237f3fe21f2dbd0e2fa1efd95662d039d786ceebeb669f5d0e225cf77b",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$MetricsCollector.class": "fe8411b06a1227b489ace82f4c362c16ff5cdf988d612f132bf908a30007b59c",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Result.class": "4b6c2f171b3c82aa2e6cb5b437e9bb0a45b9c36b0fed3ef822c7632194cbf6e4",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab.class": "fc27e3cbb1afa8f961289c5c3e95f6c34b7906525747269de15d59e8a6b78b0d",
+    "docs/experiments/tcp-market-data/run.py": "307c0947bac9b2f0aed32c88e706981a879565388ae7ca283209fad6bb0cfc67"
+  }
+}

@@ -1,0 +1,18 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-labs:compileJava
+> Task :trading-labs:processResources NO-SOURCE
+> Task :trading-labs:classes
+> Task :trading-labs:compileTestJava
+> Task :trading-labs:processTestResources NO-SOURCE
+> Task :trading-labs:testClasses
+> Task :trading-labs:test
+
+BUILD SUCCESSFUL in 17s
+6 actionable tasks: 6 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

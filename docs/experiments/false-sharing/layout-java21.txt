@@ -1,0 +1,40 @@
+Java: 21+35-2513
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+org.hft.benchmarks.FalseSharingBenchmark$AdjacentCounters object internals:
+OFF  SZ   TYPE DESCRIPTION                 VALUE
+  0   8        (object header: mark)       N/A
+  8   4        (object header: class)      N/A
+ 12   4        (alignment/padding gap)     
+ 16   8   long AdjacentCounters.counterA   N/A
+ 24   8   long AdjacentCounters.counterB   N/A
+Instance size: 32 bytes
+Space losses: 4 bytes internal + 0 bytes external = 4 bytes total
+
+AdjacentCounters: A=16, B=24, distance=8
+org.hft.benchmarks.FalseSharingBenchmark$PaddedCounters object internals:
+OFF  SZ   TYPE DESCRIPTION               VALUE
+  0   8        (object header: mark)     N/A
+  8   4        (object header: class)    N/A
+ 12   4        (alignment/padding gap)   
+ 16   8   long FirstCounter.counterA     N/A
+ 24   8   long CounterPadding.p01        N/A
+ 32   8   long CounterPadding.p02        N/A
+ 40   8   long CounterPadding.p03        N/A
+ 48   8   long CounterPadding.p04        N/A
+ 56   8   long CounterPadding.p05        N/A
+ 64   8   long CounterPadding.p06        N/A
+ 72   8   long CounterPadding.p07        N/A
+ 80   8   long CounterPadding.p08        N/A
+ 88   8   long CounterPadding.p09        N/A
+ 96   8   long CounterPadding.p10        N/A
+104   8   long CounterPadding.p11        N/A
+112   8   long CounterPadding.p12        N/A
+120   8   long CounterPadding.p13        N/A
+128   8   long CounterPadding.p14        N/A
+136   8   long CounterPadding.p15        N/A
+144   8   long CounterPadding.p16        N/A
+152   8   long PaddedCounters.counterB   N/A
+Instance size: 160 bytes
+Space losses: 4 bytes internal + 0 bytes external = 4 bytes total
+
+PaddedCounters: A=16, B=152, distance=136

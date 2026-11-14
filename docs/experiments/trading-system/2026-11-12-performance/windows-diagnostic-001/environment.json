@@ -1,0 +1,25 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpus": 20,
+  "args": {
+    "output": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\docs\\experiments\\trading-system\\2026-11-12-performance\\windows-diagnostic-001",
+    "count": 2048,
+    "warmup": 256,
+    "trials": 1,
+    "modes": "DIRECT,AERON_IPC",
+    "workloads": "W3",
+    "rates": "0",
+    "profiles": "CAPACITY",
+    "probes": "true",
+    "capacity": 1024,
+    "policy": "FIFO",
+    "diagnostic": true,
+    "exchange_delay_nanos": 0,
+    "summarize": false
+  },
+  "affinity": "unbound; no affinity changes",
+  "warmup": "same JVMs and growing state; unpaced warmup prefix then full drain",
+  "gc": "default G1; 256m initial/768m maximum heap",
+  "lscpu.txt": "[WinError 2] The system cannot find the file specified"
+}

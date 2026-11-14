@@ -1,0 +1,87 @@
+[
+  {
+    "mode": "faults",
+    "size": 64,
+    "phase": "first",
+    "metric": "ms",
+    "median": 27.103,
+    "minimum": 26.654,
+    "maximum": 31.612,
+    "minor_range": [
+      3276,
+      3437
+    ],
+    "major_range": [
+      1,
+      1
+    ]
+  },
+  {
+    "mode": "faults",
+    "size": 64,
+    "phase": "second",
+    "metric": "ms",
+    "median": 0.656,
+    "minimum": 0.482,
+    "maximum": 0.695,
+    "minor_range": [
+      5,
+      6
+    ],
+    "major_range": [
+      0,
+      0
+    ]
+  },
+  {
+    "mode": "chase",
+    "size": 256,
+    "phase": "measured",
+    "metric": "ns_per_access",
+    "median": 8.87,
+    "minimum": 8.5,
+    "maximum": 9.15,
+    "minor_range": [
+      94,
+      104
+    ],
+    "major_range": [
+      0,
+      0
+    ]
+  },
+  {
+    "mode": "chase",
+    "size": 4096,
+    "phase": "measured",
+    "metric": "ns_per_access",
+    "median": 30.12,
+    "minimum": 28.56,
+    "maximum": 31.65,
+    "minor_range": [
+      98,
+      104
+    ],
+    "major_range": [
+      0,
+      0
+    ]
+  },
+  {
+    "mode": "chase",
+    "size": 16384,
+    "phase": "measured",
+    "metric": "ns_per_access",
+    "median": 101.53,
+    "minimum": 99.88,
+    "maximum": 106.79,
+    "minor_range": [
+      100,
+      102
+    ],
+    "major_range": [
+      0,
+      0
+    ]
+  }
+]

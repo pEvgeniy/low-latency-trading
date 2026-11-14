@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.linearizability.LinearizabilityCheckerTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-10-25T13:43:53.851Z" hostname="DESKTOP-JKO15G4" time="19.546">
+  <properties/>
+  <testcase name="acceptsTenCallsButRejectsAnUnboundedSearch()" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.031"/>
+  <testcase name="rejectsMalformedCallsAndHistories()" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.004"/>
+  <testcase name="realTreiberHistories()" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="18.713"/>
+  <testcase name="recorderAlsoSupportsTwoThreadsAndTenCallHistories()" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.752"/>
+  <testcase name="modelComparesByValueAndCopiesDoNotLeakState()" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="empty history" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.004"/>
+  <testcase name="empty pop" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="push then matching pop" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="push then wrong pop" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="sequential pushes violate LIFO" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="sequential LIFO" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="overlapping pushes top 10 requires backtracking" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="overlapping pushes top 20" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="pop completes before overlapping push returns" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="empty pop before overlapping push" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="equal values are two distinct pushes" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="real-time pop cannot consume a future push" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="pop cannot invent a value" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="completed push forbids empty pop" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="one push cannot satisfy two pops" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <testcase name="must include even an unmatched final pop" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.001"/>
+  <testcase name="long boundaries and payload extremes" classname="org.hft.experiments.linearizability.LinearizabilityCheckerTest" time="0.0"/>
+  <system-out><![CDATA[LLT-008.1 — Linearizability Checker
+Deterministic histories:
+  Valid histories accepted: 10
+  Invalid histories rejected: 7
+Treiber Stack: StampedTreiberStack (fresh nodes)
+  Threads: 3
+  Operations per history: 6
+  Histories checked: 1000
+  Linearizable: 1000
+  Non-linearizable: 0
+Checker:
+  Backtracking implemented: yes
+  Real-time order preserved: yes
+  Sequential reference model: yes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

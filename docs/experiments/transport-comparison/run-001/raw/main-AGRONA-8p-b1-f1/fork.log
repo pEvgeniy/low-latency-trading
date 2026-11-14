@@ -1,0 +1,15 @@
+main AGRONA 8P batch=1 fork=1 trial=0 20.374 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=1 21.595 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=2 18.990 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=3 22.445 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=4 26.954 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=5 15.143 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=6 15.703 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=7 20.991 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=8 16.226 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=9 16.448 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=10 20.622 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=11 20.553 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=12 13.862 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=13 21.016 M msg/s
+main AGRONA 8P batch=1 fork=1 trial=14 22.209 M msg/s

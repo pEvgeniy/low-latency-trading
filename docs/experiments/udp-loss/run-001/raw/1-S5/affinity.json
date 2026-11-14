@@ -1,0 +1,56 @@
+{
+  "W1": {
+    "FeedReceiver": {
+      "tid": 6156,
+      "requested_cpu": 2,
+      "actual_mask": [
+        2
+      ],
+      "status": "Name:\tFeedReceiver\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6156\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6156\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3115596 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   47756 kB\nVmRSS:\t   47756 kB\nRssAnon:\t   23260 kB\nRssFile:\t   24496 kB\nRssShmem:\t       0 kB\nVmData:\t  353100 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     336 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t4\nCpus_allowed_list:\t2\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t3\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    "FeedGenerator": {
+      "tid": 6157,
+      "requested_cpu": 0,
+      "actual_mask": [
+        0
+      ],
+      "status": "Name:\tFeedGenerator\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6157\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6157\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3115596 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   47756 kB\nVmRSS:\t   47756 kB\nRssAnon:\t   23260 kB\nRssFile:\t   24496 kB\nRssShmem:\t       0 kB\nVmData:\t  353100 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     336 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1\nCpus_allowed_list:\t0\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    }
+  },
+  "W2": {
+    "FeedReceiver": {
+      "tid": 6158,
+      "requested_cpu": 2,
+      "actual_mask": [
+        2
+      ],
+      "status": "Name:\tFeedReceiver\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6158\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6158\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3116116 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   53296 kB\nVmRSS:\t   53296 kB\nRssAnon:\t   28548 kB\nRssFile:\t   24748 kB\nRssShmem:\t       0 kB\nVmData:\t  356904 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     340 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t4\nCpus_allowed_list:\t2\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t2\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    "FeedGenerator": {
+      "tid": 6159,
+      "requested_cpu": 0,
+      "actual_mask": [
+        0
+      ],
+      "status": "Name:\tFeedGenerator\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6159\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6159\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3116116 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   53296 kB\nVmRSS:\t   53296 kB\nRssAnon:\t   28548 kB\nRssFile:\t   24748 kB\nRssShmem:\t       0 kB\nVmData:\t  356904 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     340 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1\nCpus_allowed_list:\t0\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t1\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    }
+  },
+  "M": {
+    "FeedReceiver": {
+      "tid": 6160,
+      "requested_cpu": 2,
+      "actual_mask": [
+        2
+      ],
+      "status": "Name:\tFeedReceiver\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6160\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6160\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3116116 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54716 kB\nVmRSS:\t   54716 kB\nRssAnon:\t   29968 kB\nRssFile:\t   24748 kB\nRssShmem:\t       0 kB\nVmData:\t  357324 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     348 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t4\nCpus_allowed_list:\t2\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t1\nnonvoluntary_ctxt_switches:\t2\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    },
+    "FeedGenerator": {
+      "tid": 6161,
+      "requested_cpu": 0,
+      "actual_mask": [
+        0
+      ],
+      "status": "Name:\tFeedGenerator\nUmask:\t0002\nState:\tS (sleeping)\nTgid:\t6138\nNgid:\t0\nPid:\t6161\nPPid:\t5996\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t4 24 27 30 46 100 114 123 986 1000 \nNStgid:\t6138\nNSpid:\t6161\nNSpgid:\t5996\nNSsid:\t5996\nKthread:\t0\nVmPeak:\t 3116116 kB\nVmSize:\t 3115596 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   54716 kB\nVmRSS:\t   54716 kB\nRssAnon:\t   29968 kB\nRssFile:\t   24748 kB\nRssShmem:\t       0 kB\nVmData:\t  357324 kB\nVmStk:\t     132 kB\nVmExe:\t       4 kB\nVmLib:\t   19080 kB\nVmPTE:\t     348 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t20\nSigQ:\t0/26524\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000004\nSigIgn:\t0000000000000000\nSigCgt:\t2000000101005ccf\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tvulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t1\nCpus_allowed_list:\t0\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t2\nnonvoluntary_ctxt_switches:\t1\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+    }
+  }
+}

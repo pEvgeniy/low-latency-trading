@@ -1,4 +1,4 @@
-.gradle
+.gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
@@ -41,3 +41,16 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+/.idea/.gitignore
+/.idea/gradle.xml
+/.idea/misc.xml
+/.idea/vcs.xml
+
+# Oversized local JFR JSON exports; raw files remain on disk.
+/docs/experiments/trading-system/2026-11-13-accounting-step9/jfr/raw/default-full-0/events.json
+/docs/experiments/trading-system/2026-11-13-inventory-step8/jfr/raw/default-full-0/events.json
+/docs/experiments/trading-system/2026-11-13-jfr-current/raw/default-full-0/events.json
+/docs/experiments/trading-system/2026-11-13-jfr-current/raw/default-full-1/events.json
+/docs/experiments/trading-system/2026-11-13-warmup-diagnostics/raw/c1-full-1/events.json
+/docs/experiments/trading-system/2026-11-13-warmup-diagnostics/raw/default-full-1/events.json
+/docs/experiments/trading-system/2026-11-13-warmup-diagnostics/raw/default-full-2/events.json

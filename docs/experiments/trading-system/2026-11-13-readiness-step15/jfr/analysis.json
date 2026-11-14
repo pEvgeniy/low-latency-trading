@@ -1,0 +1,239 @@
+{
+  "recordings": [
+    {
+      "fork": "default-full-0",
+      "phases": [
+        {
+          "run": "measurement-0",
+          "wall_ms": 204.9447,
+          "cpu_ms": 203.125,
+          "cpu_fraction": 0.9911210194750096,
+          "owner_exact_allocated_bytes": 95977704,
+          "gc_reported_ms": 0,
+          "compilation_ms": 877,
+          "cpu_samples": 2,
+          "allocation_sample_weight": 66961320
+        },
+        {
+          "run": "measurement-1",
+          "wall_ms": 204.7295,
+          "cpu_ms": 171.875,
+          "cpu_fraction": 0.8395223941835446,
+          "owner_exact_allocated_bytes": 85878256,
+          "gc_reported_ms": 2,
+          "compilation_ms": 1549,
+          "cpu_samples": 3,
+          "allocation_sample_weight": 81111632
+        },
+        {
+          "run": "measurement-2",
+          "wall_ms": 204.7891,
+          "cpu_ms": 187.5,
+          "cpu_fraction": 0.9155760731406115,
+          "owner_exact_allocated_bytes": 98621000,
+          "gc_reported_ms": 3,
+          "compilation_ms": 196,
+          "cpu_samples": 4,
+          "allocation_sample_weight": 97875840
+        }
+      ],
+      "owner_cpu_samples": 9,
+      "owner_allocation_samples": 220,
+      "allocation_sample_weight": 245948792,
+      "cpu_categories": [
+        [
+          "other",
+          8
+        ],
+        [
+          "risk.report.delta",
+          1
+        ]
+      ],
+      "cpu_leaf": [
+        [
+          "java/lang/System.nanoTime",
+          4
+        ],
+        [
+          "java/util/Arrays.copyOf",
+          1
+        ],
+        [
+          "org/hft/simulation/BenchmarkRunner.run",
+          1
+        ],
+        [
+          "java.lang.invoke.LambdaForm$MH+0x0000013a0101d400/1766505436.guard",
+          1
+        ],
+        [
+          "java/util/LinkedHashMap.forEach",
+          1
+        ],
+        [
+          "java/util/Map.entry",
+          1
+        ]
+      ],
+      "cpu_business_lines": [
+        [
+          "org/hft/simulation/BenchmarkRunner.run:192",
+          5
+        ],
+        [
+          "org/hft/simulation/SyntheticItch$Packet.<init>:11",
+          1
+        ],
+        [
+          "org/hft/risk/RiskSnapshot$PositionKey.equals:12",
+          1
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.portfolioLimits:456",
+          1
+        ],
+        [
+          "org/hft/risk/PreTradeRiskManager.checkOrderLimits:167",
+          1
+        ]
+      ],
+      "allocation_categories": [
+        [
+          "other",
+          242807872
+        ],
+        [
+          "matching.state.copy",
+          3140920
+        ]
+      ],
+      "allocation_business_lines": [
+        [
+          "org/hft/simulation/BenchmarkRunner.run:192",
+          106230256
+        ],
+        [
+          "org/hft/orderbook/OrderBook.snapshotLevels:176",
+          50230448
+        ],
+        [
+          "org/hft/orderbook/L2Projection.project:53",
+          47593312
+        ],
+        [
+          "org/hft/matching/MatchingOrder.text:19",
+          7328792
+        ],
+        [
+          "org/hft/orders/OrderValidation.identifier:12",
+          3668408
+        ],
+        [
+          "org/hft/orderbook/BookSnapshot.<init>:9",
+          2097152
+        ],
+        [
+          "org/hft/orderbook/OrderBook.snapshotLevels:181",
+          2095064
+        ],
+        [
+          "org/hft/marketdata/itch/ItchFeedHandler.view:145",
+          1570440
+        ],
+        [
+          "org/hft/simulation/SyntheticItch.wrap:25",
+          1048520
+        ],
+        [
+          "org/hft/simulation/SimulatedExchange.executionUpdate:169",
+          1047408
+        ],
+        [
+          "org/hft/orderbook/OrderBook.add:55",
+          1046832
+        ],
+        [
+          "org/hft/matching/PriceLevel$Node.snapshot:18",
+          1046760
+        ],
+        [
+          "org/hft/marketdata/MatchingMarketData.events:28",
+          1045360
+        ],
+        [
+          "org/hft/marketdata/itch/ItchFeedHandler.decodePacketMessages:70",
+          1045352
+        ],
+        [
+          "org/hft/orderbook/OrderBook.snapshotLevels:180",
+          1045344
+        ]
+      ],
+      "allocation_classes": [
+        [
+          "org.hft.simulation.BenchmarkRunner$$Lambda+0x0000013a010a8a60/1010670443",
+          106230256
+        ],
+        [
+          "java/util/ArrayList",
+          50231912
+        ],
+        [
+          "java/util/stream/ReferencePipeline$3",
+          47071672
+        ],
+        [
+          "[Ljava/lang/Object;",
+          6811984
+        ],
+        [
+          "java/util/stream/IntPipeline$Head",
+          5240224
+        ],
+        [
+          "java/lang/StringLatin1$CharsSpliterator",
+          3666248
+        ],
+        [
+          "java/util/ImmutableCollections$List12",
+          2627344
+        ],
+        [
+          "java/util/TreeMap$Entry",
+          2615264
+        ],
+        [
+          "java/util/stream/MatchOps$2MatchSink",
+          2090728
+        ],
+        [
+          "[B",
+          2090120
+        ],
+        [
+          "org/hft/marketdata/itch/ItchFeedHandler$View",
+          1570440
+        ],
+        [
+          "[Ljava/util/HashMap$Node;",
+          1568896
+        ]
+      ],
+      "recorded_owner_blocking_events": 0,
+      "recorded_owner_deoptimizations": 0,
+      "snapshot_cpu_callers": [],
+      "snapshot_allocation_callers": [],
+      "caveat": "Late measured owner intervals only; CPU counts and allocation weights are sampling estimates, not exact per-method time/bytes."
+    }
+  ],
+  "forks": [
+    {
+      "fork": "default-full-0",
+      "late_median_wall_ms": 204.7891
+    }
+  ],
+  "verified_authority_files": 8,
+  "verified_manifest_entries": 369,
+  "checksum": "19e3e9aeea65523f7125e154a01ca1c6c7a006c842764310cf77afc3a1500f2b"
+}

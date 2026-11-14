@@ -1,0 +1,779 @@
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.PipelineMicrobenchmarks.matching
+# Parameters: (policy = FIFO)
+
+# Run progress: 0.00% complete, ETA 00:02:00
+# Fork: 1 of 3
+# Warmup Iteration   1: 1129.770 ns/op
+# Warmup Iteration   2: 796.416 ns/op
+# Warmup Iteration   3: 778.896 ns/op
+Iteration   1: 782.421 ns/op
+                 gc.alloc.rate:      7009.972 MB/sec
+                 gc.alloc.rate.norm: 12952.012 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   2: 787.167 ns/op
+                 gc.alloc.rate:      6980.398 MB/sec
+                 gc.alloc.rate.norm: 12952.012 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   3: 776.374 ns/op
+                 gc.alloc.rate:      7062.474 MB/sec
+                 gc.alloc.rate.norm: 12952.012 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   4: 787.684 ns/op
+                 gc.alloc.rate:      6985.618 MB/sec
+                 gc.alloc.rate.norm: 12952.012 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   5: 796.173 ns/op
+                 gc.alloc.rate:      6916.088 MB/sec
+                 gc.alloc.rate.norm: 12952.012 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+
+# Run progress: 6.67% complete, ETA 00:01:57
+# Fork: 2 of 3
+# Warmup Iteration   1: 986.706 ns/op
+# Warmup Iteration   2: 794.396 ns/op
+# Warmup Iteration   3: 853.184 ns/op
+Iteration   1: 986.023 ns/op
+                 gc.alloc.rate:      5828.810 MB/sec
+                 gc.alloc.rate.norm: 13320.015 B/op
+                 gc.count:           39.000 counts
+                 gc.time:            16.000 ms
+
+Iteration   2: 904.650 ns/op
+                 gc.alloc.rate:      6338.683 MB/sec
+                 gc.alloc.rate.norm: 13320.014 B/op
+                 gc.count:           41.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 807.287 ns/op
+                 gc.alloc.rate:      7113.289 MB/sec
+                 gc.alloc.rate.norm: 13320.012 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   4: 815.273 ns/op
+                 gc.alloc.rate:      7046.164 MB/sec
+                 gc.alloc.rate.norm: 13320.013 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 806.234 ns/op
+                 gc.alloc.rate:      7102.367 MB/sec
+                 gc.alloc.rate.norm: 13320.012 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+
+# Run progress: 13.33% complete, ETA 00:01:48
+# Fork: 3 of 3
+# Warmup Iteration   1: 972.581 ns/op
+# Warmup Iteration   2: 791.563 ns/op
+# Warmup Iteration   3: 796.591 ns/op
+Iteration   1: 804.803 ns/op
+                 gc.alloc.rate:      7090.026 MB/sec
+                 gc.alloc.rate.norm: 13320.012 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   2: 819.868 ns/op
+                 gc.alloc.rate:      6972.350 MB/sec
+                 gc.alloc.rate.norm: 13320.013 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   3: 801.599 ns/op
+                 gc.alloc.rate:      7119.219 MB/sec
+                 gc.alloc.rate.norm: 13320.012 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 804.343 ns/op
+                 gc.alloc.rate:      7087.258 MB/sec
+                 gc.alloc.rate.norm: 13320.012 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 848.368 ns/op
+                 gc.alloc.rate:      6742.797 MB/sec
+                 gc.alloc.rate.norm: 13320.013 B/op
+                 gc.count:           45.000 counts
+                 gc.time:            18.000 ms
+
+
+
+Result "org.hft.simulation.PipelineMicrobenchmarks.matching":
+  821.884 ±(99.9%) 59.023 ns/op [Average]
+  (min, avg, max) = (776.374, 821.884, 986.023), stdev = 55.210
+  CI (99.9%): [762.861, 880.908] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.alloc.rate":
+  6893.034 ±(99.9%) 380.266 MB/sec [Average]
+  (min, avg, max) = (5828.810, 6893.034, 7119.219), stdev = 355.701
+  CI (99.9%): [6512.768, 7273.300] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.alloc.rate.norm":
+  13197.346 ±(99.9%) 191.967 B/op [Average]
+  (min, avg, max) = (12952.012, 13197.346, 13320.015), stdev = 179.566
+  CI (99.9%): [13005.379, 13389.313] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.count":
+  683.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (39.000, 45.533, 47.000), stdev = 2.356
+  CI (99.9%): [683.000, 683.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.time":
+  280.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (16.000, 18.667, 20.000), stdev = 1.047
+  CI (99.9%): [280.000, 280.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.PipelineMicrobenchmarks.matching
+# Parameters: (policy = PRO_RATA)
+
+# Run progress: 20.00% complete, ETA 00:01:39
+# Fork: 1 of 3
+# Warmup Iteration   1: 1097.879 ns/op
+# Warmup Iteration   2: 887.811 ns/op
+# Warmup Iteration   3: 905.536 ns/op
+Iteration   1: 885.983 ns/op
+                 gc.alloc.rate:      7184.150 MB/sec
+                 gc.alloc.rate.norm: 14040.013 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   2: 900.432 ns/op
+                 gc.alloc.rate:      7154.203 MB/sec
+                 gc.alloc.rate.norm: 14040.015 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   3: 905.302 ns/op
+                 gc.alloc.rate:      7130.258 MB/sec
+                 gc.alloc.rate.norm: 14040.013 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 925.239 ns/op
+                 gc.alloc.rate:      6977.465 MB/sec
+                 gc.alloc.rate.norm: 14040.015 B/op
+                 gc.count:           42.000 counts
+                 gc.time:            17.000 ms
+
+Iteration   5: 896.048 ns/op
+                 gc.alloc.rate:      7116.136 MB/sec
+                 gc.alloc.rate.norm: 14040.013 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            18.000 ms
+
+
+# Run progress: 26.67% complete, ETA 00:01:31
+# Fork: 2 of 3
+# Warmup Iteration   1: 1141.086 ns/op
+# Warmup Iteration   2: 913.509 ns/op
+# Warmup Iteration   3: 935.484 ns/op
+Iteration   1: 947.668 ns/op
+                 gc.alloc.rate:      7033.418 MB/sec
+                 gc.alloc.rate.norm: 14424.014 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   2: 930.863 ns/op
+                 gc.alloc.rate:      7111.905 MB/sec
+                 gc.alloc.rate.norm: 14424.015 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   3: 1019.018 ns/op
+                 gc.alloc.rate:      6503.878 MB/sec
+                 gc.alloc.rate.norm: 14424.015 B/op
+                 gc.count:           39.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 952.845 ns/op
+                 gc.alloc.rate:      6935.898 MB/sec
+                 gc.alloc.rate.norm: 14424.014 B/op
+                 gc.count:           42.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   5: 1011.087 ns/op
+                 gc.alloc.rate:      6539.623 MB/sec
+                 gc.alloc.rate.norm: 14424.015 B/op
+                 gc.count:           40.000 counts
+                 gc.time:            18.000 ms
+
+
+# Run progress: 33.33% complete, ETA 00:01:22
+# Fork: 3 of 3
+# Warmup Iteration   1: 1146.671 ns/op
+# Warmup Iteration   2: 919.825 ns/op
+# Warmup Iteration   3: 923.223 ns/op
+Iteration   1: 978.228 ns/op
+                 gc.alloc.rate:      6741.073 MB/sec
+                 gc.alloc.rate.norm: 14240.014 B/op
+                 gc.count:           41.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   2: 938.516 ns/op
+                 gc.alloc.rate:      7046.270 MB/sec
+                 gc.alloc.rate.norm: 14240.013 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   3: 935.821 ns/op
+                 gc.alloc.rate:      7012.837 MB/sec
+                 gc.alloc.rate.norm: 14240.013 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 935.451 ns/op
+                 gc.alloc.rate:      7046.458 MB/sec
+                 gc.alloc.rate.norm: 14240.013 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 985.834 ns/op
+                 gc.alloc.rate:      6660.282 MB/sec
+                 gc.alloc.rate.norm: 14240.014 B/op
+                 gc.count:           40.000 counts
+                 gc.time:            17.000 ms
+
+
+
+Result "org.hft.simulation.PipelineMicrobenchmarks.matching":
+  943.222 ±(99.9%) 43.226 ns/op [Average]
+  (min, avg, max) = (885.983, 943.222, 1019.018), stdev = 40.434
+  CI (99.9%): [899.996, 986.449] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.alloc.rate":
+  6946.257 ±(99.9%) 240.424 MB/sec [Average]
+  (min, avg, max) = (6503.878, 6946.257, 7184.150), stdev = 224.893
+  CI (99.9%): [6705.833, 7186.681] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.alloc.rate.norm":
+  14234.680 ±(99.9%) 173.527 B/op [Average]
+  (min, avg, max) = (14040.013, 14234.680, 14424.015), stdev = 162.317
+  CI (99.9%): [14061.154, 14408.207] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.count":
+  633.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (39.000, 42.200, 44.000), stdev = 1.521
+  CI (99.9%): [633.000, 633.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.matching:gc.time":
+  269.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (17.000, 17.933, 19.000), stdev = 0.594
+  CI (99.9%): [269.000, 269.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.PipelineMicrobenchmarks.orderBookApply
+
+# Run progress: 40.00% complete, ETA 00:01:14
+# Fork: 1 of 3
+# Warmup Iteration   1: 48.512 ns/op
+# Warmup Iteration   2: 49.070 ns/op
+# Warmup Iteration   3: 48.874 ns/op
+Iteration   1: 49.873 ns/op
+                 gc.alloc.rate:      8259.607 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   2: 50.088 ns/op
+                 gc.alloc.rate:      8223.560 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   3: 54.208 ns/op
+                 gc.alloc.rate:      7598.675 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           39.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 55.214 ns/op
+                 gc.alloc.rate:      7460.564 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           39.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   5: 54.966 ns/op
+                 gc.alloc.rate:      7493.622 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           39.000 counts
+                 gc.time:            18.000 ms
+
+
+# Run progress: 46.67% complete, ETA 00:01:06
+# Fork: 2 of 3
+# Warmup Iteration   1: 49.962 ns/op
+# Warmup Iteration   2: 49.116 ns/op
+# Warmup Iteration   3: 49.330 ns/op
+Iteration   1: 52.776 ns/op
+                 gc.alloc.rate:      7804.803 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   2: 50.764 ns/op
+                 gc.alloc.rate:      8114.209 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   3: 51.515 ns/op
+                 gc.alloc.rate:      7995.968 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   4: 52.465 ns/op
+                 gc.alloc.rate:      7851.348 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           42.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   5: 50.209 ns/op
+                 gc.alloc.rate:      8203.824 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           45.000 counts
+                 gc.time:            18.000 ms
+
+
+# Run progress: 53.33% complete, ETA 00:00:57
+# Fork: 3 of 3
+# Warmup Iteration   1: 49.166 ns/op
+# Warmup Iteration   2: 48.615 ns/op
+# Warmup Iteration   3: 48.372 ns/op
+Iteration   1: 49.678 ns/op
+                 gc.alloc.rate:      8292.063 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           45.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   2: 49.317 ns/op
+                 gc.alloc.rate:      8352.331 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   3: 51.111 ns/op
+                 gc.alloc.rate:      8059.265 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   4: 51.467 ns/op
+                 gc.alloc.rate:      8003.483 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 52.880 ns/op
+                 gc.alloc.rate:      7789.536 MB/sec
+                 gc.alloc.rate.norm: 432.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            19.000 ms
+
+
+
+Result "org.hft.simulation.PipelineMicrobenchmarks.orderBookApply":
+  51.769 ±(99.9%) 2.053 ns/op [Average]
+  (min, avg, max) = (49.317, 51.769, 55.214), stdev = 1.920
+  CI (99.9%): [49.716, 53.821] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.orderBookApply:gc.alloc.rate":
+  7966.857 ±(99.9%) 310.558 MB/sec [Average]
+  (min, avg, max) = (7460.564, 7966.857, 8352.331), stdev = 290.496
+  CI (99.9%): [7656.300, 8277.415] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.orderBookApply:gc.alloc.rate.norm":
+  432.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (432.000, 432.000, 432.000), stdev = 0.001
+  CI (99.9%): [432.000, 432.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.orderBookApply:gc.count":
+  642.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (39.000, 42.800, 46.000), stdev = 2.210
+  CI (99.9%): [642.000, 642.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.orderBookApply:gc.time":
+  280.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (18.000, 18.667, 20.000), stdev = 0.724
+  CI (99.9%): [280.000, 280.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.PipelineMicrobenchmarks.riskReservation
+
+# Run progress: 60.00% complete, ETA 00:00:49
+# Fork: 1 of 3
+# Warmup Iteration   1: 833.829 ns/op
+# Warmup Iteration   2: 631.538 ns/op
+# Warmup Iteration   3: 636.298 ns/op
+Iteration   1: 660.826 ns/op
+                 gc.alloc.rate:      7845.775 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   2: 651.871 ns/op
+                 gc.alloc.rate:      7934.821 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   3: 645.751 ns/op
+                 gc.alloc.rate:      8014.850 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           45.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   4: 645.751 ns/op
+                 gc.alloc.rate:      8009.842 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 668.603 ns/op
+                 gc.alloc.rate:      7743.604 MB/sec
+                 gc.alloc.rate.norm: 7712.007 B/op
+                 gc.count:           44.000 counts
+                 gc.time:            19.000 ms
+
+
+# Run progress: 66.67% complete, ETA 00:00:41
+# Fork: 2 of 3
+# Warmup Iteration   1: 872.884 ns/op
+# Warmup Iteration   2: 628.293 ns/op
+# Warmup Iteration   3: 610.216 ns/op
+Iteration   1: 616.934 ns/op
+                 gc.alloc.rate:      8424.093 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           48.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   2: 640.478 ns/op
+                 gc.alloc.rate:      8112.656 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           45.000 counts
+                 gc.time:            21.000 ms
+
+Iteration   3: 746.043 ns/op
+                 gc.alloc.rate:      7020.170 MB/sec
+                 gc.alloc.rate.norm: 7712.007 B/op
+                 gc.count:           40.000 counts
+                 gc.time:            18.000 ms
+
+Iteration   4: 647.419 ns/op
+                 gc.alloc.rate:      8052.540 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 615.435 ns/op
+                 gc.alloc.rate:      8459.170 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           48.000 counts
+                 gc.time:            21.000 ms
+
+
+# Run progress: 73.33% complete, ETA 00:00:33
+# Fork: 3 of 3
+# Warmup Iteration   1: 863.894 ns/op
+# Warmup Iteration   2: 614.337 ns/op
+# Warmup Iteration   3: 617.382 ns/op
+Iteration   1: 633.157 ns/op
+                 gc.alloc.rate:      8258.626 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   2: 642.054 ns/op
+                 gc.alloc.rate:      8137.193 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           46.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   3: 622.864 ns/op
+                 gc.alloc.rate:      8383.193 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            20.000 ms
+
+Iteration   4: 629.810 ns/op
+                 gc.alloc.rate:      8293.414 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            19.000 ms
+
+Iteration   5: 623.526 ns/op
+                 gc.alloc.rate:      8366.050 MB/sec
+                 gc.alloc.rate.norm: 7712.006 B/op
+                 gc.count:           47.000 counts
+                 gc.time:            20.000 ms
+
+
+
+Result "org.hft.simulation.PipelineMicrobenchmarks.riskReservation":
+  646.035 ±(99.9%) 33.889 ns/op [Average]
+  (min, avg, max) = (615.435, 646.035, 746.043), stdev = 31.700
+  CI (99.9%): [612.146, 679.924] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.riskReservation:gc.alloc.rate":
+  8070.400 ±(99.9%) 387.419 MB/sec [Average]
+  (min, avg, max) = (7020.170, 8070.400, 8459.170), stdev = 362.392
+  CI (99.9%): [7682.981, 8457.819] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.riskReservation:gc.alloc.rate.norm":
+  7712.006 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (7712.006, 7712.006, 7712.007), stdev = 0.001
+  CI (99.9%): [7712.006, 7712.007] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.riskReservation:gc.count":
+  682.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (40.000, 45.467, 48.000), stdev = 2.100
+  CI (99.9%): [682.000, 682.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.riskReservation:gc.time":
+  291.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (18.000, 19.400, 21.000), stdev = 0.828
+  CI (99.9%): [291.000, 291.000] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 21.0.4, OpenJDK 64-Bit Server VM, 21.0.4+7-LTS
+# VM invoker: C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+# VM options: -Xms256m -Xmx768m
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 1 s each
+# Measurement: 5 iterations, 1 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Average time, time/op
+# Benchmark: org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation
+
+# Run progress: 80.00% complete, ETA 00:00:24
+# Fork: 1 of 3
+# Warmup Iteration   1: 10.746 ns/op
+# Warmup Iteration   2: 10.233 ns/op
+# Warmup Iteration   3: 9.797 ns/op
+Iteration   1: 9.982 ns/op
+                 gc.alloc.rate:      11463.558 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           55.000 counts
+                 gc.time:            26.000 ms
+
+Iteration   2: 11.610 ns/op
+                 gc.alloc.rate:      9855.458 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           48.000 counts
+                 gc.time:            23.000 ms
+
+Iteration   3: 9.988 ns/op
+                 gc.alloc.rate:      11455.930 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           55.000 counts
+                 gc.time:            26.000 ms
+
+Iteration   4: 10.154 ns/op
+                 gc.alloc.rate:      11268.112 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           55.000 counts
+                 gc.time:            25.000 ms
+
+Iteration   5: 10.009 ns/op
+                 gc.alloc.rate:      11432.100 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           55.000 counts
+                 gc.time:            25.000 ms
+
+
+# Run progress: 86.67% complete, ETA 00:00:16
+# Fork: 2 of 3
+# Warmup Iteration   1: 10.850 ns/op
+# Warmup Iteration   2: 10.235 ns/op
+# Warmup Iteration   3: 10.150 ns/op
+Iteration   1: 10.721 ns/op
+                 gc.alloc.rate:      10673.145 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           49.000 counts
+                 gc.time:            24.000 ms
+
+Iteration   2: 10.247 ns/op
+                 gc.alloc.rate:      11166.373 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           51.000 counts
+                 gc.time:            24.000 ms
+
+Iteration   3: 10.101 ns/op
+                 gc.alloc.rate:      11327.797 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           51.000 counts
+                 gc.time:            24.000 ms
+
+Iteration   4: 10.204 ns/op
+                 gc.alloc.rate:      11213.177 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           52.000 counts
+                 gc.time:            24.000 ms
+
+Iteration   5: 10.024 ns/op
+                 gc.alloc.rate:      11415.282 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           52.000 counts
+                 gc.time:            25.000 ms
+
+
+# Run progress: 93.33% complete, ETA 00:00:08
+# Fork: 3 of 3
+# Warmup Iteration   1: 10.722 ns/op
+# Warmup Iteration   2: 10.462 ns/op
+# Warmup Iteration   3: 10.735 ns/op
+Iteration   1: 12.586 ns/op
+                 gc.alloc.rate:      9091.508 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           43.000 counts
+                 gc.time:            22.000 ms
+
+Iteration   2: 10.436 ns/op
+                 gc.alloc.rate:      10963.934 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           51.000 counts
+                 gc.time:            24.000 ms
+
+Iteration   3: 9.949 ns/op
+                 gc.alloc.rate:      11501.116 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           54.000 counts
+                 gc.time:            25.000 ms
+
+Iteration   4: 10.114 ns/op
+                 gc.alloc.rate:      11313.632 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           53.000 counts
+                 gc.time:            25.000 ms
+
+Iteration   5: 10.729 ns/op
+                 gc.alloc.rate:      10665.325 MB/sec
+                 gc.alloc.rate.norm: 120.000 B/op
+                 gc.count:           50.000 counts
+                 gc.time:            24.000 ms
+
+
+
+Result "org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation":
+  10.457 ±(99.9%) 0.785 ns/op [Average]
+  (min, avg, max) = (9.949, 10.457, 12.586), stdev = 0.734
+  CI (99.9%): [9.672, 11.241] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation:gc.alloc.rate":
+  10987.097 ±(99.9%) 731.452 MB/sec [Average]
+  (min, avg, max) = (9091.508, 10987.097, 11501.116), stdev = 684.201
+  CI (99.9%): [10255.644, 11718.549] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation:gc.alloc.rate.norm":
+  120.000 ±(99.9%) 0.001 B/op [Average]
+  (min, avg, max) = (120.000, 120.000, 120.000), stdev = 0.001
+  CI (99.9%): [120.000, 120.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation:gc.count":
+  774.000 ±(99.9%) 0.001 counts [Sum]
+  (min, avg, max) = (43.000, 51.600, 55.000), stdev = 3.291
+  CI (99.9%): [774.000, 774.000] (assumes normal distribution)
+
+Secondary result "org.hft.simulation.PipelineMicrobenchmarks.strategyEvaluation:gc.time":
+  366.000 ±(99.9%) 0.001 ms [Sum]
+  (min, avg, max) = (22.000, 24.400, 26.000), stdev = 1.056
+  CI (99.9%): [366.000, 366.000] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:02:03
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                      (policy)  Mode  Cnt      Score     Error   Units
+PipelineMicrobenchmarks.matching                                   FIFO  avgt   15    821.884 ±  59.023   ns/op
+PipelineMicrobenchmarks.matching:gc.alloc.rate                     FIFO  avgt   15   6893.034 ± 380.266  MB/sec
+PipelineMicrobenchmarks.matching:gc.alloc.rate.norm                FIFO  avgt   15  13197.346 ± 191.967    B/op
+PipelineMicrobenchmarks.matching:gc.count                          FIFO  avgt   15    683.000            counts
+PipelineMicrobenchmarks.matching:gc.time                           FIFO  avgt   15    280.000                ms
+PipelineMicrobenchmarks.matching                               PRO_RATA  avgt   15    943.222 ±  43.226   ns/op
+PipelineMicrobenchmarks.matching:gc.alloc.rate                 PRO_RATA  avgt   15   6946.257 ± 240.424  MB/sec
+PipelineMicrobenchmarks.matching:gc.alloc.rate.norm            PRO_RATA  avgt   15  14234.680 ± 173.527    B/op
+PipelineMicrobenchmarks.matching:gc.count                      PRO_RATA  avgt   15    633.000            counts
+PipelineMicrobenchmarks.matching:gc.time                       PRO_RATA  avgt   15    269.000                ms
+PipelineMicrobenchmarks.orderBookApply                              N/A  avgt   15     51.769 ±   2.053   ns/op
+PipelineMicrobenchmarks.orderBookApply:gc.alloc.rate                N/A  avgt   15   7966.857 ± 310.558  MB/sec
+PipelineMicrobenchmarks.orderBookApply:gc.alloc.rate.norm           N/A  avgt   15    432.000 ±   0.001    B/op
+PipelineMicrobenchmarks.orderBookApply:gc.count                     N/A  avgt   15    642.000            counts
+PipelineMicrobenchmarks.orderBookApply:gc.time                      N/A  avgt   15    280.000                ms
+PipelineMicrobenchmarks.riskReservation                             N/A  avgt   15    646.035 ±  33.889   ns/op
+PipelineMicrobenchmarks.riskReservation:gc.alloc.rate               N/A  avgt   15   8070.400 ± 387.419  MB/sec
+PipelineMicrobenchmarks.riskReservation:gc.alloc.rate.norm          N/A  avgt   15   7712.006 ±   0.001    B/op
+PipelineMicrobenchmarks.riskReservation:gc.count                    N/A  avgt   15    682.000            counts
+PipelineMicrobenchmarks.riskReservation:gc.time                     N/A  avgt   15    291.000                ms
+PipelineMicrobenchmarks.strategyEvaluation                          N/A  avgt   15     10.457 ±   0.785   ns/op
+PipelineMicrobenchmarks.strategyEvaluation:gc.alloc.rate            N/A  avgt   15  10987.097 ± 731.452  MB/sec
+PipelineMicrobenchmarks.strategyEvaluation:gc.alloc.rate.norm       N/A  avgt   15    120.000 ±   0.001    B/op
+PipelineMicrobenchmarks.strategyEvaluation:gc.count                 N/A  avgt   15    774.000            counts
+PipelineMicrobenchmarks.strategyEvaluation:gc.time                  N/A  avgt   15    366.000                ms
+
+Benchmark result is saved to docs/experiments/trading-system/2026-11-12-performance/jmh-results.json

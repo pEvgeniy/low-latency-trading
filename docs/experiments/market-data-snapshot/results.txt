@@ -1,0 +1,9 @@
+LLT-004.3 — Safe Publication
+
+Separate volatile fields:
+  Reads: 3210018
+  Inconsistent snapshots: 19328
+
+Immutable volatile snapshot:
+  Reads: 16145122
+  Inconsistent snapshots: 0

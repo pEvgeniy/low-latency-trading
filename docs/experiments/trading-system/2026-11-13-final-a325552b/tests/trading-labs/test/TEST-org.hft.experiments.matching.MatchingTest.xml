@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.matching.MatchingTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:56.094Z" hostname="DESKTOP-JKO15G4" time="0.028">
+  <properties/>
+  <testcase name="partialFillKeepsFifoAndOrderPriority()" classname="org.hft.experiments.matching.MatchingTest" time="0.002"/>
+  <testcase name="sellSweepsBestBidsAndRestsResidualAtSellLimit()" classname="org.hft.experiments.matching.MatchingTest" time="0.0"/>
+  <testcase name="requiredBuy120ProducesThreeTrades30_70_20AtRestingPrices()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="replacementTotalMustExceedCumAndRejectedRequestCanBeCorrectedWithoutIdConsumption()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="nonCrossingNewRestsAndFilledAggressorCannotTradeAgain()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="snapshotsAndResultsAreDetachedImmutable()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="duplicateIdsRequestReuseAndUnauthorizedCommandsNeverChangeBookOrOutputs()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="priceChangeLosesPriorityAtTargetLevel()" classname="org.hft.experiments.matching.MatchingTest" time="0.0"/>
+  <testcase name="boundedOutboxRejectsNewMutationUntilPublishedWithoutConsumingIds()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="publicationCallbackCannotReenterMutation()" classname="org.hft.experiments.matching.MatchingTest" time="0.002"/>
+  <testcase name="noOpReplacementPreservesPriorityAndDoesNotEmitPublicMutation()" classname="org.hft.experiments.matching.MatchingTest" time="0.0"/>
+  <testcase name="excessiveBuyRemainderRestsAtItsOwnLimit()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="invalidLocalValuesAndAggregateOverflowAreAtomic()" classname="org.hft.experiments.matching.MatchingTest" time="0.002"/>
+  <testcase name="crossingReplacementMatchesImmediatelyAfterPreservingKnownCumQty()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="increasingQuantityLosesPriorityEvenWithSamePriceAndSameMatchingId()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="adaptersRejectGapsConflictsAndLastEventFailureWithoutPartialCommit()" classname="org.hft.experiments.matching.MatchingTest" time="0.004"/>
+  <testcase name="betterPriceOutranksOlderTimeInBothDirections()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="sameParticipantBothSidesReceiveBothFillsWithoutSelfTradePrevention()" classname="org.hft.experiments.matching.MatchingTest" time="0.0"/>
+  <testcase name="downstreamFailureRetainsCommittedBatchAndRetryDoesNotDoubleApply()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="quantityReductionPreservesPriorityAndUsesPublicPartialCancel()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="retryAfterOneParticipantReceivedFillDoesNotDuplicateExecutionAccounting()" classname="org.hft.experiments.matching.MatchingTest" time="0.001"/>
+  <testcase name="cancelHeadMiddleTailByIdAndRemoveEmptyLevels()" classname="org.hft.experiments.matching.MatchingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

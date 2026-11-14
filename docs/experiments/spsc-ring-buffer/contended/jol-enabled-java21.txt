@@ -1,0 +1,30 @@
+Java: 21+35-2513
+VM: OpenJDK 64-Bit Server VM
+Vendor: Oracle Corporation
+OS: Windows 11 amd64
+JVM args: [--add-exports=java.base/jdk.internal.vm.annotation=ALL-UNNAMED, -XX:-RestrictContended, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant]
+
+# VM mode: 64 bits
+# Compressed references (oops): 3-bit shift
+# Compressed class pointers: 0-bit shift and 0x2A417000000 base
+# Object alignment: 8 bytes
+#                       ref, bool, byte, char, shrt,  int,  flt,  lng,  dbl
+# Field sizes:            4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array element sizes:    4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array base offsets:    16,   16,   16,   16,   16,   16,   16,   16,   16
+
+org.hft.concurrent.SpscRingBuffer object internals:
+OFF  SZ     TYPE DESCRIPTION                             VALUE
+  0   8          (object header: mark)                   N/A
+  8   4          (object header: class)                  N/A
+ 12   4      int SpscRingBuffer.capacity                 N/A
+ 16   4      int SpscRingBuffer.mask                     N/A
+ 20   4   long[] SpscRingBuffer.entries                  N/A
+ 24 128          (alignment/padding gap)                 
+152   8     long SpscRingBuffer.producerSequence         N/A
+160   8     long SpscRingBuffer.cachedConsumerSequence   N/A
+168 128          (alignment/padding gap)                 
+296   8     long SpscRingBuffer.consumerSequence         N/A
+304   8     long SpscRingBuffer.cachedProducerSequence   N/A
+Instance size: 312 bytes
+Space losses: 256 bytes internal + 0 bytes external = 256 bytes total

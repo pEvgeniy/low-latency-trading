@@ -1,0 +1,9 @@
+test_absolute_nstat_including_zero (test_run.DiagnosticsParsingTest.test_absolute_nstat_including_zero) ... ok
+test_socket_identity_drops_and_queue (test_run.DiagnosticsParsingTest.test_socket_identity_drops_and_queue) ... ok
+test_softnet_32bit_wrap_and_hotplug (test_run.DiagnosticsParsingTest.test_softnet_32bit_wrap_and_hotplug) ... ok
+test_softnet_ignores_version_dependent_columns_and_keeps_cpus (test_run.DiagnosticsParsingTest.test_softnet_ignores_version_dependent_columns_and_keeps_cpus) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

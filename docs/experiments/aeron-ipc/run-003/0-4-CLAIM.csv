@@ -1,0 +1,2 @@
+mode,rate,count,publisher_cpu,subscriber_cpu,received,fragments,max_payload,seconds,throughput_msg_s,p50_ns,p99_ns,p999_ns,max_ns,publisher_cpu_ns,subscriber_cpu_ns,publisher_cpu_pct,subscriber_cpu_pct,publisher_bytes,subscriber_bytes,publisher_B_s,subscriber_B_s,not_connected,back_pressured,admin_action,closed,max_position_exceeded
+CLAIM,0,5000000,0,2,5000000,5000000,1376,4.327243600,1155469.962,200,39800,106400,24628000,4203125000,4203125000,97.131,97.130,0,0,0.000,0.000,0,62962227,7331,0,0

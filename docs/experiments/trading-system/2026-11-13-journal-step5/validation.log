@@ -1,0 +1,33 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+> Task :trading-system:compilePerformanceTestJava
+> Task :trading-system:processPerformanceTestResources NO-SOURCE
+> Task :trading-system:performanceTestClasses
+> Task :trading-system:testPerformance
+> Task :trading-system:verifyIsolation
+> Task :trading-system:check
+> Task :trading-system:build
+> Task :trading-system:compilePerformanceJmhJava
+> Task :trading-system:processPerformanceJmhResources NO-SOURCE
+> Task :trading-system:performanceJmhClasses
+> Task :trading-system:preparePerformance
+
+> Task :trading-system:simulationDemo
+R1 FIFO faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3646ef47a98967f2ca5c87a195fb172a5a7f18bbab20372e9d89c02efd614038 exact replay/oracles PASS
+R2 PRO_RATA faults=false steps=10000 events=42506 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=4bab2c8ffd2152831378831168f436a99a26f903115b5b6036a13c4c2c53236e exact replay/oracles PASS
+R3 FIFO faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3f67c6dbca41083aed5f687910fb5379571cdd4e3f3ca004263a51957c996dca exact replay/oracles PASS
+R4 PRO_RATA faults=true steps=10000 events=42529 fills=102 position=-100 cash=2003132 MTM=3132 SHA-256=3528fca968cf35d65097972e865892211fd48e857e93d440364435248f6053ad exact replay/oracles PASS
+
+BUILD SUCCESSFUL in 17s
+11 actionable tasks: 11 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

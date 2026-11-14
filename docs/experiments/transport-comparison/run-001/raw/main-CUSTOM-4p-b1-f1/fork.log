@@ -1,0 +1,15 @@
+main CUSTOM 4P batch=1 fork=1 trial=0 12.534 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=1 9.029 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=2 9.554 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=3 7.287 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=4 11.882 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=5 13.300 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=6 7.628 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=7 13.673 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=8 7.590 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=9 12.227 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=10 7.770 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=11 13.641 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=12 9.611 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=13 10.294 M msg/s
+main CUSTOM 4P batch=1 fork=1 trial=14 12.372 M msg/s

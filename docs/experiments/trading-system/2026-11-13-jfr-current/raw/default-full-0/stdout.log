@@ -1,0 +1,11 @@
+[0.370s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.370s][info][jfr,startup] 
+[0.370s][info][jfr,startup] Use jcmd 33796 JFR.dump name=1 to copy recording data to file.
+prewarm 0 PASS elapsedNanos=1432190000
+prewarm 1 PASS elapsedNanos=1830909000
+prewarm 2 PASS elapsedNanos=1741491100
+prewarm 3 PASS elapsedNanos=1449832600
+prewarm 4 PASS elapsedNanos=1373492600
+measurement 0 PASS elapsedNanos=1304139500
+measurement 1 PASS elapsedNanos=1293908500
+measurement 2 PASS elapsedNanos=1279021700

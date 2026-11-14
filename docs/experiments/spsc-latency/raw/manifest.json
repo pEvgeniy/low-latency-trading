@@ -1,0 +1,16 @@
+{
+  "parameters": {
+    "jdk": "C:\\Users\\progg\\.jdks\\openjdk-21",
+    "messages": 10000000,
+    "warmups": 5,
+    "measurements": 10,
+    "batch_gap_nanos": 800,
+    "timeout": 180,
+    "output": null
+  },
+  "queue_sha256": "91113cc42ae959a21504838e48387b44321ec7c4f58ffded56a28bb824aa6b4b",
+  "benchmark_sha256": "eb0f3900f348cc9f8a2afc776b90aa9ff546970af0c894b6150b6b6466e372c5",
+  "git_head": "c813e1906ca1997ff0fa3e1dbdbd05929089360b",
+  "sampling": "every eighth message, 8/16/...; timestamp before first offer, receive clock after poll",
+  "padding": "@Contended enabled in every configuration"
+}

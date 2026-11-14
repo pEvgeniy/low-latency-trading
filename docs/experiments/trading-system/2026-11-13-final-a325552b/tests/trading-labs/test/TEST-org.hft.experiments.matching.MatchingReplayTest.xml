@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.matching.MatchingReplayTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.979Z" hostname="DESKTOP-JKO15G4" time="2.114">
+  <properties/>
+  <testcase name="replay2753CommandsTwiceMatchesFullEventsIdsJournalsL3FifoAndL2()" classname="org.hft.experiments.matching.MatchingReplayTest" time="2.031"/>
+  <testcase name="seededMixed1500CommandsMatchIndependentLinearScanModelAfterEveryCommand()" classname="org.hft.experiments.matching.MatchingReplayTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

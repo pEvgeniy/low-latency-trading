@@ -1,0 +1,4 @@
+module,tests,failures,errors,skipped
+trading-system,33,0,0,0
+trading-labs,631,0,0,0
+memory-layout-lab,10,0,0,0

@@ -1,0 +1,12 @@
+VM OpenJDK 64-Bit Server VM 21.0.4+7-LTS
+FLAGS [-XX:TieredStopAtLevel=1]
+WORKLOAD seed=17 osrIterations=4000000 rounds=12000 count=256
+PHASE osr-tight
+RESULT phase=osr-tight checksum=2049906048 expected=2049906048 elapsedNs=7340000 operations=4000000
+PHASE mono-tight
+RESULT phase=mono-tight checksum=446976000 expected=446976000 elapsedNs=4897800 operations=3072000
+PHASE new-wide
+RESULT phase=new-wide checksum=465408000 expected=465408000 elapsedNs=6360100 operations=3072000
+PHASE mixed
+RESULT phase=mixed checksum=456192000 expected=456192000 elapsedNs=6384900 operations=3072000
+CHECKSUM 3418482048 PASS

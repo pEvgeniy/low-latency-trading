@@ -1,0 +1,75 @@
+diff --git a/README.md b/README.md
+index 8831624..c5fd088 100644
+--- a/README.md
++++ b/README.md
+@@ -72,3 +72,6 @@ Disruptor, Agrona, JIT, TCP/UDP, Netty, Aeron и SBE. Их выполнение
+ LLT-018.1: [Aeron IPC/UDP → SBE → L3 OrderBook](trading-labs/transport/book-pipeline/README.md)
+ в single-thread и SPSC вариантах; читаемый correctness-код и
+ [отдельный measurement harness](docs/experiments/book-pipeline/README.md).
++
++LLT-018.2: [multicast 1→2 и deterministic snapshot/replay recovery](docs/experiments/multicast-recovery/README.md),
++correctness без новых benchmarks.
+diff --git a/docs/README.md b/docs/README.md
+index 8a2466e..5cb15bb 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -26,6 +26,7 @@
+ ## Как читать результаты
+ 
+ LLT-018.1: [Network-to-book pipeline и измерения](experiments/book-pipeline/README.md).
++LLT-018.2: [Multicast и application recovery](experiments/multicast-recovery/README.md).
+ 
+ В каталоге эксперимента `README.md` описывает контракт и запуск, `analysis.md`
+ (если есть) — интерпретацию. `run-*`, `raw`, `verification` и `sources` содержат
+diff --git a/docs/architecture/repository-layout.md b/docs/architecture/repository-layout.md
+index e3d6721..56a22f9 100644
+--- a/docs/architecture/repository-layout.md
++++ b/docs/architecture/repository-layout.md
+@@ -46,6 +46,7 @@ Java packages сохранены. Новые domain/application/infrastructure 
+ | SBE schema / codec / tests / JMH | `trading-labs/transport/sbe` | `:trading-labs:testSbe`, `verifySbeDependencies`, `sbeJmhClasses` |
+ | SBE → L3 book, single-thread / SPSC, без метрик | `trading-labs/transport/book-pipeline` | `:trading-labs:testBookPipeline`, `bookPipelineDemo` |
+ | Network-to-book measurements | `trading-labs/transport/book-pipeline/src/metrics` | `:trading-labs:testBookPipelineMetrics`, `prepareBookPipelineMetrics` |
++| Multicast / application recovery | `trading-labs/transport/book-pipeline/src/main` | `:trading-labs:multicastSmoke`, `recoverySmoke`, `testBookPipeline` |
+ | Comparative queue harness | `trading-labs/transport/comparison` | `:trading-labs:testTransportBenchmark`, `transportPreflight` |
+ | JOL / event storage | `memory-layout-lab/src` | `:memory-layout-lab:test`, `run`, `eventStoreJmh` |
+ 
+diff --git a/trading-labs/gradle/sbe.gradle.kts b/trading-labs/gradle/sbe.gradle.kts
+index bc3228f..a09f52c 100644
+--- a/trading-labs/gradle/sbe.gradle.kts
++++ b/trading-labs/gradle/sbe.gradle.kts
+@@ -148,6 +148,23 @@ tasks.register<JavaExec>("bookPipelineDemo") {
+     javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+     jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
+ }
++
++tasks.register<JavaExec>("multicastSmoke") {
++    group = "verification"
++    description = "Optional interface-dependent 1 publisher / 2 subscribers multicast smoke"
++    classpath = bookPipeline.runtimeClasspath
++    mainClass = "org.hft.experiments.pipeline.MulticastSmoke"
++    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
++    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
++    args(providers.gradleProperty("multicastInterface").getOrElse(""))
++}
++tasks.register<JavaExec>("recoverySmoke") {
++    group = "verification"
++    classpath = bookPipeline.runtimeClasspath
++    mainClass = "org.hft.experiments.pipeline.RecoverySmoke"
++    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
++    jvmArgs("--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED")
++}
+ tasks.register<JavaExec>("sbeIpcSmoke") {
+     classpath = sbeLab.runtimeClasspath
+     mainClass = "org.hft.experiments.sbe.SbeIpcSmoke"
+diff --git a/trading-labs/transport/book-pipeline/README.md b/trading-labs/transport/book-pipeline/README.md
+index 372d76d..cc667d2 100644
+--- a/trading-labs/transport/book-pipeline/README.md
++++ b/trading-labs/transport/book-pipeline/README.md
+@@ -121,3 +121,7 @@ transitive зависимостей; здесь используется тол
+ После отдельного запроса продолжить добавлен самостоятельный `bookPipelineMetrics`
+ source set. Читаемый код выше сохранён без instrumentation.
+ [Части B/C: методика, runner и анализ](../../../docs/experiments/book-pipeline/README.md).
++
++LLT-018.2: [multicast smoke и deterministic application recovery](../../../docs/experiments/multicast-recovery/README.md).
++Новые correctness-классы RecoveringBook/RecoverySmoke/MulticastSmoke используют
++тот же source set; предыдущие pipelines и measurement harness не менялись.

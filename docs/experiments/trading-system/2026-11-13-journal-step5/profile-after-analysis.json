@@ -1,0 +1,68 @@
+{
+  "total_sample_weight": 4411466296,
+  "tracker_copy_inclusive_weight": 2156371040,
+  "journal_within_tracker_copy_weight": 0,
+  "first_sites": [
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:54",
+      1094086768
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:55",
+      667492360
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.commit:359",
+      589934584
+    ],
+    [
+      "org/hft/orders/OrderLifecycleTracker.copy:53",
+      394791912
+    ],
+    [
+      "org/hft/simulation/SimulatedExchange.encodeAndArchiveMarketData:102",
+      368141536
+    ],
+    [
+      "org/hft/risk/RiskSnapshot$Exposure.toString:15",
+      365032024
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.lambda$snapshot$3:339",
+      340843760
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:451",
+      119231336
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.commit:356",
+      99433680
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.units:400",
+      81482928
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.accumulateOrderExposure:438",
+      50919376
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.aggregateAccountAndInstrumentExposure:473",
+      39150512
+    ],
+    [
+      "org/hft/matching/MatchingEngine$State.copy:41",
+      37616944
+    ],
+    [
+      "org/hft/strategy/StrategyLedger.copy:16",
+      33772088
+    ],
+    [
+      "org/hft/risk/PreTradeRiskManager.reserveCandidateOrder:175",
+      26078208
+    ]
+  ],
+  "caveat": "Whole-recording sampled weights include warmup/oracle; not exact measured bytes."
+}

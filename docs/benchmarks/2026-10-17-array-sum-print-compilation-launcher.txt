@@ -1,0 +1,8 @@
+> Task :trading-orderbook:compileJmhJava UP-TO-DATE
+> Task :trading-orderbook:processJmhResources NO-SOURCE
+> Task :trading-orderbook:jmhClasses UP-TO-DATE
+> Task :trading-orderbook:jmh
+
+BUILD SUCCESSFUL in 2m 6s
+2 actionable tasks: 1 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

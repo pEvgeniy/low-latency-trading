@@ -1,0 +1,44 @@
+> Task :trading-simulation:compileJava UP-TO-DATE
+> Task :trading-simulation:processResources NO-SOURCE
+> Task :trading-simulation:classes UP-TO-DATE
+> Task :trading-simulation:jar UP-TO-DATE
+> Task :trading-simulation:prepareBoxedBook
+> Task :trading-simulation:compileBoxedBook
+> Task :trading-simulation:compileTestJava UP-TO-DATE
+> Task :trading-simulation:processTestResources NO-SOURCE
+> Task :trading-simulation:testClasses UP-TO-DATE
+> Task :trading-simulation:testBoxedBook
+> Task :trading-simulation:preparePrimitiveBook
+> Task :trading-simulation:compilePrimitiveBook
+> Task :trading-simulation:testPrimitiveBook
+> Task :trading-simulation:compileJmhJava
+> Task :trading-simulation:processJmhResources NO-SOURCE
+> Task :trading-simulation:jmhClasses
+> Task :trading-labs:compileJava UP-TO-DATE
+> Task :trading-labs:processResources NO-SOURCE
+> Task :trading-labs:classes UP-TO-DATE
+> Task :trading-labs:compileSchedulerLabJava UP-TO-DATE
+> Task :trading-labs:processSchedulerLabResources NO-SOURCE
+> Task :trading-labs:schedulerLabClasses UP-TO-DATE
+> Task :trading-labs:compileJmhJava
+> Task :trading-labs:processJmhResources NO-SOURCE
+> Task :trading-labs:jmhClasses
+> Task :trading-labs:generateSbe UP-TO-DATE
+> Task :trading-labs:compileSbeLabJava UP-TO-DATE
+> Task :trading-labs:processSbeLabResources NO-SOURCE
+> Task :trading-labs:sbeLabClasses UP-TO-DATE
+> Task :trading-labs:compileSbeJmhJava
+> Task :trading-labs:processSbeJmhResources NO-SOURCE
+> Task :trading-labs:sbeJmhClasses
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4s
+16 actionable tasks: 9 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

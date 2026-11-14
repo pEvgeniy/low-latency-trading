@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.disruptor.QuotePipelineTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:03:49.039Z" hostname="DESKTOP-JKO15G4" time="0.128">
+  <properties/>
+  <testcase name="twoProducersMulticastAcrossManyWraps()" classname="org.hft.experiments.disruptor.QuotePipelineTest" time="0.069"/>
+  <testcase name="invalidPayloadIsPropagatedAndWorkersStop()" classname="org.hft.experiments.disruptor.QuotePipelineTest" time="0.002"/>
+  <testcase name="blocked handler 0 retains slot zero" classname="org.hft.experiments.disruptor.QuotePipelineTest" time="0.012"/>
+  <testcase name="blocked handler 1 retains slot zero" classname="org.hft.experiments.disruptor.QuotePipelineTest" time="0.003"/>
+  <testcase name="blocked handler 2 retains slot zero" classname="org.hft.experiments.disruptor.QuotePipelineTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

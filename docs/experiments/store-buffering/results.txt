@@ -1,0 +1,7 @@
+Store Buffering
+Iterations per variant: 1000000
+variant	(0,0)	(0,1)	(1,0)	(1,1)
+plain	153314	416555	430124	7
+volatile	0	494093	496334	9573
+
+Absence of plain (0,0) does not prove it impossible.

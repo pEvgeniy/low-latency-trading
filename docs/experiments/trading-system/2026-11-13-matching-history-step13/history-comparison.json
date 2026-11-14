@@ -1,0 +1,21 @@
+{
+  "at8192": {
+    "before": {
+      "variant": "before",
+      "history": 8192,
+      "cycle_allocated_bytes": 1255712,
+      "matching_copy_exclusive_bytes": 788800,
+      "matching_copy_exclusive_nanos": 432000
+    },
+    "after": {
+      "variant": "after",
+      "history": 8192,
+      "cycle_allocated_bytes": 468832,
+      "matching_copy_exclusive_bytes": 1864,
+      "matching_copy_exclusive_nanos": 1100
+    }
+  },
+  "authority_binaries_verified": 42,
+  "agent_sha256": "7a0687ad0c58ce694c406557f4e17008c3b457b836921286589a5263b1db63d3",
+  "matching_allocation_removed_bytes": 786936
+}

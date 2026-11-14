@@ -1,0 +1,24 @@
+{
+  "independent_csv_validation": "PASS",
+  "source_checksums": "PASS: archived and current files match",
+  "runs": {
+    "main": {
+      "forks": 32,
+      "trials": 480,
+      "workers": 2280,
+      "messages": 4800000000
+    },
+    "batching": {
+      "forks": 4,
+      "trials": 60,
+      "workers": 300,
+      "messages": 600000000
+    }
+  },
+  "junit": {
+    "tests": 278,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

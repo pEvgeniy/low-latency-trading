@@ -1,0 +1,18 @@
+ M docs/README.md
+ M docs/architecture/repository-layout.md
+ M docs/project-guide.md
+ M trading-system/README.md
+ M trading-system/build.gradle.kts
+ M trading-system/src/main/java/org/hft/simulation/SimulatedTradingClient.java
+ M trading-system/src/main/java/org/hft/simulation/SimulationInvariantChecker.java
+ M trading-system/src/main/java/org/hft/strategy/QuoteManager.java
+?? build-validation-llt024.log
+?? docs/environment/
+?? docs/experiments/trading-system/2026-11-12-performance/
+?? docs/experiments/trading-system/performance/
+?? final-validation-llt024.log
+?? trading-system/src/performance/
+?? trading-system/src/performanceJmh/
+?? trading-system/src/performanceTest/
+?? windows-capacity-llt024.log
+?? windows-operational-llt024.log

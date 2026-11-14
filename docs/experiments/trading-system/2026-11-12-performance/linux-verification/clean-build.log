@@ -1,0 +1,57 @@
+> Task :memory-layout-lab:clean UP-TO-DATE
+> Task :trading-labs:clean UP-TO-DATE
+> Task :trading-system:clean
+> Task :clean UP-TO-DATE
+> Task :memory-layout-lab:compileJava
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes
+> Task :memory-layout-lab:jar
+> Task :memory-layout-lab:startScripts
+> Task :memory-layout-lab:distTar
+> Task :memory-layout-lab:distZip
+> Task :memory-layout-lab:assemble
+> Task :trading-labs:compileJava
+> Task :trading-labs:processResources NO-SOURCE
+> Task :trading-labs:classes
+> Task :trading-labs:jar
+> Task :trading-labs:assemble
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :assemble
+> Task :memory-layout-lab:compileTestJava
+> Task :memory-layout-lab:processTestResources NO-SOURCE
+> Task :memory-layout-lab:testClasses
+> Task :memory-layout-lab:test
+> Task :memory-layout-lab:check
+> Task :trading-labs:compileTestJava
+> Task :trading-labs:processTestResources NO-SOURCE
+> Task :trading-labs:testClasses
+> Task :trading-labs:test
+
+SpscRingBufferTest > transfersInOrderWithProducerAndConsumerSkew(int) > [2] 2 FAILED
+    org.opentest4j.AssertionFailedError at SpscRingBufferTest.java:179
+
+QuotePipelineTest > invalidQuoteIsJournaledButCannotChangeStrategyState() FAILED
+    java.util.concurrent.TimeoutException at ArrayList.java:1596
+
+QuotePipelineTest > closeStopsAnActivePublisherAndDrainsItsAdmittedEvents() FAILED
+    java.util.concurrent.TimeoutException at ArrayList.java:1596
+
+393 tests completed, 3 failed
+
+> Task :trading-labs:test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-labs:test'.
+> There were failing tests. See the report at: file:///home/progg/llt-runs/2026-11-12-performance/trading-labs/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 4m 10s
+17 actionable tasks: 14 executed, 3 up-to-date

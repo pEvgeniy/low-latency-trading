@@ -1,0 +1,4 @@
+samples	weightBytes	weightPercent	owner
+15414	116964897872	99.942715	production-applyBatch
+17	40894352	0.034943	JDK-JFR-other
+19	26147488	0.022342	JMH-control

@@ -1,0 +1,47 @@
+[
+  {
+    "metric": "throughput",
+    "unit": "ops/s",
+    "baseline": 25267672.975769136,
+    "variant": 20104082.406573713,
+    "changePercent": -20.435560386376437,
+    "baselineError": 531477.9733522491,
+    "variantError": 1519152.7609994905
+  },
+  {
+    "metric": "gc.alloc.rate.norm",
+    "unit": "B/op",
+    "baseline": 214.40027185013543,
+    "variant": 144.00034458884699,
+    "changePercent": -32.8357453345477,
+    "baselineError": 5.503588559195924E-06,
+    "variantError": 2.8896626909731432E-05
+  },
+  {
+    "metric": "gc.alloc.rate",
+    "unit": "MB/sec",
+    "baseline": 5165.488406423306,
+    "variant": 2760.3532197788304,
+    "changePercent": -46.56162200758557,
+    "baselineError": 108.6181486855054,
+    "variantError": 208.56066102638403
+  },
+  {
+    "metric": "gc.count",
+    "unit": "counts",
+    "baseline": 245.0,
+    "variant": 138.0,
+    "changePercent": -43.673469387755105,
+    "baselineError": "NaN",
+    "variantError": "NaN"
+  },
+  {
+    "metric": "gc.time",
+    "unit": "ms",
+    "baseline": 128.0,
+    "variant": 74.0,
+    "changePercent": -42.1875,
+    "baselineError": "NaN",
+    "variantError": "NaN"
+  }
+]

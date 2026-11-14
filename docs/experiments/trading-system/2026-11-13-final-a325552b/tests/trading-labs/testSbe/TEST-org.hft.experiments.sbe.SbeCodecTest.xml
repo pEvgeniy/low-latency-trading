@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.sbe.SbeCodecTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:43.929Z" hostname="DESKTOP-JKO15G4" time="0.359">
+  <properties/>
+  <testcase name="newDecoderReadsV0AndReturnsNullForFieldAbsentFromWire()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.034"/>
+  <testcase name="roundTripBoundaryValuesAndReuseBothSides()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.005"/>
+  <testcase name="roundTripAllEightFieldsAndExact48BytesAtNonzeroOffset()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.003"/>
+  <testcase name="generatedFlyweightReflectsOverwriteAndRewrapRatherThanRetainingAnEvent()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.001"/>
+  <testcase name="rejectsEveryTruncatedLengthEvenWithLargeBackingBuffer()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.003"/>
+  <testcase name="rejectsInvalidValuesInEveryFieldBeforeCallingConsumer()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.001"/>
+  <testcase name="aeronIpcDeliversSbeEventsWithoutPerEventDto()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.267"/>
+  <testcase name="rejectedEncodeLeavesBytesUnchanged()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.001"/>
+  <testcase name="rejectsWrongSchemaTemplateVersionAndBlockLength()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.001"/>
+  <testcase name="oldDecoderReadsV1AndSkipsAppendedRootFieldUsingActingBlockLength()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.002"/>
+  <testcase name="runtimeUsesOldAgronaWithoutGenerator()" classname="org.hft.experiments.sbe.SbeCodecTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

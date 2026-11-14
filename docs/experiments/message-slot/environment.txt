@@ -1,0 +1,7 @@
+java.runtime.version=21+35-2513
+java.vendor=Oracle Corporation
+os=Windows 11 10.0
+arch=amd64
+availableProcessors=20
+iterations=1000000
+processTimeoutMillis=30000

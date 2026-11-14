@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.jctools.JctoolsQuoteChannelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:08.307Z" hostname="DESKTOP-JKO15G4" time="0.244">
+  <properties/>
+  <testcase name="J-005: FULL rejects the reference; retry succeeds after capacity is freed" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.023"/>
+  <testcase name="J-002/J-003/J-004: 4P x 100000, complete unique ordered delivery, both polls" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.172"/>
+  <testcase name="J-001: transfers the same immutable Quote reference" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.002"/>
+  <testcase name="wrap-around, relaxed=false" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.006"/>
+  <testcase name="wrap-around, relaxed=true" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.001"/>
+  <testcase name="completed offers, relaxed=false" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.002"/>
+  <testcase name="completed offers, relaxed=true" classname="org.hft.experiments.jctools.JctoolsQuoteChannelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

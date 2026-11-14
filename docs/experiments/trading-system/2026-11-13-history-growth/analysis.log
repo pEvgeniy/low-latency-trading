@@ -1,0 +1,263 @@
+{
+  "analysis": {
+    "linear_fits": {
+      "ns_per_cycle": {
+        "slope_per_historical_order": 219.28209194862154,
+        "intercept": -3783.0827067669015,
+        "r_squared": 0.9682248652056052
+      },
+      "bytes_per_cycle": {
+        "slope_per_historical_order": 197.98782111528823,
+        "intercept": 26918.34586466168,
+        "r_squared": 0.9999998166745513
+      }
+    },
+    "verified_manifest_entries": 374,
+    "verified_authority_files": 126,
+    "timing_cycles": 63,
+    "fixed_cycles_all_modes": 126,
+    "accepted_fixed_cycles": 105,
+    "gc_growth": {
+      "pause": {
+        "samples": 6,
+        "median_ns": 5070799.5,
+        "max_ns": 5264600
+      },
+      "no_pause": {
+        "samples": 506,
+        "median_ns": 1948450.0,
+        "max_ns": 3185900
+      }
+    },
+    "gc_growth_allocated_bytes": 863831040,
+    "gc_growth_elapsed_nanos": 1042689494,
+    "gc_growth_pause_overlap_nanos": 15303374,
+    "excluded_stage_pilots": {
+      "stages-0": "Pilot agent instrumented MatchingEngine$RequestKey.hashCode per copied history entry; observer overhead biased stage timings. Raw, original agent and authority checksums retained; exclude its stage timings. Use stages-1 with agent-v2.jar."
+    },
+    "stage_groups": [
+      "Risk",
+      "Gateway",
+      "GatewayStatus",
+      "MatchingOther",
+      "MatchingCopy",
+      "OwnOrderTracker",
+      "TrackerCopy",
+      "Accounting",
+      "StrategyLedgerCopy",
+      "StrategyOther",
+      "Snapshot",
+      "JournalFork",
+      "JournalAppend",
+      "Invariants",
+      "Delivery"
+    ]
+  },
+  "summary": [
+    {
+      "history": 0,
+      "samples": 9,
+      "ns_per_cycle": 47200.0,
+      "bytes_per_cycle": 27448.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 30100,
+      "max_ns": 64799,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "0a05dc4c00d2dd158f99588c3325b647efdbcd80b8239581fd608b4a2fadf8a0"
+    },
+    {
+      "history": 256,
+      "samples": 9,
+      "ns_per_cycle": 83800.0,
+      "bytes_per_cycle": 77392.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 66900,
+      "max_ns": 147099,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "702b76fffcc561a85a9635d732f5c273bd900d18b73230bca460a271c32642f3"
+    },
+    {
+      "history": 512,
+      "samples": 9,
+      "ns_per_cycle": 154500.0,
+      "bytes_per_cycle": 128128.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 95100,
+      "max_ns": 231800,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "d9212aae47723bff347de90d187f9b1ca70cee795bbacb64bdea67d60562f9c1"
+    },
+    {
+      "history": 1024,
+      "samples": 9,
+      "ns_per_cycle": 279500.0,
+      "bytes_per_cycle": 229536.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 228001,
+      "max_ns": 375000,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "19497ef959631e3bcc239b697eff32ea9e783573499d6a74560b1bbc63af8cc1"
+    },
+    {
+      "history": 2048,
+      "samples": 9,
+      "ns_per_cycle": 361600.0,
+      "bytes_per_cycle": 432320.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 260700,
+      "max_ns": 514401,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "036867708cff51c89c125371d2b589bb9dff6aa7a0987ab6ce996ac27b1c6e4c"
+    },
+    {
+      "history": 4096,
+      "samples": 9,
+      "ns_per_cycle": 668000.0,
+      "bytes_per_cycle": 837856.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 611699,
+      "max_ns": 905400,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "541ae26d3638de2b5594bd4493d649dac2ff46a4c025e700c4e51f248521d9fc"
+    },
+    {
+      "history": 8192,
+      "samples": 9,
+      "ns_per_cycle": 1915500.0,
+      "bytes_per_cycle": 1648896.0,
+      "cpu_ns_per_cycle": 0.0,
+      "min_ns": 1400100,
+      "max_ns": 2746501,
+      "gc_overlapping_count_samples": 0,
+      "checksum": "ee391a44b36114f5cd35a8718a7ef68a5e497f17ce43e6c4d7b81424783689b0"
+    }
+  ],
+  "controls": [
+    {
+      "history": 1,
+      "kind": "scalar",
+      "ns_per_query": 125.03125,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 1,
+      "kind": "gateway_status",
+      "ns_per_query": 581.25,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 1,
+      "kind": "risk_snapshot",
+      "ns_per_query": 468.71875,
+      "bytes_per_query": 624.0
+    },
+    {
+      "history": 257,
+      "kind": "scalar",
+      "ns_per_query": 124.96875,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 257,
+      "kind": "gateway_status",
+      "ns_per_query": 2778.125,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 257,
+      "kind": "risk_snapshot",
+      "ns_per_query": 28590.625,
+      "bytes_per_query": 29360.0
+    },
+    {
+      "history": 513,
+      "kind": "scalar",
+      "ns_per_query": 134.375,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 513,
+      "kind": "gateway_status",
+      "ns_per_query": 6428.125,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 513,
+      "kind": "risk_snapshot",
+      "ns_per_query": 378331.25,
+      "bytes_per_query": 58048.0
+    },
+    {
+      "history": 1025,
+      "kind": "scalar",
+      "ns_per_query": 137.5,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 1025,
+      "kind": "gateway_status",
+      "ns_per_query": 7396.84375,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 1025,
+      "kind": "risk_snapshot",
+      "ns_per_query": 183353.15625,
+      "bytes_per_query": 115408.0
+    },
+    {
+      "history": 2049,
+      "kind": "scalar",
+      "ns_per_query": 137.5,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 2049,
+      "kind": "gateway_status",
+      "ns_per_query": 8618.75,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 2049,
+      "kind": "risk_snapshot",
+      "ns_per_query": 226446.875,
+      "bytes_per_query": 230112.0
+    },
+    {
+      "history": 4097,
+      "kind": "scalar",
+      "ns_per_query": 140.59375,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 4097,
+      "kind": "gateway_status",
+      "ns_per_query": 16475.0,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 4097,
+      "kind": "risk_snapshot",
+      "ns_per_query": 522865.59375,
+      "bytes_per_query": 459504.0
+    },
+    {
+      "history": 8193,
+      "kind": "scalar",
+      "ns_per_query": 140.59375,
+      "bytes_per_query": 0.0
+    },
+    {
+      "history": 8193,
+      "kind": "gateway_status",
+      "ns_per_query": 34728.125,
+      "bytes_per_query": 128.0
+    },
+    {
+      "history": 8193,
+      "kind": "risk_snapshot",
+      "ns_per_query": 1057996.84375,
+      "bytes_per_query": 918272.0
+    }
+  ]
+}

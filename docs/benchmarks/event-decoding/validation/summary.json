@@ -1,0 +1,9 @@
+{
+  "command": "gradlew.bat clean build :trading-orderbook:jmhClasses --console=plain",
+  "exitCode": 0,
+  "tests": 326,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newTests": 5
+}

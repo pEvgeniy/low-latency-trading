@@ -1,0 +1,148 @@
+> Task :memory-layout-lab:clean
+> Task :trading-orderbook:clean
+> Task :clean
+> Task :memory-layout-lab:compileJava
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes
+> Task :memory-layout-lab:jar
+> Task :memory-layout-lab:startScripts
+> Task :memory-layout-lab:distTar
+> Task :memory-layout-lab:distZip
+> Task :memory-layout-lab:assemble
+> Task :trading-orderbook:compileJava
+> Task :trading-orderbook:processResources NO-SOURCE
+> Task :trading-orderbook:classes
+> Task :trading-orderbook:jar
+> Task :trading-orderbook:assemble
+> Task :assemble
+> Task :memory-layout-lab:compileTestJava
+> Task :memory-layout-lab:processTestResources NO-SOURCE
+> Task :memory-layout-lab:testClasses
+> Task :memory-layout-lab:test
+> Task :memory-layout-lab:check
+> Task :trading-orderbook:compileTestJava
+> Task :trading-orderbook:processTestResources NO-SOURCE
+> Task :trading-orderbook:testClasses
+> Task :trading-orderbook:test
+> Task :trading-orderbook:compileExperimentsJava
+> Task :trading-orderbook:processExperimentsResources NO-SOURCE
+> Task :trading-orderbook:experimentsClasses
+> Task :trading-orderbook:compileAbaTestJava
+> Task :trading-orderbook:processAbaTestResources NO-SOURCE
+> Task :trading-orderbook:abaTestClasses
+> Task :trading-orderbook:testAba
+> Task :trading-orderbook:compileAgronaLabJava
+> Task :trading-orderbook:processAgronaLabResources NO-SOURCE
+> Task :trading-orderbook:agronaLabClasses
+> Task :trading-orderbook:compileAgronaTestJava
+> Task :trading-orderbook:processAgronaTestResources NO-SOURCE
+> Task :trading-orderbook:agronaTestClasses
+> Task :trading-orderbook:testAgrona
+> Task :trading-orderbook:compileBackpressureTestJava
+> Task :trading-orderbook:processBackpressureTestResources NO-SOURCE
+> Task :trading-orderbook:backpressureTestClasses
+> Task :trading-orderbook:testBackpressure
+> Task :trading-orderbook:compileCasContentionTestJava
+> Task :trading-orderbook:processCasContentionTestResources NO-SOURCE
+> Task :trading-orderbook:casContentionTestClasses
+> Task :trading-orderbook:testCasContention
+> Task :trading-orderbook:compileDisruptorLabJava
+> Task :trading-orderbook:processDisruptorLabResources NO-SOURCE
+> Task :trading-orderbook:disruptorLabClasses
+> Task :trading-orderbook:compileDisruptorTestJava
+> Task :trading-orderbook:processDisruptorTestResources NO-SOURCE
+> Task :trading-orderbook:disruptorTestClasses
+> Task :trading-orderbook:testDisruptor
+> Task :trading-orderbook:compileJctoolsLabJava
+> Task :trading-orderbook:processJctoolsLabResources NO-SOURCE
+> Task :trading-orderbook:jctoolsLabClasses
+> Task :trading-orderbook:compileJctoolsTestJava
+> Task :trading-orderbook:processJctoolsTestResources NO-SOURCE
+> Task :trading-orderbook:jctoolsTestClasses
+LLT-010.2 B - JCTools 4.0.7; capacity=1024; 4P/1C; immutable Quote; SPIN retry
+JVM: OpenJDK 64-Bit Server VM 21.0.4+7-LTS
+OS: Windows 11 amd64
+JVM args: []
+Correctness poll: published=400000 consumed=400000 perProducer=[100000, 100000, 100000, 100000] lost=0 duplicates=0 orderViolations=0 payloadViolations=0
+Correctness relaxedPoll: published=400000 consumed=400000 perProducer=[100000, 100000, 100000, 100000] lost=0 duplicates=0 orderViolations=0 payloadViolations=0
+> Task :trading-orderbook:testJctools
+> Task :trading-orderbook:compileJitLabJava
+> Task :trading-orderbook:processJitLabResources NO-SOURCE
+> Task :trading-orderbook:jitLabClasses
+> Task :trading-orderbook:compileJitLabTestJava
+> Task :trading-orderbook:processJitLabTestResources NO-SOURCE
+> Task :trading-orderbook:jitLabTestClasses
+> Task :trading-orderbook:testJitLab
+> Task :trading-orderbook:compileLinearizabilityTestJava
+> Task :trading-orderbook:processLinearizabilityTestResources NO-SOURCE
+> Task :trading-orderbook:linearizabilityTestClasses
+
+> Task :trading-orderbook:testLinearizability
+
+LinearizabilityCheckerTest > realTreiberHistories() STANDARD_OUT
+    LLT-008.1 — Linearizability Checker
+    Deterministic histories:
+      Valid histories accepted: 10
+      Invalid histories rejected: 7
+    Treiber Stack: StampedTreiberStack (fresh nodes)
+      Threads: 3
+      Operations per history: 6
+      Histories checked: 1000
+      Linearizable: 1000
+      Non-linearizable: 0
+    Checker:
+      Backtracking implemented: yes
+      Real-time order preserved: yes
+      Sequential reference model: yes
+
+> Task :trading-orderbook:prepareCountedMpsc
+> Task :trading-orderbook:compileMpscContentionJava
+> Task :trading-orderbook:processMpscContentionResources NO-SOURCE
+> Task :trading-orderbook:mpscContentionClasses
+> Task :trading-orderbook:compileMpscContentionTestJava
+> Task :trading-orderbook:processMpscContentionTestResources NO-SOURCE
+> Task :trading-orderbook:mpscContentionTestClasses
+> Task :trading-orderbook:testMpscContention
+> Task :trading-orderbook:compileNioExamplesJava
+> Task :trading-orderbook:processNioExamplesResources NO-SOURCE
+> Task :trading-orderbook:nioExamplesClasses
+> Task :trading-orderbook:compileNioExamplesTestJava
+> Task :trading-orderbook:processNioExamplesTestResources NO-SOURCE
+> Task :trading-orderbook:nioExamplesTestClasses
+> Task :trading-orderbook:testNioExamples
+
+> Task :trading-orderbook:compileSchedulerLabJava
+Note: C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\src\schedulerLab\java\org\hft\experiments\netty\NettyUdpReceiver.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :trading-orderbook:processSchedulerLabResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabClasses
+> Task :trading-orderbook:compileSchedulerLabTestJava
+> Task :trading-orderbook:processSchedulerLabTestResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabTestClasses
+> Task :trading-orderbook:testSchedulerLab
+> Task :trading-orderbook:compileTransportBenchmarkJava
+> Task :trading-orderbook:processTransportBenchmarkResources NO-SOURCE
+> Task :trading-orderbook:transportBenchmarkClasses
+> Task :trading-orderbook:compileTransportBenchmarkTestJava
+> Task :trading-orderbook:processTransportBenchmarkTestResources NO-SOURCE
+> Task :trading-orderbook:transportBenchmarkTestClasses
+> Task :trading-orderbook:testTransportBenchmark
+> Task :trading-orderbook:check
+> Task :check
+> Task :build
+> Task :memory-layout-lab:build
+> Task :trading-orderbook:build
+> Task :trading-orderbook:prepareNettyUdpComparison
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 46s
+49 actionable tasks: 49 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

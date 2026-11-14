@@ -1,0 +1,64 @@
+java=21.0.4+7-LTS
+vm=OpenJDK 64-Bit Server VM
+vendor=Amazon.com Inc.
+java.home=C:\Users\progg\.jdks\corretto-21.0.4
+jvm.arguments=[--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED, --add-opens=java.base/java.util.zip=ALL-UNNAMED, -Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant]
+os=Windows 11 10.0 amd64
+logical.processors=20
+heap.init=536870912
+heap.max=8552185856
+gc=[G1 Young Generation, G1 Concurrent GC, G1 Old Generation]
+libraries=Agrona 2.6.1; JCTools 4.0.7; Disruptor 4.0.0
+seed=20261030
+commit=fd7ca940a8c0a9190a4771a5b254ef6ee395af85
+working.tree.before.run=
+M README.md
+ M trading-orderbook/build.gradle.kts
+?? docs/experiments/transport-comparison/README.md
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/BenchmarkCoordinator.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/CorrectnessValidator.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/CsvReporter.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/MetricsCollector.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/SummaryReporter.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/TransportAdapter.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/TransportBenchmark.java
+?? trading-orderbook/src/transportBenchmark/java/org/hft/benchmarks/transport/TransportForkMain.java
+?? trading-orderbook/src/transportBenchmarkTest/java/org/hft/benchmarks/transport/TransportBenchmarkTest.java
+cpu=13th Gen Intel(R) Core(TM) i5-13600KF
+order=
+main-JCTOOLS_ALLOCATING-1p-b1-f1
+main-CUSTOM-8p-b1-f2
+main-CUSTOM-4p-b1-f2
+main-DISRUPTOR_MULTI-2p-b1-f1
+main-CUSTOM-2p-b1-f2
+main-AGRONA-8p-b1-f1
+main-CUSTOM-1p-b1-f1
+main-DISRUPTOR_MULTI-1p-b1-f1
+main-DISRUPTOR_MULTI-4p-b1-f2
+main-DISRUPTOR_MULTI-8p-b1-f2
+main-AGRONA-8p-b1-f2
+main-JCTOOLS_ALLOCATING-4p-b1-f1
+main-AGRONA-2p-b1-f2
+main-CUSTOM-8p-b1-f1
+main-DISRUPTOR_MULTI-4p-b1-f1
+main-AGRONA-2p-b1-f1
+main-CUSTOM-2p-b1-f1
+main-AGRONA-4p-b1-f1
+main-CUSTOM-1p-b1-f2
+main-DISRUPTOR_MULTI-2p-b1-f2
+main-DISRUPTOR_MULTI-8p-b1-f1
+main-CUSTOM-4p-b1-f1
+main-JCTOOLS_ALLOCATING-8p-b1-f1
+main-JCTOOLS_ALLOCATING-1p-b1-f2
+main-JCTOOLS_ALLOCATING-4p-b1-f2
+main-DISRUPTOR_MULTI-1p-b1-f2
+main-AGRONA-1p-b1-f1
+main-JCTOOLS_ALLOCATING-2p-b1-f2
+main-AGRONA-1p-b1-f2
+main-JCTOOLS_ALLOCATING-8p-b1-f2
+main-AGRONA-4p-b1-f2
+main-JCTOOLS_ALLOCATING-2p-b1-f1
+batching-AGRONA-4p-b1-f1
+batching-AGRONA-4p-b32-f2
+batching-AGRONA-4p-b1-f2
+batching-AGRONA-4p-b32-f1

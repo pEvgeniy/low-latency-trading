@@ -1,0 +1,6 @@
+module,tests,failures,errors,skipped
+trading-orderbook,104,0,0,0
+trading-market-data,49,0,0,0
+trading-labs,478,0,0,0
+memory-layout-lab,10,0,0,0
+trading-simulation,33,0,0,0

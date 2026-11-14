@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.aeron.AeronUdpTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:32:02.071Z" hostname="DESKTOP-JKO15G4" time="0.725">
+  <properties/>
+  <testcase name="strictValidatorRejectsBusinessGapWithoutAdvancingState()" classname="org.hft.experiments.aeron.AeronUdpTest" time="0.002"/>
+  <testcase name="reliableUdpDrainsAt100K()" classname="org.hft.experiments.aeron.AeronUdpTest" time="0.331"/>
+  <testcase name="diagnosticValidatorRejectsCorruptionDuplicatesAndOutOfOrder()" classname="org.hft.experiments.aeron.AeronUdpTest" time="0.002"/>
+  <testcase name="reliableUdpDrainsUnpacedWithoutGaps()" classname="org.hft.experiments.aeron.AeronUdpTest" time="0.185"/>
+  <testcase name="applicationGapIsDetectedAlthoughTransportHasNoLoss()" classname="org.hft.experiments.aeron.AeronUdpTest" time="0.204"/>
+  <system-out><![CDATA[Application gap: expected=50 observed=51 missing=1 received=99; transport NAK/retransmit/loss-report=0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

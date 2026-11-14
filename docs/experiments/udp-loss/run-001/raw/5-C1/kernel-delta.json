@@ -1,0 +1,28 @@
+{
+  "UdpInErrors": 43499,
+  "UdpRcvbufErrors": 43499,
+  "softnet_per_cpu": [
+    [
+      100000,
+      0,
+      5
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "socket_drops": 43499,
+  "final_rx_queue": 0
+}

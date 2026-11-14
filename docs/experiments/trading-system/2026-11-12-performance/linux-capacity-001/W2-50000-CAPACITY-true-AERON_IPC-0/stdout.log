@@ -1,0 +1,21 @@
+1794508092281 Exception:
+io.aeron.exceptions.ConductorServiceTimeoutException: FATAL - service interval exceeded: timeout=10s, interval=11294121404ns
+	at io.aeron.ClientConductor.checkServiceInterval(ClientConductor.java:1870)
+	at io.aeron.ClientConductor.checkTimeouts(ClientConductor.java:1852)
+	at io.aeron.ClientConductor.service(ClientConductor.java:1760)
+	at io.aeron.ClientConductor.doWork(ClientConductor.java:236)
+	at org.agrona.concurrent.AgentRunner.doWork(AgentRunner.java:304)
+	at org.agrona.concurrent.AgentRunner.workLoop(AgentRunner.java:296)
+	at org.agrona.concurrent.AgentRunner.run(AgentRunner.java:162)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+1794508092315 Exception:
+org.agrona.concurrent.AgentTerminationException
+	at io.aeron.ClientConductor.doWork(ClientConductor.java:233)
+	at org.agrona.concurrent.AgentRunner.doWork(AgentRunner.java:304)
+	at org.agrona.concurrent.AgentRunner.workLoop(AgentRunner.java:296)
+	at org.agrona.concurrent.AgentRunner.run(AgentRunner.java:162)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Exception in thread "main" java.lang.IllegalStateException: drain timeout outstanding=14 gateway=0
+	at org.hft.simulation.BenchmarkRunner.drain(BenchmarkRunner.java:112)
+	at org.hft.simulation.BenchmarkRunner.run(BenchmarkRunner.java:164)
+	at org.hft.simulation.TradingBenchmarkMain.main(TradingBenchmarkMain.java:15)

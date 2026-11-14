@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "spin",
+    "affinity": false,
+    "contention": false,
+    "p50": 54,
+    "p99": 170471,
+    "p99.9": 412882,
+    "max": 15943762
+  },
+  {
+    "mode": "park",
+    "affinity": false,
+    "contention": false,
+    "p50": 343009,
+    "p99": 10254244,
+    "p99.9": 18898164,
+    "max": 329596702
+  },
+  {
+    "mode": "spin",
+    "affinity": true,
+    "contention": false,
+    "p50": 53,
+    "p99": 183093,
+    "p99.9": 446958,
+    "max": 3099946
+  },
+  {
+    "mode": "park",
+    "affinity": true,
+    "contention": false,
+    "p50": 2259676,
+    "p99": 10625376,
+    "p99.9": 25393823,
+    "max": 108619205
+  },
+  {
+    "mode": "spin",
+    "affinity": true,
+    "contention": true,
+    "p50": 51,
+    "p99": 4525228,
+    "p99.9": 10721855,
+    "max": 28741053
+  }
+]

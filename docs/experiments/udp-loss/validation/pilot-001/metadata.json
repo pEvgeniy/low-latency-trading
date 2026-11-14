@@ -1,0 +1,76 @@
+{
+  "time": {
+    "monotonic_ns": 7858251829237,
+    "utc_ns": 1793958285876502514
+  },
+  "scenarios": {
+    "S1": [
+      65536,
+      100000,
+      0,
+      2
+    ],
+    "S2": [
+      262144,
+      100000,
+      0,
+      2
+    ],
+    "S3": [
+      1048576,
+      100000,
+      0,
+      2
+    ],
+    "S4": [
+      4194304,
+      100000,
+      0,
+      2
+    ],
+    "S5": [
+      262144,
+      0,
+      0,
+      2
+    ],
+    "S6": [
+      4194304,
+      0,
+      0,
+      2
+    ],
+    "C1": [
+      262144,
+      100000,
+      0,
+      0
+    ],
+    "C2": [
+      262144,
+      100000,
+      0,
+      2
+    ]
+  },
+  "count": 100000,
+  "rounds": 1,
+  "housekeeping_mask": [
+    1,
+    3
+  ],
+  "hashes": {
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/UdpMarketDataLab.java": "d1fb1316923775c930bb390aeb16a679eea9f4162b0030409c39018955b83df7",
+    "trading-orderbook/src/schedulerLab/java/org/hft/experiments/udp/UdpDiagnosticsLab.java": "3225375b38a66f7b2e76c8b073456a29d18da418b67ae795ed2b016667e1fed0",
+    "trading-orderbook/src/schedulerLabTest/java/org/hft/experiments/udp/UdpMarketDataLabTest.java": "d1e9ada272c3e9f45cc3f2cdd0c3df09a32a6bcc09e06aef5790e4a08d85eacf",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab.class": "de6f23540a2cf1afa0b7a4bd129b71b836a67e0acb4c5a07345e5fd05887be0a",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpDiagnosticsLab.class": "1d33c5db5a0d4b70dd0fedadad0efc6f17e5dafcf1e757ba22aca93418ffa5d1",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$RunObserver.class": "8236301263138f7bef9cf16092d30f359ccec06455b53da9990ef904e41d19f9",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Control.class": "eceb91f4bf2c5b9a46b5ddc49f8b66f3b44d448cea4409ab317fa6ae2c2d83a5",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpDiagnosticsLab$1.class": "83c3dc6a348eb0da35cef771e4011e8db4417e7f6a7dac8ab1db575738b9d679",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$MetricsCollector.class": "db1c846d61128935fc71041d3df957af3bd0d9d55f28ea9528b29dc408a62797",
+    "trading-orderbook/build/classes/java/schedulerLab/org/hft/experiments/udp/UdpMarketDataLab$Result.class": "dd6090a9e98303787a2ea82c27e9c9c21f7dcad7b031c247c444b7eea3674511",
+    "docs/experiments/udp-loss/run.py": "6d820c48634453f334efa3c3979598c1e129b1ff2f2e91738d11413632b80eff",
+    "docs/experiments/udp-loss/test_run.py": "7708541d4b39540efa45cd6d6feac78da9f758a5fc2662c18cf4e209d156a384"
+  }
+}

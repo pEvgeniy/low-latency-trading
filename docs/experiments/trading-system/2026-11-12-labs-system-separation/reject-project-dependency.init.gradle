@@ -1,0 +1,5 @@
+// Negative architecture check only: inject a forbidden dependency for one Gradle invocation.
+gradle.projectsEvaluated {
+    def labs = gradle.rootProject.project(':trading-labs')
+    labs.dependencies.add('implementation', labs.dependencies.project(path: ':trading-system'))
+}

@@ -1,0 +1,36 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :trading-system:compileTestJava
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses
+> Task :trading-system:compilePerformanceTestJava
+> Task :trading-system:processPerformanceTestResources NO-SOURCE
+> Task :trading-system:performanceTestClasses
+
+> Task :trading-system:testPerformance
+
+PreparedReportTest > fixAcceptanceTradeAndCancelRejectRetainDeduplicationAndReplay() FAILED
+    java.lang.IllegalArgumentException at PreparedReportTest.java:77
+
+
+34 tests completed, 1 failed
+> Task :trading-system:testPerformance FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:testPerformance'.
+> There were failing tests. See the report at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/build/reports/tests/testPerformance/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 13s
+7 actionable tasks: 7 executed

@@ -1,0 +1,1 @@
+PASS: baseline source/class hashes match step4 after; classpath.txt excluded for relocated paths.

@@ -1,0 +1,61 @@
+> Task :trading-system:compileJava
+> Task :trading-system:processResources NO-SOURCE
+> Task :trading-system:classes
+> Task :trading-system:jar
+> Task :trading-system:assemble
+> Task :trading-system:compileTestJava UP-TO-DATE
+> Task :trading-system:processTestResources NO-SOURCE
+> Task :trading-system:testClasses UP-TO-DATE
+> Task :trading-system:test
+> Task :trading-system:compilePerformanceJava UP-TO-DATE
+> Task :trading-system:processPerformanceResources NO-SOURCE
+> Task :trading-system:performanceClasses UP-TO-DATE
+
+> Task :trading-system:compilePerformanceTestJava FAILED
+C:\Users\progg\IdeaProjects\low-latency-trading\trading-system\src\performanceTest\java\org\hft\simulation\MatchingHistoryTransactionTest.java:105: error: no suitable method found for assertInstanceOf(throwExcep[...]class,RuntimeException)
+            assertInstanceOf(throwException ? IllegalStateException.class : IllegalArgumentException.class, error);
+            ^
+    method Assertions.<T#1>assertInstanceOf(Class<T#1>,Object,Supplier<String>) is not applicable
+      (cannot infer type-variable(s) T#1
+        (actual and formal argument lists differ in length))
+    method Assertions.<T#2>assertInstanceOf(Class<T#2>,Object,String) is not applicable
+      (cannot infer type-variable(s) T#2
+        (actual and formal argument lists differ in length))
+    method Assertions.<T#3>assertInstanceOf(Class<T#3>,Object) is not applicable
+      (inference variable T#3 has incompatible equality constraints IllegalArgumentException,IllegalStateException)
+  where T#1,T#2,T#3 are type-variables:
+    T#1 extends Object declared in method <T#1>assertInstanceOf(Class<T#1>,Object,Supplier<String>)
+    T#2 extends Object declared in method <T#2>assertInstanceOf(Class<T#2>,Object,String)
+    T#3 extends Object declared in method <T#3>assertInstanceOf(Class<T#3>,Object)
+1 error
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-system:compilePerformanceTestJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  C:\Users\progg\IdeaProjects\low-latency-trading\trading-system\src\performanceTest\java\org\hft\simulation\MatchingHistoryTransactionTest.java:105: error: no suitable method found for assertInstanceOf(throwExcep[...]class,RuntimeException)
+              assertInstanceOf(throwException ? IllegalStateException.class : IllegalArgumentException.class, error);
+              ^
+      method Assertions.<T#1>assertInstanceOf(Class<T#1>,Object,Supplier<String>) is not applicable
+        (cannot infer type-variable(s) T#1
+          (actual and formal argument lists differ in length))
+      method Assertions.<T#2>assertInstanceOf(Class<T#2>,Object,String) is not applicable
+        (cannot infer type-variable(s) T#2
+          (actual and formal argument lists differ in length))
+      method Assertions.<T#3>assertInstanceOf(Class<T#3>,Object) is not applicable
+        (inference variable T#3 has incompatible equality constraints IllegalArgumentException,IllegalStateException)
+    where T#1,T#2,T#3 are type-variables:
+      T#1 extends Object declared in method <T#1>assertInstanceOf(Class<T#1>,Object,Supplier<String>)
+      T#2 extends Object declared in method <T#2>assertInstanceOf(Class<T#2>,Object,String)
+      T#3 extends Object declared in method <T#3>assertInstanceOf(Class<T#3>,Object)
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 7s
+6 actionable tasks: 4 executed, 2 up-to-date

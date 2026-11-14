@@ -1,0 +1,95 @@
+{
+  "series": "scheduled",
+  "pairs": [
+    {
+      "pair": 0,
+      "before": {
+        "pair": 0,
+        "variant": "before",
+        "elapsed_ms": 406.8492,
+        "us_per_event": 198.6568359375,
+        "bytes_per_event": 25095.83984375
+      },
+      "after": {
+        "pair": 0,
+        "variant": "after",
+        "elapsed_ms": 204.7408,
+        "us_per_event": 99.97109375,
+        "bytes_per_event": 36976.7265625
+      },
+      "time_reduction_percent": 49.67648947079163,
+      "allocation_reduction_percent": -47.342056662466625
+    },
+    {
+      "pair": 1,
+      "before": {
+        "pair": 1,
+        "variant": "before",
+        "elapsed_ms": 401.0837,
+        "us_per_event": 195.841650390625,
+        "bytes_per_event": 25269.87890625
+      },
+      "after": {
+        "pair": 1,
+        "variant": "after",
+        "elapsed_ms": 204.7603,
+        "us_per_event": 99.980615234375,
+        "bytes_per_event": 46266.56640625
+      },
+      "time_reduction_percent": 48.94823698893772,
+      "allocation_reduction_percent": -83.0897828117684
+    },
+    {
+      "pair": 2,
+      "before": {
+        "pair": 2,
+        "variant": "before",
+        "elapsed_ms": 415.9563,
+        "us_per_event": 203.103662109375,
+        "bytes_per_event": 25317.87890625
+      },
+      "after": {
+        "pair": 2,
+        "variant": "after",
+        "elapsed_ms": 204.7577,
+        "us_per_event": 99.979345703125,
+        "bytes_per_event": 27195.87890625
+      },
+      "time_reduction_percent": 50.77422796577429,
+      "allocation_reduction_percent": -7.417683001621422
+    }
+  ],
+  "medians_of_fork_medians": {
+    "before": {
+      "elapsed_ms": 406.8492,
+      "us_per_event": 198.6568359375,
+      "bytes_per_event": 25269.87890625
+    },
+    "after": {
+      "elapsed_ms": 204.7577,
+      "us_per_event": 99.979345703125,
+      "bytes_per_event": 36976.7265625
+    }
+  },
+  "verified_manifest_entries": 737,
+  "verified_authority_files": 48,
+  "checksum": "19e3e9aeea65523f7125e154a01ca1c6c7a006c842764310cf77afc3a1500f2b",
+  "window_and_tail_medians": {
+    "before": {
+      "first_window_us_per_event": 99.748828125,
+      "last_window_us_per_event": 345.266796875,
+      "first_window_bytes_per_event": 25262.625,
+      "last_window_bytes_per_event": 25150.25,
+      "fullCycle_p99_us": 448.511,
+      "scheduledFullCycle_p99_us": 197132.287
+    },
+    "after": {
+      "first_window_us_per_event": 99.65625,
+      "last_window_us_per_event": 100.1,
+      "first_window_bytes_per_event": 36221.75,
+      "last_window_bytes_per_event": 38581.875,
+      "fullCycle_p99_us": 157.951,
+      "scheduledFullCycle_p99_us": 1305.599
+    }
+  }
+}

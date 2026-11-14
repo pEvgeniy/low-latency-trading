@@ -1,0 +1,52 @@
+LLT-010.3 — локальный сравнительный эксперимент
+
+Выполнено: 32 основные JVM / 480 trials (160 warmup + 320 measurement); 4 отдельные batching JVM / 60 trials (20 warmup + 40 measurement).
+Каждый trial: 10000000 сообщений, новая очередь и platform threads; все проверки пройдены.
+Throughput: млн сообщений/с, median по 20 measurement trials двух forks; warmup исключён.
+
+| Transport | 1P | 2P | 4P | 8P |
+|---|---:|---:|---:|---:|
+| CUSTOM | 19.088 | 13.292 | 10.416 | 7.343 |
+| AGRONA | 24.267 | 18.968 | 15.937 | 19.491 |
+| JCTOOLS_ALLOCATING | 21.949 | 18.916 | 20.217 | 25.318 |
+| DISRUPTOR_MULTI | 1.518 | 1.598 | 1.485 | 1.460 |
+
+Метрики: median отношения на trial; min/max и fork medians — throughput.
+CPU ms / 1M msg = сумма CPU ns workers / число сообщений (численно ns/msg). GC суммы — только measurement trials.
+
+| Transport | P | batch | median M/s | min–max M/s | fork1 / fork2 median M/s | B/msg | CPU ms / 1M msg | FULL/msg | GC count sum | GC ms sum |
+|---|---:|---:|---:|---|---|---:|---:|---:|---:|---:|
+| CUSTOM | 1 | 1 | 19.088 | 13.777–30.652 | 18.033 / 19.586 | 0.000 | 103.125 | 0.023 | 0.000 | 0.000 |
+| CUSTOM | 2 | 1 | 13.292 | 8.487–16.886 | 12.212 / 14.368 | 0.000 | 224.219 | 0.566 | 0.000 | 0.000 |
+| CUSTOM | 4 | 1 | 10.416 | 7.214–13.673 | 11.260 / 10.416 | 0.000 | 467.188 | 0.888 | 0.000 | 0.000 |
+| CUSTOM | 8 | 1 | 7.343 | 5.466–9.583 | 7.197 / 7.530 | 0.000 | 1180.469 | 3.573 | 0.000 | 0.000 |
+| AGRONA | 1 | 1 | 24.267 | 14.154–36.726 | 18.270 / 25.852 | 0.000 | 81.250 | 0.012 | 0.000 | 0.000 |
+| AGRONA | 2 | 1 | 18.968 | 11.208–43.874 | 18.779 / 20.253 | 0.000 | 160.156 | 0.007 | 0.000 | 0.000 |
+| AGRONA | 4 | 1 | 15.937 | 10.841–26.757 | 15.561 / 16.075 | 0.000 | 296.094 | 0.020 | 0.000 | 0.000 |
+| AGRONA | 8 | 1 | 19.491 | 13.613–22.209 | 18.500 / 19.491 | 0.000 | 438.281 | 0.026 | 0.000 | 0.000 |
+| JCTOOLS_ALLOCATING | 1 | 1 | 21.949 | 13.816–40.260 | 21.949 / 22.805 | 32.000 | 89.844 | 0.030 | 22.000 | 25.000 |
+| JCTOOLS_ALLOCATING | 2 | 1 | 18.916 | 15.124–27.999 | 18.896 / 18.916 | 32.000 | 154.688 | 0.007 | 20.000 | 21.000 |
+| JCTOOLS_ALLOCATING | 4 | 1 | 20.217 | 14.756–30.403 | 20.028 / 20.217 | 32.000 | 238.281 | 0.033 | 21.000 | 23.000 |
+| JCTOOLS_ALLOCATING | 8 | 1 | 25.318 | 19.267–30.654 | 23.177 / 26.551 | 32.000 | 334.375 | 0.021 | 21.000 | 24.000 |
+| DISRUPTOR_MULTI | 1 | 1 | 1.518 | 1.497–1.661 | 1.520 / 1.516 | 0.000 | 1306.250 | 13.978 | 0.000 | 0.000 |
+| DISRUPTOR_MULTI | 2 | 1 | 1.598 | 1.398–1.672 | 1.622 / 1.518 | 0.000 | 1864.063 | 15.767 | 0.000 | 0.000 |
+| DISRUPTOR_MULTI | 4 | 1 | 1.485 | 1.433–1.611 | 1.491 / 1.472 | 0.000 | 3327.344 | 18.991 | 0.000 | 0.000 |
+| DISRUPTOR_MULTI | 8 | 1 | 1.460 | 1.303–1.574 | 1.369 / 1.540 | 0.000 | 6041.406 | 21.703 | 0.000 | 0.000 |
+
+Отдельный Agrona batching experiment:
+
+| Transport | P | batch | median M/s | min–max M/s | fork1 / fork2 median M/s | B/msg | CPU ms / 1M msg | FULL/msg | GC count sum | GC ms sum |
+|---|---:|---:|---:|---|---|---:|---:|---:|---:|---:|
+| AGRONA | 4 | 1 | 13.969 | 13.166–24.379 | 15.307 / 13.883 | 0.000 | 350.781 | 0.012 | 0.000 | 0.000 |
+| AGRONA | 4 | 32 | 16.776 | 13.707–24.025 | 16.116 / 17.484 | 0.000 | 285.938 | 0.015 | 0.000 | 0.000 |
+
+Независимая проверка CSV: PASS; 480+60 trials, 2280+300 worker rows,
+суммы allocations/CPU/FULL, elapsed=max(end)-min(start), throughput, GC и
+полнота всех конфигураций проверены. Архивированные source checksums совпали
+с исходниками запуска. JUnit:278tests,0failures,0errors,0skipped.
+Evidence: raw/verification/validation.json и raw/verification/junit/.
+
+Allocation caveat: у Disruptor медиана0B/msg, но consumer8P/fork1/trial9
+выделил776bytes; весь run не является zero-allocation. У Custom/Agrona все
+measurement worker deltas0; JCTools producers32B/message, consumers0.
+Особенность Disruptor maxBatchSize1 и ограничения причинных выводов — analysis.md.

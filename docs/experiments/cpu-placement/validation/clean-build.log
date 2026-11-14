@@ -1,0 +1,35 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :memory-layout-lab:clean
+> Task :trading-orderbook:clean
+> Task :clean
+> Task :memory-layout-lab:compileJava
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes
+> Task :memory-layout-lab:jar
+> Task :memory-layout-lab:startScripts
+> Task :memory-layout-lab:distTar
+> Task :memory-layout-lab:distZip
+> Task :memory-layout-lab:assemble
+> Task :trading-orderbook:compileJava
+> Task :trading-orderbook:processResources NO-SOURCE
+> Task :trading-orderbook:classes
+> Task :trading-orderbook:jar
+> Task :trading-orderbook:assemble
+> Task :assemble
+> Task :memory-layout-lab:compileTestJava
+> Task :memory-layout-lab:processTestResources NO-SOURCE
+> Task :memory-layout-lab:testClasses
+> Task :memory-layout-lab:test
+> Task :memory-layout-lab:check
+> Task :trading-orderbook:compileTestJava
+> Task :trading-orderbook:processTestResources NO-SOURCE
+> Task :trading-orderbook:testClasses
+> Task :trading-orderbook:test
+
+MpscRingBufferStressTest > transfersWithoutLossDuplicatesOrProducerReordering(int) > [1] 1 FAILED
+    java.lang.AssertionError at MpscRingBufferStressTest.java:71
+        Caused by: java.lang.AssertionError at MpscRingBufferStressTest.java:138
+
+QuotePipelineTest > invalidQuoteIsJournaledButCannotChangeStrategyState() FAILED
+    java.util.concurrent.TimeoutException at ArrayList.java:1596

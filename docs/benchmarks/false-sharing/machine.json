@@ -1,0 +1,15 @@
+{
+  "hypervisorPresent": true,
+  "os": {
+    "Caption": "Майкрософт Windows 11 Pro",
+    "Version": "10.0.26200",
+    "TotalVisibleMemorySize": 33392096
+  },
+  "cpu": [
+    {
+      "Name": "13th Gen Intel(R) Core(TM) i5-13600KF",
+      "NumberOfCores": 14,
+      "NumberOfLogicalProcessors": 20
+    }
+  ]
+}

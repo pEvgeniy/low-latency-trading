@@ -1,0 +1,168 @@
+859:    172  796 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+860:    173  797       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+862:    174  798 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+863:    175  796 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+864:    175  799       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+867:    177  797       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+870:    207  803 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+871:    208  804       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+872:    228  805 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+873:    231  803 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+874:   1183  805 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+906:# Warmup Iteration   2:    1215  834 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+907:   1219  835       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+908:   1223  804       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)   made not entrant
+1842:    193  784 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+1843:    193  785       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+1845:    194  786 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+1846:    196  784 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+1847:    196  787       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+1848:    197  785       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+1853:    228  791 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+1854:    229  792       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+1855:    249  793 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+1856:    252  791 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+1857:   1194  793 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+1887:   1225  820 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+1888:   1229  821       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+1889:   1234  792       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)   made not entrant
+2827:    194  785 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+2828:    194  786       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+2829:    194  787 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+2831:    196  785 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+2832:    196  788       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+2833:    197  786       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+2838:    228  792 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+2839:    229  793       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+2840:    255  794 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+2841:    258  792 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+2842:   1199  794 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+2874:   1235  823 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub @ 13 (57 bytes)
+2875:   1240  824       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)
+2876:   1245  793       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_thrpt_jmhStub (57 bytes)   made not entrant
+3850:    198  789 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+3851:    198  790       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+3853:    199  791 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+3854:    200  789 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+3855:    200  792       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+3856:    202  790       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+3861:    233  796 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+3862:    233  797       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+3863:    253  798 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+3864:    257  796 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+3865:   1212  798 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+3896:   1243  826 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+3897:   1248  827       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+3898:   1252  797       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)   made not entrant
+4844:    219  795 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+4845:    219  796       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+4847:    220  797 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+4848:    222  795 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+4849:    222  798       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+4850:    223  796       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+4855:    257  802 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+4856:    258  803       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+4857:    278  804 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+4858:    281  802 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+4859:   1223  804 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+4888:   1254  830 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+4889:   1258  831       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+4890:   1263  803       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)   made not entrant
+5839:    201  794 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+5840:    201  795       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+5842:    201  796 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+5843:    203  794 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+5844:    203  797       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+5845:    204  795       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+5850:    235  801 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+5851:    236  802       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+5852:    256  803 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+5853:    260  801 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+5854:   1214  803 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)   made not entrant
+5883:   1245  829 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub @ 13 (57 bytes)
+5884:   1249  830       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)
+5885:   1254  802       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_thrpt_jmhStub (57 bytes)   made not entrant
+6858:    161  790 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+6859:    161  791       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+6861:    161  792 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+6862:    163  790 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+6863:    163  793       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+6864:    165  791       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+6869:    196  797 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+6870:    196  798       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+6871:    217  799 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+6872:    220  797 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+6873:   1169  799 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+6902:# Warmup Iteration   2:    1201  825 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+6903:   1206  826       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+6904:   1211  798       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)   made not entrant
+7840:    193  783 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+7841:    193  784       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+7843:    194  785 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+7844:    195  783 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+7845:    195  786       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+7846:    197  784       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+7851:    228  790 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+7852:    229  791       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+7853:    250  792 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+7854:    253  790 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+7855:   1199  792 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+7886:   1231  820 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+7887:   1236  821       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+7888:   1240  791       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)   made not entrant
+8836:    203  796 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+8837:    204  797       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+8838:    204  798 %     4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)
+8839:    206  796 %     3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor @ 14 (41 bytes)   made not entrant
+8840:    206  799       4       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)
+8841:    208  797       3       org.hft.benchmarks.ArraySumBenchmark::enhancedFor (41 bytes)   made not entrant
+8846:    243  803 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+8847:    244  804       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+8848:    268  805 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+8849:    271  803 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+8850:   1215  805 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+8879:   1248  831 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub @ 13 (57 bytes)
+8880:   1253  832       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)
+8881:   1257  804       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_enhancedFor_jmhTest::enhancedFor_avgt_jmhStub (57 bytes)   made not entrant
+9857:    206  791 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+9858:    206  792       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+9859:    206  793 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+9861:    208  791 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+9862:    208  794       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+9863:    209  792       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+9868:    241  798 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+9869:    242  799       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+9870:    262  800 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+9871:    265  798 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+9872:   1213  800 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+9902:   1245  828 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+9903:   1249  829       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+9904:   1253  799       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)   made not entrant
+10848:    219  793 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+10849:    219  794       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+10851:    220  795 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+10852:    221  793 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+10853:    221  796       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+10854:    223  794       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+10859:    255  800 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+10860:    255  801       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+10861:    276  802 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+10862:    281  800 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+10863:   1231  802 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+10892:   1262  828 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+10893:   1267  829       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+10894:   1272  801       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)   made not entrant
+11836:    200  789 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+11837:    200  790       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+11839:    201  791 %     4       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)
+11840:    203  789 %     3       org.hft.benchmarks.ArraySumBenchmark::indexedFor @ 4 (31 bytes)   made not entrant
+11841:    203  792       4       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)
+11842:    204  790       3       org.hft.benchmarks.ArraySumBenchmark::indexedFor (31 bytes)   made not entrant
+11847:    236  796 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+11848:    237  797       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+11849:    258  798 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+11850:    261  796 %     3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+11851:   1202  798 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)   made not entrant
+11877:   1233  823 %     4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub @ 13 (57 bytes)
+11878:   1237  824       4       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)
+11879:   1241  797       3       org.hft.benchmarks.jmh_generated.ArraySumBenchmark_indexedFor_jmhTest::indexedFor_avgt_jmhStub (57 bytes)   made not entrant

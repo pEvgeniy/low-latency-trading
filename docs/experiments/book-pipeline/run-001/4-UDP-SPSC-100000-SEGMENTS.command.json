@@ -1,0 +1,16 @@
+[
+  "C:\\Users\\progg\\.jdks\\corretto-21.0.4\\bin\\java.exe",
+  "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED",
+  "-cp",
+  "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\classes\\java\\bookPipelineMetrics;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\resources\\bookPipelineMetrics;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\classes\\java\\bookPipeline;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\resources\\bookPipeline;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\classes\\java\\sbeLab;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-labs\\build\\resources\\sbeLab;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-driver\\1.50.4\\d7d784ed72292121f3cfb1b4809683e6e1d5e884\\aeron-driver-1.50.4.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-client\\1.50.4\\461c614928e54457e2c5c7fa5d1403651fd99430\\aeron-client-1.50.4.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\org.agrona\\agrona\\2.4.0\\7adbd150f12f5b892f920369ab3db5ebd3f62905\\agrona-2.4.0.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\io.aeron\\aeron-annotations\\1.50.4\\5d8c84726290e3333aaddf549619f5309ad8724d\\aeron-annotations-1.50.4.jar;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\build\\libs\\trading-orderbook-1.0-SNAPSHOT.jar;C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-market-data\\build\\libs\\trading-market-data-1.0-SNAPSHOT.jar;C:\\Users\\progg\\.gradle\\caches\\modules-2\\files-2.1\\net.java.dev.jna\\jna\\5.17.0\\33d12735bef894440780fce64f9758d420c7bae2\\jna-5.17.0.jar",
+  "org.hft.experiments.aeron.BookPipelineBenchmark",
+  "UDP",
+  "SPSC",
+  "SEGMENTS",
+  "100000",
+  "100000",
+  "0",
+  "2",
+  "4",
+  "2"
+]

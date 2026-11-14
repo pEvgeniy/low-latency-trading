@@ -1,0 +1,15 @@
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=0 22.903 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=1 18.992 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=2 26.038 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=3 25.412 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=4 21.843 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=5 20.873 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=6 21.981 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=7 20.901 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=8 17.460 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=9 24.141 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=10 19.561 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=11 25.224 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=12 18.551 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=13 17.892 M msg/s
+main JCTOOLS_ALLOCATING 4P batch=1 fork=2 trial=14 18.926 M msg/s

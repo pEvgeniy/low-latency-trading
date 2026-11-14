@@ -1,0 +1,30 @@
+{
+  "scheduled": {
+    "early_0_10000": {
+      "windows": 90,
+      "median_us_per_event": 99.99965,
+      "no_gc_windows": 59,
+      "no_gc_median_us_per_event": 99.9992
+    },
+    "late_40000_50000": {
+      "windows": 90,
+      "median_us_per_event": 99.99955,
+      "no_gc_windows": 44,
+      "no_gc_median_us_per_event": 99.999
+    }
+  },
+  "unpaced": {
+    "early_0_10000": {
+      "windows": 90,
+      "median_us_per_event": 15.07685,
+      "no_gc_windows": 80,
+      "no_gc_median_us_per_event": 14.40865
+    },
+    "late_40000_50000": {
+      "windows": 90,
+      "median_us_per_event": 16.224,
+      "no_gc_windows": 59,
+      "no_gc_median_us_per_event": 14.8407
+    }
+  }
+}

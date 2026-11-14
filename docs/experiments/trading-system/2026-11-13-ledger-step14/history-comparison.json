@@ -1,0 +1,24 @@
+{
+  "at8192": {
+    "before": {
+      "variant": "before",
+      "history": 8192,
+      "cycle_allocated_bytes": 468776,
+      "ledger_copy_calls": 1,
+      "ledger_copy_exclusive_bytes": 393456,
+      "fill_update_exclusive_bytes": 49304
+    },
+    "after": {
+      "variant": "after",
+      "history": 8192,
+      "cycle_allocated_bytes": 26056,
+      "ledger_copy_calls": 0,
+      "ledger_copy_exclusive_bytes": 0,
+      "fill_update_exclusive_bytes": 192
+    }
+  },
+  "authority_binaries_verified": 42,
+  "agent_sha256": "7a0687ad0c58ce694c406557f4e17008c3b457b836921286589a5263b1db63d3",
+  "ledger_copy_removed_bytes": 393456,
+  "whole_cycle_removed_bytes": 442720
+}

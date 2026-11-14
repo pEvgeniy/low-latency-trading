@@ -1,0 +1,15 @@
+> Task :trading-orderbook:compileJava UP-TO-DATE
+> Task :trading-orderbook:processResources NO-SOURCE
+> Task :trading-orderbook:classes UP-TO-DATE
+> Task :trading-orderbook:compileJmhJava
+> Task :trading-orderbook:processJmhResources NO-SOURCE
+> Task :trading-orderbook:jmhClasses
+
+> Task :trading-orderbook:jmh
+# OrderBook workload: initialOrders=10000, events=1000, seed=20261017, baselineChecksum=ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13
+# OrderBook workload: initialOrders=10000, events=1000, seed=20261017, baselineChecksum=ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13
+# OrderBook workload: initialOrders=10000, events=1000, seed=20261017, baselineChecksum=ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13
+
+BUILD SUCCESSFUL in 35s
+3 actionable tasks: 2 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

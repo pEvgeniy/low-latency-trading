@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.GatewayReadinessObservationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:24:15.833Z" hostname="DESKTOP-JKO15G4" time="0.138">
+  <properties/>
+  <testcase name="readinessBlocksNewWithoutChangingRiskOrDispatching()" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.012"/>
+  <testcase name="resetRequiresReadinessAndExplicitAuthorizationAfterReconciliation()" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.01"/>
+  <testcase name="[1] DISCONNECTED" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.009"/>
+  <testcase name="[2] HALTED" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.001"/>
+  <testcase name="[3] UNKNOWN_SEND" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.003"/>
+  <testcase name="[4] INCONSISTENT_UPDATE" classname="org.hft.simulation.GatewayReadinessObservationTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

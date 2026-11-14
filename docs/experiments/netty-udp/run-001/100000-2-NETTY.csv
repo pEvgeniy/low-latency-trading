@@ -1,0 +1,2 @@
+mode,rate,count,sent,received,missing,invalid,duplicates,out_of_order,zero_sends,send_msg_s,receive_msg_s,p50_ns,p99_ns,p999_ns,max_ns,receiver_cpu_ns,generator_cpu_ns,process_cpu_ns,wall_ns,process_cpu_percent,receiver_alloc_bytes,alloc_bytes_per_received,rcvbuf,sndbuf,checksum
+NETTY,100000,500000,500000,500000,0,0,0,0,0,100000.064,99999.982,11000,32500,112300,2133900,609375000,4859375000,5593750000,5307350900,105.396,26355128,52.710,1048576,1048576,380006500000

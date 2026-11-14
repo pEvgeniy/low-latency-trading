@@ -1,0 +1,15 @@
+main AGRONA 1P batch=1 fork=1 trial=0 31.071 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=1 36.207 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=2 16.924 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=3 16.943 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=4 15.019 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=5 17.434 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=6 16.066 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=7 29.337 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=8 36.726 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=9 14.154 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=10 16.875 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=11 29.751 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=12 33.743 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=13 17.495 M msg/s
+main AGRONA 1P batch=1 fork=1 trial=14 19.044 M msg/s

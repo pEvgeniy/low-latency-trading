@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.TradingSimulationTest" tests="27" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:59:21.952Z" hostname="DESKTOP-JKO15G4" time="3.84">
+  <properties/>
+  <testcase name="ownGapBlocksAndReconciliationResolvesMissingAcceptWithoutInventedFill()" classname="org.hft.simulation.TradingSimulationTest" time="0.012"/>
+  <testcase name="policiesProduceDifferentRealFillsWhenParticipantsCompeteAtSamePrice()" classname="org.hft.simulation.TradingSimulationTest" time="0.009"/>
+  <testcase name="[1] FIFO" classname="org.hft.simulation.TradingSimulationTest" time="0.007"/>
+  <testcase name="[2] PRO_RATA" classname="org.hft.simulation.TradingSimulationTest" time="0.004"/>
+  <testcase name="independentLedgerDetectsConflictsAndCheckedBounds()" classname="org.hft.simulation.TradingSimulationTest" time="0.006"/>
+  <testcase name="sessionRolloverBootstrapsAndRejectsLateOldSessionWithoutChangingBook()" classname="org.hft.simulation.TradingSimulationTest" time="0.004"/>
+  <testcase name="[1] FIFO" classname="org.hft.simulation.TradingSimulationTest" time="0.045"/>
+  <testcase name="[2] PRO_RATA" classname="org.hft.simulation.TradingSimulationTest" time="0.033"/>
+  <testcase name="delayReordersMarketPacketsButExistingRecoveryKeepsActiveBookTransactional()" classname="org.hft.simulation.TradingSimulationTest" time="0.002"/>
+  <testcase name="localNotSentProofSurvivesAccountHaltWithoutInventedExchangeAuthority()" classname="org.hft.simulation.TradingSimulationTest" time="0.002"/>
+  <testcase name="schedulerOverflowFailsClosedAndRetainsMatchingOutboxPublication()" classname="org.hft.simulation.TradingSimulationTest" time="0.013"/>
+  <testcase name="[1] FIFO" classname="org.hft.simulation.TradingSimulationTest" time="0.012"/>
+  <testcase name="[2] PRO_RATA" classname="org.hft.simulation.TradingSimulationTest" time="0.003"/>
+  <testcase name="canonicalMapsIgnoreInsertionOrderAndSnapshotsAreSensitiveToActualValues()" classname="org.hft.simulation.TradingSimulationTest" time="0.011"/>
+  <testcase name="duplicateFillExercisesProductionDedupWithoutRepeatingAccounting()" classname="org.hft.simulation.TradingSimulationTest" time="0.002"/>
+  <testcase name="replaceFillRacePreservesCumQtyAndReservesUntilAuthoritativeReplace()" classname="org.hft.simulation.TradingSimulationTest" time="0.004"/>
+  <testcase name="unknownAcceptedSendRetransmitsIdempotentlyThenPricedReconciliationRecoversCash()" classname="org.hft.simulation.TradingSimulationTest" time="0.007"/>
+  <testcase name="droppedTailHeartbeatBlocksRiskUntilReplayAndExplicitReset()" classname="org.hft.simulation.TradingSimulationTest" time="0.002"/>
+  <testcase name="killDropsQueuedNewsAndSendsPriorityCancelsWithoutFreeingPendingExposure()" classname="org.hft.simulation.TradingSimulationTest" time="0.011"/>
+  <testcase name="pendingCancelLateMatchingFillReleasesOnlyCanceledRemainder()" classname="org.hft.simulation.TradingSimulationTest" time="0.002"/>
+  <testcase name="unknownNewWithoutLocalNotSentProofStillNeedsAuthorityAfterHalt()" classname="org.hft.simulation.TradingSimulationTest" time="0.001"/>
+  <testcase name="recoveryOverflowNeverLeavesTradingReady()" classname="org.hft.simulation.TradingSimulationTest" time="0.006"/>
+  <testcase name="proofOfLocalNotSentAlsoResolvesDisconnectThatPrecededTheLocalProof()" classname="org.hft.simulation.TradingSimulationTest" time="0.001"/>
+  <testcase name="FIFO faults=false" classname="org.hft.simulation.TradingSimulationTest" time="1.448"/>
+  <testcase name="PRO_RATA faults=false" classname="org.hft.simulation.TradingSimulationTest" time="0.816"/>
+  <testcase name="FIFO faults=true" classname="org.hft.simulation.TradingSimulationTest" time="0.722"/>
+  <testcase name="PRO_RATA faults=true" classname="org.hft.simulation.TradingSimulationTest" time="0.602"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

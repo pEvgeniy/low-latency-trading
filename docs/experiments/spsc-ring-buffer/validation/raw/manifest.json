@@ -1,0 +1,17 @@
+{
+  "same_annotated_bytecode_both_variants": true,
+  "class_sha256": "6fb07a2e7a975065f5a6884642b7b9219e20d1dc52eed2017065ef78c793d1e2",
+  "source_difference": "Only annotations/import; runtime RestrictContended +/-",
+  "parameters": {
+    "jdk": "C:\\Users\\progg\\.jdks\\openjdk-21",
+    "forks": 6,
+    "warmups": 3,
+    "measurements": 5,
+    "messages": 10000000,
+    "same_cpu_messages": 10000,
+    "timeout": 180,
+    "output": null,
+    "topology_only": false
+  },
+  "git_head": "8a3281a6e2a49459f10de573dbe80811270bd649"
+}

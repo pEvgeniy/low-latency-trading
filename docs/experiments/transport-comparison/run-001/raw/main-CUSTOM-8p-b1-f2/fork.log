@@ -1,0 +1,15 @@
+main CUSTOM 8P batch=1 fork=2 trial=0 8.529 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=1 7.778 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=2 7.999 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=3 5.408 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=4 5.197 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=5 7.883 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=6 7.299 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=7 5.466 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=8 7.968 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=9 5.638 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=10 7.873 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=11 6.601 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=12 7.761 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=13 7.786 M msg/s
+main CUSTOM 8P batch=1 fork=2 trial=14 6.017 M msg/s

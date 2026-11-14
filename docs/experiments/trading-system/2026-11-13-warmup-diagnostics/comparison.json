@@ -1,0 +1,135 @@
+{
+  "forks": [
+    {
+      "fork": "c1-full-1",
+      "role": "controlled",
+      "first_trace_wall_ms": 5562.0999,
+      "first_trace_cpu_ms": 5500.0,
+      "late_medians": {
+        "wall_ms": 7124.8967,
+        "cpu_ms": 6875.0,
+        "cpu_fraction": 0.9675873967960262,
+        "us_per_event": 3478.953466796875,
+        "bytes_per_event": 2255003.91015625,
+        "gc_ms": 35,
+        "compilation_ms": 1
+      },
+      "late_samples": {
+        "risk.calculate": 353,
+        "other": 178,
+        "tracker.copy": 137,
+        "risk.commit": 58
+      },
+      "sample_count": 726
+    },
+    {
+      "fork": "default-0",
+      "role": "exploratory prior binary",
+      "first_trace_wall_ms": 1761.5409,
+      "first_trace_cpu_ms": 1609.375,
+      "late_medians": {
+        "wall_ms": 1509.01,
+        "cpu_ms": 1468.75,
+        "cpu_fraction": 0.9733202563269958,
+        "us_per_event": 736.8212890625,
+        "bytes_per_event": 2094119.88671875,
+        "gc_ms": 37,
+        "compilation_ms": 2
+      },
+      "late_samples": {
+        "tracker.copy": 81,
+        "other": 60,
+        "risk.calculate": 95,
+        "risk.commit": 17
+      },
+      "sample_count": 253
+    },
+    {
+      "fork": "default-full-1",
+      "role": "controlled",
+      "first_trace_wall_ms": 2297.3405,
+      "first_trace_cpu_ms": 2156.25,
+      "late_medians": {
+        "wall_ms": 2846.986,
+        "cpu_ms": 2734.375,
+        "cpu_fraction": 0.9604455378424762,
+        "us_per_event": 1390.1298828125,
+        "bytes_per_event": 2094239.87890625,
+        "gc_ms": 35,
+        "compilation_ms": 1
+      },
+      "late_samples": {
+        "tracker.copy": 133,
+        "risk.calculate": 197,
+        "other": 107,
+        "risk.commit": 46
+      },
+      "sample_count": 483
+    },
+    {
+      "fork": "default-full-2",
+      "role": "controlled",
+      "first_trace_wall_ms": 1829.2246,
+      "first_trace_cpu_ms": 1750.0,
+      "late_medians": {
+        "wall_ms": 2790.0878,
+        "cpu_ms": 2703.125,
+        "cpu_fraction": 0.9688315184919987,
+        "us_per_event": 1362.34755859375,
+        "bytes_per_event": 2094663.87890625,
+        "gc_ms": 38,
+        "compilation_ms": 1
+      },
+      "late_samples": {
+        "other": 119,
+        "risk.calculate": 164,
+        "tracker.copy": 125,
+        "risk.commit": 57
+      },
+      "sample_count": 465
+    },
+    {
+      "fork": "default-off-1",
+      "role": "controlled",
+      "first_trace_wall_ms": 1881.8512,
+      "first_trace_cpu_ms": 1843.75,
+      "late_medians": {
+        "wall_ms": 3198.594,
+        "cpu_ms": 3140.625,
+        "cpu_fraction": 0.9639772586876227,
+        "us_per_event": 1561.8134765625,
+        "bytes_per_event": 2094575.87890625,
+        "gc_ms": 36,
+        "compilation_ms": 2
+      },
+      "late_samples": {},
+      "sample_count": 0
+    },
+    {
+      "fork": "default-off-2",
+      "role": "controlled",
+      "first_trace_wall_ms": 2034.5763,
+      "first_trace_cpu_ms": 1953.125,
+      "late_medians": {
+        "wall_ms": 3058.746,
+        "cpu_ms": 2984.375,
+        "cpu_fraction": 0.9690469450035367,
+        "us_per_event": 1493.5283203125,
+        "bytes_per_event": 2094711.87890625,
+        "gc_ms": 36,
+        "compilation_ms": 1
+      },
+      "late_samples": {},
+      "sample_count": 0
+    }
+  ],
+  "excluded": [
+    {
+      "run": "default-off-0",
+      "reason": "Interrupted orchestration; exit code unavailable; excluded from comparison."
+    }
+  ],
+  "verified_manifest_entries": 686,
+  "verified_authority_files": 48,
+  "checksum": "19e3e9aeea65523f7125e154a01ca1c6c7a006c842764310cf77afc3a1500f2b"
+}

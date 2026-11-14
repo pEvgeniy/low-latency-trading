@@ -1,0 +1,4 @@
+recording	samples	weightBytes	firstSample	lastSample
+org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-22572.jfr	5055	30118789496	2026-10-17T13:20:01.346792Z	2026-10-17T13:20:06.469533700Z
+org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-33060.jfr	5193	29712248936	2026-10-17T13:19:50.293821700Z	2026-10-17T13:19:55.421620200Z
+org.hft.benchmarks.OrderBookBenchmark.applyBatch-Throughput\fork-35704.jfr	5146	29749273688	2026-10-17T13:19:39.235104400Z	2026-10-17T13:19:44.351570100Z

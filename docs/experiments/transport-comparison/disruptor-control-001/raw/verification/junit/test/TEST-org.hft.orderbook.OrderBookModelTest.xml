@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.orderbook.OrderBookModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:46:01.347Z" hostname="DESKTOP-JKO15G4" time="0.13">
+  <properties/>
+  <testcase name="[1] 1" classname="org.hft.orderbook.OrderBookModelTest" time="0.056"/>
+  <testcase name="[2] 101" classname="org.hft.orderbook.OrderBookModelTest" time="0.038"/>
+  <testcase name="[3] 2026" classname="org.hft.orderbook.OrderBookModelTest" time="0.03"/>
+  <testcase name="[1] BUY" classname="org.hft.orderbook.OrderBookModelTest" time="0.001"/>
+  <testcase name="[2] SELL" classname="org.hft.orderbook.OrderBookModelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

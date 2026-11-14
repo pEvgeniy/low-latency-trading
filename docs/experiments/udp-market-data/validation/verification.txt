@@ -1,0 +1,1 @@
+PASS: 17 runs, 5 each A/B/C; counters coherent; gap/tail exact; source/test/runner SHA-256 match Linux metadata; 14 JUnit tests, no failures/errors/skips. All 17 raw exit files: 0 nonzero.

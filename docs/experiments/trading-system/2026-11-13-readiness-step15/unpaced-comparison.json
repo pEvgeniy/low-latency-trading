@@ -1,0 +1,95 @@
+{
+  "series": "unpaced",
+  "pairs": [
+    {
+      "pair": 0,
+      "before": {
+        "pair": 0,
+        "variant": "before",
+        "elapsed_ms": 386.4641,
+        "us_per_event": 188.703173828125,
+        "bytes_per_event": 25238.00390625
+      },
+      "after": {
+        "pair": 0,
+        "variant": "after",
+        "elapsed_ms": 37.8044,
+        "us_per_event": 18.4591796875,
+        "bytes_per_event": 25535.00390625
+      },
+      "time_reduction_percent": 90.21787534728323,
+      "allocation_reduction_percent": -1.1767967114326705
+    },
+    {
+      "pair": 1,
+      "before": {
+        "pair": 1,
+        "variant": "before",
+        "elapsed_ms": 389.5963,
+        "us_per_event": 190.232568359375,
+        "bytes_per_event": 25158.00390625
+      },
+      "after": {
+        "pair": 1,
+        "variant": "after",
+        "elapsed_ms": 49.492,
+        "us_per_event": 24.166015625,
+        "bytes_per_event": 27238.14453125
+      },
+      "time_reduction_percent": 87.29659393582536,
+      "allocation_reduction_percent": -8.268305517208496
+    },
+    {
+      "pair": 2,
+      "before": {
+        "pair": 2,
+        "variant": "before",
+        "elapsed_ms": 400.538,
+        "us_per_event": 195.5751953125,
+        "bytes_per_event": 25566.00390625
+      },
+      "after": {
+        "pair": 2,
+        "variant": "after",
+        "elapsed_ms": 45.6031,
+        "us_per_event": 22.267138671875,
+        "bytes_per_event": 26607.46875
+      },
+      "time_reduction_percent": 88.61453844579042,
+      "allocation_reduction_percent": -4.073631716434956
+    }
+  ],
+  "medians_of_fork_medians": {
+    "before": {
+      "elapsed_ms": 389.5963,
+      "us_per_event": 190.232568359375,
+      "bytes_per_event": 25238.00390625
+    },
+    "after": {
+      "elapsed_ms": 45.6031,
+      "us_per_event": 22.267138671875,
+      "bytes_per_event": 26607.46875
+    }
+  },
+  "verified_manifest_entries": 737,
+  "verified_authority_files": 48,
+  "checksum": "19e3e9aeea65523f7125e154a01ca1c6c7a006c842764310cf77afc3a1500f2b",
+  "window_and_tail_medians": {
+    "before": {
+      "first_window_us_per_event": 45.642578125,
+      "last_window_us_per_event": 328.83046875,
+      "first_window_bytes_per_event": 25182.9375,
+      "last_window_bytes_per_event": 25118.1875,
+      "fullCycle_p99_us": 453.119,
+      "scheduledFullCycle_p99_us": 381943.807
+    },
+    "after": {
+      "first_window_us_per_event": 23.58359375,
+      "last_window_us_per_event": 21.8953125,
+      "first_window_bytes_per_event": 26678.9375,
+      "last_window_bytes_per_event": 26422.1875,
+      "fullCycle_p99_us": 97.407,
+      "scheduledFullCycle_p99_us": 47710.207
+    }
+  }
+}

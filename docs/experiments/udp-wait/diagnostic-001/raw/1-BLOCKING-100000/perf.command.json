@@ -1,0 +1,19 @@
+[
+  "sudo",
+  "-S",
+  "-p",
+  "",
+  "perf",
+  "stat",
+  "-x",
+  ";",
+  "-e",
+  "context-switches,cpu-migrations,task-clock",
+  "-t",
+  "11063",
+  "-o",
+  "/home/progg/IdeaProjects/low-latency-trading/docs/experiments/udp-wait/diagnostic-001/raw/1-BLOCKING-100000/perf.csv",
+  "--",
+  "sleep",
+  "3"
+]

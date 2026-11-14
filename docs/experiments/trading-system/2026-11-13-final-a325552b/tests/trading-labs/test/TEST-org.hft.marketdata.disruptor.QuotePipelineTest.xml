@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.disruptor.QuotePipelineTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.357Z" hostname="DESKTOP-JKO15G4" time="0.154">
+  <properties/>
+  <testcase name="emptyPipelineClosesAndCloseIsIdempotent()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.049"/>
+  <testcase name="invalidQuoteIsJournaledButCannotChangeStrategyState()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.025"/>
+  <testcase name="sequenceGapFailsValidationRatherThanSilentlyRebasing()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.001"/>
+  <testcase name="closeStopsAnActivePublisherAndDrainsItsAdmittedEvents()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.014"/>
+  <testcase name="concurrentQuotesAreJournaledAndDrainedBeforeReturningResult()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.056"/>
+  <testcase name="existingJournalIsNeverOverwritten()" classname="org.hft.marketdata.disruptor.QuotePipelineTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

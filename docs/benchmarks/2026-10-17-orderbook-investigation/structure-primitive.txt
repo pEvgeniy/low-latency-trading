@@ -1,0 +1,16 @@
+# Scenario workload: index=it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap, source=file:/C:/Users/progg/IdeaProjects/low-latency-trading/trading-orderbook/build/classes/java/main/, seed=20261017, initialOrders=10000, queries=1000,hits=500,misses=500,churnEvents=1000, lookupSum=2510818, baselineChecksum=ece2743988bba9757a7017554c8df21c9fb8f82bb8bc52be706fe3080f06df13
+index=it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap
+slots=16384
+active=10000
+occupancy=0.6103515625
+loadFactor=0.75
+resizeThreshold=12288
+lookupHitMeanSlots=1.926
+lookupHitMaxSlots=26
+lookupMissMeanSlots=3.556
+lookupMissMaxSlots=49
+backingArrayChangesDuringBatch=0
+deleteSuccessorScanMeanSlots=2.518
+deleteSuccessorScanMaxSlots=31
+changedKeySlotsAfterPairs=0
+baselineVerified=true

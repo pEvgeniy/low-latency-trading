@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.PerformanceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:08:13.633Z" hostname="DESKTOP-JKO15G4" time="3.197">
+  <properties/>
+  <testcase name="ringFullDoesNotOverwriteAndPublicationPreservesOrder()" classname="org.hft.simulation.PerformanceTest" time="0.03"/>
+  <testcase name="definitelyNotSentNeverBecomesAnExchangeOrder()" classname="org.hft.simulation.PerformanceTest" time="0.028"/>
+  <testcase name="wireRoundTripAndMalformedMessages()" classname="org.hft.simulation.PerformanceTest" time="0.006"/>
+  <testcase name="operationalBucketAccountsForQueueExpiryAndRefusals()" classname="org.hft.simulation.PerformanceTest" time="0.299"/>
+  <testcase name="openLoopScheduleDoesNotDependOnConsumer()" classname="org.hft.simulation.PerformanceTest" time="0.002"/>
+  <testcase name="sameAcceptedOrderEntryTraceHasSameAuthorityAcrossTransports()" classname="org.hft.simulation.PerformanceTest" time="0.632"/>
+  <testcase name="allWorkloadsAndTransportsHaveExactDrainAndRealTrading()" classname="org.hft.simulation.PerformanceTest" time="2.198"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

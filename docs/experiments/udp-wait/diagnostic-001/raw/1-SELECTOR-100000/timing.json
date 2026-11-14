@@ -1,0 +1,26 @@
+{
+  "pidstat_start": {
+    "monotonic_ns": 19714853007946,
+    "utc_ns": 1793970142477681065
+  },
+  "perf_start": {
+    "monotonic_ns": 19714856497037,
+    "utc_ns": 1793970142481169786
+  },
+  "go": {
+    "monotonic_ns": 19715111390082,
+    "utc_ns": 1793970142736062611
+  },
+  "done_observed": {
+    "monotonic_ns": 19716413644936,
+    "utc_ns": 1793970144038318209
+  },
+  "perf_end": {
+    "monotonic_ns": 19717961721085,
+    "utc_ns": 1793970145586394384
+  },
+  "diagnostics_stop": {
+    "monotonic_ns": 19717961743874,
+    "utc_ns": 1793970145586416384
+  }
+}

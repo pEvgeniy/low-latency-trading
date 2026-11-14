@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.kernel.KernelNoiseLabTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-06T07:37:18.192Z" hostname="llt-linux" time="0.08">
+  <properties/>
+  <testcase name="rejectsInvalidCliBeforeStartingWork()" classname="org.hft.experiments.kernel.KernelNoiseLabTest" time="0.047"/>
+  <testcase name="acceptsBothModesAndPositiveIntDuration()" classname="org.hft.experiments.kernel.KernelNoiseLabTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

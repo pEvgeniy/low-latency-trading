@@ -1,0 +1,28 @@
+source,removed_entry
+org/hft/gateway/GatewayControl.java,decision(String)
+org/hft/gateway/GatewayControl.java,onOrderStateChanged(OwnOrder)
+org/hft/risk/PreTradeRiskManager.java,onOrderStateChanged(OwnOrder)
+org/hft/risk/PreTradeRiskManager.java,redundant forwarding constructor
+org/hft/matching/MatchingEngine.java,MatchingEngine(symbol)
+org/hft/matching/MatchingEngine.java,"MatchingEngine(symbol, capacity)"
+org/hft/matching/MatchingEngine.java,submit(NewOrder)
+org/hft/matching/MatchingEngine.java,cancel(CancelOrder)
+org/hft/matching/MatchingEngine.java,replace(ReplaceOrder)
+org/hft/matching/Trade.java,buyOrderId()
+org/hft/matching/Trade.java,sellOrderId()
+org/hft/simulation/SimulatedExchange.java,nextMarketSequence()
+org/hft/simulation/TradingSimulation.java,holdOwn(boolean)
+org/hft/marketdata/itch/ItchFeedHandler.java,onMulticast(ByteBuffer)
+org/hft/marketdata/itch/ItchFeedHandler.java,onUnicast(ByteBuffer)
+org/hft/marketdata/itch/ItchFeedHandler.java,unused byte-buffer onPacket
+org/hft/marketdata/itch/ItchOrderBookAdapter.java,projection()
+org/hft/orderbook/OrderBook.java,bestBid()
+org/hft/orderbook/OrderBook.java,bestAsk()
+org/hft/orderbook/OrderBook.java,"levelQuantity(side, price)"
+org/hft/orderbook/OrderBook.java,"orders(side, price)"
+org/hft/orderbook/OrderBook.java,"queryLevel(side, price)"
+org/hft/orderbook/L2Projection.java,quantityAhead(orderId)
+org/hft/orderbook/L2Projection.java,"quantityAhead(levels, orderId)"
+org/hft/strategy/QuoteManager.java,onTimer()
+org/hft/strategy/QuoteManager.java,onReconciliationCompleted(result)
+org/hft/strategy/InventorySnapshot.java,InventorySnapshot three-argument forwarding constructor

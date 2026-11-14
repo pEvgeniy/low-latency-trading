@@ -1,0 +1,10 @@
+phase,iteration,processed,invalid,nanos,producerAllocatedBytes,consumerAllocatedBytes
+warmup,1,10000,0,0,-1,-1
+warmup,2,10000,0,0,-1,-1
+warmup,3,10000,0,0,-1,-1
+allocation,1,10000,0,0,0,0
+measurement,1,10000,0,369374400,-1,-1
+measurement,2,10000,0,500361600,-1,-1
+measurement,3,10000,0,319348200,-1,-1
+measurement,4,10000,0,36819300,-1,-1
+measurement,5,10000,0,46645300,-1,-1

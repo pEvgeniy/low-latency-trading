@@ -1,0 +1,13 @@
+{
+  "/sys/kernel/mm/transparent_hugepage/enabled": "always [madvise] never",
+  "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise [madvise] never",
+  "/sys/kernel/mm/transparent_hugepage/shmem_enabled": "always within_size advise [never] deny force",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": "always [inherit] madvise never",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": "always inherit madvise [never]",
+  "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": "always inherit madvise [never]"
+}

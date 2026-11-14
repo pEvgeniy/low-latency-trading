@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.WarmupComparisonTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-13T17:24:24.694Z" hostname="DESKTOP-JKO15G4" time="0.45">
+  <properties/>
+  <testcase name="freshInstancesMatchOriginalOracleAndWindowsPartitionTheWholeMeasurement()" classname="org.hft.simulation.WarmupComparisonTest" time="0.446"/>
+  <testcase name="invalidRepetitionBoundsFailBeforeCreatingRuns()" classname="org.hft.simulation.WarmupComparisonTest" time="0.004"/>
+  <system-out><![CDATA[prewarm 0 PASS elapsedNanos=6122100
+measurement 0 PASS elapsedNanos=6651300
+measurement 1 PASS elapsedNanos=6023600
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

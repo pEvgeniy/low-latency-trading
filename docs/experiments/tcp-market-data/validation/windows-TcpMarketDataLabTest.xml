@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.tcp.TcpMarketDataLabTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-06T07:29:03.513Z" hostname="DESKTOP-JKO15G4" time="0.241">
+  <properties/>
+  <testcase name="everyFieldAndOrderSurviveFragmentationAndCoalescing()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.009"/>
+  <testcase name="sequencePayloadAndKnownCountValidationBeforeMetricsMutation()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.005"/>
+  <testcase name="partialAndZeroWritesPreserveAllBytes()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.006"/>
+  <testcase name="wireContract()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.001"/>
+  <testcase name="invalidLengthsAreTerminalBeforeAnyBody()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.001"/>
+  <testcase name="blockingLoopbackCompletesWithBothNagleSettings()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.211"/>
+  <testcase name="eofAtEveryByteOffset()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.002"/>
+  <testcase name="invalidConfiguration()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.001"/>
+  <testcase name="callbackFailureTerminatesDecoder()" classname="org.hft.experiments.tcp.TcpMarketDataLabTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

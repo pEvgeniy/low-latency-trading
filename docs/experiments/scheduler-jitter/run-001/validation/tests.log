@@ -1,0 +1,53 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :trading-orderbook
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:20:40: 'fun provideDelegate(thisRef: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<Configuration>' is deprecated. Use 'val element = create(name)' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:20:40: 'fun <T : Any> NamedDomainObjectContainer<T>.creating(configuration: T.() -> Unit): NamedDomainObjectContainerCreatingDelegateProvider<T>' is deprecated. Use 'val element = create(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:20:40: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:633:31: 'fun <U : Task> RegisteringDomainObjectDelegateProviderWithTypeAndAction<out TaskContainer, U>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<U>>' is deprecated. Use 'val task = tasks.register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:633:31: 'fun <T : Any, C : PolymorphicDomainObjectContainer<T>, U : T> C.registering(type: KClass<U>, action: U.() -> Unit): RegisteringDomainObjectDelegateProviderWithTypeAndAction<out C, U>' is deprecated. Use 'val element = register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:633:31: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:638:31: 'fun <U : Task> RegisteringDomainObjectDelegateProviderWithTypeAndAction<out TaskContainer, U>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<U>>' is deprecated. Use 'val task = tasks.register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:638:31: 'fun <T : Any, C : PolymorphicDomainObjectContainer<T>, U : T> C.registering(type: KClass<U>, action: U.() -> Unit): RegisteringDomainObjectDelegateProviderWithTypeAndAction<out C, U>' is deprecated. Use 'val element = register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:638:31: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:656:35: 'fun <U : Task> RegisteringDomainObjectDelegateProviderWithTypeAndAction<out TaskContainer, U>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<U>>' is deprecated. Use 'val task = tasks.register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:656:35: 'fun <T : Any, C : PolymorphicDomainObjectContainer<T>, U : T> C.registering(type: KClass<U>, action: U.() -> Unit): RegisteringDomainObjectDelegateProviderWithTypeAndAction<out C, U>' is deprecated. Use 'val element = register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:656:35: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:661:35: 'fun <U : Task> RegisteringDomainObjectDelegateProviderWithTypeAndAction<out TaskContainer, U>.provideDelegate(receiver: Any?, property: KProperty<*>): ExistingDomainObjectDelegate<TaskProvider<U>>' is deprecated. Use 'val task = tasks.register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:661:35: 'fun <T : Any, C : PolymorphicDomainObjectContainer<T>, U : T> C.registering(type: KClass<U>, action: U.() -> Unit): RegisteringDomainObjectDelegateProviderWithTypeAndAction<out C, U>' is deprecated. Use 'val element = register<Type>(name) { }' instead. See the Gradle 9.6 upgrading guide.
+w: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build.gradle.kts:661:35: 'fun <T> ExistingDomainObjectDelegate<out T>.getValue(receiver: Any?, property: KProperty<*>): T' is deprecated. Use the named() API instead. See the Gradle 9.6 upgrading guide.
+
+> Task :trading-orderbook:compileSchedulerLabJava
+> Task :trading-orderbook:processSchedulerLabResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabClasses
+> Task :trading-orderbook:compileSchedulerLabTestJava
+> Task :trading-orderbook:processSchedulerLabTestResources NO-SOURCE
+> Task :trading-orderbook:schedulerLabTestClasses
+
+> Task :trading-orderbook:testSchedulerLab FAILED
+
+SchedulerJitterLabTest > nearestRankMatchesKnownDistributionAndBoundaries() FAILED
+    org.opentest4j.AssertionFailedError at SchedulerJitterLabTest.java:16
+
+3 tests completed, 1 failed
+
+[Incubating] Problems report is available at: file:///home/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':trading-orderbook:testSchedulerLab'.
+> There were failing tests. See the report at: file:///home/progg/IdeaProjects/low-latency-trading/trading-orderbook/build/reports/tests/testSchedulerLab/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 23s
+3 actionable tasks: 3 executed

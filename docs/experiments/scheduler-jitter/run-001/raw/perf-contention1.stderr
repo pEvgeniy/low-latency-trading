@@ -1,0 +1,13 @@
+
+ Performance counter stats for 'runuser -u progg -- taskset -c 2 java -Xms256m -Xmx256m -cp trading-orderbook/build/classes/java/schedulerLab org.hft.experiments.scheduler.SchedulerJitterLab spin':
+
+             1,799      context-switches                                                      
+                 1      cpu-migrations                                                        
+          6,560.78 msec task-clock                                                            
+
+      13.119038872 seconds time elapsed
+
+       6.484983000 seconds user
+       0.081522000 seconds sys
+
+

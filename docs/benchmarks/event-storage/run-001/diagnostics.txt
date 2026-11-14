@@ -1,0 +1,89 @@
+> Task :memory-layout-lab:compileJava UP-TO-DATE
+> Task :memory-layout-lab:processResources NO-SOURCE
+> Task :memory-layout-lab:classes UP-TO-DATE
+
+> Task :memory-layout-lab:eventStoreDiagnostics
+21.0.4+7-LTS
+# WARNING: Unable to get Instrumentation. Dynamic Attach failed. You may add this JAR as -javaagent manually, or supply -Djdk.attach.allowAttachSelf
+# VM mode: 64 bits
+# Compressed references (oops): 3-bit shift
+# Compressed class pointers: 0-bit shift and 0x1602C000000 base
+# Object alignment: 8 bytes
+#                       ref, bool, byte, char, shrt,  int,  flt,  lng,  dbl
+# Field sizes:            4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array element sizes:    4,    1,    1,    2,    2,    4,    4,    8,    8
+# Array base offsets:    16,   16,   16,   16,   16,   16,   16,   16,   16
+
+variant,size,estimatedHeapBytes,directPayloadBytes,allocatedBytes,operations
+object,1024,45088,0,0,1000000
+object,1024,45088,0,0,1000000
+object,1024,45088,0,0,1000000
+object,1024,45088,0,0,1000000
+object,1024,45088,0,0,1000000
+primitive,1024,25696,0,0,1000000
+primitive,1024,25696,0,0,1000000
+primitive,1024,25696,0,0,1000000
+primitive,1024,25696,0,0,1000000
+primitive,1024,25696,0,0,1000000
+heapPacked,1024,32864,0,0,1000000
+heapPacked,1024,32864,0,0,1000000
+heapPacked,1024,32864,0,0,1000000
+heapPacked,1024,32864,0,0,1000000
+heapPacked,1024,32864,0,0,1000000
+direct,1024,88,32768,0,1000000
+direct,1024,88,32768,0,1000000
+direct,1024,88,32768,0,1000000
+direct,1024,88,32768,0,1000000
+direct,1024,88,32768,0,1000000
+object,65536,2883616,0,0,1000000
+object,65536,2883616,0,0,1000000
+object,65536,2883616,0,0,1000000
+object,65536,2883616,0,0,1000000
+object,65536,2883616,0,0,1000000
+primitive,65536,1638496,0,0,1000000
+primitive,65536,1638496,0,0,1000000
+primitive,65536,1638496,0,0,1000000
+primitive,65536,1638496,0,0,1000000
+primitive,65536,1638496,0,0,1000000
+heapPacked,65536,2097248,0,0,1000000
+heapPacked,65536,2097248,0,0,1000000
+heapPacked,65536,2097248,0,0,1000000
+heapPacked,65536,2097248,0,0,1000000
+heapPacked,65536,2097248,0,0,1000000
+direct,65536,88,2097152,0,1000000
+direct,65536,88,2097152,0,1000000
+direct,65536,88,2097152,0,1000000
+direct,65536,88,2097152,0,1000000
+direct,65536,88,2097152,0,1000000
+object,1048576,46137376,0,0,1000000
+object,1048576,46137376,0,0,1000000
+object,1048576,46137376,0,0,1000000
+object,1048576,46137376,0,0,1000000
+object,1048576,46137376,0,0,1000000
+primitive,1048576,26214496,0,0,1000000
+primitive,1048576,26214496,0,0,1000000
+primitive,1048576,26214496,0,0,1000000
+primitive,1048576,26214496,0,0,1000000
+primitive,1048576,26214496,0,0,1000000
+heapPacked,1048576,33554528,0,0,1000000
+heapPacked,1048576,33554528,0,0,1000000
+heapPacked,1048576,33554528,0,0,1000000
+heapPacked,1048576,33554528,0,0,1000000
+heapPacked,1048576,33554528,0,0,1000000
+direct,1048576,88,33554432,0,1000000
+direct,1048576,88,33554432,0,1000000
+direct,1048576,88,33554432,0,1000000
+direct,1048576,88,33554432,0,1000000
+direct,1048576,88,33554432,0,1000000
+
+[Incubating] Problems report is available at: file:///C:/Users/progg/IdeaProjects/low-latency-trading/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3s
+2 actionable tasks: 1 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

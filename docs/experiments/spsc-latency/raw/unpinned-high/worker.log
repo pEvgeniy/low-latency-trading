@@ -1,0 +1,140 @@
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 1
+
+p50:    12800 ns
+p90:    14700 ns
+p99:    18700 ns
+p99.9:  90900 ns
+p99.99: 124900 ns
+max:    125700 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 2
+
+p50:    13200 ns
+p90:    14900 ns
+p99:    18700 ns
+p99.9:  53700 ns
+p99.99: 125500 ns
+max:    126500 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 3
+
+p50:    10300 ns
+p90:    12000 ns
+p99:    16300 ns
+p99.9:  67200 ns
+p99.99: 119600 ns
+max:    131600 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 4
+
+p50:    12800 ns
+p90:    14900 ns
+p99:    18500 ns
+p99.9:  49200 ns
+p99.99: 136500 ns
+max:    170900 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 5
+
+p50:    10400 ns
+p90:    12100 ns
+p99:    15100 ns
+p99.9:  49300 ns
+p99.99: 123400 ns
+max:    128300 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 6
+
+p50:    11300 ns
+p90:    13600 ns
+p99:    16300 ns
+p99.9:  40100 ns
+p99.99: 114000 ns
+max:    122100 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 7
+
+p50:    5300 ns
+p90:    9900 ns
+p99:    10200 ns
+p99.9:  40500 ns
+p99.99: 107800 ns
+max:    108400 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 8
+
+p50:    5000 ns
+p90:    5500 ns
+p99:    8900 ns
+p99.9:  34700 ns
+p99.99: 106600 ns
+max:    108600 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 9
+
+p50:    10200 ns
+p90:    12000 ns
+p99:    14000 ns
+p99.9:  41300 ns
+p99.99: 130400 ns
+max:    131100 ns
+
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: high
+Run: 10
+
+p50:    12800 ns
+p90:    14900 ns
+p99:    17000 ns
+p99.9:  42600 ns
+p99.99: 102600 ns
+max:    104800 ns
+

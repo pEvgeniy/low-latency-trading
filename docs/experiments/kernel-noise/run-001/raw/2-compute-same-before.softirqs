@@ -1,0 +1,11 @@
+                    CPU0       CPU1       CPU2       CPU3       
+          HI:          0          0          0          0
+       TIMER:       3163       2076       2881       1508
+      NET_TX:          0          0          5          2
+      NET_RX:         68        108        458         61
+       BLOCK:       4090       3635       3360       3132
+    IRQ_POLL:          0          0          0          0
+     TASKLET:          1          0          5          0
+       SCHED:       7856       5939       5852       4874
+     HRTIMER:          0          0          0          0
+         RCU:       8798       7720       8999       8129

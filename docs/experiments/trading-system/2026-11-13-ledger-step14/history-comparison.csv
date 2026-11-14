@@ -1,0 +1,15 @@
+variant,history,cycle_allocated_bytes,ledger_copy_calls,ledger_copy_exclusive_bytes,fill_update_exclusive_bytes
+before,0,27112,1,160,272
+before,256,40216,1,12528,1688
+before,512,54056,1,24816,3224
+before,1024,81704,1,49392,6296
+before,2048,137000,1,98544,12440
+before,4096,247592,1,196848,24728
+before,8192,468776,1,393456,49304
+after,0,26856,0,0,328
+after,256,26040,0,0,192
+after,512,26056,0,0,192
+after,1024,26056,0,0,192
+after,2048,26056,0,0,192
+after,4096,26056,0,0,192
+after,8192,26056,0,0,192

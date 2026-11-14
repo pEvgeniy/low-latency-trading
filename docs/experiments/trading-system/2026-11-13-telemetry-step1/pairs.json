@@ -1,0 +1,17 @@
+[
+  {
+    "pair": 0,
+    "bytes_saved_per_event": 60352.328125,
+    "percent_bytes_saved": 5.308073444994359
+  },
+  {
+    "pair": 1,
+    "bytes_saved_per_event": 60156.46875,
+    "percent_bytes_saved": 5.290660332335537
+  },
+  {
+    "pair": 2,
+    "bytes_saved_per_event": 61315.234375,
+    "percent_bytes_saved": 5.389535995790966
+  }
+]

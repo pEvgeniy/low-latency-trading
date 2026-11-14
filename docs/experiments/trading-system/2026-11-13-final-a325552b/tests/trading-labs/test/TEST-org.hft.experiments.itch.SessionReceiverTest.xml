@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.itch.SessionReceiverTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.625Z" hostname="DESKTOP-JKO15G4" time="0.178">
+  <properties/>
+  <testcase name="bootstrapDuplicateDoesNotConsumeCapacityOrAllowPayloadConflict()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.002"/>
+  <testcase name="sessionRolloverRequiresBootstrapAndReplacesSessionInstrumentMapping()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.026"/>
+  <testcase name="incompatibleSnapshotNeverReplacesPreviouslyActiveBook()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.002"/>
+  <testcase name="inconsistentSnapshotAggregatesAreRejectedBeforeCommit()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.001"/>
+  <testcase name="snapshotCanCommitAt601BeforeRemainingLiveEventsArrive()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.007"/>
+  <testcase name="bootstrapOverflowByCountOrBytesNeverPublishesCandidate()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.0"/>
+  <testcase name="eosDuringBootstrapCommitsOnlyTheCompleteSession()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.068"/>
+  <testcase name="missing601OrMissingTailAfterSnapshotFailsWithoutPublishingPartialState()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.005"/>
+  <testcase name="eosWithOpenGapStaysUnusableUntilExistingRecoveryClosesIt()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.002"/>
+  <testcase name="invalidPostSnapshotEventCannotPublishPartiallyRebuiltBook()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.003"/>
+  <testcase name="twoFeedsArbitrateLostDelayedDuplicateAndOverlappingPackets()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.001"/>
+  <testcase name="conflictingPayloadFailsClosedWhetherBufferedOrAlreadyApplied()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.003"/>
+  <testcase name="mismatchRejectedByDefaultAndEquivalentFeedSessionsMustBeConfigured()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.002"/>
+  <testcase name="overflowDuringNewBootstrapPreservesOldActiveBook()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.002"/>
+  <testcase name="lateJoinBuffers401Through1000AndSkipsSnapshotPrefixExactly()" classname="org.hft.experiments.itch.SessionReceiverTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,12 @@
+{
+  "time": {
+    "monotonic_ns": 19529321399246,
+    "utc_ns": 1793969956946071757
+  },
+  "pid": 10510,
+  "tid": 10532,
+  "switches": {
+    "voluntary_ctxt_switches": 30722,
+    "nonvoluntary_ctxt_switches": 16
+  }
+}

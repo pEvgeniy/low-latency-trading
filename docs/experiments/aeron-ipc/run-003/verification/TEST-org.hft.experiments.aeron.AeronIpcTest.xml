@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.aeron.AeronIpcTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-08T13:51:34.794Z" hostname="DESKTOP-JKO15G4" time="2.163">
+  <properties/>
+  <testcase name="deadlineStopsPacedPublisherAndUndrainedSubscriber()" classname="org.hft.experiments.aeron.AeronIpcTest" time="1.061"/>
+  <testcase name="claimFillsWindowWhilePollingPausedThenRetriesWithoutGaps()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.295"/>
+  <testcase name="offerDeliversAllFieldsInOrderAndDrains()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.371"/>
+  <testcase name="claimDeliversAllFieldsInOrderAndDrains()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.168"/>
+  <testcase name="offerFillsWindowWhilePollingPausedThenRetriesWithoutGaps()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.144"/>
+  <testcase name="workerFailurePropagatesAndStopsPeer()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.103"/>
+  <testcase name="rejectsEveryCorruptedFieldAndWrongLength()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.001"/>
+  <testcase name="codecMatchesExistingBigEndianWireAtNonzeroOffset()" classname="org.hft.experiments.aeron.AeronIpcTest" time="0.001"/>
+  <system-out><![CDATA[CLAIM pause: BACK_PRESSURED=1801690 position=32832 limit=32768 received=100000 fragments=100000 maxPayload=1376
+OFFER pause: BACK_PRESSURED=908620 position=32832 limit=32768 received=100000 fragments=100000 maxPayload=1376
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

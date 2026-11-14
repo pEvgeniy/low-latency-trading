@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.orderbook.PriceLevelTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.014Z" hostname="DESKTOP-JKO15G4" time="0.028">
+  <properties/>
+  <testcase name="[1] 1" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="[2] 2" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="[3] 3" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[1] 1" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[2] 2" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[3] 3" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="checksOverflowBeforeAddingAndAllowsExactMaximum()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.002"/>
+  <testcase name="startsEmpty()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="removedIdCanBeAddedAgainAtTail()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[1] -9223372036854775808" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="[2] -1" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[3] 0" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="&quot;null order&quot;" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.003"/>
+  <testcase name="&quot;duplicate ID&quot;" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="&quot;wrong side&quot;" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="&quot;wrong price&quot;" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="fullReductionHandlesMaximumQuantity()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[1] -9223372036854775808" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.001"/>
+  <testcase name="[2] -1" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[3] 0" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[4] 6" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[5] 9223372036854775807" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="unknownMutationsLeaveStateUnchanged()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.002"/>
+  <testcase name="deterministicSequenceMatchesIndependentListModel()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="rejectsNullSide()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[1] BUY" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="[2] SELL" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="snapshotsCannotMutateLevelAndDoNotChangeAfterUpdates()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <testcase name="fullReductionRemovesOrderAndEmptiesLevel()" classname="org.hft.experiments.orderbook.PriceLevelTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

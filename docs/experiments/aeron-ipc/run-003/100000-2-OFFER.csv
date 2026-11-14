@@ -1,0 +1,2 @@
+mode,rate,count,publisher_cpu,subscriber_cpu,received,fragments,max_payload,seconds,throughput_msg_s,p50_ns,p99_ns,p999_ns,max_ns,publisher_cpu_ns,subscriber_cpu_ns,publisher_cpu_pct,subscriber_cpu_pct,publisher_bytes,subscriber_bytes,publisher_B_s,subscriber_B_s,not_connected,back_pressured,admin_action,closed,max_position_exceeded
+OFFER,100000,500000,0,2,500000,500000,1376,5.007131300,99857.577,200,51300,5324100,16054200,4953125000,4968750000,98.920,99.240,0,0,0.000,0.000,0,51186070,733,0,0

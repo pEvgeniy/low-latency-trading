@@ -1,0 +1,11 @@
+﻿{
+    "subscriberCpu":  2,
+    "publisherCpu":  0,
+    "placement":  "SetThreadAffinityMask inside each worker, verified before warmup/measurement; driver unpinned",
+    "os":  "Microsoft Windows NT 10.0.26200.0",
+    "warmup":  "2 x 200000 unpaced messages; fresh driver/workers for measured phase",
+    "date":  "2026-11-08T16:53:41.9422525+03:00",
+    "workload":  "100K: 500000 messages; unpaced: 5000000 messages; five fresh JVMs/configuration",
+    "processor":  "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logicalProcessors":  20
+}

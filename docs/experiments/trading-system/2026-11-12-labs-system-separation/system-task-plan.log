@@ -1,0 +1,15 @@
+:trading-system:compileJava SKIPPED
+:trading-system:processResources SKIPPED
+:trading-system:classes SKIPPED
+:trading-system:jar SKIPPED
+:trading-system:assemble SKIPPED
+:trading-system:compileTestJava SKIPPED
+:trading-system:processTestResources SKIPPED
+:trading-system:testClasses SKIPPED
+:trading-system:test SKIPPED
+:trading-system:verifyIsolation SKIPPED
+:trading-system:check SKIPPED
+:trading-system:build SKIPPED
+
+BUILD SUCCESSFUL in 555ms
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

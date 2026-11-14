@@ -1,0 +1,69 @@
+[
+  {
+    "type": "jdk.JVMInformation",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.329411200+03:00",
+      "jvmName": "OpenJDK 64-Bit Server VM",
+      "jvmVersion": "OpenJDK 64-Bit Server VM (21.0.4+7-LTS) for windows-amd64 JRE (21.0.4+7-LTS), built on 2024-07-10T17:34:29Z by \"Administrator\" with MS VC++ 16.10 / 16.11 (VS2019)",
+      "jvmArguments": "-Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=64 -XX:+UnlockDiagnosticVMOptions -XX:+UnlockExperimentalVMOptions -DcompilerBlackholesEnabled=true -XX:CompileCommandFile=C:\\Users\\progg\\AppData\\Local\\Temp\\jmh8912699963911777318compilecommand",
+      "jvmFlags": null,
+      "javaArguments": "org.openjdk.jmh.runner.ForkedMain 127.0.0.1 64836",
+      "jvmStartTime": "2026-10-17T16:19:55.618+03:00",
+      "pid": 22572
+    }
+  },
+  {
+    "type": "jdk.UnsignedLongFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332206100+03:00",
+      "name": "InitialHeapSize",
+      "value": 536870912,
+      "origin": "Ergonomic"
+    }
+  },
+  {
+    "type": "jdk.UnsignedLongFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332206100+03:00",
+      "name": "MaxHeapSize",
+      "value": 8552185856,
+      "origin": "Ergonomic"
+    }
+  },
+  {
+    "type": "jdk.BooleanFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332214400+03:00",
+      "name": "UseCompressedOops",
+      "value": true,
+      "origin": "Ergonomic"
+    }
+  },
+  {
+    "type": "jdk.BooleanFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332214900+03:00",
+      "name": "UseCompressedClassPointers",
+      "value": true,
+      "origin": "Default"
+    }
+  },
+  {
+    "type": "jdk.BooleanFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332259400+03:00",
+      "name": "DebugNonSafepoints",
+      "value": true,
+      "origin": "Command line"
+    }
+  },
+  {
+    "type": "jdk.BooleanFlag",
+    "values": {
+      "startTime": "2026-10-17T16:20:01.332272300+03:00",
+      "name": "UseG1GC",
+      "value": true,
+      "origin": "Ergonomic"
+    }
+  }
+]

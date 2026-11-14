@@ -1,0 +1,172 @@
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 1
+
+p50:    100 ns
+p90:    300 ns
+p99:    59600 ns
+p99.9:  215300 ns
+p99.99: 2637000 ns
+max:    2732500 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 2
+
+p50:    100 ns
+p90:    300 ns
+p99:    64100 ns
+p99.9:  236800 ns
+p99.99: 600600 ns
+max:    716900 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 3
+
+p50:    100 ns
+p90:    300 ns
+p99:    59700 ns
+p99.9:  180900 ns
+p99.99: 1978700 ns
+max:    2076100 ns
+
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 4
+
+p50:    100 ns
+p90:    300 ns
+p99:    66900 ns
+p99.9:  332800 ns
+p99.99: 803600 ns
+max:    950700 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 5
+
+p50:    100 ns
+p90:    300 ns
+p99:    61200 ns
+p99.9:  274000 ns
+p99.99: 6135200 ns
+max:    6240800 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 6
+
+p50:    100 ns
+p90:    300 ns
+p99:    57100 ns
+p99.9:  142000 ns
+p99.99: 789700 ns
+max:    887500 ns
+
+Affinity consumer: requested=2, observed=2
+Affinity producer: requested=0, observed=0
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 7
+
+p50:    100 ns
+p90:    300 ns
+p99:    61500 ns
+p99.9:  155900 ns
+p99.99: 478300 ns
+max:    589800 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 8
+
+p50:    200 ns
+p90:    200 ns
+p99:    55500 ns
+p99.9:  162500 ns
+p99.99: 1366100 ns
+max:    1496100 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 9
+
+p50:    100 ns
+p90:    300 ns
+p99:    64000 ns
+p99.9:  259700 ns
+p99.99: 11194200 ns
+max:    11361700 ns
+
+Affinity producer: requested=0, observed=0
+Affinity consumer: requested=2, observed=2
+LLT-005.3 — SPSC Latency
+
+Messages: 10000000
+Samples: 1250000
+Load: low
+Run: 10
+
+p50:    100 ns
+p90:    300 ns
+p99:    55200 ns
+p99.9:  168600 ns
+p99.99: 1964900 ns
+max:    2115400 ns
+

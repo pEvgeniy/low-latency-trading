@@ -1,0 +1,1 @@
+PASS: 25 complete JVM runs, 5 per configuration; medians recalculated; percentile order valid; 2 perf exit 0; 3 lab tests PASS; source hash matches; perf_event_paranoid unchanged.

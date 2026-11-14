@@ -1,0 +1,16 @@
+ M docs/README.md
+ M docs/architecture/repository-layout.md
+ M docs/experiments/trading-system/README.md
+ M docs/learning-log.md
+ M docs/project-guide.md
+ M trading-system/README.md
+ M trading-system/build.gradle.kts
+ M trading-system/src/main/java/org/hft/simulation/SimulatedTradingClient.java
+ M trading-system/src/main/java/org/hft/simulation/SimulationInvariantChecker.java
+ M trading-system/src/main/java/org/hft/strategy/QuoteManager.java
+?? docs/environment/
+?? docs/experiments/trading-system/2026-11-12-performance/
+?? docs/experiments/trading-system/performance/
+?? trading-system/src/performance/
+?? trading-system/src/performanceJmh/
+?? trading-system/src/performanceTest/

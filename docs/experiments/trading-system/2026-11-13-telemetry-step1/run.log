@@ -1,0 +1,9 @@
+{"pair": 0, "variant": "full-status", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1136991.203125, "events_per_second": 1125.6109242298965, "elapsed_nanos": 454864100, "gc_count": 5}
+{"pair": 0, "variant": "scalar", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1076638.875, "events_per_second": 1331.9749963318657, "elapsed_nanos": 384391600, "gc_count": 5}
+{"pair": 1, "variant": "scalar", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1076874.921875, "events_per_second": 1115.5291682553516, "elapsed_nanos": 458975000, "gc_count": 5}
+{"pair": 1, "variant": "full-status", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1137031.390625, "events_per_second": 1111.5064581347401, "elapsed_nanos": 460636100, "gc_count": 5}
+{"pair": 2, "variant": "full-status", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1137671.859375, "events_per_second": 1106.5444540186475, "elapsed_nanos": 462701700, "gc_count": 5}
+{"pair": 2, "variant": "scalar", "checksum": "5ead0f4301b86ccf4004a6dc31710c3535dbd562d99804fb5b125d7ef4fbbdf3", "bytes_per_event": 1076356.625, "events_per_second": 1066.7386715269947, "elapsed_nanos": 479967600, "gc_count": 5}
+paired allocation results: [{"pair": 0, "bytes_saved_per_event": 60352.328125, "percent_bytes_saved": 5.308073444994359}, {"pair": 1, "bytes_saved_per_event": 60156.46875, "percent_bytes_saved": 5.290660332335537}, {"pair": 2, "bytes_saved_per_event": 61315.234375, "percent_bytes_saved": 5.389535995790966}]
+full-status median B/event 1137031.390625 median events/s 1111.5064581347401
+scalar median B/event 1076638.875 median events/s 1115.5291682553516

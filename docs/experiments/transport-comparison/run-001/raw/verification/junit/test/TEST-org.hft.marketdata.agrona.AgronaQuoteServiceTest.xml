@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.marketdata.agrona.AgronaQuoteServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-10-30T10:03:42.427Z" hostname="DESKTOP-JKO15G4" time="0.039">
+  <properties/>
+  <testcase name="closeStopsActiveProducerAndDrainsEverySuccessfulPublication()" classname="org.hft.marketdata.agrona.AgronaQuoteServiceTest" time="0.012"/>
+  <testcase name="emptyCloseIsIdempotent()" classname="org.hft.marketdata.agrona.AgronaQuoteServiceTest" time="0.003"/>
+  <testcase name="fourSourcesAreDrainedIntoOneConsumer()" classname="org.hft.marketdata.agrona.AgronaQuoteServiceTest" time="0.02"/>
+  <testcase name="interruptedPublisherDoesNotEnqueueAnything()" classname="org.hft.marketdata.agrona.AgronaQuoteServiceTest" time="0.002"/>
+  <testcase name="rejectsInvalidPricesAndKeepsLastValidQuote()" classname="org.hft.marketdata.agrona.AgronaQuoteServiceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

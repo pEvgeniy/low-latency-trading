@@ -1,0 +1,18 @@
+{
+  "mpstat_start": {
+    "monotonic_ns": 8051174317085,
+    "utc_ns": 1793958478798990107
+  },
+  "go": {
+    "monotonic_ns": 8051205221986,
+    "utc_ns": 1793958478829894570
+  },
+  "done_observed": {
+    "monotonic_ns": 8052506547273,
+    "utc_ns": 1793958480131220275
+  },
+  "mpstat_stop": {
+    "monotonic_ns": 8053326483854,
+    "utc_ns": 1793958480951157017
+  }
+}

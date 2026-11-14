@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.aeron.BookPipelineMetricsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-09T12:30:24.329Z" hostname="DESKTOP-JKO15G4" time="2.355">
+  <properties/>
+  <testcase name="measuredSequenceAndErrorPolicyMatchesReadableReconstructor()" classname="org.hft.experiments.aeron.BookPipelineMetricsTest" time="1.143"/>
+  <testcase name="startupFailureStopsPeersBeforeGateOpens()" classname="org.hft.experiments.aeron.BookPipelineMetricsTest" time="0.116"/>
+  <testcase name="exactNearestRankPercentilesAndConfigurationValidation()" classname="org.hft.experiments.aeron.BookPipelineMetricsTest" time="0.0"/>
+  <testcase name="bothInstrumentationModesPreserveReplayAndSegmentIntervalsTelescopePerMessage()" classname="org.hft.experiments.aeron.BookPipelineMetricsTest" time="1.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

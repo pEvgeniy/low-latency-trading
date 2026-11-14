@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-18",
+  "timezone": "Europe/Moscow",
+  "gitHeadAtRun": "c003d9b8953deefd3e23aef8f39196e8fb709aa7",
+  "sourceTree": "dirty; benchmark untracked at run; source/hash snapshot preserved after run",
+  "jdk": "21",
+  "vmVersion": "21+35-2513",
+  "jvm": "C:\\Users\\progg\\.jdks\\openjdk-21\\bin\\java.exe",
+  "jvmArgs": [
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=US",
+    "-Duser.language=en",
+    "-Duser.variant"
+  ],
+  "jmh": "1.37",
+  "forks": 3,
+  "threads": 2,
+  "groups": 1,
+  "writersPerGroup": {
+    "A": 1,
+    "B": 1
+  },
+  "warmupIterations": 5,
+  "warmupTime": "1 s",
+  "measurementIterations": 5,
+  "measurementTime": "1 s",
+  "mode": "thrpt",
+  "unit": "ops/s",
+  "profiler": "gc",
+  "affinity": "not pinned; scheduling/core migrations not recorded",
+  "gc": "GC not explicitly configured",
+  "layout": "Prior JOL verification on same Java21 build: adjacent16/24, padded16/152; absolute addresses/cache-line membership not measured",
+  "command": ".\\gradlew.bat :trading-orderbook:jmh '-PjmhInclude=org.hft.benchmarks.FalseSharingBenchmark.*' '-PjmhOutputDir=docs/benchmarks/false-sharing' --console=plain"
+}

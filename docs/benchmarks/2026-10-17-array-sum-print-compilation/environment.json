@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-17",
+  "timezone": "Europe/Moscow",
+  "baseCommit": "1fffe78f193e37bc83a0a4110412623f0ec38c51",
+  "sourceTree": "dirty: benchmark source and build configuration added on top of base commit",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "physicalCores": 14,
+  "logicalProcessors": 20,
+  "os": "Microsoft Windows 11 Pro",
+  "osVersion": "10.0.26200",
+  "visibleMemoryKiB": 33392096,
+  "hypervisorPresent": true,
+  "cpuAffinity": "not pinned",
+  "powerAndFrequencyPolicy": "not controlled or measured",
+  "jdk": "Amazon Corretto 21.0.4.7.1 (21.0.4+7-LTS), x86_64",
+  "gradle": "9.6.0",
+  "jmh": "1.37",
+  "gc": "G1 (ergonomic default)",
+  "explicitTuningFlags": [],
+  "jmhForkVmOptions": [
+    "-Dfile.encoding=UTF-8",
+    "-Duser.country=US",
+    "-Duser.language=en",
+    "-Duser.variant",
+    "-XX:+PrintCompilation"
+  ],
+  "command": ".\\gradlew.bat :trading-orderbook:jmh -PjmhOutputDir=docs/benchmarks/2026-10-17-array-sum-print-compilation -PjmhJvmArgs=-XX:+PrintCompilation --console=plain",
+  "profiler": "gc",
+  "sourceHashes": [
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\src\\jmh\\java\\org\\hft\\benchmarks\\ArraySumBenchmark.java",
+      "Hash": "2050CDEE60975FC44A1B141971E72FB2B4F5C3617F54ED712944B0ABF21D891F"
+    },
+    {
+      "Path": "C:\\Users\\progg\\IdeaProjects\\low-latency-trading\\trading-orderbook\\build.gradle.kts",
+      "Hash": "86729EBD178B055BFCA79101FF27E79CC384A88B7DCFA3319337AB9870630735"
+    }
+  ],
+  "diagnosticPurpose": "Correlate PrintCompilation timestamps with warmup throughput changes; original benchmark source unchanged"
+}

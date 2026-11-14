@@ -1,0 +1,11 @@
+[
+  "java",
+  "-Xms256m",
+  "-Xmx256m",
+  "-cp",
+  "trading-orderbook/build/classes/java/schedulerLab",
+  "org.hft.experiments.udp.UdpDiagnosticsLab",
+  "65536",
+  "100000",
+  "100000"
+]

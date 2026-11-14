@@ -1,0 +1,10 @@
+Disruptor 4.0.0 — maxBatchSize control, 4P/1C
+
+6 sequential JVM, 90 trials (30 warmup + 60 measurement), 10000000 messages/trial.
+Median across 20 measurement trials per limit. CPU: ms per 1M messages, worker sums.
+
+| maxBatchSize | Median M/s | Min–max M/s | Fork1 / fork2 median M/s | CPU total ms/1M | CPU consumer ms/1M | CPU producers ms/1M | FULL/msg | B/msg |
+|---:|---:|---|---|---:|---:|---:|---:|---:|
+| 1 | 1.471 | 1.353–1.550 | 1.494 / 1.461 | 3321.875 | 677.344 | 2644.531 | 22.278 | 0.000 |
+| 32 | 18.088 | 15.131–23.078 | 19.606 / 16.985 | 266.406 | 54.688 | 211.719 | 0.053 | 0.000 |
+| 1024 | 18.330 | 13.465–22.216 | 17.562 / 21.417 | 268.750 | 53.906 | 213.281 | 0.007 | 0.000 |

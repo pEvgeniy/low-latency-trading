@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.netty.NettyUdpReceiverTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-07T17:56:09.508Z" hostname="DESKTOP-JKO15G4" time="0.134">
+  <properties/>
+  <testcase name="nioAndNettyDecodeTheSameBytesAndSequencePolicy()" classname="org.hft.experiments.netty.NettyUdpReceiverTest" time="0.048"/>
+  <testcase name="validatesSequenceAndDeliversPrimitivesWithoutBufferEscape()" classname="org.hft.experiments.netty.NettyUdpReceiverTest" time="0.035"/>
+  <testcase name="actualTransportTruncationAndEventLoopOwnership()" classname="org.hft.experiments.netty.NettyUdpReceiverTest" time="0.046"/>
+  <testcase name="allInvalidFieldsAndLengthsReleaseWithoutChangingSequenceState()" classname="org.hft.experiments.netty.NettyUdpReceiverTest" time="0.002"/>
+  <testcase name="consumerExceptionReleasesPacketAndClosesChannel()" classname="org.hft.experiments.netty.NettyUdpReceiverTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

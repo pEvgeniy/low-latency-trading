@@ -1,0 +1,1 @@
+Aborted exploratory pilot: requested consumer parkNanos(100000) produced ~15.8s trials, consistent with ~15ms timer/scheduler wakeups per batch. Partial warmup/measurement rows only; all excluded from final results. Main run uses fixed consumer CPU work.

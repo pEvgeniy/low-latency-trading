@@ -1,0 +1,12 @@
+C:\Users\progg\.jdks\corretto-21.0.4\bin\java.exe
+--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED
+--add-opens=java.base/java.util.zip=ALL-UNNAMED
+-cp
+C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\build\classes\java\transportBenchmark;C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\build\resources\transportBenchmark;C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\build\classes\java\main;C:\Users\progg\IdeaProjects\low-latency-trading\trading-orderbook\build\resources\main;C:\Users\progg\.gradle\caches\modules-2\files-2.1\org.agrona\agrona\2.6.1\13011eaa26f1325069019110c735eaaa88a8de29\agrona-2.6.1.jar;C:\Users\progg\.gradle\caches\modules-2\files-2.1\org.jctools\jctools-core\4.0.7\d183a1d845008c1d148660e09d0aa2b077ea1aad\jctools-core-4.0.7.jar;C:\Users\progg\.gradle\caches\modules-2\files-2.1\com.lmax\disruptor\4.0.0\9e77a6b0b1d3d0dac3e9f7f63535dad8ef217cbc\disruptor-4.0.0.jar
+org.hft.benchmarks.transport.TransportForkMain
+C:\Users\progg\IdeaProjects\low-latency-trading\docs\experiments\transport-comparison\run-001\raw\main-AGRONA-8p-b1-f2
+main
+AGRONA
+8
+1
+2

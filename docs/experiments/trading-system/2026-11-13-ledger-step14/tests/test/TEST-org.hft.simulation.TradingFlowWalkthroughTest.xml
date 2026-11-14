@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.simulation.TradingFlowWalkthroughTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-13T18:39:00.675Z" hostname="DESKTOP-JKO15G4" time="0.096">
+  <properties/>
+  <testcase name="Market data -&gt; quotes -&gt; risk -&gt; exchange -&gt; public book -&gt; own fills -&gt; accounting" classname="org.hft.simulation.TradingFlowWalkthroughTest" time="0.095"/>
+  <system-out><![CDATA[Prices: ticks; position/volume: shares; cash/PnL: half-tick * share.
+t=  0 | Exchange seeded; client has not received ITCH
+      position=0 cash=0 MTM=0 reserve(B/S)=0/0 exchangeTrades=0 queued=2
+      []
+t=  1 | ITCH decoded; client L3 reconstructed
+      position=0 cash=0 MTM=0 reserve(B/S)=0/0 exchangeTrades=0 queued=0
+      []
+t= 10 | Strategy quotes 10@9998 / 10@10002; risk reserved; commands in flight
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=0 queued=2
+      [BUY:PENDING_NEW cum=0 leaves=10, SELL:PENDING_NEW cum=0 leaves=10]
+t= 13 | Matching accepted quotes; client has neither public update nor Ack yet
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=0 queued=4
+      [BUY:PENDING_NEW cum=0 leaves=10, SELL:PENDING_NEW cum=0 leaves=10]
+t= 14 | Public quotes arrived; own lifecycle still PENDING_NEW
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=0 queued=2
+      [BUY:PENDING_NEW cum=0 leaves=10, SELL:PENDING_NEW cum=0 leaves=10]
+t= 15 | Own Acks arrived; quotes NEW; no fills, cash still zero
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=0 queued=0
+      [BUY:NEW cum=0 leaves=10, SELL:NEW cum=0 leaves=10]
+t=100 | Exchange BUY fill 4@9998 committed; client position still zero
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=1 queued=2
+      [BUY:NEW cum=0 leaves=10, SELL:NEW cum=0 leaves=10]
+t=101 | Public EXECUTE reduced L3 to 6; public data does not book own cash
+      position=0 cash=0 MTM=0 reserve(B/S)=10/10 exchangeTrades=1 queued=1
+      [BUY:NEW cum=0 leaves=10, SELL:NEW cum=0 leaves=10]
+t=102 | Own BUY fill applied: position +4, cash -79984, remaining bid reserve 6
+      position=4 cash=-79984 MTM=16 reserve(B/S)=6/10 exchangeTrades=1 queued=0
+      [BUY:PARTIALLY_FILLED cum=4 leaves=6, SELL:NEW cum=0 leaves=10]
+t=201 | Exchange SELL fill and public update done; own SELL report in flight
+      position=4 cash=-79984 MTM=16 reserve(B/S)=6/10 exchangeTrades=2 queued=1
+      [BUY:PARTIALLY_FILLED cum=4 leaves=6, SELL:NEW cum=0 leaves=10]
+t=202 | Round trip settled; independent oracles PASS; two live remainders of 6
+      position=0 cash=32 MTM=32 reserve(B/S)=6/6 exchangeTrades=2 queued=0
+      [BUY:PARTIALLY_FILLED cum=4 leaves=6, SELL:PARTIALLY_FILLED cum=4 leaves=6]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

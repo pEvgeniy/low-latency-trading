@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.ouch.LifecycleTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:57.082Z" hostname="DESKTOP-JKO15G4" time="0.056">
+  <properties/>
+  <testcase name="replacementHasSameEconomicStateAsFixDespiteDifferentExchangeReferenceIdentity()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.033"/>
+  <testcase name="conflictingMatchOrDeliveryAndOverDecrementCannotChangeExposure()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.002"/>
+  <testcase name="acceptedPriceImprovementIsPreservedWithoutChangingRequestedPrice()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.002"/>
+  <testcase name="lostReplacementAckCanBeResolvedWithNewReferenceAndAuthoritativeRemaining()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="incorrectCrossPendingAndNewVersionBeforeReplacementAckHaltWithoutCountingFills()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="unsolicitedCAndAcceptedDeadAreValidAutomaticCancels()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="userReferencesAreAccountWideStrictlyIncreasingAndLocalFailuresDoNotCreateExposure()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.002"/>
+  <testcase name="brokenTradeStopsEvenTerminalOrdersAndNeverAutomaticallyUndoesExecution()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.002"/>
+  <testcase name="protocolHaltCanOnlyResumeAfterAuthorityAndExplicitStreamCutoff()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="partialCLeavesOrderActiveAndIdenticalIndependentEventsAreNotDropped()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="reconnectBeforeAcceptedKeepsUnknownStateAndOnlyExactResendIsPermitted()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="requiredScenarioMatchesCompleteFixOwnOrderSnapshotAndJournalReplay()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="crossCancelPendingAndCancelRejectAreNotGenericCancelAcks()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="malformedMessageUnknownReferenceAndDeliveryGapFreezeProcessing()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.002"/>
+  <testcase name="inconsistentRemainingQuantityCannotResetCumOrPublishReplacePartially()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="sameMatchCanExecuteBothOwnSidesWithoutFalseDeduplication()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="replace120After40FilledUsesRemaining80AndCorrelatesBothReferences()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="invalidLocalPriceAndSymbolDoNotReserveUserRefOrRegisterNewOrder()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="rejectionOfEnterAndReplaceHasDifferentMeaningAndConsumesNewReference()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.001"/>
+  <testcase name="fillDuringReplaceWaitUsesOldReferenceAndPreservesAccumulatedExecutions()" classname="org.hft.experiments.ouch.LifecycleTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+java=21+35-2513
+vendor=Oracle Corporation
+os=Windows 11 10.0
+arch=amd64
+processors=20
+processorIdentifier=Intel64 Family 6 Model 183 Stepping 1, GenuineIntel
+jvmArgs=[-Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant]
+gc=[G1 Young Generation, G1 Concurrent GC, G1 Old Generation]

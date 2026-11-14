@@ -1,0 +1,8 @@
+READY W1 57333 262144 1048576
+DONE W1
+READY W2 51372 262144 1048576
+DONE W2
+READY M 54025 262144 1048576
+DONE M
+scenario,count,attempted,sent,received,unique,gaps,gap_events,duplicates,out_of_order,missing,invalid,zero_sends,send_msg_s,receive_msg_s,p50_ns,p90_ns,p99_ns,p999_ns,max_ns,process_cpu_percent,generator_cpu_ns,receiver_cpu_ns,wall_ns,rcvbuf,sndbuf,mode,empty_reads,select_calls,readiness_events
+diagnostics,100000,100000,100000,100000,100000,0,0,0,0,0,0,0,99953.486,99950.124,57607,148268,1058382,2301260,2877685,103.601,999080250,207631666,1303079955,262144,1048576,SELECTOR,0,7476,7475

@@ -1,0 +1,14 @@
+{
+  "tests": {
+    "tests": 108,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "before_main_equal_to_step13_after": true,
+  "changed_main_files": [
+    "org/hft/strategy/QuoteManager.java",
+    "org/hft/strategy/StrategyLedger.java"
+  ],
+  "performance_sources_equal_before_after": true
+}

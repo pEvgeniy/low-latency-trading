@@ -1,0 +1,598 @@
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/gateway/GatewayControl.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/gateway/GatewayControl.java (after)
+@@ -98,9 +98,6 @@
+         }
+     }
+     public void drain() { synchronized (risk) { pump(); } }
+-    public Optional<GatewayDecision> decision(String requestId) {
+-        synchronized (risk) { return Optional.ofNullable(decisions.get(requestId)); }
+-    }
+ 
+     public void activateKillSwitch(KillReason reason) {
+         synchronized (risk) {
+@@ -194,12 +191,6 @@
+                 suspend();
+                 throw invalid;
+             }
+-        }
+-    }
+-    public void onOrderStateChanged(OwnOrder order) {
+-        synchronized (risk) {
+-            risk.onOrderStateChanged(order);
+-            if (risk.snapshot().reconciliationRequired()) suspend();
+         }
+     }
+     public GatewayStatus status() {
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/risk/PreTradeRiskManager.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/risk/PreTradeRiskManager.java (after)
+@@ -9,12 +9,10 @@
+ 
+ import java.math.BigDecimal;
+ import java.util.HashMap;
+-import java.util.HashSet;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+-import java.util.Set;
+ import java.util.function.LongSupplier;
+ import java.util.function.Predicate;
+ 
+@@ -70,11 +68,9 @@
+     private final RiskLimits limits;
+     private final OrderGateway gateway;
+     private final LongSupplier clock;
+-    private final Map<PositionKey, Long> initialPositions;
+     private final Map<String, String> accountsByRoot = new LinkedHashMap<>();
+     private final Map<String, Slot> reservations = new LinkedHashMap<>();
+     private final Map<String, MarketData> marketData = new HashMap<>();
+-    private final Set<OwnOrder> knownStates = new HashSet<>();
+     private OrderLifecycleTracker tracker = new OrderLifecycleTracker();
+     private Accounting accounting;
+     private boolean tradingReady;
+@@ -84,21 +80,11 @@
+     private Predicate<RiskReservation> dispatchGuard = ignored -> true;
+     private boolean dispatchGuardInstalled;
+ 
++
+     public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock) {
+-        this(limits, gateway, clock, Map.of());
+-    }
+-
+-    public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock, Map<PositionKey, Long> initialPositions) {
+         this.limits = Objects.requireNonNull(limits);
+         this.gateway = Objects.requireNonNull(gateway);
+         this.clock = Objects.requireNonNull(clock);
+-        this.initialPositions = Map.copyOf(initialPositions);
+-        initialPositions.forEach((key, position) -> {
+-            if (!limits.accounts().containsKey(key.account()) || !limits.instruments().containsKey(key.symbol())) {
+-                throw new IllegalArgumentException("unknown initial position scope");
+-            }
+-            Math.absExact(position);
+-        });
+         accounting = calculate(tracker, accountsByRoot);
+     }
+ 
+@@ -301,15 +287,6 @@
+         }
+     }
+ 
+-    /**
+-     * Audit notifications are not an alternate writer. Known historical repeats are harmless too.
+-     */
+-    public synchronized boolean onOrderStateChanged(OwnOrder notification) {
+-        notDispatching();
+-        if (knownStates.contains(Objects.requireNonNull(notification))) return false;
+-        block("risk/order state mismatch");
+-        return false;
+-    }
+ 
+     /**
+      * Full trusted ordered boundary, atomic across ALL supplied orders. No release on an untrusted notification.
+@@ -363,7 +340,6 @@
+         accountsByRoot.clear();
+         accountsByRoot.putAll(copy);
+         accounting = proposed;
+-        knownStates.addAll(candidate.view().orders());
+     }
+ 
+     private void notDispatching() {
+@@ -430,7 +406,6 @@
+     private Accounting calculate(OrderLifecycleTracker source, Map<String, String> bindings) {
+         // Cell: actual position, outstanding BUY, outstanding SELL, gross open notional.
+         var cells = new LinkedHashMap<PositionKey, long[]>();
+-        initialPositions.forEach((key, position) -> cells.put(key, new long[]{position, 0, 0, 0}));
+         var orderExposures = new LinkedHashMap<String, OrderExposure>();
+         for (var order : source.view().orders()) {
+             String account = bindings.get(order.rootId());
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/matching/MatchingEngine.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/matching/MatchingEngine.java (after)
+@@ -82,13 +82,7 @@
+     private final LinkedHashMap<Long, MatchResult> outbox = new LinkedHashMap<>();
+     private boolean publishing, publicationFailed, applying;
+ 
+-    public MatchingEngine(String symbol) {
+-        this(symbol, 4096);
+-    }
+-
+-    public MatchingEngine(String symbol, int maxPendingBatches) {
+-        this(symbol, maxPendingBatches, new FifoAllocationPolicy());
+-    }
++
+ 
+     public MatchingEngine(String symbol, AllocationPolicy allocationPolicy) {
+         this(symbol, 4096, allocationPolicy);
+@@ -102,17 +96,8 @@
+         this.allocationPolicy = Objects.requireNonNull(allocationPolicy);
+     }
+ 
+-    public MatchResult submit(MatchingCommand.NewOrder command) {
+-        return apply(command);
+-    }
+-
+-    public MatchResult cancel(MatchingCommand.CancelOrder command) {
+-        return apply(command);
+-    }
+-
+-    public MatchResult replace(MatchingCommand.ReplaceOrder command) {
+-        return apply(command);
+-    }
++
++
+ 
+     public MatchResult apply(MatchingCommand command) {
+         if (applying) throw new IllegalStateException("no reentrant matching command");
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/matching/Trade.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/matching/Trade.java (after)
+@@ -8,6 +8,4 @@
+                 || quantity <= 0 || priceTicks <= 0) throw new IllegalArgumentException("trade");
+         java.util.Objects.requireNonNull(aggressorSide);
+     }
+-    public long buyOrderId() { return aggressorSide == MatchingOrder.Side.BUY ? aggressorOrderId : restingOrderId; }
+-    public long sellOrderId() { return aggressorSide == MatchingOrder.Side.SELL ? aggressorOrderId : restingOrderId; }
+ }
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/simulation/SimulatedExchange.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/simulation/SimulatedExchange.java (after)
+@@ -17,7 +17,7 @@
+     final MatchingEngine engine;
+     private final Map<String, MatchingOrder> ownOrders = new TreeMap<>();
+     private final Map<String, OrderCommand> requests = new HashMap<>();
+-    private final Map<String, List<Publication>> responses = new HashMap<>();
++    private final Map<String, Publication> responses = new HashMap<>();
+     private final Map<Long, Publication> publications = new TreeMap<>();
+     private final List<MatchingEvent.Traded> trades = new ArrayList<>();
+     private final List<Execution> executions = new ArrayList<>();
+@@ -34,16 +34,16 @@
+         var old = requests.get(command.requestId());
+         if (old != null) {
+             if (!old.equals(command)) throw new IllegalArgumentException("conflicting retransmission");
+-            responses.get(command.requestId()).forEach(sink); return;
++            sink.accept(responses.get(command.requestId())); return;
+         }
+         requests.put(command.requestId(), command);
+         Publication result;
+         if (command instanceof OrderCommand.New n) {
+             orderId = Math.incrementExact(orderId);
+-            result = publish(engine.submit(new MatchingCommand.NewOrder(n.requestId(), orderId, "MM", side(n.side()), n.price().longValueExact(), n.quantity())));
++            result = publish(engine.apply(new MatchingCommand.NewOrder(n.requestId(), orderId, "MM", side(n.side()), n.price().longValueExact(), n.quantity())));
+         } else if (command instanceof OrderCommand.Cancel c) {
+             var current = Objects.requireNonNull(ownOrders.get(c.rootId()), "cancel before new receipt");
+-            if (current.remainingQuantity() > 0) result = publish(engine.cancel(new MatchingCommand.CancelOrder(c.requestId(), current.orderId(), "MM")));
++            if (current.remainingQuantity() > 0) result = publish(engine.apply(new MatchingCommand.CancelOrder(c.requestId(), current.orderId(), "MM")));
+             else {
+                 var report = new OrderUpdate("CR-" + c.requestId(), OrderUpdate.Kind.CANCEL_REJECTED, c.requestId(), current.clientRequestId(),
+                         "ME" + current.orderId(), "TEST", side(current.side()), 0, BigDecimal.ZERO, false);
+@@ -51,9 +51,9 @@
+             }
+         } else {
+             var r = (OrderCommand.Replace)command; var current = ownOrders.get(r.rootId());
+-            result = publish(engine.replace(new MatchingCommand.ReplaceOrder(r.requestId(), current.orderId(), "MM", r.price().longValueExact(), r.quantity())));
++            result = publish(engine.apply(new MatchingCommand.ReplaceOrder(r.requestId(), current.orderId(), "MM", r.price().longValueExact(), r.quantity())));
+         }
+-        responses.put(command.requestId(), List.of(result));
++        responses.put(command.requestId(), result);
+     }
+     private Publication publish(MatchResult result) {
+         // Engine has ALREADY atomically committed its immutable outbox. Retain the exact publication
+@@ -121,7 +121,6 @@
+     List<SyntheticItch.Packet> replay(long first, int count) { return List.copyOf(marketArchive.subMap(first, true, Math.addExact(first, count), false).values()); }
+     String session() { return session; }
+     int locate() { return locate; }
+-    long nextMarketSequence() { return marketSequence; }
+     long nextOwnSequence() { return Math.incrementExact(ownSequence); }
+     SyntheticItch.Packet endSession() { return SyntheticItch.end(session, marketSequence); }
+     void nextSession() { session = "SIM0000002"; locate = 8; marketSequence = 1; marketArchive.clear(); }
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/simulation/TradingSimulation.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/simulation/TradingSimulation.java (after)
+@@ -120,7 +120,6 @@
+     void control(Kind kind, long time) { schedule(new SimulationEvent.Control(kind), time); }
+     void unknownNextSend() { unknownNext = true; }
+     void commandDelay(long delay) { if (delay < 0) throw new IllegalArgumentException(); commandDelay = delay; }
+-    void holdOwn(boolean hold) { holdOwn = hold; }
+ 
+     private void controlNow(Kind kind) {
+         switch (kind) {
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/marketdata/itch/ItchFeedHandler.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/marketdata/itch/ItchFeedHandler.java (after)
+@@ -3,7 +3,6 @@
+ import org.hft.orderbook.BookSnapshot;
+ import org.hft.orderbook.L2Projection;
+ 
+-import java.nio.ByteBuffer;
+ import java.util.ArrayList;
+ import java.util.NavigableMap;
+ import java.util.Optional;
+@@ -35,7 +34,6 @@
+     private record Buffered(MoldUdp64Decoder.MessageBlock raw, Itch50Decoder.Message decoded) {
+     }
+ 
+-    private final MoldUdp64Decoder mold = new MoldUdp64Decoder();
+     private final Itch50Decoder itch = new Itch50Decoder();
+     private final int maxBufferedMessages;
+     private final long maxBufferedBytes;
+@@ -44,7 +42,7 @@
+     private NavigableMap<Long, Buffered> pending = new TreeMap<>(Long::compareUnsigned);
+     private SessionSequenceTracker.Disposition lastDisposition;
+ 
+-    public ItchFeedHandler(String session, long firstSequence, int stockLocate, long priceUnitsPerTick,
++    private ItchFeedHandler(String session, long firstSequence, int stockLocate, long priceUnitsPerTick,
+                               int maxBufferedMessages, long maxBufferedBytes) {
+         if (maxBufferedMessages < 0 || maxBufferedBytes < 0) throw new IllegalArgumentException("buffer limits");
+         tracker = new SessionSequenceTracker(session, firstSequence);
+@@ -53,17 +51,8 @@
+         this.maxBufferedBytes = maxBufferedBytes;
+     }
+ 
+-    public void onMulticast(ByteBuffer packet) {
+-        onPacket(packet);
+-    }
+ 
+-    public void onUnicast(ByteBuffer response) {
+-        onPacket(response);
+-    }
+ 
+-    private void onPacket(ByteBuffer bytes) {
+-        onPacket(mold.decode(bytes));
+-    }
+ 
+     // Internal orchestration entry: packets originate from the existing Mold decoder.
+     void onPacket(MoldUdp64Decoder.Packet packet) {
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/marketdata/itch/ItchOrderBookAdapter.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/marketdata/itch/ItchOrderBookAdapter.java (after)
+@@ -2,7 +2,6 @@
+ 
+ import org.hft.orderbook.BookEvent;
+ import org.hft.orderbook.BookSnapshot;
+-import org.hft.orderbook.L2Projection;
+ import org.hft.orderbook.OrderBook;
+ import org.hft.orderbook.Side;
+ 
+@@ -56,9 +55,6 @@
+         return book.snapshot(Integer.MAX_VALUE);
+     }
+ 
+-    public L2Projection projection() {
+-        return new L2Projection(snapshot());
+-    }
+ 
+     /**
+      * Same existing OrderBook, rebuilt from immutable snapshots for transaction isolation.
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/OrderBook.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/OrderBook.java (after)
+@@ -7,7 +7,6 @@
+ import java.util.NoSuchElementException;
+ import java.util.Objects;
+ import java.util.Optional;
+-import java.util.OptionalLong;
+ import java.util.TreeMap;
+ import java.util.ArrayList;
+ import java.util.HexFormat;
+@@ -23,7 +22,7 @@
+  * aggregate overflow throws ArithmeticException. VM/resource failures are not transactional.
+  *
+  * ID lookup: expected O(1). Mutations: O(log P) including level-map access, where P is
+- * the number of price levels on the affected side. Best prices: O(log P).
++ * the number of price levels on the affected side. Queries use detached snapshots.
+  */
+ public final class OrderBook {
+     private final NavigableMap<Long, PriceLevel> bids = new TreeMap<>();
+@@ -64,12 +63,11 @@
+     }
+ 
+     /** Deletes an order and its level if it becomes empty. Removed IDs may be reused. */
+-    private Order remove(long orderId) {
++    private void remove(long orderId) {
+         PriceLevel level = requireLevel(orderId);
+-        Order removed = level.remove(orderId);
++        level.remove(orderId);
+         levelsByOrderId.remove(orderId);
+         removeIfEmpty(level);
+-        return removed;
+     }
+ 
+     /** Subtracts 0 < quantity <= remaining; full execution removes the order. */
+@@ -113,27 +111,9 @@
+         add(replacement);
+     }
+ 
+-    /** Maximum BUY price or absence for an empty side. */
+-    public OptionalLong bestBid() {
+-        return bids.isEmpty() ? OptionalLong.empty() : OptionalLong.of(bids.lastKey());
+-    }
+-
+-    /** Minimum SELL price or absence for an empty side. */
+-    public OptionalLong bestAsk() {
+-        return asks.isEmpty() ? OptionalLong.empty() : OptionalLong.of(asks.firstKey());
+-    }
+-
+-    /** Returns zero for a missing level. Lookup costs O(log P). */
+-    public long levelQuantity(Side side, long priceTicks) {
+-        PriceLevel level = queryLevel(side, priceTicks);
+-        return level == null ? 0 : level.totalQuantity();
+-    }
+-
+-    /** Detached immutable FIFO snapshot of one level; O(log P + n) time, O(n) space. */
+-    public List<Order> orders(Side side, long priceTicks) {
+-        PriceLevel level = queryLevel(side, priceTicks);
+-        return level == null ? List.of() : level.orders();
+-    }
++
++
++
+ 
+     /**
+      * Up to depth price levels per side, best price first, including FIFO orders and totals.
+@@ -156,7 +136,7 @@
+      * O(P + N) time/space via a full snapshot; diagnostic, not a hot-path operation.
+      * Hash equality is a replay check, not a substitute for exact state comparison.
+      */
+-        public String checksum() {
++    public String checksum() {
+         BookSnapshot state = snapshot(Integer.MAX_VALUE);
+         try {
+             MessageDigest digest = MessageDigest.getInstance("SHA-256");
+@@ -169,13 +149,6 @@
+         }
+     }
+ 
+-    private PriceLevel queryLevel(Side side, long priceTicks) {
+-        NavigableMap<Long, PriceLevel> sideLevels = levels(side);
+-        if (priceTicks <= 0) {
+-            throw new IllegalArgumentException("priceTicks must be positive");
+-        }
+-        return sideLevels.get(priceTicks);
+-    }
+ 
+     private NavigableMap<Long, PriceLevel> levels(Side side) {
+         return switch (Objects.requireNonNull(side, "side")) {
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/PriceLevel.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/PriceLevel.java (after)
+@@ -94,12 +94,11 @@
+         totalQuantity -= quantity;
+     }
+ 
+-    /** Removes and returns the order; an unknown ID throws NoSuchElementException. */
+-    Order remove(long orderId) {
++    /** Removes an order; an unknown ID throws NoSuchElementException. */
++    void remove(long orderId) {
+         Order order = requireOrder(orderId);
+         orders.remove(orderId);
+         totalQuantity -= order.remainingQuantity();
+-        return order;
+     }
+ 
+     private Order requireOrder(long orderId) {
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/L2Projection.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/orderbook/L2Projection.java (after)
+@@ -7,7 +7,7 @@
+ /**
+  * Detached analytics over an OrderBook snapshot (best prices first, FIFO within levels).
+  * Use a full L3 snapshot for the full book; a depth-limited input projects only that depth.
+- * Construction recomputes quantities from orders in O(P + N) time and O(P) extra space.
++ * Construction recomputes quantities from orders in O(P + N) time and O(P) space.
+  * No live book references or mutation: immutable instances may be safely published to readers.
+  * Capturing the source snapshot still belongs to the book's single-threaded owner.
+  */
+@@ -36,12 +36,11 @@
+         }
+     }
+ 
+-    private final BookSnapshot source;
+     private final Snapshot snapshot;
+ 
+     /** Source must be a valid OrderBook snapshot; arbitrary external snapshots are not validated. */
+     public L2Projection(BookSnapshot source) {
+-        this.source = Objects.requireNonNull(source, "source");
++        Objects.requireNonNull(source, "source");
+         snapshot = new Snapshot(project(source.bids()), project(source.asks()));
+     }
+ 
+@@ -50,15 +49,6 @@
+         return snapshot;
+     }
+ 
+-    /**
+-     * Sum of remaining quantities strictly before this ID at its own price and side.
+-     * Head returns zero; unknown IDs (including non-positive IDs) return absence.
+-     * Better-priced levels are excluded. O(P + N) worst-case time, O(1) extra space.
+-     */
+-    public OptionalLong quantityAhead(long orderId) {
+-        OptionalLong bid = quantityAhead(source.bids(), orderId);
+-        return bid.isPresent() ? bid : quantityAhead(source.asks(), orderId);
+-    }
+ 
+     private static List<Level> project(List<BookSnapshot.Level> levels) {
+         return levels.stream().map(level -> {
+@@ -70,14 +60,4 @@
+         }).toList();
+     }
+ 
+-    private static OptionalLong quantityAhead(List<BookSnapshot.Level> levels, long orderId) {
+-        for (BookSnapshot.Level level : levels) {
+-            long ahead = 0;
+-            for (Order order : level.orders()) {
+-                if (order.orderId() == orderId) return OptionalLong.of(ahead);
+-                ahead = Math.addExact(ahead, order.remainingQuantity());
+-            }
+-        }
+-        return OptionalLong.empty();
+-    }
+ }
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/strategy/QuoteManager.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/strategy/QuoteManager.java (after)
+@@ -52,10 +52,6 @@
+         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
+     }
+ 
+-    public void onTimer() {
+-        try { if (market != null) refresh(); }
+-        catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
+-    }
+     private void refresh() {
+         var current = new MarketSnapshot(symbol, market.bestBidTicks(), market.bestAskTicks(), market.receivedNanos(), clock.getAsLong(), market.tradingReady());
+         var inventory = inventory();
+@@ -68,7 +64,7 @@
+         String root = roots.get(side);
+         if (root != null) {
+             var actual = risk.order(root);
+-            if (actual.terminal() && actual.pending().isEmpty() && !actual.reconciliationRequired()) { roots.remove(side); root = null; }
++            if (actual.terminal() && actual.pending().isEmpty() && !actual.reconciliationRequired()) { roots.remove(side); }
+             else {
+                 if (actual.pending().isPresent() || actual.status() == OwnOrder.Status.PENDING_NEW || actual.reconciliationRequired()) return;
+                 boolean passive = side == OwnOrder.Side.BUY ? actual.price().longValueExact() < market.bestAskTicks() : actual.price().longValueExact() > market.bestBidTicks();
+@@ -111,7 +107,7 @@
+     private long deadline() { return Math.addExact(clock.getAsLong(), parameters.commandTtlNanos()); }
+     public InventorySnapshot inventory() {
+         var p = risk.snapshot().positions().get(new RiskSnapshot.PositionKey(account, symbol));
+-        return p == null ? new InventorySnapshot(0, 0, 0) : new InventorySnapshot(p.position(), p.outstandingBuyQty(), p.outstandingSellQty(),
++        return p == null ? new InventorySnapshot(0, 0, 0, 0, 0) : new InventorySnapshot(p.position(), p.outstandingBuyQty(), p.outstandingSellQty(),
+                 managedLeaves(OwnOrder.Side.BUY), managedLeaves(OwnOrder.Side.SELL));
+     }
+     private long managedLeaves(OwnOrder.Side side) { return roots.containsKey(side) ? risk.order(roots.get(side)).leavesQty() : 0; }
+@@ -135,12 +131,6 @@
+         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
+     }
+ 
+-    /** Missing trades need an ordered, priced execution journal together with status authority.
+-     * Both accounting candidates must agree before commit. Corrections are outside this lab.
+-     */
+-    public boolean onReconciliationCompleted(ReconciliationResult result) {
+-        return onReconciliationCompleted(result, java.util.List.of());
+-    }
+     public boolean onReconciliationCompleted(ReconciliationResult result, java.util.List<OrderUpdate> recoveredExecutions) {
+         try {
+             if (inventory().position() != ledger.position) return false;
+--- C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/strategy/InventorySnapshot.java (before)
++++ C:/Users/progg/IdeaProjects/low-latency-trading/trading-system/src/main/java/org/hft/strategy/InventorySnapshot.java (after)
+@@ -3,9 +3,6 @@
+ /** Outstanding quantities include pending New/Cancel and uncertain obligations, without BUY/SELL netting. */
+ public record InventorySnapshot(long position, long outstandingBuyQty, long outstandingSellQty,
+                                 long managedBuyQty, long managedSellQty) {
+-    public InventorySnapshot(long position, long outstandingBuyQty, long outstandingSellQty) {
+-        this(position, outstandingBuyQty, outstandingSellQty, 0, 0);
+-    }
+     public InventorySnapshot {
+         if (outstandingBuyQty < 0 || outstandingSellQty < 0 || managedBuyQty < 0 || managedSellQty < 0
+                 || managedBuyQty > outstandingBuyQty || managedSellQty > outstandingSellQty) throw new IllegalArgumentException("outstanding quantity");
+--- QuoteManager.java (cleanup)
++++ QuoteManager.java (documented callback)
+@@ -131,6 +131,7 @@
+         } catch (RuntimeException failure) { gateway.activateKillSwitch(KillReason.PROTOCOL); throw failure; }
+     }
+ 
++    /** Reconcile accounting and order state together; missing fills require priced execution authority. */
+     public boolean onReconciliationCompleted(ReconciliationResult result, java.util.List<OrderUpdate> recoveredExecutions) {
+         try {
+             if (inventory().position() != ledger.position) return false;
+--- org/hft/marketdata/itch/ItchFeedHandler.java (cleanup)
++++ org/hft/marketdata/itch/ItchFeedHandler.java (spacing)
+@@ -50,9 +50,6 @@
+         this.maxBufferedMessages = maxBufferedMessages;
+         this.maxBufferedBytes = maxBufferedBytes;
+     }
+-
+-
+-
+ 
+     // Internal orchestration entry: packets originate from the existing Mold decoder.
+     void onPacket(MoldUdp64Decoder.Packet packet) {
+--- org/hft/marketdata/itch/ItchOrderBookAdapter.java (cleanup)
++++ org/hft/marketdata/itch/ItchOrderBookAdapter.java (spacing)
+@@ -55,7 +55,6 @@
+         return book.snapshot(Integer.MAX_VALUE);
+     }
+ 
+-
+     /**
+      * Same existing OrderBook, rebuilt from immutable snapshots for transaction isolation.
+      */
+--- org/hft/matching/MatchingEngine.java (cleanup)
++++ org/hft/matching/MatchingEngine.java (spacing)
+@@ -82,8 +82,6 @@
+     private final LinkedHashMap<Long, MatchResult> outbox = new LinkedHashMap<>();
+     private boolean publishing, publicationFailed, applying;
+ 
+-
+-
+     public MatchingEngine(String symbol, AllocationPolicy allocationPolicy) {
+         this(symbol, 4096, allocationPolicy);
+     }
+@@ -95,9 +93,6 @@
+         this.maxPendingBatches = maxPendingBatches;
+         this.allocationPolicy = Objects.requireNonNull(allocationPolicy);
+     }
+-
+-
+-
+ 
+     public MatchResult apply(MatchingCommand command) {
+         if (applying) throw new IllegalStateException("no reentrant matching command");
+--- org/hft/orderbook/L2Projection.java (cleanup)
++++ org/hft/orderbook/L2Projection.java (spacing)
+@@ -49,7 +49,6 @@
+         return snapshot;
+     }
+ 
+-
+     private static List<Level> project(List<BookSnapshot.Level> levels) {
+         return levels.stream().map(level -> {
+             long quantity = 0;
+--- org/hft/orderbook/OrderBook.java (cleanup)
++++ org/hft/orderbook/OrderBook.java (spacing)
+@@ -110,10 +110,6 @@
+         remove(oldOrderId);
+         add(replacement);
+     }
+-
+-
+-
+-
+ 
+     /**
+      * Up to depth price levels per side, best price first, including FIFO orders and totals.
+@@ -149,7 +145,6 @@
+         }
+     }
+ 
+-
+     private NavigableMap<Long, PriceLevel> levels(Side side) {
+         return switch (Objects.requireNonNull(side, "side")) {
+             case BUY -> bids;
+--- org/hft/risk/PreTradeRiskManager.java (cleanup)
++++ org/hft/risk/PreTradeRiskManager.java (spacing)
+@@ -80,7 +80,6 @@
+     private Predicate<RiskReservation> dispatchGuard = ignored -> true;
+     private boolean dispatchGuardInstalled;
+ 
+-
+     public PreTradeRiskManager(RiskLimits limits, OrderGateway gateway, LongSupplier clock) {
+         this.limits = Objects.requireNonNull(limits);
+         this.gateway = Objects.requireNonNull(gateway);
+@@ -286,7 +285,6 @@
+             throw inconsistent;
+         }
+     }
+-
+ 
+     /**
+      * Full trusted ordered boundary, atomic across ALL supplied orders. No release on an untrusted notification.

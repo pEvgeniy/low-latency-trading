@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.udp.UdpMarketDataLabTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-06T12:55:40.231Z" hostname="llt-linux" time="1.91">
+  <properties/>
+  <testcase name="invalidCliAndConfigurationFailBeforeWarmup()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.005"/>
+  <testcase name="readModesDrainAndTerminateWhenFinalDatagramIsMissing()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.947"/>
+  <testcase name="loopbackAndMissingFinalPacketTerminate()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.613"/>
+  <testcase name="wireFormatAndValidation()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.004"/>
+  <testcase name="readModeObserverSeesLiveReceiverBeforeCloseAndCompletedWorkersAfter()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.112"/>
+  <testcase name="observerFailureDoesNotLeaveParkedWorkers()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.008"/>
+  <testcase name="configuredBufferAndObserverBracketWorkers()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.207"/>
+  <testcase name="nearestRankAndEmptyDistribution()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.0"/>
+  <testcase name="sequenceDistinguishesLateFromDuplicateAndUnresolvedMissing()" classname="org.hft.experiments.udp.UdpMarketDataLabTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1 @@
+PASS: 4P/1C, 100000 messages per batch=1/32/1024

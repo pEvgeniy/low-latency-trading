@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.hft.experiments.matching.AllocationPolicyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-13T19:31:53.813Z" hostname="DESKTOP-JKO15G4" time="0.166">
+  <properties/>
+  <testcase name="independentBigIntegerOracleChecks3000DeterministicLevelsIncludingOverflowDomain()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.152"/>
+  <testcase name="usesRemainingNotOriginalTotalAfterPriorFills()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.001"/>
+  <testcase name="fullAndExcessiveIncomingUseOnlyLevelTotal()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.0"/>
+  <testcase name="residualGoesOneUnitPerFifoOrderRatherThanLargestFractionOrOneOrderTakingItAll()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.0"/>
+  <testcase name="required37Has12_18_7VersusFifo30_7_0()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.001"/>
+  <testcase name="rejectsInvalidQuantitiesAndMalformedSourceSnapshots()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.006"/>
+  <testcase name="overflowIsExplicitButFullLevelWithHugeQuantitiesIsSafe()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.002"/>
+  <testcase name="inputsAndResultsAreDetachedImmutableValues()" classname="org.hft.experiments.matching.AllocationPolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+[
+  {
+    "startTime": "2026-10-17T15:58:21.488435200+03:00",
+    "name": "InitialHeapSize",
+    "value": 536870912,
+    "origin": "Ergonomic"
+  },
+  {
+    "startTime": "2026-10-17T15:58:21.488435300+03:00",
+    "name": "MaxHeapSize",
+    "value": 8552185856,
+    "origin": "Ergonomic"
+  }
+]
